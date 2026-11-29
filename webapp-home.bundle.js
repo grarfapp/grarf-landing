@@ -475,6 +475,11 @@ function isOperationalWorkerRouteAllowlisted(pathAndQuery) {
 }
 function assertRouteAllowedForClient(pathAndQuery) {
   const path = normalizeOperationalWorkerPath(pathAndQuery);
+  if (isGrarfExtensionPresentationClientEnabled()) {
+    throw new OperationalCloudClientAuthorizationError(
+      `Mode A presentation client must not call operational Worker routes (${path})`
+    );
+  }
   if (!isOperationalWorkerRouteAllowlisted(pathAndQuery)) {
     throw new OperationalCloudClientAuthorizationError(
       `operational Worker route not allowlisted: ${path}`
@@ -484,6 +489,13 @@ function assertRouteAllowedForClient(pathAndQuery) {
     if (isGrarfExtensionPresentationClientEnabled()) {
       throw new OperationalCloudClientAuthorizationError(
         "Mode A presentation client must not call /operational/snapshot"
+      );
+    }
+  }
+  if (path === "/espn/summary" || path.startsWith("/espn/summary")) {
+    if (isGrarfExtensionPresentationClientEnabled()) {
+      throw new OperationalCloudClientAuthorizationError(
+        "Mode A presentation client must not call /espn/summary"
       );
     }
   }
@@ -22178,423 +22190,14 @@ init_define_import_meta_env();
 
 // ../grarf/shared/config/allSportsApiScoreboardAuthority.ts
 init_define_import_meta_env();
-
-// ../grarf/shared/config/allsportsapiLeagueAssignments.ts
-init_define_import_meta_env();
-var ALLSPORTSAPI_LEAGUE_ASSIGNMENTS = [
-  {
-    leagueKey: "ARG1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 155,
-    categoryId: 48
-  },
-  {
-    leagueKey: "ATP",
-    sport: "tennis",
-    scheduleIngestMode: "category",
-    categoryId: 3
-  },
-  {
-    leagueKey: "BRA1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 325,
-    categoryId: 13
-  },
-  {
-    leagueKey: "BUNDESLIGA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 35,
-    categoryId: 30
-  },
-  {
-    leagueKey: "CARABAO_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 21,
-    categoryId: 1
-  },
-  {
-    leagueKey: "CFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11208,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "CHAMPIONSHIP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 18,
-    categoryId: 1
-  },
-  {
-    leagueKey: "CLUBFRIENDLY",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 853,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "CLUBWC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 357,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "CONCACAF_CAC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 20695,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "CONCACAF_CL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 498,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "CONCACAF_NG",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 14100,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "COPA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 133,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "COPA_BRASIL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 373,
-    categoryId: 13
-  },
-  {
-    leagueKey: "COPPAITALIA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 328,
-    categoryId: 31
-  },
-  {
-    leagueKey: "CRICKET_BBL",
-    sport: "cricket",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11162,
-    categoryId: 1347
-  },
-  {
-    leagueKey: "EPL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 17,
-    categoryId: 1
-  },
-  {
-    leagueKey: "EREDIVISIE",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 37,
-    categoryId: 35
-  },
-  {
-    leagueKey: "EURO",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "GOLDCUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 140,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "LALIGA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 8,
-    categoryId: 32
-  },
-  {
-    leagueKey: "LEAGUES_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13783,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "LIBERTADORES",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 384,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "LIGAMX",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11621,
-    categoryId: 12
-  },
-  {
-    leagueKey: "LIGUE1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 34,
-    categoryId: 7
-  },
-  {
-    leagueKey: "MLB",
-    sport: "baseball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11205,
-    categoryId: 1374
-  },
-  {
-    leagueKey: "MLS",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 242,
-    categoryId: 26
-  },
-  {
-    leagueKey: "NATIONS",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 10783,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "NBA",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 132,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NBA2K",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1580,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NBASUMMER",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 10415,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NCAAF",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 32199,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "NFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 9464,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "NHL",
-    sport: "ice-hockey",
-    scheduleIngestMode: "tournament",
-    tournamentId: 234,
-    categoryId: 1171
-  },
-  {
-    leagueKey: "NWSL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1690,
-    categoryId: 26
-  },
-  {
-    leagueKey: "POR1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 238,
-    categoryId: 44
-  },
-  {
-    leagueKey: "RUGBYTOP14",
-    sport: "rugby",
-    scheduleIngestMode: "tournament",
-    tournamentId: 420,
-    categoryId: 82
-  },
-  {
-    leagueKey: "RUGBYULSTER",
-    sport: "rugby",
-    scheduleIngestMode: "tournament",
-    tournamentId: 419,
-    categoryId: 82
-  },
-  {
-    leagueKey: "SAUDI",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 955,
-    categoryId: 310
-  },
-  {
-    leagueKey: "SCOTTISH_LEAGUE_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 332,
-    categoryId: 22
-  },
-  {
-    leagueKey: "SERIEA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 23,
-    categoryId: 31
-  },
-  {
-    leagueKey: "SPFL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 36,
-    categoryId: 22
-  },
-  {
-    leagueKey: "SUDAMERICANA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 480,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "SUPERLIG",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 52,
-    categoryId: 46
-  },
-  {
-    leagueKey: "UCL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 7,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "UECL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 17015,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "UEL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 679,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "US_OPEN_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 495,
-    categoryId: 26
-  },
-  {
-    leagueKey: "USL1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13362,
-    categoryId: 26
-  },
-  {
-    leagueKey: "USLC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13363,
-    categoryId: 26
-  },
-  {
-    leagueKey: "WNBA",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 486,
-    categoryId: 15
-  },
-  {
-    leagueKey: "WORLDCUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 16,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "WTA",
-    sport: "tennis",
-    scheduleIngestMode: "category",
-    categoryId: 6
-  },
-  {
-    leagueKey: "WWC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 290,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "XFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 19858,
-    categoryId: 1370
-  }
-];
-
-// ../grarf/shared/config/allSportsApiScoreboardAuthority.ts
-var ALLSPORTSAPI_SCOREBOARD_AUTHORITY_LEAGUE_KEYS = new Set(
-  ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.map((row) => row.leagueKey)
-);
-var TEAM_SPORT_ASA_SPORTS = /* @__PURE__ */ new Set([
-  "basketball",
-  "ice-hockey",
-  "american-football",
-  "baseball",
-  "rugby",
-  "cricket",
-  "volleyball",
-  "handball"
-]);
-function isAllSportsApiScoreboardAuthorityLeague(league2) {
-  const key2 = String(league2 ?? "").trim().toUpperCase();
-  return ALLSPORTSAPI_SCOREBOARD_AUTHORITY_LEAGUE_KEYS.has(key2);
+function isAllSportsApiScoreboardAuthorityLeague(_league) {
+  return false;
 }
-function isAllSportsApiTeamSportScoreboardLeague(league2) {
-  if (!isAllSportsApiScoreboardAuthorityLeague(league2)) return false;
-  const assignment = ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.find((row) => row.leagueKey === league2);
-  if (!assignment) return false;
-  return TEAM_SPORT_ASA_SPORTS.has(assignment.sport);
+function isAllSportsApiTeamSportScoreboardLeague(_league) {
+  return false;
 }
 function listAllSportsApiTeamSportLivePresentationLeagueKeys() {
-  return ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.filter(
-    (row) => isAllSportsApiTeamSportScoreboardLeague(row.leagueKey)
-  ).map((row) => row.leagueKey);
+  return [];
 }
 
 // ../grarf/shared/domain/operational/reconcileOperationalGamesByEspnEventId.js
@@ -26218,6 +25821,9 @@ function fetchWithTimeout(url, init = {}, timeoutMs) {
   }).finally(() => clearTimeout(timer));
 }
 
+// ../grarf/desktop/src/services/operationalIngest/web/fetchWebEspnOperationalSnapshot.ts
+init_grarfExtensionPresentationClient();
+
 // ../grarf/desktop/electron/espn/normalize.js
 init_define_import_meta_env();
 
@@ -28280,6 +27886,13 @@ async function mapWithConcurrency(items, concurrency, fn2) {
 async function fetchWebEspnOperationalSnapshot(leagueKeys = filterEspnOperationalIngestLeagueKeys([
   ...ESPN_OPERATIONAL_INGEST_LEAGUE_KEYS
 ])) {
+  if (isGrarfExtensionPresentationClientEnabled()) {
+    return {
+      generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      source: "espn_local_adapter",
+      leagues: {}
+    };
+  }
   const results = await mapWithConcurrency(leagueKeys, LEAGUE_FETCH_CONCURRENCY, async (key2) => ({
     key: key2,
     games: await fetchLeagueGames(key2)
@@ -28321,6 +27934,7 @@ var OPERATIONAL_PUBLISHED_FEED_CACHE_CONTROL = "public, max-age=10, s-maxage=10,
 
 // ../grarf/desktop/src/services/operationalIngest/resolveOperationalCloudSnapshotFetch.ts
 init_operationalIngestConfig();
+init_grarfExtensionPresentationClient();
 init_isGrarfWebRenderer();
 function isLocalWebappOperationalSnapshotProxyOrigin() {
   if (typeof window === "undefined") return false;
@@ -28356,6 +27970,18 @@ function resolveOperationalCloudSnapshotFetchTarget(purpose = "live") {
     };
   };
   if (isGrarfExtensionRenderer()) {
+    if (isGrarfExtensionPresentationClientEnabled()) {
+      if (!published) {
+        throw new Error(
+          "[OperationalIngest] Mode A extension requires VITE_GRARF_OPERATIONAL_PUBLISHED_FEED_URL"
+        );
+      }
+      return {
+        url: appendOperationalSnapshotClientMs(published),
+        cache: "no-store",
+        transport: "published_feed"
+      };
+    }
     if (purpose === "live" && cloudBaseUrl?.trim()) {
       return workerTarget();
     }
@@ -70346,6 +69972,95 @@ function isGlobalHeaderTickerUnavailable(items) {
 // ../grarf/desktop/src/lib/ticker/fetchGlobalHeaderTickerRss.ts
 init_isGrarfWebRenderer();
 
+// ../grarf/desktop/src/extensionHost/grarfExtensionPresentationDataAcquisitionPolicy.ts
+init_define_import_meta_env();
+init_operationalIngestConfig();
+init_isGrarfWebRenderer();
+init_grarfExtensionPresentationClient();
+function isGrarfExtensionPresentationDataAcquisitionBlocked() {
+  return isGrarfExtensionRenderer() && isGrarfExtensionPresentationClientEnabled();
+}
+function readGrarfExtensionPublishedRecapHeadlineFromGame(game) {
+  return game.metadata?.espnRecapHeadline?.trim() || game.metadata?.bbcRecapHeadline?.trim() || game.content?.recap?.summary?.trim() || game.content?.recap?.blurb?.trim() || null;
+}
+function readGrarfExtensionPublishedCatchUpPreviewHeadlineFromGame(game) {
+  return game.metadata?.catchUpPreviewHeadline?.trim() || null;
+}
+
+// ../grarf/desktop/src/lib/ticker/fetchPublishedGlobalHeaderTickerRss.ts
+init_define_import_meta_env();
+
+// ../grarf/shared/config/grarfPublishedR2Artifacts.ts
+init_define_import_meta_env();
+var TEMPORARY_EDITORIAL_OVERRIDES_R2_OBJECT_KEY = "feeds/operational/temporary-editorial-overrides.json";
+var PRESENTATION_NEWSWIRE_R2_OBJECT_KEY = "feeds/presentation/newswire.json";
+var PRESENTATION_GLOBAL_TICKER_R2_OBJECT_KEY = "feeds/presentation/global-header-ticker.json";
+var PRESENTATION_HISTORICAL_SLATE_R2_OBJECT_KEY_PREFIX = "feeds/presentation/historical-slate";
+var PRESENTATION_ESPN_WATCH_HOME_R2_OBJECT_KEY = "feeds/presentation/espn-watch-home-catalog.json";
+var PRESENTATION_SPORTSCAPE_EDITORIAL_R2_OBJECT_KEY = "feeds/presentation/sportscape-editorial.json";
+function resolveGrarfPublishedR2ArtifactUrl(operationalPublishedFeedUrl, objectKey) {
+  const feed = operationalPublishedFeedUrl.trim();
+  const key2 = objectKey.trim().replace(/^\/+/, "");
+  if (!feed || !key2) return null;
+  try {
+    const base = new URL(feed);
+    return `${base.origin}/${key2}`;
+  } catch {
+    return null;
+  }
+}
+function resolvePresentationHistoricalSlateR2ObjectKey(dateKey) {
+  const trimmed = dateKey.trim();
+  return `${PRESENTATION_HISTORICAL_SLATE_R2_OBJECT_KEY_PREFIX}/${trimmed}.json`;
+}
+
+// ../grarf/desktop/src/services/operationalIngest/fetchGrarfPublishedR2Artifact.ts
+init_define_import_meta_env();
+init_operationalIngestConfig();
+var etagByObjectKey = /* @__PURE__ */ new Map();
+async function fetchGrarfPublishedR2ArtifactJson(objectKey, options) {
+  const { publishedFeedUrl } = getOperationalIngestConfig();
+  if (!publishedFeedUrl?.trim()) {
+    return { kind: "error", message: "published_feed_url_unconfigured" };
+  }
+  const url = resolveGrarfPublishedR2ArtifactUrl(publishedFeedUrl, objectKey);
+  if (!url) return { kind: "error", message: "invalid_artifact_url" };
+  const headers = { Accept: "application/json" };
+  const etag = options?.previousEtag ?? etagByObjectKey.get(objectKey) ?? null;
+  if (etag) headers["If-None-Match"] = etag.startsWith('"') ? etag : `"${etag}"`;
+  try {
+    const res = await fetch(url, { cache: "no-store", headers, signal: AbortSignal.timeout(15e3) });
+    if (res.status === 304) {
+      return { kind: "unchanged", etag };
+    }
+    if (res.status === 404) {
+      return { kind: "missing" };
+    }
+    if (!res.ok) {
+      return { kind: "error", message: `http_${res.status}` };
+    }
+    const responseEtag = res.headers.get("etag");
+    if (responseEtag) etagByObjectKey.set(objectKey, responseEtag);
+    const body = await res.json();
+    return { kind: "body", body, etag: responseEtag };
+  } catch (e2) {
+    return { kind: "error", message: e2 instanceof Error ? e2.message : String(e2) };
+  }
+}
+
+// ../grarf/desktop/src/lib/ticker/fetchPublishedGlobalHeaderTickerRss.ts
+async function fetchPublishedGlobalHeaderTickerItems() {
+  const fetched = await fetchGrarfPublishedR2ArtifactJson(
+    PRESENTATION_GLOBAL_TICKER_R2_OBJECT_KEY
+  );
+  if (fetched.kind !== "body") return [];
+  return fetched.body.items.map((item) => ({
+    title: item.title,
+    url: item.url,
+    publishedAt: item.publishedAt
+  })).filter((item) => !isBlockedGlobalHeaderTickerFeedItem(item.url, item.title));
+}
+
 // ../grarf/desktop/src/lib/ticker/parseGlobalHeaderTickerRss.ts
 init_define_import_meta_env();
 function textContent2(el) {
@@ -70412,6 +70127,9 @@ function filterTickerItemsForRenderer(items) {
 }
 var cache2 = null;
 async function fetchRssXml() {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return null;
+  }
   const bridge5 = typeof window !== "undefined" ? window.grarf?.tickerRssFetch : void 0;
   if (bridge5) {
     const result = await bridge5(GLOBAL_HEADER_TICKER_RSS_FEED_URL);
@@ -70435,6 +70153,11 @@ async function fetchGlobalHeaderTickerRssItems() {
   const now = Date.now();
   if (cache2 && now - cache2.at < GLOBAL_HEADER_TICKER_RSS_POLL_INTERVAL_MS) {
     return cache2.items;
+  }
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const items2 = await fetchPublishedGlobalHeaderTickerItems();
+    cache2 = { at: now, items: items2 };
+    return filterTickerItemsForRenderer(items2);
   }
   const xml = await fetchRssXml();
   if (!xml) return cache2?.items ?? [];
@@ -74196,6 +73919,9 @@ async function fetchRssXmlDirect(url) {
   }
 }
 async function fetchRssXml2(url) {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return { ok: false, error: "presentation_rss_blocked" };
+  }
   const trimmed = url.trim();
   if (!trimmed || !/^https?:\/\//i.test(trimmed)) {
     return { ok: false, error: "invalid url" };
@@ -76798,6 +76524,35 @@ async function fetchYesterdayHistoricalSlateFromOperationalService(dateKey, now 
   }
 }
 
+// ../grarf/desktop/src/services/operationalIngest/fetchYesterdayHistoricalSlateFromPublishedR2.ts
+init_define_import_meta_env();
+function buildHistoricalSlateFromPresentationStore(dateKey) {
+  const leagues = {};
+  const snapshot2 = useExtensionPresentationStore.getState().operational?.leagues ?? {};
+  for (const [leagueKey, rows] of Object.entries(snapshot2)) {
+    if (!Array.isArray(rows)) continue;
+    const finals = rows.filter(
+      (row) => row.status === "final" && String(row.scheduledDateKey ?? "").trim() === dateKey
+    );
+    if (finals.length > 0) leagues[leagueKey] = finals;
+  }
+  return leagues;
+}
+async function fetchYesterdayHistoricalSlateFromPublishedR2(dateKey, now = /* @__PURE__ */ new Date()) {
+  const resolvedDateKey = dateKey?.trim() || getOperationalSportsDayYesterdayDateKey(now);
+  const objectKey = resolvePresentationHistoricalSlateR2ObjectKey(resolvedDateKey);
+  const fetched = await fetchGrarfPublishedR2ArtifactJson(objectKey);
+  if (fetched.kind === "body") {
+    const leagues = fetched.body.leagues;
+    return { ok: true, dateKey: fetched.body.dateKey ?? resolvedDateKey, leagues };
+  }
+  const fromStore = buildHistoricalSlateFromPresentationStore(resolvedDateKey);
+  if (Object.keys(fromStore).length > 0) {
+    return { ok: true, dateKey: resolvedDateKey, leagues: fromStore };
+  }
+  return { ok: false, error: "historical_slate_unavailable" };
+}
+
 // ../grarf/desktop/src/store/scheduleCacheStore.ts
 init_define_import_meta_env();
 var import_zustand32 = __toESM(require_zustand(), 1);
@@ -76869,10 +76624,7 @@ async function fetchAndCacheYesterdayHistoricalSlate(dateKey, now = /* @__PURE__
     }
     result = { ok: true, dateKey: resolvedDateKey, leagues: ipcResult.leagues };
   } else if (isGrarfExtensionRenderer()) {
-    const cloudResult = await fetchYesterdayHistoricalSlateFromOperationalService(
-      resolvedDateKey,
-      now
-    );
+    const cloudResult = isGrarfExtensionPresentationDataAcquisitionBlocked() ? await fetchYesterdayHistoricalSlateFromPublishedR2(resolvedDateKey, now) : await fetchYesterdayHistoricalSlateFromOperationalService(resolvedDateKey, now);
     if (!cloudResult.ok) {
       return {
         ok: false,
@@ -83438,13 +83190,20 @@ init_define_import_meta_env();
 
 // ../grarf/shared/config/operationalEspnPipelineDisabled.ts
 init_define_import_meta_env();
-var OPERATIONAL_ESPN_PIPELINE_DISABLED = true;
+var OPERATIONAL_ESPN_PIPELINE_DISABLED = false;
 function isOperationalEspnPipelineDisabled() {
   return OPERATIONAL_ESPN_PIPELINE_DISABLED;
 }
 
+// ../grarf/desktop/src/lib/espn/espnSummaryClientFetchPolicy.ts
+init_define_import_meta_env();
+function isEspnSummaryClientNetworkFetchBlocked() {
+  return isGrarfExtensionPresentationDataAcquisitionBlocked();
+}
+
 // ../grarf/desktop/src/lib/espn/resolveProxiedEspnSummaryFetchUrl.ts
 init_define_import_meta_env();
+init_operationalCloudClientAuthorization();
 init_operationalCloudClientAuthorization();
 init_operationalWorkerUrl();
 init_isGrarfWebRenderer();
@@ -83464,6 +83223,11 @@ function resolveProxiedEspnSummaryFetchUrl(sport, espnLeague, eventId) {
   const directUrl = buildEspnSummaryDirectUrl(sport, espnLeague, eventId);
   if (typeof window === "undefined") {
     return directUrl;
+  }
+  if (isEspnSummaryClientNetworkFetchBlocked()) {
+    throw new OperationalCloudClientAuthorizationError(
+      "Mode A presentation client must not resolve ESPN summary fetch URLs"
+    );
   }
   const proxyPath = buildEspnSummaryProxyPath(sport, espnLeague, eventId);
   if (isGrarfElectronRenderer()) {
@@ -83535,6 +83299,9 @@ function peekCachedEspnSummaryJson(eventKey) {
   return state3?.kind === "ok" ? state3.summary : null;
 }
 async function fetchProxiedEspnSummaryJson(ref, options) {
+  if (isEspnSummaryClientNetworkFetchBlocked()) {
+    return null;
+  }
   if (isOperationalEspnPipelineDisabled()) {
     return null;
   }
@@ -88207,6 +87974,7 @@ async function fetchSummaryEventEndedAtMs(leagueKey, eventId) {
   return null;
 }
 function gameNeedsEventEndedAtMsEnrichment(game) {
+  if (isEspnSummaryClientNetworkFetchBlocked()) return false;
   if (game.status !== "final" || game.eventEndedAtMs != null) return false;
   if (!isLeagueEligibleForEspnSummaryEnrichment(game.league)) return false;
   const canonicalRow = useCanonicalLiveGameStore.getState().getCanonicalGameRow(game.id);
@@ -88409,6 +88177,7 @@ var useCenterPaneTimelinePersistedEventStore = (0, import_zustand47.create)((set
 }));
 
 // ../grarf/desktop/src/components/homeMvp/HomeCenterPaneTimelineGameUpdateBridge.tsx
+init_grarfExtensionPresentationClient();
 function collectOperationalGames4(leagues) {
   const out = [];
   for (const rows of Object.values(leagues)) {
@@ -88432,6 +88201,9 @@ function HomeCenterPaneTimelineGameUpdateBridge() {
   const enrichQueuedSignatureRef = (0, import_react61.useRef)(null);
   const lastEnrichmentSignatureRef = (0, import_react61.useRef)("");
   (0, import_react61.useEffect)(() => {
+    if (isGrarfExtensionPresentationClientEnabled()) {
+      return;
+    }
     let previousGamesById3 = {};
     let lastScorecardSignature = "";
     previousGamesById3 = buildGamesById2(
@@ -88668,9 +88440,55 @@ function buildNewswireRssAppFeedSourceDefinition() {
   };
 }
 
+// ../grarf/desktop/src/lib/newswire/feed/ingestPublishedNewswireFeed.ts
+init_define_import_meta_env();
+function mapPublishedItemToStory(item) {
+  return {
+    id: item.id,
+    headline: item.headline,
+    url: item.url,
+    timestamp: item.publishedAt,
+    source: item.source ?? "Newswire"
+  };
+}
+async function ingestPublishedNewswireFeed() {
+  const fetched = await fetchGrarfPublishedR2ArtifactJson(
+    PRESENTATION_NEWSWIRE_R2_OBJECT_KEY
+  );
+  if (fetched.kind !== "body" && fetched.kind !== "unchanged") {
+    return {
+      ok: false,
+      feedItemCount: 0,
+      appended: 0,
+      skipped: 0,
+      error: fetched.kind === "error" ? fetched.message : "newswire_artifact_missing"
+    };
+  }
+  const existingCount = Object.keys(getNewswireTimelineStore.getState().storiesById).length;
+  if (fetched.kind === "unchanged") {
+    return { ok: true, feedItemCount: existingCount, appended: 0, skipped: 0 };
+  }
+  const items = fetched.body.items ?? [];
+  const stories = dedupeNewswireStories(items.map(mapPublishedItemToStory));
+  const store = getNewswireTimelineStore.getState();
+  let appended = 0;
+  for (const story of stories) {
+    if (store.appendStory(story)) appended += 1;
+  }
+  return {
+    ok: true,
+    feedItemCount: items.length,
+    appended,
+    skipped: items.length - appended
+  };
+}
+
 // ../grarf/desktop/src/lib/newswire/feed/ingestNewswireFeed.ts
 var MAX_ITEMS = 50;
 async function ingestNewswireFeed(options = {}) {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return ingestPublishedNewswireFeed();
+  }
   const definition = buildNewswireRssAppFeedSourceDefinition();
   const fetchResult = await fetchLiveTrackItemsFromRssUrl(
     definition,
@@ -88861,6 +88679,7 @@ init_define_import_meta_env();
 // ../grarf/shared/config/dailyEditorialPackage.ts
 init_define_import_meta_env();
 var DAILY_EDITORIAL_PACKAGE_SCHEMA_VERSION = 1;
+var DAILY_EDITORIAL_PACKAGE_R2_OBJECT_KEY = "feeds/operational/daily-editorial.json";
 var DAILY_EDITORIAL_PACKAGE_HTTP_PATH = "/operational/daily-editorial";
 var DAILY_EDITORIAL_PACKAGE_CLIENT_REFRESH_MS = 5 * 60 * 1e3;
 
@@ -91646,6 +91465,36 @@ init_define_import_meta_env();
 init_operationalWorkerUrl();
 init_isGrarfWebRenderer();
 async function fetchDailyEditorialPackage() {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const r22 = await fetchGrarfPublishedR2ArtifactJson(DAILY_EDITORIAL_PACKAGE_R2_OBJECT_KEY, {
+      previousEtag: getRemoteDailyEditorialPackageEtag() ?? readExtensionDailyEditorialPackageSessionCacheEtag()
+    });
+    if (r22.kind === "unchanged") {
+      return {
+        ok: true,
+        notModified: true,
+        package: getRemoteDailyEditorialPackage() ?? void 0,
+        etag: r22.etag
+      };
+    }
+    if (r22.kind === "body") {
+      const validation = await validateDailyEditorialPackage(r22.body);
+      if (!validation.valid) {
+        const cached2 = getRemoteDailyEditorialPackage();
+        if (cached2) return { ok: true, package: cached2, etag: getRemoteDailyEditorialPackageEtag() };
+        return { ok: false };
+      }
+      const pkg = r22.body;
+      setRemoteDailyEditorialPackage(pkg, r22.etag);
+      return { ok: true, package: pkg, etag: r22.etag };
+    }
+    const cached = getRemoteDailyEditorialPackage();
+    if (cached) {
+      return { ok: true, package: cached, etag: getRemoteDailyEditorialPackageEtag() };
+    }
+    if (r22.kind === "missing") return { ok: false, notFound: true };
+    return { ok: false };
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(DAILY_EDITORIAL_PACKAGE_HTTP_PATH);
@@ -91753,6 +91602,22 @@ function asOverridesDocument(raw) {
   return null;
 }
 async function fetchTemporaryEditorialOverridesDocument() {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const r22 = await fetchGrarfPublishedR2ArtifactJson(
+      TEMPORARY_EDITORIAL_OVERRIDES_R2_OBJECT_KEY,
+      { previousEtag: getRemoteTemporaryEditorialOverridesEtag() }
+    );
+    if (r22.kind === "unchanged") {
+      return { ok: true, notModified: true, etag: r22.etag };
+    }
+    if (r22.kind === "body") {
+      const document2 = asOverridesDocument(r22.body);
+      if (!document2) return { ok: false };
+      setRemoteTemporaryEditorialOverridesDocument(document2, r22.etag);
+      return { ok: true, document: document2, etag: r22.etag };
+    }
+    return { ok: false };
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(TEMPORARY_EDITORIAL_OVERRIDES_HTTP_PATH);
@@ -99741,6 +99606,7 @@ function isValidFotmobMatch(match) {
 async function fetchFotmobLeagueBucketsByDate2(dateKey) {
   const normalized = dateKey.trim();
   if (!/^\d{8}$/.test(normalized)) return [];
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) return [];
   try {
     const res = await fetch(`${FOTMOB_API_BASE}/matches?date=${encodeURIComponent(normalized)}`, {
       headers: fotmobFetchHeaders(),
@@ -99892,6 +99758,7 @@ function postReviewToRecapArticle(article) {
 }
 async function fetchFotmobMatchRecapDetails(matchId) {
   if (!Number.isFinite(matchId) || matchId <= 0) return null;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) return null;
   try {
     const res = await fetch(
       `${FOTMOB_API_BASE}/matchDetails?matchId=${encodeURIComponent(String(matchId))}`,
@@ -100280,6 +100147,33 @@ var import_react88 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/sportscape/editorial/sportscapeEditorialApi.ts
 init_define_import_meta_env();
+
+// ../grarf/desktop/src/services/sportscape/fetchPublishedSportscapeEditorialDocument.ts
+init_define_import_meta_env();
+var EMPTY = {
+  entries: [],
+  aiBriefSelections: [],
+  featuredGames: {}
+};
+async function fetchPublishedSportscapeEditorialDocument() {
+  const r22 = await fetchGrarfPublishedR2ArtifactJson(
+    PRESENTATION_SPORTSCAPE_EDITORIAL_R2_OBJECT_KEY
+  );
+  if (r22.kind !== "body") {
+    return { document: EMPTY, generatedAt: null };
+  }
+  const doc = r22.body.document;
+  return {
+    document: {
+      entries: Array.isArray(doc.entries) ? doc.entries : [],
+      aiBriefSelections: Array.isArray(doc.aiBriefSelections) ? doc.aiBriefSelections : [],
+      featuredGames: doc.featuredGames && typeof doc.featuredGames === "object" ? doc.featuredGames : {}
+    },
+    generatedAt: r22.body.generatedAt ?? null
+  };
+}
+
+// ../grarf/desktop/src/lib/sportscape/editorial/sportscapeEditorialApi.ts
 function workerWriteHeaders3() {
   const headers = {
     "Content-Type": "application/json"
@@ -100340,6 +100234,10 @@ async function removeAiBriefSelectionViaWorker(id) {
   if (!res.ok) throw new Error(`ai_brief_remove_failed_${res.status}`);
 }
 async function fetchSportscapeEditorialDocument() {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const { document: document2 } = await fetchPublishedSportscapeEditorialDocument();
+    return document2;
+  }
   return fetchSportscapeEditorialDocumentViaWorker();
 }
 async function saveSportscapeEditorialEntry(input) {
@@ -175615,9 +175513,16 @@ var COMMAND_CENTER_SOCCER_LEAGUES = /* @__PURE__ */ new Set([
   "CONCACAF_CL",
   "CONCACAF_NG"
 ]);
-var TEAM_SPORT_CLOCK_LEAGUES2 = new Set(
-  listAllSportsApiTeamSportLivePresentationLeagueKeys()
-);
+var TEAM_SPORT_CLOCK_LEAGUES2 = /* @__PURE__ */ new Set([
+  "NBA",
+  "WNBA",
+  "NHL",
+  "NFL",
+  "MLB",
+  "NCAAF",
+  "CFL",
+  "XFL"
+]);
 function isCommandCenterSoccerGame(game) {
   if (game.league != null && COMMAND_CENTER_SOCCER_LEAGUES.has(game.league)) return true;
   return resolveSportKeyForLeague(game.league) === "soccer";
@@ -176732,6 +176637,26 @@ function resolveWatchLiveDestinationUrl(game) {
 // ../grarf/desktop/src/extensionHost/grarfExtensionEspnWatchHomeCatalog.ts
 init_define_import_meta_env();
 init_operationalWorkerUrl();
+
+// ../grarf/desktop/src/extensionHost/grarfExtensionPresentationWorkerFetchGate.ts
+init_define_import_meta_env();
+function isGrarfExtensionPresentationWorkerSportsFetchBlocked() {
+  return isGrarfExtensionPresentationDataAcquisitionBlocked();
+}
+
+// ../grarf/desktop/src/services/operationalIngest/fetchPublishedEspnWatchHomeCatalog.ts
+init_define_import_meta_env();
+async function fetchPublishedEspnWatchHomeCatalogListings() {
+  const r22 = await fetchGrarfPublishedR2ArtifactJson(
+    PRESENTATION_ESPN_WATCH_HOME_R2_OBJECT_KEY
+  );
+  if (r22.kind !== "body" || !Array.isArray(r22.body.listings)) {
+    return [];
+  }
+  return r22.body.listings;
+}
+
+// ../grarf/desktop/src/extensionHost/grarfExtensionEspnWatchHomeCatalog.ts
 var CACHE_TTL_MS4 = 6 * 60 * 60 * 1e3;
 var cache3 = null;
 async function fetchEspnWatchHomeListingsFromWorker() {
@@ -176757,6 +176682,14 @@ async function fetchGrarfExtensionEspnWatchHomeListings() {
   if (cache3 && now - cache3.fetchedAt < CACHE_TTL_MS4) {
     return cache3.listings;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    const fromR2 = await fetchPublishedEspnWatchHomeCatalogListings();
+    if (fromR2.length > 0) {
+      cache3 = { fetchedAt: now, listings: fromR2 };
+      return fromR2;
+    }
+    return cache3?.listings ?? [];
+  }
   try {
     const fromWorker = await fetchEspnWatchHomeListingsFromWorker();
     if (fromWorker) {
@@ -176780,6 +176713,9 @@ async function fetchGrarfExtensionBeinSportsSuperligWatchEntries() {
   const now = Date.now();
   if (superligWatchCache && now - superligWatchCache.at < LISTINGS_CACHE_TTL_MS) {
     return superligWatchCache.items;
+  }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return superligWatchCache?.items ?? [];
   }
   let url;
   try {
@@ -176829,6 +176765,9 @@ async function fetchGrarfExtensionFanatizWatchEntries() {
   if (fanatizWatchCache && now - fanatizWatchCache.at < LISTINGS_CACHE_TTL_MS2) {
     return fanatizWatchCache.items;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return fanatizWatchCache?.items ?? [];
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl("/watch/fanatiz-events");
@@ -176876,6 +176815,9 @@ async function fetchGrarfExtensionFuboWatchEntries() {
   const now = Date.now();
   if (fuboWatchCache && now - fuboWatchCache.at < LISTINGS_CACHE_TTL_MS3) {
     return fuboWatchCache.items;
+  }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return fuboWatchCache?.items ?? [];
   }
   let url;
   try {
@@ -177122,6 +177064,9 @@ async function fetchGrarfExtensionParamountPlusWatchListingsForLeague(leagueKey)
   const cached = listingsCacheByLeague.get(normalizedLeague);
   if (cached && now - cached.at < LISTINGS_CACHE_TTL_MS4) {
     return cached.items;
+  }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return cached?.items ?? [];
   }
   let url;
   try {
@@ -177514,6 +177459,16 @@ async function resolveGrarfExtensionNhlRecapNavigationUrlFromGame(game, source, 
   if (source !== "nhl") {
     return resolveGrarfExtensionNhlRecapNavigationUrl(game, source);
   }
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    for (const candidate of candidates) {
+      const url = candidate.metadata?.nhlGameCenterUrl?.trim();
+      if (url) {
+        nhlComRecapUrlByGameId.set(candidate.id, url);
+        return url;
+      }
+    }
+    return null;
+  }
   for (const candidate of candidates) {
     try {
       const [enriched] = await enrichNhlGamesWithNhlComGamecenterLinks([candidate]);
@@ -177804,6 +177759,11 @@ async function fetchBrasileiraoCompetitionNewsSlugs() {
 }
 async function resolveGrarfExtensionOneFootballBrasileiraoRecapUrlFromGame(game) {
   if (!grarfExtensionLeagueUsesOneFootballBrasileiraoRecaps(game.league ?? "")) {
+    return null;
+  }
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const fromRecap = game.content?.recap?.sourceUrl?.trim();
+    if (fromRecap?.includes("onefootball.com")) return fromRecap;
     return null;
   }
   const awayTeam = game.awayTeam?.trim() ?? "";
@@ -179443,6 +179403,9 @@ async function fetchF1ChannelUploadItems() {
   if (cached && Date.now() - cached.at < PLAYLIST_CACHE_TTL_MS) {
     return cached.items;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return [];
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(
@@ -179943,6 +179906,9 @@ async function fetchHighlightPlaylistEntities(leagueKey, playlistId) {
   if (cached && Date.now() - cached.at < PLAYLIST_CACHE_TTL_MS2) {
     return cached.entities;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return [];
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(
@@ -180226,6 +180192,9 @@ async function fetchPlaylistItems(playlistId) {
   if (cached && Date.now() - cached.at < PLAYLIST_CACHE_TTL_MS3) {
     return cached.items;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return [];
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(
@@ -180389,6 +180358,9 @@ var indexCache2 = null;
 async function fetchUefaNationsLeagueHighlightIndex() {
   if (indexCache2 && Date.now() - indexCache2.at < INDEX_CACHE_TTL_MS3) {
     return indexCache2.items;
+  }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return [];
   }
   let url;
   try {
@@ -181063,6 +181035,7 @@ function preReviewToPreviewArticle(article) {
 }
 async function fetchFotmobMatchPreviewDetails(matchId) {
   if (!Number.isFinite(matchId) || matchId <= 0) return null;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) return null;
   try {
     const res = await fetch(
       `${FOTMOB_API_BASE}/matchDetails?matchId=${encodeURIComponent(String(matchId))}`,
@@ -181413,6 +181386,14 @@ async function fetchSportsMolePreviewLeadParagraph(articleUrl) {
 }
 async function resolveGrarfExtensionSportsMoleSoccerPreviewForGame(game) {
   if (!isLaligaGameRow(game) && !isUclGameRow(game)) return null;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const articleUrl = resolveSportsMoleSoccerPreviewArticleUrlFromGame(game);
+    const headline = readGrarfExtensionPublishedCatchUpPreviewHeadlineFromGame(game);
+    if (articleUrl && headline) {
+      return { articleUrl, description: headline };
+    }
+    return null;
+  }
   const gameId = game.id?.trim();
   if (!gameId) return null;
   const cached = previewByGameId.get(gameId);
@@ -181989,6 +181970,10 @@ async function resolveGrarfExtensionCommandCenterScorecardWatchUrlAsync(game) {
   const sync = resolveGrarfExtensionCommandCenterScorecardWatchUrl(game);
   if (sync) return sync;
   if (!isGrarfExtensionRenderer()) return null;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    const watchUrl = game.content?.watchLinks?.find((row) => row?.url?.trim())?.url?.trim() || resolveWatchLiveDestinationUrl(game)?.trim();
+    return watchUrl || null;
+  }
   const paramountUrl = await resolveGrarfExtensionParamountPlusWatchUrlForGame(game);
   if (paramountUrl) return paramountUrl;
   const beinSuperligUrl = await resolveGrarfExtensionBeinSportsSuperligWatchUrlForGame(game);
@@ -182030,6 +182015,9 @@ function resolveGrarfExtensionCommandCenterScorecardPreviewUrl(game) {
   return buildGrarfExtensionGameTeamNamesGoogleSearchUrl(game);
 }
 async function resolveGrarfExtensionCommandCenterScorecardPreviewUrlAsync(game) {
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return resolveGrarfExtensionCommandCenterScorecardPreviewUrl(game);
+  }
   if (isGrarfExtensionRenderer() && isUelGameRow(game)) {
     const uelPreview = await resolveGrarfExtensionUelYahooSportsPreviewArticleUrlAsync(game);
     if (uelPreview) return uelPreview;
@@ -184761,6 +184749,29 @@ async function resolveGrarfExtensionBbcSportEplRecapHeadlineForGame(game) {
   return fetchGrarfExtensionBbcSportRecapHeadlineForUrl(recapUrl);
 }
 
+// ../grarf/desktop/src/extensionHost/grarfExtensionPresentationRecapHeadlineStore.ts
+init_define_import_meta_env();
+function tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, setEntry12) {
+  if (!isGrarfExtensionPresentationDataAcquisitionBlocked()) return false;
+  const headline = readGrarfExtensionPublishedRecapHeadlineFromGame(game);
+  if (headline) {
+    setEntry12({ status: "ready", headline });
+  } else {
+    setEntry12({ status: "empty" });
+  }
+  return true;
+}
+function tryFinishGrarfExtensionPresentationCatchUpPreviewFromSnapshotOnly(game, setEntry12) {
+  if (!isGrarfExtensionPresentationDataAcquisitionBlocked()) return false;
+  const headline = readGrarfExtensionPublishedCatchUpPreviewHeadlineFromGame(game);
+  if (headline) {
+    setEntry12({ status: "ready", headline });
+  } else {
+    setEntry12({ status: "empty" });
+  }
+  return true;
+}
+
 // ../grarf/desktop/src/extensionHost/grarfExtensionEplBbcRecapHeadlineStore.ts
 var GRARF_EXTENSION_EPL_BBC_RECAP_HEADLINE_IDLE_ENTRY = { status: "idle" };
 var entriesByGameId = /* @__PURE__ */ new Map();
@@ -184804,6 +184815,15 @@ function ensureGrarfExtensionEplBbcRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId3.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry(gameId, { status: "loading" });
   inflightByGameId3.add(gameId);
   void resolveGrarfExtensionBbcSportEplRecapHeadlineForGame(game).then((headline) => {
@@ -184928,6 +184948,15 @@ function ensureGrarfExtensionUclBbcRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId4.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry2(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry2(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry2(gameId, { status: "loading" });
   inflightByGameId4.add(gameId);
   void resolveGrarfExtensionBbcSportUclRecapHeadlineForGame(game).then((headline) => {
@@ -185077,6 +185106,7 @@ async function resolveGrarfExtensionEspnRecapHeadlineForGame(game) {
   if (!route || !eventId) return null;
   const fromSnapshot = game.metadata?.espnRecapHeadline?.trim();
   if (fromSnapshot) return fromSnapshot;
+  if (isEspnSummaryClientNetworkFetchBlocked()) return null;
   const espnHeadline = await fetchEspnRecapHeadlineForSummaryRoute(
     route.sport,
     route.espnLeague,
@@ -185090,6 +185120,7 @@ async function resolveGrarfExtensionEspnRecapHeadlineForGame(game) {
 }
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionEspnRecapHeadlineStore.ts
+init_grarfExtensionPresentationClient();
 var GRARF_EXTENSION_ESPN_RECAP_HEADLINE_IDLE_ENTRY = { status: "idle" };
 var entriesByGameId3 = /* @__PURE__ */ new Map();
 var listenersByGameId3 = /* @__PURE__ */ new Map();
@@ -185137,6 +185168,10 @@ function ensureGrarfExtensionEspnRecapHeadlineLoaded(game) {
     setEntry3(gameId, { status: "ready", headline: snapshotHeadline });
     return;
   }
+  if (isGrarfExtensionPresentationClientEnabled()) {
+    setEntry3(gameId, { status: "empty" });
+    return;
+  }
   setEntry3(gameId, { status: "loading" });
   inflightByGameId5.add(gameId);
   void resolveGrarfExtensionEspnRecapHeadlineForGame(game).then((headline) => {
@@ -185152,6 +185187,8 @@ function ensureGrarfExtensionEspnRecapHeadlineLoaded(game) {
 function retryGrarfExtensionEspnRecapHeadlineAfterEmpty(game) {
   const gameId = game.id.trim();
   if (!gameId) return () => {
+  };
+  if (isGrarfExtensionPresentationClientEnabled()) return () => {
   };
   const timeoutId = window.setTimeout(() => {
     if (getGrarfExtensionEspnRecapHeadlineEntry(gameId).status !== "empty") return;
@@ -185414,6 +185451,9 @@ async function resolveGrarfExtensionNcaafRecapHeadlineForGame(game) {
   if (overrideHeadline) return overrideHeadline;
   const fromSnapshot = readGrarfExtensionNcaafSnapshotRecapHeadline(game);
   if (fromSnapshot) return fromSnapshot;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return game.content?.recap?.summary?.trim() || game.content?.recap?.blurb?.trim() || null;
+  }
   const eventId = parseEspnEventIdFromGame2(game);
   if (eventId) {
     const espnHeadline = await fetchNcaafEspnRecapHeadlineForEventId(eventId);
@@ -185474,6 +185514,10 @@ function ensureGrarfExtensionNcaafRecapHeadlineLoaded(game) {
   const snapshotHeadline = readGrarfExtensionNcaafSnapshotRecapHeadline(game);
   if (snapshotHeadline) {
     setEntry4(gameId, { status: "ready", headline: snapshotHeadline });
+    return;
+  }
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    setEntry4(gameId, { status: "empty" });
     return;
   }
   setEntry4(gameId, { status: "loading" });
@@ -185582,6 +185626,9 @@ async function fetchMlssoccerRecapHeadlineForUrl(recapUrl) {
 }
 async function resolveGrarfExtensionMlssoccerRecapHeadlineForGame(game) {
   if (!isGrarfExtensionMlssoccerRecapHeadlineGame(game)) return null;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return readGrarfExtensionPublishedRecapHeadlineFromGame(game);
+  }
   const flmRecapUrl = await resolveGrarfExtensionFieldLevelMediaMlsRecapUrlFromGame(game);
   if (flmRecapUrl) {
     return fetchMlssoccerRecapHeadlineForUrl(flmRecapUrl);
@@ -185634,6 +185681,15 @@ function ensureGrarfExtensionMlssoccerRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId7.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry5(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry5(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry5(gameId, { status: "loading" });
   inflightByGameId7.add(gameId);
   void resolveGrarfExtensionMlssoccerRecapHeadlineForGame(game).then((headline) => {
@@ -185860,6 +185916,15 @@ function ensureGrarfExtensionSoccerwayRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId8.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry7(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry7(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry7(gameId, { status: "loading" });
   inflightByGameId8.add(gameId);
   void resolveGrarfExtensionSoccerwayRecapHeadlineForGame(game).then((headline) => {
@@ -185964,6 +186029,15 @@ function ensureGrarfExtensionWnba2026FinalsRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId9.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry8(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry8(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry8(gameId, { status: "loading" });
   inflightByGameId9.add(gameId);
   void resolveGrarfExtensionWnba2026FinalsRecapHeadlineForGame(game).then((headline) => {
@@ -186204,6 +186278,7 @@ async function resolveNhlForgeGameRecapHeadlineFromGame(game, fetchImpl = fetch)
 
 // ../grarf/desktop/src/services/operationalIngest/web/fetchWebEspnOperationalSnapshot.js
 init_define_import_meta_env();
+init_grarfExtensionPresentationClient();
 var LOG50 = "[OperationalIngest]";
 var ESPN_FETCH_TIMEOUT_MS5 = 12e3;
 async function fetchEspnScoreboardJson2(url) {
@@ -186305,6 +186380,8 @@ async function fetchLeagueGames2(key2) {
   }
 }
 async function fetchEspnOperationalLeagueGamesForEnrichment(key2) {
+  if (isGrarfExtensionPresentationClientEnabled())
+    return [];
   return fetchLeagueGames2(key2);
 }
 
@@ -186316,6 +186393,7 @@ var inflightByEventId2 = /* @__PURE__ */ new Map();
 var nhlEspnScoreboardRowsCache = null;
 var nhlEspnScoreboardRowsInflight = null;
 async function loadNhlEspnScoreboardRowsForEventIdResolution() {
+  if (isEspnSummaryClientNetworkFetchBlocked()) return [];
   const now = Date.now();
   if (nhlEspnScoreboardRowsCache && now - nhlEspnScoreboardRowsCache.at < NHL_ESPN_SCOREBOARD_ENRICHMENT_TTL_MS) {
     return nhlEspnScoreboardRowsCache.rows;
@@ -186337,6 +186415,7 @@ async function loadNhlEspnScoreboardRowsForEventIdResolution() {
 async function resolveNhlRecapEspnEventIdForGame(game) {
   const direct = parseEspnNhlEventIdFromGame(game);
   if (direct) return direct;
+  if (isEspnSummaryClientNetworkFetchBlocked()) return null;
   const rows = await loadNhlEspnScoreboardRowsForEventIdResolution();
   return resolveEspnNhlEventIdFromEspnScoreboardPeer(game, rows);
 }
@@ -186377,6 +186456,9 @@ async function resolveGrarfExtensionNhlEspnRecapHeadlineForGame(game) {
   if (!isGrarfExtensionNhlRecapGame(game)) return null;
   const fromSnapshot = game.metadata?.espnRecapHeadline?.trim();
   if (fromSnapshot) return fromSnapshot;
+  if (isEspnSummaryClientNetworkFetchBlocked()) {
+    return game.content?.recap?.summary?.trim() || game.content?.recap?.blurb?.trim() || null;
+  }
   const source = getGrarfExtensionNhlRecapsSource();
   const nhlHeadline = await resolveNhlForgeGameRecapHeadlineFromGame(game);
   const espnHeadline = await fetchNhlEspnRecapHeadlineForGame(game);
@@ -186431,6 +186513,24 @@ function ensureGrarfExtensionNhlRecapHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId10.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry9(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry9(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
+  if (tryFinishGrarfExtensionPresentationRecapHeadlineFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry9(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry9(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry9(gameId, { status: "loading" });
   inflightByGameId10.add(gameId);
   void resolveGrarfExtensionNhlEspnRecapHeadlineForGame(game).then((headline) => {
@@ -186839,8 +186939,44 @@ function TeamLine({
     }
   );
 }
+function CompactEventLines({ game }) {
+  const model = resolveGamesSpineCompactMatchupModel(game);
+  if (model.kind !== "event") return null;
+  const logoUrl = resolveGamesSpineLeagueLogoUrl(game.league);
+  const eventName = model.event.eventName.trim();
+  const eventDetail = model.event.eventDetail.trim();
+  const hasDetail = eventDetail.length > 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime254.jsxs)(
+    "span",
+    {
+      className: "grarf-extension-ncaawvb-grid__team-cell grarf-extension-ncaawvb-grid__team-cell--event",
+      style: { gridColumn: 1, gridRow: "1 / 3" },
+      "data-grarf-extension-ncaawvb-event-cell": "",
+      children: [
+        logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+          "img",
+          {
+            src: logoUrl,
+            alt: "",
+            className: cn2(
+              "grarf-extension-ncaawvb-grid__team-cell-logo",
+              resolveGamesSpineLeagueLogoImgClassName(game.league, logoUrl)
+            ),
+            loading: "lazy",
+            decoding: "async"
+          }
+        ) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime254.jsx)("span", { className: "grarf-extension-ncaawvb-grid__team-name min-w-0", children: hasDetail ? eventName : resolveGamesSpineCompactEventDisplayLine(model.event) }),
+        hasDetail ? /* @__PURE__ */ (0, import_jsx_runtime254.jsx)("span", { className: "grarf-extension-ncaawvb-grid__record min-w-0 normal-case", children: eventDetail }) : null
+      ]
+    }
+  );
+}
 function GrarfExtensionNcaaWvbCompactGameRow({ game }) {
   const model = resolveGamesSpineCompactMatchupModel(game);
+  if (model.kind === "event") {
+    return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(CompactEventLines, { game });
+  }
   if (model.kind !== "matchup") return null;
   return /* @__PURE__ */ (0, import_jsx_runtime254.jsxs)(import_jsx_runtime254.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(TeamLine, { game, pill: model.left, showScores: model.showScores, gridRow: 1 }),
@@ -187091,6 +187227,9 @@ async function resolveGrarfExtensionCatchUpPreviewHeadlineForGame(game) {
   if (previewHeadlineOverride) return previewHeadlineOverride;
   const centralPreviewHeadline = game.metadata?.catchUpPreviewHeadline?.trim();
   if (centralPreviewHeadline) return centralPreviewHeadline;
+  if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
+    return null;
+  }
   const mlbOperational = resolveGrarfExtensionMlbPreviewHeadlineFromOperationalGame(game);
   if (mlbOperational?.trim()) return mlbOperational.trim();
   const previewArticleHeadline = await resolvePreviewHeadlineFromResolvedPreviewUrl(game);
@@ -187171,6 +187310,15 @@ function ensureGrarfExtensionCatchUpPreviewHeadlineLoaded(game) {
   if (current.status === "loading" || current.status === "ready") return;
   if (current.status === "empty") return;
   if (inflightByGameId11.has(gameId)) return;
+  if (tryFinishGrarfExtensionPresentationCatchUpPreviewFromSnapshotOnly(game, (entry4) => {
+    if (entry4.status === "ready") {
+      setEntry10(gameId, { status: "ready", headline: entry4.headline });
+    } else {
+      setEntry10(gameId, { status: "empty" });
+    }
+  })) {
+    return;
+  }
   setEntry10(gameId, { status: "loading" });
   inflightByGameId11.add(gameId);
   void resolveGrarfExtensionCatchUpPreviewHeadlineForGame(game).then((headline) => {
@@ -187576,12 +187724,6 @@ function GrarfExtensionNcaaWvbCompactGameCard({
       onGameExploreToggle: onExploreToggle
     }
   ) });
-}
-
-// ../grarf/desktop/src/extensionHost/grarfExtensionNcaaWomensVolleyballGame.ts
-init_define_import_meta_env();
-function isGrarfExtensionNcaaWomensVolleyballGame(game) {
-  return game.league === "NCAAVB";
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionCommandCenterTransientAlert.tsx
@@ -189769,8 +189911,8 @@ function GrarfExtensionCommandCenterFourLineMatchupCard({
   const rightPresentation = resolveSportsBrowserLeftNavTeamNamePresentation(game, model.right);
   const finalWinnerSide = resolveGamesSpineCompactMatchupFinalWinnerSide(game, model.left, model.right);
   const extensionTeamTriggeredExploreOnly = isGrarfExtensionRenderer();
-  const extensionNcaaWvbGameLevelExplore = extensionTeamTriggeredExploreOnly && isGrarfExtensionNcaaWomensVolleyballGame(game) && Boolean(onCommandCenterGameExploreToggle);
-  const onGameExploreToggle = extensionTeamTriggeredExploreOnly && !extensionNcaaWvbGameLevelExplore ? void 0 : onCommandCenterGameExploreToggle;
+  const extensionCompactGameLevelExplore = extensionTeamTriggeredExploreOnly && Boolean(onCommandCenterGameExploreToggle);
+  const onGameExploreToggle = extensionTeamTriggeredExploreOnly && !extensionCompactGameLevelExplore ? void 0 : onCommandCenterGameExploreToggle;
   const teamExploreActiveSide = (0, import_react301.useSyncExternalStore)(
     subscribeGrarfExtensionGameCardTeamExploreActiveSide,
     () => getGrarfExtensionGameCardTeamExploreActiveSide(game.id),
@@ -189799,7 +189941,7 @@ function GrarfExtensionCommandCenterFourLineMatchupCard({
   const followLiveExpanded = Boolean(
     selectedGameId === game.id && commandCenterGameContextPane && commandCenterGameContextPane.gameId === game.id && isSportsBrowserPrototypeGameContextPane(commandCenterGameContextPane)
   );
-  if (isGrarfExtensionRenderer() && isGrarfExtensionNcaaWomensVolleyballGame(game) && !commandCenterExploreExpanded) {
+  if (isGrarfExtensionRenderer() && !commandCenterExploreExpanded) {
     return /* @__PURE__ */ (0, import_jsx_runtime265.jsxs)("div", { className: GRARF_EXTENSION_COMMAND_CENTER_FOUR_LINE_CARD_CLASS, children: [
       /* @__PURE__ */ (0, import_jsx_runtime265.jsx)(
         GrarfExtensionNcaaWvbCompactGameCard,
@@ -214926,6 +215068,9 @@ async function fetchNbaChannelUploadPlaylistItems() {
   if (cached && Date.now() - cached.at < CACHE_TTL_MS7) {
     return cached.items;
   }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return [];
+  }
   let url;
   try {
     url = buildOperationalWorkerUrl(
@@ -217700,8 +217845,8 @@ function SidebarTemporalLeagueBlock({
   const extensionShowInlineLeagueNewsPanel = extensionLeagueSubheaderToolbarVisible && extensionGamesExplorerTopLevelActive && extensionLeaguesLensSection === "news" && selectedLeagueKey != null && slateKeyMatchesAiSearchFocusLeague(slate.key, selectedLeagueKey);
   const extensionLeagueExpandedCardHidesGameAndNewsBody = extensionLeaguesLensSection === "standings" || extensionLeaguesLensSection === "stats";
   const extensionTodayGameStatusSections = isGrarfExtensionRenderer() && temporalSectionPrefix === "today" && Boolean(resolveVariant) && !extensionGamesYesterdayHighlightsDirectNavigation;
-  const extensionNcaaWvbTimeBlockListing = isGrarfExtensionRenderer() && slate.key === "NCAAVB" && !extensionGamesYesterdayDirectLeagueRowCatchUp && !extensionGamesYesterdayHighlightsUnsupported;
-  const renderNcaaWvbTimeBlockedGames = (games) => /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+  const extensionCompactTimeBlockListing = isGrarfExtensionRenderer() && !extensionGamesYesterdayDirectLeagueRowCatchUp && !extensionGamesYesterdayHighlightsUnsupported;
+  const renderExtensionCompactTimeBlockedGames = (games) => /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
     GrarfExtensionNcaaWvbTimeBlockList,
     {
       games,
@@ -217737,7 +217882,7 @@ function SidebarTemporalLeagueBlock({
           children: section.label
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(SidebarTemporalGamesBox, { children: extensionNcaaWvbTimeBlockListing ? renderNcaaWvbTimeBlockedGames(section.games) : section.games.map((game) => renderGameRow(game)) })
+      /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(SidebarTemporalGamesBox, { children: extensionCompactTimeBlockListing ? renderExtensionCompactTimeBlockedGames(section.games) : section.games.map((game) => renderGameRow(game)) })
     ] }, section.id));
   };
   const temporalHorseRacingLeague = isSportsBrowserPrototypeTemporalHorseRacingLeagueKey(slate.key);
@@ -217825,7 +217970,7 @@ function SidebarTemporalLeagueBlock({
                 (game) => renderGameRow(game, { sidebarTennisTournamentGrouped: true })
               ) : null
             ] }, `${slate.key}-${group.key}`);
-          }) : extensionNcaaWvbTimeBlockListing ? renderNcaaWvbTimeBlockedGames(scopedGames) : scopedGames.map((game) => renderGameRow(game)) })
+          }) : extensionCompactTimeBlockListing ? renderExtensionCompactTimeBlockedGames(scopedGames) : scopedGames.map((game) => renderGameRow(game)) })
         ] }) : null
       ]
     }

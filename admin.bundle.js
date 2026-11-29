@@ -17502,423 +17502,14 @@ init_define_import_meta_env();
 
 // ../grarf/shared/config/allSportsApiScoreboardAuthority.ts
 init_define_import_meta_env();
-
-// ../grarf/shared/config/allsportsapiLeagueAssignments.ts
-init_define_import_meta_env();
-var ALLSPORTSAPI_LEAGUE_ASSIGNMENTS = [
-  {
-    leagueKey: "ARG1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 155,
-    categoryId: 48
-  },
-  {
-    leagueKey: "ATP",
-    sport: "tennis",
-    scheduleIngestMode: "category",
-    categoryId: 3
-  },
-  {
-    leagueKey: "BRA1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 325,
-    categoryId: 13
-  },
-  {
-    leagueKey: "BUNDESLIGA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 35,
-    categoryId: 30
-  },
-  {
-    leagueKey: "CARABAO_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 21,
-    categoryId: 1
-  },
-  {
-    leagueKey: "CFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11208,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "CHAMPIONSHIP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 18,
-    categoryId: 1
-  },
-  {
-    leagueKey: "CLUBFRIENDLY",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 853,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "CLUBWC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 357,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "CONCACAF_CAC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 20695,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "CONCACAF_CL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 498,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "CONCACAF_NG",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 14100,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "COPA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 133,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "COPA_BRASIL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 373,
-    categoryId: 13
-  },
-  {
-    leagueKey: "COPPAITALIA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 328,
-    categoryId: 31
-  },
-  {
-    leagueKey: "CRICKET_BBL",
-    sport: "cricket",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11162,
-    categoryId: 1347
-  },
-  {
-    leagueKey: "EPL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 17,
-    categoryId: 1
-  },
-  {
-    leagueKey: "EREDIVISIE",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 37,
-    categoryId: 35
-  },
-  {
-    leagueKey: "EURO",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "GOLDCUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 140,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "LALIGA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 8,
-    categoryId: 32
-  },
-  {
-    leagueKey: "LEAGUES_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13783,
-    categoryId: 1469
-  },
-  {
-    leagueKey: "LIBERTADORES",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 384,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "LIGAMX",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11621,
-    categoryId: 12
-  },
-  {
-    leagueKey: "LIGUE1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 34,
-    categoryId: 7
-  },
-  {
-    leagueKey: "MLB",
-    sport: "baseball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 11205,
-    categoryId: 1374
-  },
-  {
-    leagueKey: "MLS",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 242,
-    categoryId: 26
-  },
-  {
-    leagueKey: "NATIONS",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 10783,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "NBA",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 132,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NBA2K",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1580,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NBASUMMER",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 10415,
-    categoryId: 15
-  },
-  {
-    leagueKey: "NCAAF",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 32199,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "NFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 9464,
-    categoryId: 1370
-  },
-  {
-    leagueKey: "NHL",
-    sport: "ice-hockey",
-    scheduleIngestMode: "tournament",
-    tournamentId: 234,
-    categoryId: 1171
-  },
-  {
-    leagueKey: "NWSL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 1690,
-    categoryId: 26
-  },
-  {
-    leagueKey: "POR1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 238,
-    categoryId: 44
-  },
-  {
-    leagueKey: "RUGBYTOP14",
-    sport: "rugby",
-    scheduleIngestMode: "tournament",
-    tournamentId: 420,
-    categoryId: 82
-  },
-  {
-    leagueKey: "RUGBYULSTER",
-    sport: "rugby",
-    scheduleIngestMode: "tournament",
-    tournamentId: 419,
-    categoryId: 82
-  },
-  {
-    leagueKey: "SAUDI",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 955,
-    categoryId: 310
-  },
-  {
-    leagueKey: "SCOTTISH_LEAGUE_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 332,
-    categoryId: 22
-  },
-  {
-    leagueKey: "SERIEA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 23,
-    categoryId: 31
-  },
-  {
-    leagueKey: "SPFL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 36,
-    categoryId: 22
-  },
-  {
-    leagueKey: "SUDAMERICANA",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 480,
-    categoryId: 1470
-  },
-  {
-    leagueKey: "SUPERLIG",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 52,
-    categoryId: 46
-  },
-  {
-    leagueKey: "UCL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 7,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "UECL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 17015,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "UEL",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 679,
-    categoryId: 1465
-  },
-  {
-    leagueKey: "US_OPEN_CUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 495,
-    categoryId: 26
-  },
-  {
-    leagueKey: "USL1",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13362,
-    categoryId: 26
-  },
-  {
-    leagueKey: "USLC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 13363,
-    categoryId: 26
-  },
-  {
-    leagueKey: "WNBA",
-    sport: "basketball",
-    scheduleIngestMode: "tournament",
-    tournamentId: 486,
-    categoryId: 15
-  },
-  {
-    leagueKey: "WORLDCUP",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 16,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "WTA",
-    sport: "tennis",
-    scheduleIngestMode: "category",
-    categoryId: 6
-  },
-  {
-    leagueKey: "WWC",
-    sport: "football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 290,
-    categoryId: 1468
-  },
-  {
-    leagueKey: "XFL",
-    sport: "american-football",
-    scheduleIngestMode: "tournament",
-    tournamentId: 19858,
-    categoryId: 1370
-  }
-];
-
-// ../grarf/shared/config/allSportsApiScoreboardAuthority.ts
-var ALLSPORTSAPI_SCOREBOARD_AUTHORITY_LEAGUE_KEYS = new Set(
-  ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.map((row) => row.leagueKey)
-);
-var TEAM_SPORT_ASA_SPORTS = /* @__PURE__ */ new Set([
-  "basketball",
-  "ice-hockey",
-  "american-football",
-  "baseball",
-  "rugby",
-  "cricket",
-  "volleyball",
-  "handball"
-]);
-function isAllSportsApiScoreboardAuthorityLeague(league2) {
-  const key = String(league2 ?? "").trim().toUpperCase();
-  return ALLSPORTSAPI_SCOREBOARD_AUTHORITY_LEAGUE_KEYS.has(key);
+function isAllSportsApiScoreboardAuthorityLeague(_league) {
+  return false;
 }
-function isAllSportsApiTeamSportScoreboardLeague(league2) {
-  if (!isAllSportsApiScoreboardAuthorityLeague(league2)) return false;
-  const assignment = ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.find((row) => row.leagueKey === league2);
-  if (!assignment) return false;
-  return TEAM_SPORT_ASA_SPORTS.has(assignment.sport);
+function isAllSportsApiTeamSportScoreboardLeague(_league) {
+  return false;
 }
 function listAllSportsApiTeamSportLivePresentationLeagueKeys() {
-  return ALLSPORTSAPI_LEAGUE_ASSIGNMENTS.filter(
-    (row) => isAllSportsApiTeamSportScoreboardLeague(row.leagueKey)
-  ).map((row) => row.leagueKey);
+  return [];
 }
 
 // ../grarf/shared/domain/operational/reconcileOperationalGamesByEspnEventId.js
@@ -20468,6 +20059,11 @@ function isOperationalWorkerRouteAllowlisted(pathAndQuery) {
 }
 function assertRouteAllowedForClient(pathAndQuery) {
   const path = normalizeOperationalWorkerPath(pathAndQuery);
+  if (isGrarfExtensionPresentationClientEnabled()) {
+    throw new OperationalCloudClientAuthorizationError(
+      `Mode A presentation client must not call operational Worker routes (${path})`
+    );
+  }
   if (!isOperationalWorkerRouteAllowlisted(pathAndQuery)) {
     throw new OperationalCloudClientAuthorizationError(
       `operational Worker route not allowlisted: ${path}`
@@ -20477,6 +20073,13 @@ function assertRouteAllowedForClient(pathAndQuery) {
     if (isGrarfExtensionPresentationClientEnabled()) {
       throw new OperationalCloudClientAuthorizationError(
         "Mode A presentation client must not call /operational/snapshot"
+      );
+    }
+  }
+  if (path === "/espn/summary" || path.startsWith("/espn/summary")) {
+    if (isGrarfExtensionPresentationClientEnabled()) {
+      throw new OperationalCloudClientAuthorizationError(
+        "Mode A presentation client must not call /espn/summary"
       );
     }
   }
@@ -25261,6 +24864,13 @@ async function mapWithConcurrency(items, concurrency, fn) {
 async function fetchWebEspnOperationalSnapshot(leagueKeys = filterEspnOperationalIngestLeagueKeys([
   ...ESPN_OPERATIONAL_INGEST_LEAGUE_KEYS
 ])) {
+  if (isGrarfExtensionPresentationClientEnabled()) {
+    return {
+      generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      source: "espn_local_adapter",
+      leagues: {}
+    };
+  }
   const results = await mapWithConcurrency(leagueKeys, LEAGUE_FETCH_CONCURRENCY, async (key) => ({
     key,
     games: await fetchLeagueGames(key)
@@ -25334,6 +24944,18 @@ function resolveOperationalCloudSnapshotFetchTarget(purpose = "live") {
     };
   };
   if (isGrarfExtensionRenderer()) {
+    if (isGrarfExtensionPresentationClientEnabled()) {
+      if (!published) {
+        throw new Error(
+          "[OperationalIngest] Mode A extension requires VITE_GRARF_OPERATIONAL_PUBLISHED_FEED_URL"
+        );
+      }
+      return {
+        url: appendOperationalSnapshotClientMs(published),
+        cache: "no-store",
+        transport: "published_feed"
+      };
+    }
     if (purpose === "live" && cloudBaseUrl?.trim()) {
       return workerTarget();
     }
