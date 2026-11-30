@@ -49841,7 +49841,7 @@ function ensureLiveTrackTimelineInitialized() {
 ensureLiveTrackTimelineInitialized();
 
 // webapp/desktop-bootstrap.tsx
-var import_react386 = __toESM(require_react());
+var import_react387 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
 // node_modules/react-router/dist/development/index.mjs
@@ -88837,12 +88837,32 @@ async function validateDailyEditorialPackage(candidate) {
         if (!isNonEmptyString2(league2.leagueLabel)) {
           errors.push("invalid_dailySummary_structured_leagueLabel");
         }
-        if (!Array.isArray(league2.gameIds) || league2.gameIds.length === 0) {
+        const unsummarizedCount = league2.unsummarizedGameIds?.length ?? 0;
+        if (!Array.isArray(league2.gameIds)) {
           errors.push("invalid_dailySummary_structured_gameIds");
-        } else {
+        } else if (league2.gameIds.length === 0 && unsummarizedCount === 0) {
+          errors.push("invalid_dailySummary_structured_gameIds");
+        } else if (league2.gameIds.length > 0) {
           for (const gid of league2.gameIds) {
             if (!isNonEmptyString2(gid) || !pkg.games[gid]) {
               errors.push(`invalid_dailySummary_structured_gameId:${gid}`);
+            }
+          }
+        }
+        const unsummarized = league2.unsummarizedGameIds;
+        if (unsummarized !== void 0) {
+          if (!Array.isArray(unsummarized)) {
+            errors.push("invalid_dailySummary_structured_unsummarizedGameIds");
+          } else if (unsummarized.length === 0) {
+            errors.push("invalid_dailySummary_structured_empty_unsummarizedGameIds");
+          } else {
+            const summarizedSet = new Set(league2.gameIds.map((id) => id.trim()));
+            for (const gid of unsummarized) {
+              if (!isNonEmptyString2(gid) || !pkg.games[gid]) {
+                errors.push(`invalid_dailySummary_structured_unsummarized_gameId:${gid}`);
+              } else if (summarizedSet.has(gid.trim())) {
+                errors.push(`unsummarized_overlaps_summarized:${gid}`);
+              }
             }
           }
         }
@@ -88958,7 +88978,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/extensionDailyEditorialPackageSessionCache.ts
 init_define_import_meta_env();
-var CACHE_KEY2 = "grarf.extension.dailyEditorialPackage.v1";
+var CACHE_KEY2 = "grarf.extension.dailyEditorialPackage.v2";
 var MAX_AGE_MS2 = 24 * 60 * 60 * 1e3;
 function readExtensionDailyEditorialPackageSessionCache() {
   if (typeof localStorage === "undefined") return null;
@@ -89003,2265 +89023,7132 @@ init_define_import_meta_env();
 // ../grarf/desktop/bundled/daily-editorial-package.json
 var daily_editorial_package_default = {
   version: 1,
-  sportsDayKey: "2026-11-16",
-  generatedAt: "2026-11-17T18:01:16.856Z",
-  sourceSnapshotGeneratedAt: "2026-11-17T18:01:13.666Z",
+  sportsDayKey: "2026-11-29",
+  generatedAt: "2026-11-29T20:26:51.897Z",
+  sourceSnapshotGeneratedAt: "2026-11-29T20:21:22.005Z",
   games: {
-    "grarf-NFL-d133a13d38dc4438a347bb4b0191e018": {
-      gameId: "grarf-NFL-d133a13d38dc4438a347bb4b0191e018",
-      league: "NFL",
-      espnEventId: "401873065",
-      status: "scheduled",
-      awayTeam: "Chargers",
-      homeTeam: "Ravens",
-      awayTeamAbbrev: "LAC",
-      homeTeamAbbrev: "BAL",
-      awayScore: 0,
+    "grarf-ARG1-686a39c910b1480792632ab5abce84fa": {
+      gameId: "grarf-ARG1-686a39c910b1480792632ab5abce84fa",
+      league: "ARG1",
+      espnEventId: "401936373",
+      status: "live",
+      awayTeam: "Barracas",
+      homeTeam: "Rosario Central",
+      awayTeamAbbrev: "BAR",
+      homeTeamAbbrev: "ROS",
+      awayScore: 1,
       homeScore: 0,
-      awayRecord: "0-8",
-      homeRecord: "4-5",
-      statusDetail: "11/16 - 8:15 PM EST",
-      startTimeMs: 17948781e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
-      editorialHeadline: "[Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) and [Los Angeles Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) win Monday night road test at [Baltimore Ravens](https://www.google.com/search?q=Baltimore%20Ravens)",
-      editorialBody: "[Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) went 24 of 37 for 256 yards and directed a poised closing drive as the [Los Angeles Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) defeated the [Baltimore Ravens](https://www.google.com/search?q=Baltimore%20Ravens) 23-20 on Monday Night Football. Baltimore rallied twice from at least 10 points down behind [Jacoby Brissett](https://www.google.com/search?q=Jacoby%20Brissett)'s 340-yard evening, but Los Angeles answered with Cameron Dicker's winning field goal. [Derrick Henry](https://www.google.com/search?q=Derrick%20Henry) punched in a late touchdown to keep pressure on, yet the [Chargers](https://www.google.com/search?q=Chargers) held firm for a third straight victory and a 9-2 mark. The result underscored Herbert's clutch form late in the season while the Ravens slipped to 4-5 after a familiar Atlanta/Baltimore-style fight that still came up short.",
-      homeTeamUrl: "https://www.google.com/search?q=Baltimore%20Ravens",
-      awayTeamUrl: "https://www.google.com/search?q=Los%20Angeles%20Chargers",
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "20'",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/10060.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/17.png",
+      editorialHeadline: "Barracas at Rosario Central: what to know before kickoff",
+      editorialBody: "Barracas visit Rosario Central in Argentine Primera \u2014 20'. Venue: Gigante de Arroyito. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: BAR leads series 3-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: ROS -205.\n\nWhat to watch: Barracas and Rosario Central lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Argentine Primera context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/arg.1/game/_/gameId/401936373)",
       recap: {
-        url: "https://www.espn.com/nfl/recap?gameId=401873065",
-        headline: "[Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) and [Los Angeles Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) win Monday night road test at [Baltimore Ravens](https://www.google.com/search?q=Baltimore%20Ravens)"
+        url: "https://www.espn.com/soccer/arg.1/game/_/gameId/401936373",
+        headline: "Barracas at Rosario Central: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nfl/boxscore/_/gameId/401873065"
+        url: "https://www.fotmob.com/match/1000024633"
       },
       social: {
-        url: "https://x.com/search?q=Chargers%20Ravens&src=typed_query"
+        url: "https://x.com/search?q=Rosario%20Central%20Barracas&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NFL+Chargers+vs+Ravens"
+        url: "https://www.google.com/search?q=ARG1+Rosario+Central+vs+Barracas"
+      }
+    },
+    "grarf-ARG1-b3e1711384d74f3abc91cdf4dde3d3c5": {
+      gameId: "grarf-ARG1-b3e1711384d74f3abc91cdf4dde3d3c5",
+      league: "ARG1",
+      espnEventId: "401936657",
+      status: "scheduled",
+      awayTeam: "Gimnasia LP",
+      homeTeam: "Boca",
+      awayTeamAbbrev: "GLP",
+      homeTeamAbbrev: "CABJ",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Scheduled",
+      startTimeMs: 1795995e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/9.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+      editorialHeadline: "Gimnasia LP at Boca: what to know before kickoff",
+      editorialBody: "Gimnasia LP visit Boca in Argentine Primera. Venue: Alberto Jos\xE9 Armando (La Bombonera). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: CABJ leads series 4-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: CABJ -230.\n\nWhat to watch: Gimnasia LP and Boca lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Argentine Primera context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/arg.1/game/_/gameId/401936657)",
+      recap: {
+        url: "https://www.espn.com/soccer/arg.1/game/_/gameId/401936657",
+        headline: "Gimnasia LP at Boca: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/1000024766"
+      },
+      social: {
+        url: "https://x.com/search?q=Boca%20Gimnasia%20LP&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=ARG1+Boca+vs+Gimnasia+LP"
+      }
+    },
+    "grarf-BEL1-51314adf79d4472ea8fbaf13359b2dd6": {
+      gameId: "grarf-BEL1-51314adf79d4472ea8fbaf13359b2dd6",
+      league: "BEL1",
+      espnEventId: "401878927",
+      status: "final",
+      awayTeam: "Club Brugge",
+      homeTeam: "Standard Liege",
+      awayTeamAbbrev: "BRU",
+      homeTeamAbbrev: "STL",
+      awayScore: 1,
+      homeScore: 3,
+      awayRecord: "10-1-1",
+      homeRecord: "5-3-4",
+      statusDetail: "FT",
+      startTimeMs: 17959734e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/559.png",
+      editorialHeadline: "Club Brugge at Standard Liege: what to know before kickoff",
+      editorialBody: "Club Brugge (10-1-1) visit Standard Liege (5-3-4) in Belgian Pro League. Venue: Stade Maurice Dufrasne. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: BRU leads series 3-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: BRU -190.\n\nWhat to watch: Club Brugge and Standard Liege lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Belgian Pro League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bel.1/game/_/gameId/401878927)",
+      recap: {
+        url: "https://www.espn.com/soccer/bel.1/game/_/gameId/401878927",
+        headline: "Club Brugge at Standard Liege: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5811824"
+      },
+      social: {
+        url: "https://x.com/search?q=Standard%20Liege%20Club%20Brugge&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BEL1+Standard+Liege+vs+Club+Brugge"
+      }
+    },
+    "grarf-BEL1-6f56993e3522457b950fa44999e59cce": {
+      gameId: "grarf-BEL1-6f56993e3522457b950fa44999e59cce",
+      league: "BEL1",
+      espnEventId: "401878925",
+      status: "final",
+      awayTeam: "KAA Gent",
+      homeTeam: "Union SG",
+      awayTeamAbbrev: "GENT",
+      homeTeamAbbrev: "USG",
+      awayScore: 1,
+      homeScore: 3,
+      awayRecord: "9-1-2",
+      homeRecord: "10-2-0",
+      statusDetail: "FT",
+      startTimeMs: 17959761e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      editorialHeadline: "KAA Gent at Union SG: what to know before kickoff",
+      editorialBody: "KAA Gent (9-1-2) visit Union SG (10-2-0) in Belgian Pro League. Venue: Stade Joseph Marien. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: USG leads series 2-0-3. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: USG -245.\n\nWhat to watch: KAA Gent and Union SG lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Belgian Pro League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bel.1/game/_/gameId/401878925)",
+      recap: {
+        url: "https://www.espn.com/soccer/bel.1/game/_/gameId/401878925",
+        headline: "KAA Gent at Union SG: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5811823"
+      },
+      social: {
+        url: "https://x.com/search?q=Union%20SG%20KAA%20Gent&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BEL1+Union+SG+vs+KAA+Gent"
+      }
+    },
+    "grarf-BEL1-09a9559a4b9347c7b2e36a59fd86a3a0": {
+      gameId: "grarf-BEL1-09a9559a4b9347c7b2e36a59fd86a3a0",
+      league: "BEL1",
+      espnEventId: "401878926",
+      status: "final",
+      awayTeam: "Genk",
+      homeTeam: "Sint-Truidense",
+      awayTeamAbbrev: "GENK",
+      homeTeamAbbrev: "STVV",
+      awayScore: 3,
+      homeScore: 3,
+      awayRecord: "5-4-4",
+      homeRecord: "3-4-6",
+      statusDetail: "FT",
+      startTimeMs: 17959554e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
+      editorialHeadline: "Genk at Sint-Truidense: what to know before kickoff",
+      editorialBody: "Genk (5-4-4) visit Sint-Truidense (3-4-6) in Belgian Pro League. Venue: Daio Wasabi Stayen Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: GENK leads series 3-0-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Genk and Sint-Truidense lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Belgian Pro League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bel.1/game/_/gameId/401878926)",
+      recap: {
+        url: "https://www.espn.com/soccer/bel.1/game/_/gameId/401878926",
+        headline: "Genk at Sint-Truidense: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5811825"
+      },
+      social: {
+        url: "https://x.com/search?q=Sint-Truidense%20Genk&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BEL1+Sint-Truidense+vs+Genk"
+      }
+    },
+    "grarf-BEL1-06dfc80011294e0393d044b0450fc6fe": {
+      gameId: "grarf-BEL1-06dfc80011294e0393d044b0450fc6fe",
+      league: "BEL1",
+      espnEventId: "401878928",
+      status: "final",
+      awayTeam: "Anderlecht",
+      homeTeam: "Antwerp",
+      awayTeamAbbrev: "AND",
+      homeTeamAbbrev: "ANT",
+      awayScore: 1,
+      homeScore: 0,
+      awayRecord: "8-2-3",
+      homeRecord: "3-3-7",
+      statusDetail: "FT",
+      startTimeMs: 17959644e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/17544.png",
+      editorialHeadline: "Anderlecht at Antwerp: what to know before kickoff",
+      editorialBody: "Anderlecht (8-2-3) visit Antwerp (3-3-7) in Belgian Pro League. Venue: Bosuilstadion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: AND leads series 2-0-3. That history frames style matchups without relying on today's result.\n\nWhat to watch: Anderlecht and Antwerp lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Belgian Pro League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bel.1/game/_/gameId/401878928)",
+      recap: {
+        url: "https://www.espn.com/soccer/bel.1/game/_/gameId/401878928",
+        headline: "Anderlecht at Antwerp: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5811818"
+      },
+      social: {
+        url: "https://x.com/search?q=Antwerp%20Anderlecht&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BEL1+Antwerp+vs+Anderlecht"
+      }
+    },
+    "grarf-BRA1-459486c6577e4ecbb0b1afb6b3df89f9": {
+      gameId: "grarf-BRA1-459486c6577e4ecbb0b1afb6b3df89f9",
+      league: "BRA1",
+      espnEventId: "401841333",
+      status: "live",
+      awayTeam: "Flamengo",
+      homeTeam: "Coritiba",
+      awayTeamAbbrev: "FLA",
+      homeTeamAbbrev: "CFC",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "24-8-4",
+      homeRecord: "12-9-15",
+      statusDetail: "53'",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
+      editorialHeadline: "Flamengo at Coritiba: what to know before kickoff",
+      editorialBody: "Flamengo (24-8-4) visit Coritiba (12-9-15) in Brasileir\xE3o \u2014 53'. Venue: Couto Pereira. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: FLA leads series 4-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: FLA -130.\n\nWhat to watch: Flamengo and Coritiba lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841333)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841333",
+        headline: "Flamengo at Coritiba: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103731"
+      },
+      social: {
+        url: "https://x.com/search?q=Coritiba%20Flamengo&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Coritiba+vs+Flamengo"
+      }
+    },
+    "grarf-BRA1-f8ac93bd8e814e2b9f534b3a23777802": {
+      gameId: "grarf-BRA1-f8ac93bd8e814e2b9f534b3a23777802",
+      league: "BRA1",
+      espnEventId: "401841332",
+      status: "live",
+      awayTeam: "Santos",
+      homeTeam: "Vit\xF3ria",
+      awayTeamAbbrev: "SAN",
+      homeTeamAbbrev: "VIT",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "13-11-12",
+      homeRecord: "12-8-16",
+      statusDetail: "57'",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
+      editorialHeadline: "Santos at Vit\xF3ria: what to know before kickoff",
+      editorialBody: "Santos (13-11-12) visit Vit\xF3ria (12-8-16) in Brasileir\xE3o \u2014 57'. Venue: Estadio Manoel Barradas. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: SAN leads series 4-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: SAN +125.\n\nWhat to watch: Santos and Vit\xF3ria lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841332)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841332",
+        headline: "Santos at Vit\xF3ria: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103732"
+      },
+      social: {
+        url: "https://x.com/search?q=Vit%C3%B3ria%20Santos&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Vit%C3%B3ria+vs+Santos"
+      }
+    },
+    "grarf-BRA1-a8d780e139dc42a2a0ae24111d786cea": {
+      gameId: "grarf-BRA1-a8d780e139dc42a2a0ae24111d786cea",
+      league: "BRA1",
+      espnEventId: "401841334",
+      status: "scheduled",
+      awayTeam: "Gr\xEAmio",
+      homeTeam: "Corinthians",
+      awayTeamAbbrev: "GRE",
+      homeTeamAbbrev: "COR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "10-11-15",
+      homeRecord: "10-11-15",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959878e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/6273.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/874.png",
+      editorialHeadline: "Gr\xEAmio at Corinthians: what to know before kickoff",
+      editorialBody: "Gr\xEAmio (10-11-15) visit Corinthians (10-11-15) in Brasileir\xE3o. Venue: Neo Qu\xEDmica Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: COR leads series 4-0-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: COR -155.\n\nWhat to watch: Gr\xEAmio and Corinthians lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841334)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841334",
+        headline: "Gr\xEAmio at Corinthians: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103727"
+      },
+      social: {
+        url: "https://x.com/search?q=Corinthians%20Gr%C3%AAmio&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Corinthians+vs+Gr%C3%AAmio"
+      }
+    },
+    "grarf-BRA1-b1f4da463b6349ba81adffa21f95a9c3": {
+      gameId: "grarf-BRA1-b1f4da463b6349ba81adffa21f95a9c3",
+      league: "BRA1",
+      espnEventId: "401841331",
+      status: "scheduled",
+      awayTeam: "Bragantino",
+      homeTeam: "Internacional",
+      awayTeamAbbrev: "BRA",
+      homeTeamAbbrev: "INT",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "14-8-14",
+      homeRecord: "9-11-16",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959878e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/6079.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/1936.png",
+      editorialHeadline: "Bragantino at Internacional: what to know before kickoff",
+      editorialBody: "Bragantino (14-8-14) visit Internacional (9-11-16) in Brasileir\xE3o. Venue: Estadio Beira-Rio. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: INT leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: INT -115.\n\nWhat to watch: Bragantino and Internacional lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841331)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841331",
+        headline: "Bragantino at Internacional: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103730"
+      },
+      social: {
+        url: "https://x.com/search?q=Internacional%20Bragantino&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Internacional+vs+Bragantino"
+      }
+    },
+    "grarf-BRA1-d7eaac2f06c44c1c9bfde0094f890222": {
+      gameId: "grarf-BRA1-d7eaac2f06c44c1c9bfde0094f890222",
+      league: "BRA1",
+      espnEventId: "401841330",
+      status: "scheduled",
+      awayTeam: "Athletico-PR",
+      homeTeam: "Mirassol",
+      awayTeamAbbrev: "CAP",
+      homeTeamAbbrev: "MIR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "16-9-11",
+      homeRecord: "10-11-15",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959878e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3458.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/9169.png",
+      editorialHeadline: "Athletico-PR at Mirassol: what to know before kickoff",
+      editorialBody: "Athletico-PR (16-9-11) visit Mirassol (10-11-15) in Brasileir\xE3o. Venue: Estadio Municipal Jos\xE9 Maria de Campos Maia. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: CAP leads series 1-0. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: MIR -110.\n\nWhat to watch: Athletico-PR and Mirassol lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841330)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841330",
+        headline: "Athletico-PR at Mirassol: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103728"
+      },
+      social: {
+        url: "https://x.com/search?q=Mirassol%20Athletico-PR&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Mirassol+vs+Athletico-PR"
+      }
+    },
+    "grarf-BRA1-9ff0364c5091437b9039f59d0bc31af7": {
+      gameId: "grarf-BRA1-9ff0364c5091437b9039f59d0bc31af7",
+      league: "BRA1",
+      espnEventId: "401841328",
+      status: "scheduled",
+      awayTeam: "Vasco",
+      homeTeam: "Atl\xE9tico-MG",
+      awayTeamAbbrev: "VAS",
+      homeTeamAbbrev: "CAM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "13-8-15",
+      homeRecord: "14-10-12",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959914e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3454.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/7632.png",
+      editorialHeadline: "Vasco at Atl\xE9tico-MG: what to know before kickoff",
+      editorialBody: "Vasco (13-8-15) visit Atl\xE9tico-MG (14-10-12) in Brasileir\xE3o. Venue: Arena MRV. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: CAM leads series 2-1-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: CAM +135.\n\nWhat to watch: Vasco and Atl\xE9tico-MG lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Brasileir\xE3o context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/bra.1/game/_/gameId/401841328)",
+      recap: {
+        url: "https://www.espn.com/soccer/bra.1/game/_/gameId/401841328",
+        headline: "Vasco at Atl\xE9tico-MG: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5103729"
+      },
+      social: {
+        url: "https://x.com/search?q=Atl%C3%A9tico-MG%20Vasco&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BRA1+Atl%C3%A9tico-MG+vs+Vasco"
+      }
+    },
+    "grarf-BUNDESLIGA-49d399c7a078493386e8979fb6d5c9d8": {
+      gameId: "grarf-BUNDESLIGA-49d399c7a078493386e8979fb6d5c9d8",
+      league: "BUNDESLIGA",
+      espnEventId: "401884727",
+      status: "live",
+      awayTeam: "Leverkusen",
+      homeTeam: "Dortmund",
+      awayTeamAbbrev: "B04",
+      homeTeamAbbrev: "DOR",
+      awayScore: 2,
+      homeScore: 1,
+      awayRecord: "6-1-3",
+      homeRecord: "7-3-0",
+      statusDetail: "90'",
+      startTimeMs: 1795977e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      editorialHeadline: "Leverkusen at Dortmund: what to know before kickoff",
+      editorialBody: "Leverkusen (6-1-3) visit Dortmund (7-3-0) in Bundesliga \u2014 90'. Venue: Signal Iduna Park. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: B04 leads series 3-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: DOR +105.\n\nWhat to watch: Leverkusen and Dortmund lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Fandango. Bundesliga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ger.1/game/_/gameId/401884727)",
+      recap: {
+        url: "https://www.espn.com/soccer/ger.1/game/_/gameId/401884727",
+        headline: "Leverkusen at Dortmund: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/bayer-leverkusen-vs-borussia-dortmund/2o3wkl#5881233"
+      },
+      social: {
+        url: "https://x.com/search?q=Dortmund%20Leverkusen&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BUNDESLIGA+Dortmund+vs+Leverkusen"
+      }
+    },
+    "grarf-BUNDESLIGA-61bff6244db44465815e53c2ec5f149e": {
+      gameId: "grarf-BUNDESLIGA-61bff6244db44465815e53c2ec5f149e",
+      league: "BUNDESLIGA",
+      espnEventId: "401884724",
+      status: "final",
+      awayTeam: "RB Leipzig",
+      homeTeam: "Freiburg",
+      awayTeamAbbrev: "RBL",
+      homeTeamAbbrev: "SCF",
+      awayScore: 2,
+      homeScore: 2,
+      awayRecord: "7-1-3",
+      homeRecord: "7-2-2",
+      statusDetail: "FT",
+      startTimeMs: 17959626e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+      editorialHeadline: "RB Leipzig at Freiburg: what to know before kickoff",
+      editorialBody: "RB Leipzig (7-1-3) visit Freiburg (7-2-2) in Bundesliga. Venue: Europa-Park Stadion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: RBL leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: RB Leipzig and Freiburg lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Fandango. Bundesliga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ger.1/game/_/gameId/401884724)",
+      recap: {
+        url: "https://www.espn.com/soccer/ger.1/game/_/gameId/401884724",
+        headline: "RB Leipzig at Freiburg: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/freiburg-vs-rb-leipzig/80nandr#5881235"
+      },
+      social: {
+        url: "https://x.com/search?q=Freiburg%20RB%20Leipzig&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BUNDESLIGA+Freiburg+vs+RB+Leipzig"
+      }
+    },
+    "grarf-BUNDESLIGA-68f051ea46f64f4b8d1b711a18b9afa1": {
+      gameId: "grarf-BUNDESLIGA-68f051ea46f64f4b8d1b711a18b9afa1",
+      league: "BUNDESLIGA",
+      espnEventId: "401884725",
+      status: "final",
+      awayTeam: "Augsburg",
+      homeTeam: "Hoffenheim",
+      awayTeamAbbrev: "FCA",
+      homeTeamAbbrev: "TSG",
+      awayScore: 4,
+      homeScore: 0,
+      awayRecord: "4-3-4",
+      homeRecord: "4-0-7",
+      statusDetail: "FT",
+      startTimeMs: 17959698e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+      editorialHeadline: "Augsburg at Hoffenheim: what to know before kickoff",
+      editorialBody: "Augsburg (4-3-4) visit Hoffenheim (4-0-7) in Bundesliga. Venue: PreZero Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: TSG leads series 2-0-3. That history frames style matchups without relying on today's result.\n\nWhat to watch: Augsburg and Hoffenheim lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Fandango. Bundesliga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ger.1/game/_/gameId/401884725)",
+      recap: {
+        url: "https://www.espn.com/soccer/ger.1/game/_/gameId/401884725",
+        headline: "Augsburg at Hoffenheim: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/hoffenheim-vs-augsburg/2acuwi#5881237"
+      },
+      social: {
+        url: "https://x.com/search?q=Hoffenheim%20Augsburg&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=BUNDESLIGA+Hoffenheim+vs+Augsburg"
+      }
+    },
+    "grarf-CHAMPIONSHIP-c705676914154396a58fa28f3fc7d425": {
+      gameId: "grarf-CHAMPIONSHIP-c705676914154396a58fa28f3fc7d425",
+      league: "CHAMPIONSHIP",
+      espnEventId: "401880128",
+      status: "final",
+      awayTeam: "Cardiff",
+      homeTeam: "Swansea",
+      awayTeamAbbrev: "CAR",
+      homeTeamAbbrev: "SWA",
+      awayScore: 0,
+      homeScore: 3,
+      awayRecord: "4-6-8",
+      homeRecord: "9-3-6",
+      statusDetail: "FT",
+      startTimeMs: 17959536e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      editorialHeadline: "Cardiff at Swansea: what to know before kickoff",
+      editorialBody: "Cardiff (4-6-8) visit Swansea (9-3-6) in EFL Championship. Venue: Swansea.com Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Cardiff and Swansea lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Paramount+. EFL Championship context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.2/game/_/gameId/401880128)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.2/game/_/gameId/401880128",
+        headline: "Cardiff at Swansea: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5836966"
+      },
+      social: {
+        url: "https://x.com/search?q=Swansea%20Cardiff&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=CHAMPIONSHIP+Swansea+vs+Cardiff"
+      }
+    },
+    "grarf-CLUBFRIENDLY-b315b9215f864097bb8e63e2b4d848cd": {
+      gameId: "grarf-CLUBFRIENDLY-b315b9215f864097bb8e63e2b4d848cd",
+      league: "CLUBFRIENDLY",
+      espnEventId: "401937450",
+      status: "scheduled",
+      awayTeam: "Vegalta Sendai",
+      homeTeam: "Montedio Yam",
+      awayTeamAbbrev: "VEG",
+      homeTeamAbbrev: "Montedio Yam",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Scheduled",
+      startTimeMs: 1796004e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/6918.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/6915.png",
+      editorialHeadline: "Vegalta Sendai at Montedio Yam: what to know before kickoff",
+      editorialBody: "Vegalta Sendai visit Montedio Yam in Club Friendly. Venue: Montedio Yamagata / Vegalta Sendai. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: VEG leads series 4-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Vegalta Sendai and Montedio Yam lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Club Friendly context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/club.friendly/game/_/gameId/401937450)",
+      recap: {
+        url: "https://www.espn.com/soccer/club.friendly/game/_/gameId/401937450",
+        headline: "Vegalta Sendai at Montedio Yam: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Montedio%20Yam%20Vegalta%20Sendai&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=CLUBFRIENDLY+Montedio+Yam+vs+Vegalta+Sendai"
+      }
+    },
+    "grarf-EPL-9b40b83f34534f84a64ebbac99d96464": {
+      gameId: "grarf-EPL-9b40b83f34534f84a64ebbac99d96464",
+      league: "EPL",
+      espnEventId: "401878753",
+      status: "final",
+      awayTeam: "Man City",
+      homeTeam: "Arsenal",
+      awayTeamAbbrev: "MNC",
+      homeTeamAbbrev: "ARS",
+      awayScore: 2,
+      homeScore: 2,
+      awayRecord: "7-1-3",
+      homeRecord: "9-1-1",
+      statusDetail: "FT",
+      startTimeMs: 17959698e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      editorialHeadline: "Man City at Arsenal: what to know before kickoff",
+      editorialBody: "Man City (7-1-3) visit Arsenal (9-1-1) in Premier League. Venue: Emirates Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: ARS +105.\n\nWhat to watch: Man City and Arsenal lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: USA Net. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401878753)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401878753",
+        headline: "Man City at Arsenal: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/manchester-city-vs-arsenal/2rhvvi#5795525"
+      },
+      social: {
+        url: "https://x.com/search?q=Arsenal%20Man%20City&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EPL+Arsenal+vs+Man+City"
+      }
+    },
+    "grarf-EPL-b64a829ddd3e47c388026e570cb6fd55": {
+      gameId: "grarf-EPL-b64a829ddd3e47c388026e570cb6fd55",
+      league: "EPL",
+      espnEventId: "401879229",
+      status: "final",
+      awayTeam: "Liverpool",
+      homeTeam: "Everton",
+      awayTeamAbbrev: "LIV",
+      homeTeamAbbrev: "EVE",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "6-4-2",
+      homeRecord: "4-5-3",
+      statusDetail: "FT",
+      startTimeMs: 17959536e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      editorialHeadline: "Liverpool at Everton: what to know before kickoff",
+      editorialBody: "Liverpool (6-4-2) visit Everton (4-5-3) in Premier League. Venue: Hill Dickinson Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: LIV leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Liverpool and Everton lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: USA Net. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401879229)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401879229",
+        headline: "Liverpool at Everton: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/liverpool-vs-everton/2hagld#5795528"
+      },
+      social: {
+        url: "https://x.com/search?q=Everton%20Liverpool&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EPL+Everton+vs+Liverpool"
+      }
+    },
+    "grarf-EPL-fb5d0dcd947d4c8493b3d6b413347633": {
+      gameId: "grarf-EPL-fb5d0dcd947d4c8493b3d6b413347633",
+      league: "EPL",
+      espnEventId: "401879231",
+      status: "final",
+      awayTeam: "Newcastle",
+      homeTeam: "Brighton",
+      awayTeamAbbrev: "NEW",
+      homeTeamAbbrev: "BHA",
+      awayScore: 1,
+      homeScore: 0,
+      awayRecord: "4-4-4",
+      homeRecord: "7-1-4",
+      statusDetail: "FT",
+      startTimeMs: 17959611e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      editorialHeadline: "Newcastle at Brighton: what to know before kickoff",
+      editorialBody: "Newcastle (4-4-4) visit Brighton (7-1-4) in Premier League. Venue: American Express Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: BHA leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Newcastle and Brighton lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: USA Net. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401879231)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401879231",
+        headline: "Newcastle at Brighton: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/brighton-hove-albion-vs-newcastle-united/3gos5a#5795526"
+      },
+      social: {
+        url: "https://x.com/search?q=Brighton%20Newcastle&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EPL+Brighton+vs+Newcastle"
+      }
+    },
+    "grarf-EPL-9c13eeb6c7f44351a62b68394e88562c": {
+      gameId: "grarf-EPL-9c13eeb6c7f44351a62b68394e88562c",
+      league: "EPL",
+      espnEventId: "401879230",
+      status: "final",
+      awayTeam: "Hull",
+      homeTeam: "C Palace",
+      awayTeamAbbrev: "HUL",
+      homeTeamAbbrev: "CRY",
+      awayScore: 3,
+      homeScore: 2,
+      awayRecord: "4-5-3",
+      homeRecord: "2-1-9",
+      statusDetail: "FT",
+      startTimeMs: 17959611e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      editorialHeadline: "Hull at C Palace: what to know before kickoff",
+      editorialBody: "Hull (4-5-3) visit C Palace (2-1-9) in Premier League. Venue: Selhurst Park. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Hull and C Palace lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Peacock. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401879230)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401879230",
+        headline: "Hull at C Palace: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/hull-city-vs-crystal-palace/2ttfph#5795527"
+      },
+      social: {
+        url: "https://x.com/search?q=C%20Palace%20Hull&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EPL+C+Palace+vs+Hull"
+      }
+    },
+    "grarf-EPL-e01f1ac529e54a2fb07e47741d6bdf8e": {
+      gameId: "grarf-EPL-e01f1ac529e54a2fb07e47741d6bdf8e",
+      league: "EPL",
+      espnEventId: "401879228",
+      status: "final",
+      awayTeam: "Bournemouth",
+      homeTeam: "Fulham",
+      awayTeamAbbrev: "BOU",
+      homeTeamAbbrev: "FUL",
+      awayScore: 2,
+      homeScore: 1,
+      awayRecord: "6-3-3",
+      homeRecord: "2-5-5",
+      statusDetail: "FT",
+      startTimeMs: 17959611e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      editorialHeadline: "Bournemouth at Fulham: what to know before kickoff",
+      editorialBody: "Bournemouth (6-3-3) visit Fulham (2-5-5) in Premier League. Venue: Craven Cottage. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: BOU leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Bournemouth and Fulham lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Peacock. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401879228)",
+      recap: {
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401879228",
+        headline: "Bournemouth at Fulham: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/afc-bournemouth-vs-fulham/2uiul6#5795529"
+      },
+      social: {
+        url: "https://x.com/search?q=Fulham%20Bournemouth&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EPL+Fulham+vs+Bournemouth"
       },
       highlights: {
-        url: "https://www.nfl.com/games/chargers-at-ravens-2026-reg-10?tab=highlights-replays"
+        url: "https://www.youtube.com/watch?v=OdkDzBWOl8Y"
       }
     },
-    "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72": {
-      gameId: "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72",
-      league: "NBA",
-      espnEventId: "401909994",
+    "grarf-EPL-08500e82eaa445bca57a66fb6bafcdda": {
+      gameId: "grarf-EPL-08500e82eaa445bca57a66fb6bafcdda",
+      league: "EPL",
+      espnEventId: "401879224",
       status: "final",
-      awayTeam: "Magic",
-      homeTeam: "Celtics",
-      awayTeamAbbrev: "ORL",
-      homeTeamAbbrev: "BOS",
-      awayScore: 115,
-      homeScore: 105,
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      editorialHeadline: "[Desmond Bane](https://www.google.com/search?q=Desmond%20Bane) powers [Orlando Magic](https://www.google.com/search?q=Orlando%20Magic) past [Boston Celtics](https://www.google.com/search?q=Boston%20Celtics)",
-      editorialBody: "[Orlando Magic](https://www.google.com/search?q=Orlando%20Magic) defeated [Boston Celtics](https://www.google.com/search?q=Boston%20Celtics) 115-105. [Desmond Bane](https://www.google.com/search?q=Desmond%20Bane) led the way with 24 points, 5 assists, 8 rebounds for [Orlando Magic](https://www.google.com/search?q=Orlando%20Magic). [Jayson Tatum](https://www.google.com/search?q=Jayson%20Tatum) led the way with 24 points, 4 assists, 12 rebounds for [Boston Celtics](https://www.google.com/search?q=Boston%20Celtics). [Orlando Magic](https://www.google.com/search?q=Orlando%20Magic) and [Boston Celtics](https://www.google.com/search?q=Boston%20Celtics) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Boston%20Celtics",
-      awayTeamUrl: "https://www.google.com/search?q=Orlando%20Magic",
+      awayTeam: "Spurs",
+      homeTeam: "Sunderland",
+      awayTeamAbbrev: "TOT",
+      homeTeamAbbrev: "SUN",
+      awayScore: 2,
+      homeScore: 0,
+      awayRecord: "5-3-4",
+      homeRecord: "2-3-7",
+      statusDetail: "FT",
+      startTimeMs: 17959611e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      editorialHeadline: "Spurs at Sunderland: what to know before kickoff",
+      editorialBody: "Spurs (5-3-4) visit Sunderland (2-3-7) in Premier League. Venue: Stadium of Light. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: TOT leads series 2-1-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Spurs and Sunderland lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Peacock. Premier League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/eng.1/game/_/gameId/401879224)",
       recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909994",
-        headline: "[Desmond Bane](https://www.google.com/search?q=Desmond%20Bane) powers [Orlando Magic](https://www.google.com/search?q=Orlando%20Magic) past [Boston Celtics](https://www.google.com/search?q=Boston%20Celtics)"
+        url: "https://www.espn.com/soccer/eng.1/game/_/gameId/401879224",
+        headline: "Spurs at Sunderland: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909994"
+        url: "https://www.fotmob.com/matches/sunderland-vs-tottenham-hotspur/2emo7x#5795534"
       },
       social: {
-        url: "https://x.com/search?q=Magic%20Celtics&src=typed_query"
+        url: "https://x.com/search?q=Sunderland%20Spurs&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+Magic+vs+Celtics"
+        url: "https://www.google.com/search?q=EPL+Sunderland+vs+Spurs"
+      }
+    },
+    "grarf-EREDIVISIE-4879a9c73ff746e5b5ce7bdf7bd9e53f": {
+      gameId: "grarf-EREDIVISIE-4879a9c73ff746e5b5ce7bdf7bd9e53f",
+      league: "EREDIVISIE",
+      espnEventId: "401875533",
+      status: "live",
+      awayTeam: "FC Twente",
+      homeTeam: "NEC",
+      awayTeamAbbrev: "TWE",
+      homeTeamAbbrev: "NEC",
+      awayScore: 1,
+      homeScore: 0,
+      awayRecord: "8-3-2",
+      homeRecord: "3-5-5",
+      statusDetail: "60'",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      editorialHeadline: "FC Twente at NEC: what to know before kickoff",
+      editorialBody: "FC Twente (8-3-2) visit NEC (3-5-5) in Eredivisie \u2014 60'. Venue: Goffertstadion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: TWE leads series 3-0-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: TWE -110.\n\nWhat to watch: FC Twente and NEC lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. Eredivisie context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ned.1/game/_/gameId/401875533)",
+      recap: {
+        url: "https://www.espn.com/soccer/ned.1/game/_/gameId/401875533",
+        headline: "FC Twente at NEC: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/nec-nijmegen-vs-fc-twente/2esw41#5781818"
+      },
+      social: {
+        url: "https://x.com/search?q=NEC%20FC%20Twente&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EREDIVISIE+NEC+vs+FC+Twente"
+      }
+    },
+    "grarf-EREDIVISIE-fe85031a09514890a13af952d2df3fda": {
+      gameId: "grarf-EREDIVISIE-fe85031a09514890a13af952d2df3fda",
+      league: "EREDIVISIE",
+      espnEventId: "401875538",
+      status: "final",
+      awayTeam: "FC Utrecht",
+      homeTeam: "ADO Den Haag",
+      awayTeamAbbrev: "UTR",
+      homeTeamAbbrev: "ADO",
+      awayScore: 4,
+      homeScore: 3,
+      awayRecord: "4-3-7",
+      homeRecord: "2-3-9",
+      statusDetail: "FT",
+      startTimeMs: 17959509e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
+      editorialHeadline: "FC Utrecht at ADO Den Haag: what to know before kickoff",
+      editorialBody: "FC Utrecht (4-3-7) visit ADO Den Haag (2-3-9) in Eredivisie. Venue: ADO Den Haag Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: UTR leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: FC Utrecht and ADO Den Haag lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Eredivisie context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ned.1/game/_/gameId/401875538)",
+      recap: {
+        url: "https://www.espn.com/soccer/ned.1/game/_/gameId/401875538",
+        headline: "FC Utrecht at ADO Den Haag: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/fc-utrecht-vs-ado-den-haag/3ckvfr#5781821"
+      },
+      social: {
+        url: "https://x.com/search?q=ADO%20Den%20Haag%20FC%20Utrecht&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EREDIVISIE+ADO+Den+Haag+vs+FC+Utrecht"
+      }
+    },
+    "grarf-EREDIVISIE-6dbf40a17ac04da1990d5b7fc7874f0d": {
+      gameId: "grarf-EREDIVISIE-6dbf40a17ac04da1990d5b7fc7874f0d",
+      league: "EREDIVISIE",
+      espnEventId: "401875535",
+      status: "final",
+      awayTeam: "Ajax",
+      homeTeam: "Feyenoord",
+      awayTeamAbbrev: "AJA",
+      homeTeamAbbrev: "FEY",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "8-5-1",
+      homeRecord: "7-5-2",
+      statusDetail: "FT",
+      startTimeMs: 1795959e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      editorialHeadline: "Ajax at Feyenoord: what to know before kickoff",
+      editorialBody: "Ajax (8-5-1) visit Feyenoord (7-5-2) in Eredivisie. Venue: De Kuip. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: AJA leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Ajax and Feyenoord lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. Eredivisie context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ned.1/game/_/gameId/401875535)",
+      recap: {
+        url: "https://www.espn.com/soccer/ned.1/game/_/gameId/401875535",
+        headline: "Ajax at Feyenoord: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/ajax-vs-feyenoord/2xjee7#5781817"
+      },
+      social: {
+        url: "https://x.com/search?q=Feyenoord%20Ajax&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EREDIVISIE+Feyenoord+vs+Ajax"
+      }
+    },
+    "grarf-EREDIVISIE-37c5aa5abc7246eab25ae956d7921bf6": {
+      gameId: "grarf-EREDIVISIE-37c5aa5abc7246eab25ae956d7921bf6",
+      league: "EREDIVISIE",
+      espnEventId: "401875534",
+      status: "final",
+      awayTeam: "Heerenveen",
+      homeTeam: "Fortuna",
+      awayTeamAbbrev: "HEE",
+      homeTeamAbbrev: "FOR",
+      awayScore: 2,
+      homeScore: 1,
+      awayRecord: "8-3-3",
+      homeRecord: "6-5-3",
+      statusDetail: "FT",
+      startTimeMs: 1795959e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+      editorialHeadline: "Heerenveen at Fortuna: what to know before kickoff",
+      editorialBody: "Heerenveen (8-3-3) visit Fortuna (6-5-3) in Eredivisie. Venue: Fortuna Sittard Stadion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: FOR leads series 2-1-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Heerenveen and Fortuna lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Eredivisie context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ned.1/game/_/gameId/401875534)",
+      recap: {
+        url: "https://www.espn.com/soccer/ned.1/game/_/gameId/401875534",
+        headline: "Heerenveen at Fortuna: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/fortuna-sittard-vs-sc-heerenveen/2aj8i5#5781814"
+      },
+      social: {
+        url: "https://x.com/search?q=Fortuna%20Heerenveen&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EREDIVISIE+Fortuna+vs+Heerenveen"
+      }
+    },
+    "grarf-EREDIVISIE-0c23e3b48bc04126b8a3410ec5813414": {
+      gameId: "grarf-EREDIVISIE-0c23e3b48bc04126b8a3410ec5813414",
+      league: "EREDIVISIE",
+      espnEventId: "401875532",
+      status: "final",
+      awayTeam: "AZ Alkmaar",
+      homeTeam: "PEC Zwolle",
+      awayTeamAbbrev: "AZ",
+      homeTeamAbbrev: "PEC",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "8-3-3",
+      homeRecord: "4-4-6",
+      statusDetail: "FT",
+      startTimeMs: 17959671e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+      editorialHeadline: "AZ Alkmaar at PEC Zwolle: what to know before kickoff",
+      editorialBody: "AZ Alkmaar (8-3-3) visit PEC Zwolle (4-4-6) in Eredivisie. Venue: MAC\xB3PARK Stadion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: AZ leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: AZ Alkmaar and PEC Zwolle lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. Eredivisie context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ned.1/game/_/gameId/401875532)",
+      recap: {
+        url: "https://www.espn.com/soccer/ned.1/game/_/gameId/401875532",
+        headline: "AZ Alkmaar at PEC Zwolle: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/pec-zwolle-vs-az-alkmaar/2agdqo#5781813"
+      },
+      social: {
+        url: "https://x.com/search?q=PEC%20Zwolle%20AZ%20Alkmaar&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=EREDIVISIE+PEC+Zwolle+vs+AZ+Alkmaar"
+      }
+    },
+    "grarf-F1-8986df080fc7477ea4965c77c069a9b7": {
+      gameId: "grarf-F1-8986df080fc7477ea4965c77c069a9b7",
+      league: "F1",
+      espnEventId: "401839142",
+      status: "final",
+      awayTeam: "Qatar Airways Qatar GP \xB7 Race",
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Final",
+      startTimeMs: 1795968e6,
+      editorialHeadline: "Qatar Airways Qatar GP \xB7 Race: pre-race preview",
+      editorialBody: "Qatar Airways Qatar GP \xB7 Race is the featured Formula 1 session on the 2026-11-29 slate in the America/Chicago sports day. Treat coverage as pre-event: championship standings and circuit characteristics entering the weekend matter more than any live timing data. Watch: Apple TV.\n\nBroadcast: Apple TV. Formula 1 context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/racing/f1/game/_/gameId/401839142)",
+      recap: {
+        url: "https://www.espn.com/racing/f1/game/_/gameId/401839142",
+        headline: "Qatar Airways Qatar GP \xB7 Race: pre-race preview"
       },
       awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
     },
-    "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c": {
-      gameId: "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c",
-      league: "NBA",
-      espnEventId: "401909995",
-      status: "final",
-      awayTeam: "Bulls",
-      homeTeam: "Cavaliers",
-      awayTeamAbbrev: "CHI",
-      homeTeamAbbrev: "CLE",
-      awayScore: 115,
-      homeScore: 126,
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      editorialHeadline: "[Donovan Mitchell](https://www.google.com/search?q=Donovan%20Mitchell) powers [Cleveland Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers) past [Chicago Bulls](https://www.google.com/search?q=Chicago%20Bulls)",
-      editorialBody: "[Cleveland Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers) defeated [Chicago Bulls](https://www.google.com/search?q=Chicago%20Bulls) 126-115. [Donovan Mitchell](https://www.google.com/search?q=Donovan%20Mitchell) led the way with 39 points, 4 assists, 4 rebounds for [Cleveland Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers). [Norman Powell](https://www.google.com/search?q=Norman%20Powell) led the way with 27 points, 6 assists, 2 rebounds for [Chicago Bulls](https://www.google.com/search?q=Chicago%20Bulls). [Chicago Bulls](https://www.google.com/search?q=Chicago%20Bulls) and [Cleveland Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Cleveland%20Cavaliers",
-      awayTeamUrl: "https://www.google.com/search?q=Chicago%20Bulls",
+    "grarf-LALIGA-0763213da8d4402ea478874bf8fc7e99": {
+      gameId: "grarf-LALIGA-0763213da8d4402ea478874bf8fc7e99",
+      league: "LALIGA",
+      espnEventId: "401882788",
+      status: "live",
+      awayTeam: "Sevilla",
+      homeTeam: "Real Sociedad",
+      awayTeamAbbrev: "SEV",
+      homeTeamAbbrev: "RSO",
+      awayScore: 1,
+      homeScore: 0,
+      awayRecord: "5-4-4",
+      homeRecord: "7-1-5",
+      statusDetail: "18'",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      editorialHeadline: "Sevilla at Real Sociedad: what to know before kickoff",
+      editorialBody: "Sevilla (5-4-4) visit Real Sociedad (7-1-5) in LaLiga \u2014 18'. Venue: Reale Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: SEV leads series 3-2. That history frames style matchups without relying on today's result.\n\nTwo teams enjoying solid campaigns in Spain's top flight thus far will lock horns on Sunday evening, as Real Sociedad welcome Sevilla to Anoeta Stadium.\n\nWhat to watch: Sevilla and Real Sociedad lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/soccer/esp.1/game/_/gameId/401882788) \xB7 [Sports Mole](https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-sevilla-prediction-team-news-lineups_609999.html)",
       recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909995",
-        headline: "[Donovan Mitchell](https://www.google.com/search?q=Donovan%20Mitchell) powers [Cleveland Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers) past [Chicago Bulls](https://www.google.com/search?q=Chicago%20Bulls)"
+        url: "https://www.espn.com/soccer/esp.1/game/_/gameId/401882788",
+        headline: "Sevilla at Real Sociedad: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909995"
+        url: "https://www.fotmob.com/match/5868149"
       },
       social: {
-        url: "https://x.com/search?q=Bulls%20Cavaliers&src=typed_query"
+        url: "https://x.com/search?q=Real%20Sociedad%20Sevilla&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+Bulls+vs+Cavaliers"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
+        url: "https://www.google.com/search?q=LALIGA+Real+Sociedad+vs+Sevilla"
+      }
     },
-    "grarf-NBA-83fdae7838304e05b79e137ff0325c44": {
-      gameId: "grarf-NBA-83fdae7838304e05b79e137ff0325c44",
-      league: "NBA",
-      espnEventId: "401909996",
+    "grarf-LALIGA-1a34853cde0d4157ba5173914c9b6f90": {
+      gameId: "grarf-LALIGA-1a34853cde0d4157ba5173914c9b6f90",
+      league: "LALIGA",
+      espnEventId: "401882787",
       status: "final",
-      awayTeam: "Grizzlies",
-      homeTeam: "Wizards",
-      awayTeamAbbrev: "MEM",
-      homeTeamAbbrev: "WSH",
-      awayScore: 136,
-      homeScore: 120,
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      editorialHeadline: "[Cameron Boozer](https://www.google.com/search?q=Cameron%20Boozer) powers [Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies) past [Washington Wizards](https://www.google.com/search?q=Washington%20Wizards)",
-      editorialBody: "[Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies) defeated [Washington Wizards](https://www.google.com/search?q=Washington%20Wizards) 136-120. [Cameron Boozer](https://www.google.com/search?q=Cameron%20Boozer) led the way with 29 points, 7 assists, 7 rebounds for [Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies). [Zach Edey](https://www.google.com/search?q=Zach%20Edey) led the way with 23 points, 1 assists, 10 rebounds for [Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies). [Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies) and [Washington Wizards](https://www.google.com/search?q=Washington%20Wizards) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Washington%20Wizards",
-      awayTeamUrl: "https://www.google.com/search?q=Memphis%20Grizzlies",
+      awayTeam: "Osasuna",
+      homeTeam: "Valencia",
+      awayTeamAbbrev: "OSA",
+      homeTeamAbbrev: "VAL",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "4-4-6",
+      homeRecord: "3-4-7",
+      statusDetail: "FT",
+      startTimeMs: 17959572e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      editorialHeadline: "Osasuna at Valencia: what to know before kickoff",
+      editorialBody: "Osasuna (4-4-6) visit Valencia (3-4-7) in LaLiga. Venue: Mestalla Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: VAL leads series 2-1-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Osasuna and Valencia lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN Deportes. LaLiga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/esp.1/game/_/gameId/401882787)",
       recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909996",
-        headline: "[Cameron Boozer](https://www.google.com/search?q=Cameron%20Boozer) powers [Memphis Grizzlies](https://www.google.com/search?q=Memphis%20Grizzlies) past [Washington Wizards](https://www.google.com/search?q=Washington%20Wizards)"
+        url: "https://www.espn.com/soccer/esp.1/game/_/gameId/401882787",
+        headline: "Osasuna at Valencia: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909996"
+        url: "https://www.fotmob.com/match/5868150"
       },
       social: {
-        url: "https://x.com/search?q=Grizzlies%20Wizards&src=typed_query"
+        url: "https://x.com/search?q=Valencia%20Osasuna&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+Grizzlies+vs+Wizards"
+        url: "https://www.google.com/search?q=LALIGA+Valencia+vs+Osasuna"
       },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
+      highlights: {
+        url: "https://www.youtube.com/watch?v=0cbK4WQ7XCE"
+      }
     },
-    "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb": {
-      gameId: "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb",
-      league: "NBA",
-      espnEventId: "401909997",
+    "grarf-LALIGA-d118ec9a55454427a67100757b3696a3": {
+      gameId: "grarf-LALIGA-d118ec9a55454427a67100757b3696a3",
+      league: "LALIGA",
+      espnEventId: "401882794",
       status: "final",
-      awayTeam: "76ers",
-      homeTeam: "Nets",
-      awayTeamAbbrev: "PHI",
-      homeTeamAbbrev: "BKN",
-      awayScore: 135,
-      homeScore: 123,
-      statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      editorialHeadline: "[Joel Embiid](https://www.google.com/search?q=Joel%20Embiid) powers [Philadelphia 76ers](https://www.google.com/search?q=Philadelphia%2076ers) past [Brooklyn Nets](https://www.google.com/search?q=Brooklyn%20Nets)",
-      editorialBody: "[Philadelphia 76ers](https://www.google.com/search?q=Philadelphia%2076ers) defeated [Brooklyn Nets](https://www.google.com/search?q=Brooklyn%20Nets) 135-123. [Joel Embiid](https://www.google.com/search?q=Joel%20Embiid) led the way with 37 points, 1 assists, 5 rebounds for [Philadelphia 76ers](https://www.google.com/search?q=Philadelphia%2076ers). [Julius Randle](https://www.google.com/search?q=Julius%20Randle) led the way with 33 points, 1 assists, 6 rebounds for [Brooklyn Nets](https://www.google.com/search?q=Brooklyn%20Nets). [Philadelphia 76ers](https://www.google.com/search?q=Philadelphia%2076ers) and [Brooklyn Nets](https://www.google.com/search?q=Brooklyn%20Nets) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Brooklyn%20Nets",
-      awayTeamUrl: "https://www.google.com/search?q=Philadelphia%2076ers",
+      awayTeam: "Barcelona",
+      homeTeam: "Deportivo",
+      awayTeamAbbrev: "BAR",
+      homeTeamAbbrev: "DEP",
+      awayScore: 5,
+      homeScore: 1,
+      awayRecord: "13-0-1",
+      homeRecord: "3-6-5",
+      statusDetail: "FT",
+      startTimeMs: 17959653e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+      editorialHeadline: "Barcelona at Deportivo: what to know before kickoff",
+      editorialBody: "Barcelona (13-0-1) visit Deportivo (3-6-5) in LaLiga. Venue: Riazor. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: BAR leads series 4-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Barcelona and Deportivo lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN Deportes. LaLiga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/esp.1/game/_/gameId/401882794)",
       recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909997",
-        headline: "[Joel Embiid](https://www.google.com/search?q=Joel%20Embiid) powers [Philadelphia 76ers](https://www.google.com/search?q=Philadelphia%2076ers) past [Brooklyn Nets](https://www.google.com/search?q=Brooklyn%20Nets)"
+        url: "https://www.espn.com/soccer/esp.1/game/_/gameId/401882794",
+        headline: "Barcelona at Deportivo: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909997"
+        url: "https://www.fotmob.com/match/5868143"
       },
       social: {
-        url: "https://x.com/search?q=76ers%20Nets&src=typed_query"
+        url: "https://x.com/search?q=Deportivo%20Barcelona&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+76ers+vs+Nets"
+        url: "https://www.google.com/search?q=LALIGA+Deportivo+vs+Barcelona"
       },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
+      highlights: {
+        url: "https://www.youtube.com/watch?v=vs2MdiqjJkM"
+      }
     },
-    "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917": {
-      gameId: "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917",
-      league: "NBA",
-      espnEventId: "401909998",
+    "grarf-LALIGA-c3397b240503434cb634dee1c864a689": {
+      gameId: "grarf-LALIGA-c3397b240503434cb634dee1c864a689",
+      league: "LALIGA",
+      espnEventId: "401882795",
       status: "final",
-      awayTeam: "Rockets",
-      homeTeam: "Heat",
-      awayTeamAbbrev: "HOU",
-      homeTeamAbbrev: "MIA",
-      awayScore: 110,
-      homeScore: 128,
-      statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      editorialHeadline: "[Alperen Sengun](https://www.google.com/search?q=Alperen%20Sengun) powers [Miami Heat](https://www.google.com/search?q=Miami%20Heat) past [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets)",
-      editorialBody: "[Miami Heat](https://www.google.com/search?q=Miami%20Heat) defeated [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets) 128-110. [Alperen Sengun](https://www.google.com/search?q=Alperen%20Sengun) led the way with 23 points, 2 assists, 7 rebounds for [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets). [Kevin Durant](https://www.google.com/search?q=Kevin%20Durant) led the way with 22 points, 3 assists, 2 rebounds for [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets). [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets) and [Miami Heat](https://www.google.com/search?q=Miami%20Heat) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Miami%20Heat",
-      awayTeamUrl: "https://www.google.com/search?q=Houston%20Rockets",
+      awayTeam: "Villarreal",
+      homeTeam: "Celta Vigo",
+      awayTeamAbbrev: "VIL",
+      homeTeamAbbrev: "CEL",
+      awayScore: 2,
+      homeScore: 1,
+      awayRecord: "5-3-6",
+      homeRecord: "2-7-5",
+      statusDetail: "FT",
+      startTimeMs: 17959734e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      editorialHeadline: "Villarreal at Celta Vigo: what to know before kickoff",
+      editorialBody: "Villarreal (5-3-6) visit Celta Vigo (2-7-5) in LaLiga. Venue: Balaidos. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nBoth Celta Vigo and Villarreal will be looking to return to winning ways in Spain's top flight when they continue their respective campaigns with a contest in Vigo on Sunday.\n\nWhat to watch: Villarreal and Celta Vigo lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/soccer/esp.1/game/_/gameId/401882795) \xB7 [Sports Mole](https://www.sportsmole.co.uk/football/villarreal/preview/celta-vigo-vs-villarreal-prediction-team-news-lineups_610002.html)",
       recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909998",
-        headline: "[Alperen Sengun](https://www.google.com/search?q=Alperen%20Sengun) powers [Miami Heat](https://www.google.com/search?q=Miami%20Heat) past [Houston Rockets](https://www.google.com/search?q=Houston%20Rockets)"
+        url: "https://www.espn.com/soccer/esp.1/game/_/gameId/401882795",
+        headline: "Villarreal at Celta Vigo: what to know before kickoff"
       },
       gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909998"
+        url: "https://www.fotmob.com/match/5868142"
       },
       social: {
-        url: "https://x.com/search?q=Rockets%20Heat&src=typed_query"
+        url: "https://x.com/search?q=Celta%20Vigo%20Villarreal&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+Rockets+vs+Heat"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
+        url: "https://www.google.com/search?q=LALIGA+Celta+Vigo+vs+Villarreal"
+      }
     },
-    "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7": {
-      gameId: "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7",
-      league: "NBA",
-      espnEventId: "401909999",
-      status: "final",
-      awayTeam: "Trail Blazers",
-      homeTeam: "Timberwolves",
-      awayTeamAbbrev: "POR",
-      homeTeamAbbrev: "MIN",
-      awayScore: 98,
-      homeScore: 106,
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      editorialHeadline: "[Terrence Shannon Jr.](https://www.google.com/search?q=Terrence%20Shannon%20Jr.) powers [Minnesota Timberwolves](https://www.google.com/search?q=Minnesota%20Timberwolves) past [Portland Trail Blazers](https://www.google.com/search?q=Portland%20Trail%20Blazers)",
-      editorialBody: "[Minnesota Timberwolves](https://www.google.com/search?q=Minnesota%20Timberwolves) defeated [Portland Trail Blazers](https://www.google.com/search?q=Portland%20Trail%20Blazers) 106-98. [Terrence Shannon Jr.](https://www.google.com/search?q=Terrence%20Shannon%20Jr.) led the way with 34 points, 6 assists, 3 rebounds for [Minnesota Timberwolves](https://www.google.com/search?q=Minnesota%20Timberwolves). [Deni Avdija](https://www.google.com/search?q=Deni%20Avdija) led the way with 27 points, 4 assists, 8 rebounds for [Portland Trail Blazers](https://www.google.com/search?q=Portland%20Trail%20Blazers). [Portland Trail Blazers](https://www.google.com/search?q=Portland%20Trail%20Blazers) and [Minnesota Timberwolves](https://www.google.com/search?q=Minnesota%20Timberwolves) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Minnesota%20Timberwolves",
-      awayTeamUrl: "https://www.google.com/search?q=Portland%20Trail%20Blazers",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909999",
-        headline: "[Terrence Shannon Jr.](https://www.google.com/search?q=Terrence%20Shannon%20Jr.) powers [Minnesota Timberwolves](https://www.google.com/search?q=Minnesota%20Timberwolves) past [Portland Trail Blazers](https://www.google.com/search?q=Portland%20Trail%20Blazers)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909999"
-      },
-      social: {
-        url: "https://x.com/search?q=Trail%20Blazers%20Timberwolves&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+Trail+Blazers+vs+Timberwolves"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
-    },
-    "grarf-NBA-168777f75a9b4629bace6143a518824d": {
-      gameId: "grarf-NBA-168777f75a9b4629bace6143a518824d",
-      league: "NBA",
-      espnEventId: "401910000",
-      status: "final",
-      awayTeam: "Warriors",
-      homeTeam: "Pelicans",
-      awayTeamAbbrev: "GS",
-      homeTeamAbbrev: "NO",
-      awayScore: 94,
-      homeScore: 115,
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      editorialHeadline: "[Yaxel Lendeborg](https://www.google.com/search?q=Yaxel%20Lendeborg) powers [New Orleans Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans) past [Golden State Warriors](https://www.google.com/search?q=Golden%20State%20Warriors)",
-      editorialBody: "[New Orleans Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans) defeated [Golden State Warriors](https://www.google.com/search?q=Golden%20State%20Warriors) 115-94. [Yaxel Lendeborg](https://www.google.com/search?q=Yaxel%20Lendeborg) led the way with 28 points, 3 assists, 8 rebounds for [Golden State Warriors](https://www.google.com/search?q=Golden%20State%20Warriors). [Saddiq Bey](https://www.google.com/search?q=Saddiq%20Bey) led the way with 23 points, 3 assists, 6 rebounds for [New Orleans Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans). [Golden State Warriors](https://www.google.com/search?q=Golden%20State%20Warriors) and [New Orleans Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=New%20Orleans%20Pelicans",
-      awayTeamUrl: "https://www.google.com/search?q=Golden%20State%20Warriors",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401910000",
-        headline: "[Yaxel Lendeborg](https://www.google.com/search?q=Yaxel%20Lendeborg) powers [New Orleans Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans) past [Golden State Warriors](https://www.google.com/search?q=Golden%20State%20Warriors)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401910000"
-      },
-      social: {
-        url: "https://x.com/search?q=Warriors%20Pelicans&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+Warriors+vs+Pelicans"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
-    },
-    "grarf-NBA-9e39e17ae96a4c64996f1987bd237056": {
-      gameId: "grarf-NBA-9e39e17ae96a4c64996f1987bd237056",
-      league: "NBA",
-      espnEventId: "401910001",
-      status: "final",
-      awayTeam: "Suns",
-      homeTeam: "Nuggets",
-      awayTeamAbbrev: "PHX",
-      homeTeamAbbrev: "DEN",
-      awayScore: 117,
-      homeScore: 105,
-      statusDetail: "Final",
-      startTimeMs: 17948808e5,
-      editorialHeadline: "[Nikola Jokic](https://www.google.com/search?q=Nikola%20Jokic) powers [Phoenix Suns](https://www.google.com/search?q=Phoenix%20Suns) past [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets)",
-      editorialBody: "[Phoenix Suns](https://www.google.com/search?q=Phoenix%20Suns) defeated [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets) 117-105. [Nikola Jokic](https://www.google.com/search?q=Nikola%20Jokic) led the way with 28 points, 7 assists, 15 rebounds for [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets). [Jamal Murray](https://www.google.com/search?q=Jamal%20Murray) led the way with 28 points, 4 assists, 4 rebounds for [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets). [Phoenix Suns](https://www.google.com/search?q=Phoenix%20Suns) and [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Denver%20Nuggets",
-      awayTeamUrl: "https://www.google.com/search?q=Phoenix%20Suns",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401910001",
-        headline: "[Nikola Jokic](https://www.google.com/search?q=Nikola%20Jokic) powers [Phoenix Suns](https://www.google.com/search?q=Phoenix%20Suns) past [Denver Nuggets](https://www.google.com/search?q=Denver%20Nuggets)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401910001"
-      },
-      social: {
-        url: "https://x.com/search?q=Suns%20Nuggets&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+Suns+vs+Nuggets"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
-    },
-    "grarf-NHL-a4fead0a9176426d8f7846de0161266a": {
-      gameId: "grarf-NHL-a4fead0a9176426d8f7846de0161266a",
-      league: "NHL",
-      espnEventId: "401892726",
+    "grarf-LIGAMX-d59d01709bc24288b2fac5bf93cdcd54": {
+      gameId: "grarf-LIGAMX-d59d01709bc24288b2fac5bf93cdcd54",
+      league: "LIGAMX",
+      espnEventId: "401931983",
       status: "scheduled",
-      awayTeam: "Canadiens",
-      homeTeam: "Rangers",
-      awayTeamAbbrev: "MTL",
-      homeTeamAbbrev: "NYR",
+      awayTeam: "Pachuca",
+      homeTeam: "Guadalajara",
+      awayTeamAbbrev: "PAC",
+      homeTeamAbbrev: "GDL",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "12-4-4",
-      homeRecord: "12-8-1",
-      statusDetail: "11/16 - 7:30 PM EST",
-      startTimeMs: 17948754e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
-      editorialHeadline: "[Will Cuylle](https://www.google.com/search?q=Will%20Cuylle) powers [New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) past [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens)",
-      editorialBody: "[New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) defeated [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens) 3-1. [Will Cuylle](https://www.google.com/search?q=Will%20Cuylle) recorded 2 goals (2 points) for [New York Rangers](https://www.google.com/search?q=New%20York%20Rangers). [Phillip Danault](https://www.google.com/search?q=Phillip%20Danault) recorded 1 goal (1 points) for [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens). [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens) and [New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=New%20York%20Rangers",
-      awayTeamUrl: "https://www.google.com/search?q=Montreal%20Canadiens",
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Scheduled",
+      startTimeMs: 179600082e4,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/234.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+      editorialHeadline: "Pachuca at Guadalajara: what to know before kickoff",
+      editorialBody: "Pachuca visit Guadalajara in Liga MX. Venue: Estadio Akron. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: GDL leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: GDL -155.\n\nWhat to watch: Pachuca and Guadalajara lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Liga MX context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/mex.1/game/_/gameId/401931983)",
       recap: {
-        url: "https://www.espn.com/nhl/recap?gameId=401892726",
-        headline: "[Will Cuylle](https://www.google.com/search?q=Will%20Cuylle) powers [New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) past [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nhl/boxscore/_/gameId/401892726"
+        url: "https://www.espn.com/soccer/mex.1/game/_/gameId/401931983",
+        headline: "Pachuca at Guadalajara: what to know before kickoff"
       },
       social: {
-        url: "https://x.com/search?q=Canadiens%20Rangers&src=typed_query"
+        url: "https://x.com/search?q=Guadalajara%20Pachuca&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NHL+Canadiens+vs+Rangers"
+        url: "https://www.google.com/search?q=Liga+MX+Guadalajara+vs+Pachuca"
       }
     },
-    "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597": {
-      gameId: "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597",
+    "grarf-LIGAMX-dfd72261ea47404e94a8669ab2c6be81": {
+      gameId: "grarf-LIGAMX-dfd72261ea47404e94a8669ab2c6be81",
+      league: "LIGAMX",
+      espnEventId: "401932000",
+      status: "scheduled",
+      awayTeam: "Le\xF3n",
+      homeTeam: "Cruz Azul",
+      awayTeamAbbrev: "LEO",
+      homeTeamAbbrev: "CAZ",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Scheduled",
+      startTimeMs: 17960076e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/228.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/218.png",
+      editorialHeadline: "Le\xF3n at Cruz Azul: what to know before kickoff",
+      editorialBody: "Le\xF3n visit Cruz Azul in Liga MX. Venue: Estadio Banorte. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: CAZ leads series 4-1. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: CAZ -130.\n\nWhat to watch: Le\xF3n and Cruz Azul lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Liga MX context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/mex.1/game/_/gameId/401932000)",
+      recap: {
+        url: "https://www.espn.com/soccer/mex.1/game/_/gameId/401932000",
+        headline: "Le\xF3n at Cruz Azul: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/1000022856"
+      },
+      social: {
+        url: "https://x.com/search?q=Cruz%20Azul%20Le%C3%B3n&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=Liga+MX+Cruz+Azul+vs+Le%C3%B3n"
+      }
+    },
+    "grarf-LIGUE1-3614b0c26b3b42c89e60b8f0fbd64924": {
+      gameId: "grarf-LIGUE1-3614b0c26b3b42c89e60b8f0fbd64924",
+      league: "LIGUE1",
+      espnEventId: "401876389",
+      status: "live",
+      awayTeam: "Monaco",
+      homeTeam: "Lyon",
+      awayTeamAbbrev: "MON",
+      homeTeamAbbrev: "LYON",
+      awayScore: 1,
+      homeScore: 1,
+      awayRecord: "4-5-2",
+      homeRecord: "6-2-3",
+      statusDetail: "36'",
+      startTimeMs: 17959815e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      editorialHeadline: "Monaco at Lyon: what to know before kickoff",
+      editorialBody: "Monaco (4-5-2) visit Lyon (6-2-3) in Ligue 1 \u2014 36'. Venue: Groupama Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: MON leads series 3-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: LYON +130.\n\nWhat to watch: Monaco and Lyon lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: beIn Sports. Ligue 1 context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/fra.1/game/_/gameId/401876389)",
+      recap: {
+        url: "https://www.espn.com/soccer/fra.1/game/_/gameId/401876389",
+        headline: "Monaco at Lyon: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/lyon-vs-monaco/363pdm#5803005"
+      },
+      social: {
+        url: "https://x.com/search?q=Lyon%20Monaco&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=LIGUE1+Lyon+vs+Monaco"
+      }
+    },
+    "grarf-LIGUE1-cc6ebde058f14e99b94e97019ec64c3c": {
+      gameId: "grarf-LIGUE1-cc6ebde058f14e99b94e97019ec64c3c",
+      league: "LIGUE1",
+      espnEventId: "401876393",
+      status: "final",
+      awayTeam: "Marseille",
+      homeTeam: "Auxerre",
+      awayTeamAbbrev: "OLM",
+      homeTeamAbbrev: "AUX",
+      awayScore: 2,
+      homeScore: 0,
+      awayRecord: "7-0-5",
+      homeRecord: "3-2-7",
+      statusDetail: "FT",
+      startTimeMs: 17959608e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      editorialHeadline: "Marseille at Auxerre: what to know before kickoff",
+      editorialBody: "Marseille (7-0-5) visit Auxerre (3-2-7) in Ligue 1. Venue: Stade de l'Abb\xE9-Deschamps. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: OLM leads series 3-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Marseille and Auxerre lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: beIn Sports. Ligue 1 context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/fra.1/game/_/gameId/401876393)",
+      recap: {
+        url: "https://www.espn.com/soccer/fra.1/game/_/gameId/401876393",
+        headline: "Marseille at Auxerre: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/auxerre-vs-marseille/2ftlic#5803001"
+      },
+      social: {
+        url: "https://x.com/search?q=Auxerre%20Marseille&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=LIGUE1+Auxerre+vs+Marseille"
+      }
+    },
+    "grarf-LIGUE1-e3260c168e484e91978e853b776f811f": {
+      gameId: "grarf-LIGUE1-e3260c168e484e91978e853b776f811f",
+      league: "LIGUE1",
+      espnEventId: "401876386",
+      status: "final",
+      awayTeam: "Rennes",
+      homeTeam: "Toulouse",
+      awayTeamAbbrev: "REN",
+      homeTeamAbbrev: "TOU",
+      awayScore: 2,
+      homeScore: 3,
+      awayRecord: "5-2-5",
+      homeRecord: "4-5-3",
+      statusDetail: "FT",
+      startTimeMs: 17959689e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+      editorialHeadline: "Rennes at Toulouse: what to know before kickoff",
+      editorialBody: "Rennes (5-2-5) visit Toulouse (4-5-3) in Ligue 1. Venue: Stadium Municipal de Toulouse. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: TOU leads series 3-1-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Rennes and Toulouse lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: beIn Sports. Ligue 1 context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/fra.1/game/_/gameId/401876386)",
+      recap: {
+        url: "https://www.espn.com/soccer/fra.1/game/_/gameId/401876386",
+        headline: "Rennes at Toulouse: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Toulouse%20Rennes&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=LIGUE1+Toulouse+vs+Rennes"
+      }
+    },
+    "grarf-MNCAAB-eba0719bdf7242138a9d3eb2057a9da6": {
+      gameId: "grarf-MNCAAB-eba0719bdf7242138a9d3eb2057a9da6",
+      league: "MNCAAB",
+      espnEventId: "401923306",
+      status: "final",
+      awayTeam: "Niagara",
+      homeTeam: "Maine",
+      awayTeamAbbrev: "NIA",
+      homeTeamAbbrev: "ME",
+      awayScore: 89,
+      homeScore: 80,
+      awayRecord: "1-6",
+      homeRecord: "4-5",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/315.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/311.png",
+      editorialHeadline: "Niagara at Maine: what to know before tipoff",
+      editorialBody: "Niagara (1-6) visit Maine (4-5) in NCAA Men's Basketball. Venue: Kirby Sports Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Niagara and Maine lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401923306) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401923306",
+        headline: "Niagara at Maine: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Niagara%20Maine&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Niagara+vs+Maine"
+      }
+    },
+    "grarf-MNCAAB-cfe844eb55564e758cdffd6f9fd8d64f": {
+      gameId: "grarf-MNCAAB-cfe844eb55564e758cdffd6f9fd8d64f",
+      league: "MNCAAB",
+      espnEventId: "401920776",
+      status: "final",
+      awayTeam: "Merrimack",
+      homeTeam: "Colgate",
+      awayTeamAbbrev: "MRMK",
+      homeTeamAbbrev: "COLG",
+      awayScore: 54,
+      homeScore: 61,
+      awayRecord: "3-4",
+      homeRecord: "4-4",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2771.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
+      editorialHeadline: "Merrimack at Colgate: what to know before tipoff",
+      editorialBody: "Merrimack (3-4) visit Colgate (4-4) in NCAA Men's Basketball. Venue: David S. Mack Sports and Exhibition Complex. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Merrimack and Colgate lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920776) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920776",
+        headline: "Merrimack at Colgate: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Merrimack%20Colgate&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Merrimack+vs+Colgate"
+      }
+    },
+    "grarf-MNCAAB-2fcfb27847d548fa9669f8c7325525e9": {
+      gameId: "grarf-MNCAAB-2fcfb27847d548fa9669f8c7325525e9",
+      league: "MNCAAB",
+      espnEventId: "401911189",
+      status: "live",
+      awayTeam: "Memphis",
+      homeTeam: "Dayton",
+      awayTeamAbbrev: "MEM",
+      homeTeamAbbrev: "DAY",
+      awayScore: 66,
+      homeScore: 72,
+      awayRecord: "6-1",
+      homeRecord: "3-4",
+      statusDetail: "0:31 - 2nd Half",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2168.png",
+      editorialHeadline: "Memphis at Dayton: what to know before tipoff",
+      editorialBody: "Memphis (6-1) visit Dayton (3-4) in NCAA Men's Basketball. Venue: Nationwide Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Memphis and Dayton lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911189) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911189",
+        headline: "Memphis at Dayton: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Memphis%20Dayton&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Memphis+vs+Dayton"
+      }
+    },
+    "grarf-MNCAAB-c61c3ed74cf246359e23277cd80fb9fc": {
+      gameId: "grarf-MNCAAB-c61c3ed74cf246359e23277cd80fb9fc",
+      league: "MNCAAB",
+      espnEventId: "401929036",
+      status: "final",
+      awayTeam: "Mitchell",
+      homeTeam: "New Haven",
+      awayTeamAbbrev: "MITC",
+      homeTeamAbbrev: "NHVN",
+      awayScore: 49,
+      homeScore: 84,
+      awayRecord: "\u2014",
+      homeRecord: "4-3",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
+      editorialHeadline: "Mitchell at New Haven: what to know before tipoff",
+      editorialBody: "Mitchell visit New Haven (4-3) in NCAA Men's Basketball. Venue: Jeffery P. Hazell Athletics Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Mitchell and New Haven lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929036) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929036",
+        headline: "Mitchell at New Haven: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Mitchell%20New%20Haven&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Mitchell+vs+New+Haven"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png"
+    },
+    "grarf-MNCAAB-b931d5f4eea04740b64eee096f2b83ea": {
+      gameId: "grarf-MNCAAB-b931d5f4eea04740b64eee096f2b83ea",
+      league: "MNCAAB",
+      espnEventId: "401927392",
+      status: "final",
+      awayTeam: "Loyola Chicago",
+      homeTeam: "UMass",
+      awayTeamAbbrev: "LUC",
+      homeTeamAbbrev: "MASS",
+      awayScore: 62,
+      homeScore: 66,
+      awayRecord: "4-3",
+      homeRecord: "3-2",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+      editorialHeadline: "Loyola Chicago at UMass: what to know before tipoff",
+      editorialBody: "Loyola Chicago (4-3) visit UMass (3-2) in NCAA Men's Basketball. Venue: Mullins Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Loyola Chicago and UMass lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401927392) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401927392",
+        headline: "Loyola Chicago at UMass: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Loyola%20Chicago%20UMass&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Loyola+Chicago+vs+UMass"
+      }
+    },
+    "grarf-MNCAAB-01a52b04eeee403886a0d081f40dc015": {
+      gameId: "grarf-MNCAAB-01a52b04eeee403886a0d081f40dc015",
+      league: "MNCAAB",
+      espnEventId: "401921415",
+      status: "final",
+      awayTeam: "Radford",
+      homeTeam: "UMass Lowell",
+      awayTeamAbbrev: "RAD",
+      homeTeamAbbrev: "UML",
+      awayScore: 76,
+      homeScore: 69,
+      awayRecord: "3-5",
+      homeRecord: "6-2",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2515.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
+      editorialHeadline: "Radford at UMass Lowell: what to know before tipoff",
+      editorialBody: "Radford (3-5) visit UMass Lowell (6-2) in NCAA Men's Basketball. Venue: Bender Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Radford and UMass Lowell lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: YouTube. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921415) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921415",
+        headline: "Radford at UMass Lowell: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Radford%20UMass%20Lowell&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Radford+vs+UMass+Lowell"
+      }
+    },
+    "grarf-MNCAAB-e10c3c332de1450eb2fa3ab114b8962c": {
+      gameId: "grarf-MNCAAB-e10c3c332de1450eb2fa3ab114b8962c",
+      league: "MNCAAB",
+      espnEventId: "401920238",
+      status: "final",
+      awayTeam: "Dartmouth",
+      homeTeam: "App State",
+      awayTeamAbbrev: "DART",
+      homeTeamAbbrev: "APP",
+      awayScore: 84,
+      homeScore: 85,
+      awayRecord: "4-3",
+      homeRecord: "5-3",
+      statusDetail: "Final/OT",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/159.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2026.png",
+      editorialHeadline: "Dartmouth at App State: what to know before tipoff",
+      editorialBody: "Dartmouth (4-3) visit App State (5-3) in NCAA Men's Basketball \u2014 Final/OT. Venue: Holmes Convocation Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Dartmouth and App State lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920238) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920238",
+        headline: "Dartmouth at App State: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Dartmouth%20App%20State&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Dartmouth+vs+App+State"
+      }
+    },
+    "grarf-MNCAAB-1d74b3239a31447798c39adce76e94cd": {
+      gameId: "grarf-MNCAAB-1d74b3239a31447798c39adce76e94cd",
+      league: "MNCAAB",
+      espnEventId: "401920280",
+      status: "live",
+      awayTeam: "Canisius",
+      homeTeam: "UIC",
+      awayTeamAbbrev: "CAN",
+      homeTeamAbbrev: "UIC",
+      awayScore: 61,
+      homeScore: 75,
+      awayRecord: "4-4",
+      homeRecord: "4-3",
+      statusDetail: "2:43 - 2nd Half",
+      startTimeMs: 1795977e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2099.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/82.png",
+      editorialHeadline: "Canisius at UIC: what to know before tipoff",
+      editorialBody: "Canisius (4-4) visit UIC (4-3) in NCAA Men's Basketball. Venue: Credit Union 1 Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Canisius and UIC lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920280) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920280",
+        headline: "Canisius at UIC: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Canisius%20UIC&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Canisius+vs+UIC"
+      }
+    },
+    "grarf-MNCAAB-8604fb1c3ffa401683cd8259f9b9c862": {
+      gameId: "grarf-MNCAAB-8604fb1c3ffa401683cd8259f9b9c862",
+      league: "MNCAAB",
+      espnEventId: "401929389",
+      status: "live",
+      awayTeam: "GA South-East",
+      homeTeam: "Mercer",
+      awayTeamAbbrev: "GSEG",
+      homeTeamAbbrev: "MER",
+      awayScore: 43,
+      homeScore: 71,
+      awayRecord: "\u2014",
+      homeRecord: "3-5",
+      statusDetail: "10:36 - 2nd Half",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png",
+      editorialHeadline: "GA South-East at Mercer: what to know before tipoff",
+      editorialBody: "GA South-East visit Mercer (3-5) in NCAA Men's Basketball. Venue: Hawkins Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: GA South-East and Mercer lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929389) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929389",
+        headline: "GA South-East at Mercer: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=GA%20South-East%20Mercer&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+GA+South-East+vs+Mercer"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png"
+    },
+    "grarf-MNCAAB-b608fd499e964adeab41826de830fdf8": {
+      gameId: "grarf-MNCAAB-b608fd499e964adeab41826de830fdf8",
+      league: "MNCAAB",
+      espnEventId: "401928808",
+      status: "live",
+      awayTeam: "North Dakota",
+      homeTeam: "Green Bay",
+      awayTeamAbbrev: "UND",
+      homeTeamAbbrev: "GB",
+      awayScore: 46,
+      homeScore: 45,
+      awayRecord: "4-4",
+      homeRecord: "4-4",
+      statusDetail: "11:48 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2739.png",
+      editorialHeadline: "North Dakota at Green Bay: what to know before tipoff",
+      editorialBody: "North Dakota (4-4) visit Green Bay (4-4) in NCAA Men's Basketball. Venue: Resch Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: GB -10.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: North Dakota and Green Bay lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928808) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928808",
+        headline: "North Dakota at Green Bay: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=North%20Dakota%20Green%20Bay&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+North+Dakota+vs+Green+Bay"
+      }
+    },
+    "grarf-MNCAAB-8e616f58f3bd40d2a400038dc3408ece": {
+      gameId: "grarf-MNCAAB-8e616f58f3bd40d2a400038dc3408ece",
+      league: "MNCAAB",
+      espnEventId: "401926815",
+      status: "live",
+      awayTeam: "Howard",
+      homeTeam: "Charleston",
+      awayTeamAbbrev: "HOW",
+      homeTeamAbbrev: "COFC",
+      awayScore: 52,
+      homeScore: 44,
+      awayRecord: "4-3",
+      homeRecord: "5-2",
+      statusDetail: "11:49 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/47.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/232.png",
+      editorialHeadline: "Howard at Charleston: what to know before tipoff",
+      editorialBody: "Howard (4-3) visit Charleston (5-2) in NCAA Men's Basketball. Venue: TD Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: COFC -8.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Howard and Charleston lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926815) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926815",
+        headline: "Howard at Charleston: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Howard%20Charleston&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Howard+vs+Charleston"
+      }
+    },
+    "grarf-MNCAAB-8987d0b897a946c6b61a0389e05001a1": {
+      gameId: "grarf-MNCAAB-8987d0b897a946c6b61a0389e05001a1",
+      league: "MNCAAB",
+      espnEventId: "401925866",
+      status: "live",
+      awayTeam: "IU Indy",
+      homeTeam: "Tulsa",
+      awayTeamAbbrev: "IUIN",
+      homeTeamAbbrev: "TLSA",
+      awayScore: 41,
+      homeScore: 56,
+      awayRecord: "4-3",
+      homeRecord: "4-3",
+      statusDetail: "14:53 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/202.png",
+      editorialHeadline: "IU Indy at Tulsa: what to know before tipoff",
+      editorialBody: "IU Indy (4-3) visit Tulsa (4-3) in NCAA Men's Basketball. Venue: Reynolds Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: TLSA -14.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: IU Indy and Tulsa lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925866) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925866",
+        headline: "IU Indy at Tulsa: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=IU%20Indy%20Tulsa&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+IU+Indy+vs+Tulsa"
+      }
+    },
+    "grarf-MNCAAB-0d7dc75b47544735a7cb98d42c7b1d63": {
+      gameId: "grarf-MNCAAB-0d7dc75b47544735a7cb98d42c7b1d63",
+      league: "MNCAAB",
+      espnEventId: "401924898",
+      status: "live",
+      awayTeam: "Utah State",
+      homeTeam: "New Mexico",
+      awayTeamAbbrev: "USU",
+      homeTeamAbbrev: "UNM",
+      awayScore: 43,
+      homeScore: 47,
+      awayRecord: "7-0",
+      homeRecord: "4-2",
+      statusDetail: "16:56 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/328.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+      editorialHeadline: "Utah State at New Mexico: what to know before tipoff",
+      editorialBody: "Utah State (7-0) visit New Mexico (4-2) in NCAA Men's Basketball. Venue: The Pit. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: UNM -2.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Utah State and New Mexico lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: CW. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924898) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924898",
+        headline: "Utah State at New Mexico: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Utah%20State%20New%20Mexico&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Utah+State+vs+New+Mexico"
+      }
+    },
+    "grarf-MNCAAB-33a7dd53b635403a87a36ded36241dad": {
+      gameId: "grarf-MNCAAB-33a7dd53b635403a87a36ded36241dad",
+      league: "MNCAAB",
+      espnEventId: "401924764",
+      status: "live",
+      awayTeam: "C Connecticut",
+      homeTeam: "Fairfield",
+      awayTeamAbbrev: "CCSU",
+      homeTeamAbbrev: "FAIR",
+      awayScore: 34,
+      homeScore: 39,
+      awayRecord: "4-3",
+      homeRecord: "5-2",
+      statusDetail: "11:58 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2115.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2217.png",
+      editorialHeadline: "C Connecticut at Fairfield: what to know before tipoff",
+      editorialBody: "C Connecticut (4-3) visit Fairfield (5-2) in NCAA Men's Basketball. Venue: Leo D. Mahoney Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: FAIR -8.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: C Connecticut and Fairfield lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924764) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924764",
+        headline: "C Connecticut at Fairfield: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=C%20Connecticut%20Fairfield&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+C+Connecticut+vs+Fairfield"
+      }
+    },
+    "grarf-MNCAAB-c95a1da570b147a398471c1c1fa40cdb": {
+      gameId: "grarf-MNCAAB-c95a1da570b147a398471c1c1fa40cdb",
+      league: "MNCAAB",
+      espnEventId: "401924745",
+      status: "live",
+      awayTeam: "Quinnipiac",
+      homeTeam: "Yale",
+      awayTeamAbbrev: "QUIN",
+      homeTeamAbbrev: "YALE",
+      awayScore: 42,
+      homeScore: 43,
+      awayRecord: "3-4",
+      homeRecord: "5-4",
+      statusDetail: "11:06 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2514.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/43.png",
+      editorialHeadline: "Quinnipiac at Yale: what to know before tipoff",
+      editorialBody: "Quinnipiac (3-4) visit Yale (5-4) in NCAA Men's Basketball. Venue: John J. Lee Amphitheater. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: YALE -9.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Quinnipiac and Yale lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924745) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924745",
+        headline: "Quinnipiac at Yale: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Quinnipiac%20Yale&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Quinnipiac+vs+Yale"
+      }
+    },
+    "grarf-MNCAAB-684a3020a63a448eab5c691fc27a9311": {
+      gameId: "grarf-MNCAAB-684a3020a63a448eab5c691fc27a9311",
+      league: "MNCAAB",
+      espnEventId: "401923263",
+      status: "live",
+      awayTeam: "Davidson",
+      homeTeam: "FAU",
+      awayTeamAbbrev: "DAV",
+      homeTeamAbbrev: "FAU",
+      awayScore: 54,
+      homeScore: 34,
+      awayRecord: "5-2",
+      homeRecord: "5-1",
+      statusDetail: "11:14 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2166.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
+      editorialHeadline: "Davidson at FAU: what to know before tipoff",
+      editorialBody: "Davidson (5-2) visit FAU (5-1) in NCAA Men's Basketball. Venue: Abessinio Court at Eleanor R. Baldwin Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: DAV -1.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Davidson and FAU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401923263) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401923263",
+        headline: "Davidson at FAU: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Davidson%20FAU&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Davidson+vs+FAU"
+      }
+    },
+    "grarf-MNCAAB-6b16f3b968904bfdb8e38dbe2556efbc": {
+      gameId: "grarf-MNCAAB-6b16f3b968904bfdb8e38dbe2556efbc",
+      league: "MNCAAB",
+      espnEventId: "401921288",
+      status: "live",
+      awayTeam: "New Hampshire",
+      homeTeam: "Holy Cross",
+      awayTeamAbbrev: "UNH",
+      homeTeamAbbrev: "HC",
+      awayScore: 61,
+      homeScore: 47,
+      awayRecord: "4-4",
+      homeRecord: "1-6",
+      statusDetail: "10:15 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/107.png",
+      editorialHeadline: "New Hampshire at Holy Cross: what to know before tipoff",
+      editorialBody: "New Hampshire (4-4) visit Holy Cross (1-6) in NCAA Men's Basketball. Venue: Hart Center Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: UNH -3.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: New Hampshire and Holy Cross lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921288) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921288",
+        headline: "New Hampshire at Holy Cross: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=New%20Hampshire%20Holy%20Cross&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+New+Hampshire+vs+Holy+Cross"
+      }
+    },
+    "grarf-MNCAAB-57b4ddd163f84382b511d9da4d574754": {
+      gameId: "grarf-MNCAAB-57b4ddd163f84382b511d9da4d574754",
+      league: "MNCAAB",
+      espnEventId: "401921098",
+      status: "live",
+      awayTeam: "Rice",
+      homeTeam: "Arkansas St",
+      awayTeamAbbrev: "RICE",
+      homeTeamAbbrev: "ARST",
+      awayScore: 47,
+      homeScore: 45,
+      awayRecord: "6-2",
+      homeRecord: "6-2",
+      statusDetail: "15:05 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+      editorialHeadline: "Rice at Arkansas St: what to know before tipoff",
+      editorialBody: "Rice (6-2) visit Arkansas St (6-2) in NCAA Men's Basketball. Venue: First National Bank Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: ARST -5.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Rice and Arkansas St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921098) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921098",
+        headline: "Rice at Arkansas St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Rice%20Arkansas%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Rice+vs+Arkansas+St"
+      }
+    },
+    "grarf-MNCAAB-7e83c38650774933b0db459c37f7dc8a": {
+      gameId: "grarf-MNCAAB-7e83c38650774933b0db459c37f7dc8a",
+      league: "MNCAAB",
+      espnEventId: "401920869",
+      status: "live",
+      awayTeam: "NJIT",
+      homeTeam: "Sacred Heart",
+      awayTeamAbbrev: "NJIT",
+      homeTeamAbbrev: "SHU",
+      awayScore: 64,
+      homeScore: 77,
+      awayRecord: "1-8",
+      homeRecord: "2-4",
+      statusDetail: "11:05 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2885.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
+      editorialHeadline: "NJIT at Sacred Heart: what to know before tipoff",
+      editorialBody: "NJIT (1-8) visit Sacred Heart (2-4) in NCAA Men's Basketball. Venue: William H. Pitt Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: SHU -6.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: NJIT and Sacred Heart lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920869) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920869",
+        headline: "NJIT at Sacred Heart: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=NJIT%20Sacred%20Heart&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+NJIT+vs+Sacred+Heart"
+      }
+    },
+    "grarf-MNCAAB-7848dc2faf25461993db0e9a53b814eb": {
+      gameId: "grarf-MNCAAB-7848dc2faf25461993db0e9a53b814eb",
+      league: "MNCAAB",
+      espnEventId: "401917984",
+      status: "live",
+      awayTeam: "UL Monroe",
+      homeTeam: "Tulane",
+      awayTeamAbbrev: "ULM",
+      homeTeamAbbrev: "TULN",
+      awayScore: 43,
+      homeScore: 71,
+      awayRecord: "2-7",
+      homeRecord: "2-5",
+      statusDetail: "11:29 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+      editorialHeadline: "UL Monroe at Tulane: what to know before tipoff",
+      editorialBody: "UL Monroe (2-7) visit Tulane (2-5) in NCAA Men's Basketball. Venue: Avron B. Fogelman Arena in the Devlin Fieldhouse. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: TULN -9.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: UL Monroe and Tulane lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN2. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917984) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917984",
+        headline: "UL Monroe at Tulane: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UL%20Monroe%20Tulane&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+UL+Monroe+vs+Tulane"
+      }
+    },
+    "grarf-MNCAAB-ff91470205204171b87ec6c7623bac54": {
+      gameId: "grarf-MNCAAB-ff91470205204171b87ec6c7623bac54",
+      league: "MNCAAB",
+      espnEventId: "401917905",
+      status: "live",
+      awayTeam: "West Georgia",
+      homeTeam: "SC Upstate",
+      awayTeamAbbrev: "WGA",
+      homeTeamAbbrev: "UPST",
+      awayScore: 43,
+      homeScore: 53,
+      awayRecord: "2-5",
+      homeRecord: "2-7",
+      statusDetail: "13:03 - 2nd Half",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2908.png",
+      editorialHeadline: "West Georgia at SC Upstate: what to know before tipoff",
+      editorialBody: "West Georgia (2-5) visit SC Upstate (2-7) in NCAA Men's Basketball. Venue: G.B. Hodge Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: WGA -1.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: West Georgia and SC Upstate lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917905) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917905",
+        headline: "West Georgia at SC Upstate: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=West%20Georgia%20SC%20Upstate&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+West+Georgia+vs+SC+Upstate"
+      }
+    },
+    "grarf-MNCAAB-7c5adce55d1e413ebb27aa31c3e1a319": {
+      gameId: "grarf-MNCAAB-7c5adce55d1e413ebb27aa31c3e1a319",
+      league: "MNCAAB",
+      espnEventId: "401926869",
+      status: "live",
+      awayTeam: "Milwaukee",
+      homeTeam: "Oregon St",
+      awayTeamAbbrev: "MILW",
+      homeTeamAbbrev: "ORST",
+      awayScore: 31,
+      homeScore: 33,
+      awayRecord: "2-5",
+      homeRecord: "8-0",
+      statusDetail: "1:46 - 1st Half",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/270.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      editorialHeadline: "Milwaukee at Oregon St: what to know before tipoff",
+      editorialBody: "Milwaukee (2-5) visit Oregon St (8-0) in NCAA Men's Basketball. Venue: Gill Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: ORST -17.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Milwaukee and Oregon St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: USA Net. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926869) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926869",
+        headline: "Milwaukee at Oregon St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Milwaukee%20Oregon%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Milwaukee+vs+Oregon+St"
+      }
+    },
+    "grarf-MNCAAB-efda3fd1db4d4b51b89eff40c6601f55": {
+      gameId: "grarf-MNCAAB-efda3fd1db4d4b51b89eff40c6601f55",
+      league: "MNCAAB",
+      espnEventId: "401924823",
+      status: "live",
+      awayTeam: "Vermont",
+      homeTeam: "Hofstra",
+      awayTeamAbbrev: "UVM",
+      homeTeamAbbrev: "HOF",
+      awayScore: 26,
+      homeScore: 42,
+      awayRecord: "3-6",
+      homeRecord: "2-5",
+      statusDetail: "Halftime",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2275.png",
+      editorialHeadline: "Vermont at Hofstra: what to know before tipoff",
+      editorialBody: "Vermont (3-6) visit Hofstra (2-5) in NCAA Men's Basketball. Venue: David S. Mack Sports and Exhibition Complex. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: HOF -1.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Vermont and Hofstra lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924823) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401924823",
+        headline: "Vermont at Hofstra: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Vermont%20Hofstra&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Vermont+vs+Hofstra"
+      }
+    },
+    "grarf-MNCAAB-caa5cff0ba2a4fb9a45390b4639f8aa9": {
+      gameId: "grarf-MNCAAB-caa5cff0ba2a4fb9a45390b4639f8aa9",
+      league: "MNCAAB",
+      espnEventId: "401919788",
+      status: "live",
+      awayTeam: "Le Moyne",
+      homeTeam: "Lafayette",
+      awayTeamAbbrev: "LEM",
+      homeTeamAbbrev: "LAF",
+      awayScore: 31,
+      homeScore: 39,
+      awayRecord: "4-5",
+      homeRecord: "4-5",
+      statusDetail: "1:06 - 1st Half",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2330.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/322.png",
+      editorialHeadline: "Le Moyne at Lafayette: what to know before tipoff",
+      editorialBody: "Le Moyne (4-5) visit Lafayette (4-5) in NCAA Men's Basketball. Venue: Kirby Sports Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: LAF -6.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Le Moyne and Lafayette lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401919788) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401919788",
+        headline: "Le Moyne at Lafayette: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Le%20Moyne%20Lafayette&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Le+Moyne+vs+Lafayette"
+      }
+    },
+    "grarf-MNCAAB-47af28a3513a43f197f4fa39c2182cc5": {
+      gameId: "grarf-MNCAAB-47af28a3513a43f197f4fa39c2182cc5",
+      league: "MNCAAB",
+      espnEventId: "401928842",
+      status: "scheduled",
+      awayTeam: "Malone",
+      homeTeam: "Kent State",
+      awayTeamAbbrev: "MLN",
+      homeTeamAbbrev: "KENT",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "3-3",
+      statusDetail: "11/29 - 3:45 PM EST",
+      startTimeMs: 17959824e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      editorialHeadline: "Malone at Kent State: what to know before tipoff",
+      editorialBody: "Malone visit Kent State (3-3) in NCAA Men's Basketball \u2014 11/29 - 3:45 PM EST. Venue: M.A.C. Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Kent State Golden Flashes 99.9% vs Malone Pioneers 0.1% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Malone and Kent State lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928842) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928842",
+        headline: "Malone at Kent State: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Malone%20Kent%20State&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Malone+vs+Kent+State"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png"
+    },
+    "grarf-MNCAAB-0832f5161ab044f7bfed08be169bfa46": {
+      gameId: "grarf-MNCAAB-0832f5161ab044f7bfed08be169bfa46",
+      league: "MNCAAB",
+      espnEventId: "401925821",
+      status: "live",
+      awayTeam: "W Carolina",
+      homeTeam: "Charlotte",
+      awayTeamAbbrev: "WCU",
+      homeTeamAbbrev: "CLT",
+      awayScore: 16,
+      homeScore: 21,
+      awayRecord: "3-4",
+      homeRecord: "5-2",
+      statusDetail: "10:23 - 1st Half",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2717.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png",
+      editorialHeadline: "W Carolina at Charlotte: what to know before tipoff",
+      editorialBody: "W Carolina (3-4) visit Charlotte (5-2) in NCAA Men's Basketball. Venue: Halton Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: CLT -10.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: W Carolina and Charlotte lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925821) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925821",
+        headline: "W Carolina at Charlotte: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=W%20Carolina%20Charlotte&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+W+Carolina+vs+Charlotte"
+      }
+    },
+    "grarf-MNCAAB-df35dde9eddf4f77b75ab5f6c17d1041": {
+      gameId: "grarf-MNCAAB-df35dde9eddf4f77b75ab5f6c17d1041",
+      league: "MNCAAB",
+      espnEventId: "401922254",
+      status: "live",
+      awayTeam: "West Florida",
+      homeTeam: "Florida St",
+      awayTeamAbbrev: "UWF",
+      homeTeamAbbrev: "FSU",
+      awayScore: 9,
+      homeScore: 12,
+      awayRecord: "3-5",
+      homeRecord: "6-1",
+      statusDetail: "13:40 - 1st Half",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2697.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
+      editorialHeadline: "West Florida at Florida St: what to know before tipoff",
+      editorialBody: "West Florida (3-5) visit Florida St (6-1) in NCAA Men's Basketball. Venue: Pensacola Bay Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: FSU -24.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: West Florida and Florida St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACCNX. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922254) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922254",
+        headline: "West Florida at Florida St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=West%20Florida%20Florida%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+West+Florida+vs+Florida+St"
+      }
+    },
+    "grarf-MNCAAB-a6c82dc5a0d74dfa9be3b8890608adee": {
+      gameId: "grarf-MNCAAB-a6c82dc5a0d74dfa9be3b8890608adee",
+      league: "MNCAAB",
+      espnEventId: "401922049",
+      status: "live",
+      awayTeam: "MD Eastern",
+      homeTeam: "Longwood",
+      awayTeamAbbrev: "UMES",
+      homeTeamAbbrev: "LONG",
+      awayScore: 9,
+      homeScore: 23,
+      awayRecord: "2-7",
+      homeRecord: "4-4",
+      statusDetail: "10:49 - 1st Half",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2344.png",
+      editorialHeadline: "MD Eastern at Longwood: what to know before tipoff",
+      editorialBody: "MD Eastern (2-7) visit Longwood (4-4) in NCAA Men's Basketball. Venue: Joan Perry Brock Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: LONG -14.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: MD Eastern and Longwood lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922049) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922049",
+        headline: "MD Eastern at Longwood: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=MD%20Eastern%20Longwood&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+MD+Eastern+vs+Longwood"
+      }
+    },
+    "grarf-MNCAAB-78fd13cca0c44e2a97977ab8f9a3f0d1": {
+      gameId: "grarf-MNCAAB-78fd13cca0c44e2a97977ab8f9a3f0d1",
+      league: "MNCAAB",
+      espnEventId: "401920722",
+      status: "live",
+      awayTeam: "E Washington",
+      homeTeam: "Wyoming",
+      awayTeamAbbrev: "EWU",
+      homeTeamAbbrev: "WYO",
+      awayScore: 2,
+      homeScore: 11,
+      awayRecord: "2-5",
+      homeRecord: "5-2",
+      statusDetail: "14:17 - 1st Half",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
+      editorialHeadline: "E Washington at Wyoming: what to know before tipoff",
+      editorialBody: "E Washington (2-5) visit Wyoming (5-2) in NCAA Men's Basketball. Venue: Arena-Auditorium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: WYO -13.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: E Washington and Wyoming lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: MW+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920722) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920722",
+        headline: "E Washington at Wyoming: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=E%20Washington%20Wyoming&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+E+Washington+vs+Wyoming"
+      }
+    },
+    "grarf-MNCAAB-35b4b23d7e654ea38d862872802070c5": {
+      gameId: "grarf-MNCAAB-35b4b23d7e654ea38d862872802070c5",
+      league: "MNCAAB",
+      espnEventId: "401919043",
+      status: "live",
+      awayTeam: "Tennessee St",
+      homeTeam: "Oklahoma St",
+      awayTeamAbbrev: "TNST",
+      homeTeamAbbrev: "OKST",
+      awayScore: 11,
+      homeScore: 19,
+      awayRecord: "2-3",
+      homeRecord: "5-2",
+      statusDetail: "11:16 - 1st Half",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+      editorialHeadline: "Tennessee St at Oklahoma St: what to know before tipoff",
+      editorialBody: "Tennessee St (2-3) visit Oklahoma St (5-2) in NCAA Men's Basketball. Venue: Gallagher-Iba Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: OKST -23.5.\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Tennessee St and Oklahoma St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401919043) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401919043",
+        headline: "Tennessee St at Oklahoma St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Tennessee%20St%20Oklahoma%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Tennessee+St+vs+Oklahoma+St"
+      }
+    },
+    "grarf-MNCAAB-40e2ba90bb2d4f7aab7d2564a83285f0": {
+      gameId: "grarf-MNCAAB-40e2ba90bb2d4f7aab7d2564a83285f0",
+      league: "MNCAAB",
+      espnEventId: "401911255",
+      status: "scheduled",
+      awayTeam: "South Florida",
+      homeTeam: "Saint Louis",
+      awayTeamAbbrev: "USF",
+      homeTeamAbbrev: "SLU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-3",
+      homeRecord: "4-3",
+      statusDetail: "11/29 - 3:30 PM EST",
+      startTimeMs: 17959842e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/58.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
+      editorialHeadline: "South Florida at Saint Louis: what to know before tipoff",
+      editorialBody: "South Florida (4-3) visit Saint Louis (4-3) in NCAA Men's Basketball \u2014 11/29 - 3:30 PM EST. Venue: Nationwide Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Saint Louis Billikens 72.8% vs South Florida Bulls 27.2% (ESPN Matchup Predictor).\n\nSouth Florida Bulls (4-3) vs. Saint Louis Billikens (4-3) Columbus, Ohio; Sunday, 3:30 p.m. EST BOTTOM LINE: South Florida and Saint Louis square off in Columbus, Ohio. The Billikens are 4-3 in non-conference play. Saint Louis leads the A-10 averaging 85.3 points and is shooting 51.9%. The Bulls are 4-3 in non-conference play. South Florida scores 84.4 points and has outscored opponents by 11.5 points per game. Saint Louis makes 51.9% of its shots from the field this season, which is 11.8 percentage points higher t\n\nWhat to watch: South Florida and Saint Louis lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911255) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401911255)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911255",
+        headline: "South Florida at Saint Louis: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=South%20Florida%20Saint%20Louis&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+South+Florida+vs+Saint+Louis"
+      }
+    },
+    "grarf-MNCAAB-51a7f476fe66451a9bc0a421ec29ae63": {
+      gameId: "grarf-MNCAAB-51a7f476fe66451a9bc0a421ec29ae63",
+      league: "MNCAAB",
+      espnEventId: "401922232",
+      status: "scheduled",
+      awayTeam: "Queens",
+      homeTeam: "Houston",
+      awayTeamAbbrev: "QUC",
+      homeTeamAbbrev: "HOU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-4",
+      homeRecord: "7-0",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2511.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+      editorialHeadline: "Queens at Houston: what to know before tipoff",
+      editorialBody: "Queens (3-4) visit Houston (7-0) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Fertitta Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Houston Cougars 99.3% vs Queens University Royals 0.7% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Queens and Houston lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922232) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922232",
+        headline: "Queens at Houston: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Queens%20Houston&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Queens+vs+Houston"
+      }
+    },
+    "grarf-MNCAAB-876670e8ecb34664b83c3fc6effdf65c": {
+      gameId: "grarf-MNCAAB-876670e8ecb34664b83c3fc6effdf65c",
+      league: "MNCAAB",
+      espnEventId: "401929368",
+      status: "scheduled",
+      awayTeam: "Tarleton St",
+      homeTeam: "Texas Southern",
+      awayTeamAbbrev: "TAR",
+      homeTeamAbbrev: "TXSO",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-3",
+      homeRecord: "1-6",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2627.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png",
+      editorialHeadline: "Tarleton St at Texas Southern: what to know before tipoff",
+      editorialBody: "Tarleton St (4-3) visit Texas Southern (1-6) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: H&PE Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Texas Southern Tigers 40% vs Tarleton State Texans 60.1% (ESPN Matchup Predictor).\n\nTarleton State Texans (4-3) at Texas Southern Tigers (1-6) Houston; Sunday, 4 p.m. EST BOTTOM LINE: Tarleton State plays Texas Southern after Trey Harris scored 20 points in Tarleton State's 89-87 overtime loss to the Weber State Wildcats . The Tigers have gone 1-1 in home games. Texas Southern has a 1-4 record in games decided by 10 points or more. The Texans are 1/3 on the road. Tarleton State has a 2-1 record in games decided by at least 10 points. Texas Southern averages 74.1 points per game, 3.9 fewer points t\n\nWhat to watch: Tarleton St and Texas Southern lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929368) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401929368)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929368",
+        headline: "Tarleton St at Texas Southern: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Tarleton%20St%20Texas%20Southern&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Tarleton+St+vs+Texas+Southern"
+      }
+    },
+    "grarf-MNCAAB-5586a26c16cc4efa99009c826bf40088": {
+      gameId: "grarf-MNCAAB-5586a26c16cc4efa99009c826bf40088",
+      league: "MNCAAB",
+      espnEventId: "401928390",
+      status: "scheduled",
+      awayTeam: "Grambling",
+      homeTeam: "Southern Miss",
+      awayTeamAbbrev: "GRAM",
+      homeTeamAbbrev: "USM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-3",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
+      editorialHeadline: "Grambling at Southern Miss: what to know before tipoff",
+      editorialBody: "Grambling (3-3) visit Southern Miss (5-3) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Reed Green Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Southern Miss Golden Eagles 71.4% vs Grambling Tigers 28.6% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Grambling and Southern Miss lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928390) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401928390",
+        headline: "Grambling at Southern Miss: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Grambling%20Southern%20Miss&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Grambling+vs+Southern+Miss"
+      }
+    },
+    "grarf-MNCAAB-88126a73f8624fd88cd6bb46f2484f6e": {
+      gameId: "grarf-MNCAAB-88126a73f8624fd88cd6bb46f2484f6e",
+      league: "MNCAAB",
+      espnEventId: "401926145",
+      status: "scheduled",
+      awayTeam: "UTSA",
+      homeTeam: "SIUE",
+      awayTeamAbbrev: "UTSA",
+      homeTeamAbbrev: "SIUE",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-3",
+      homeRecord: "3-5",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2565.png",
+      editorialHeadline: "UTSA at SIUE: what to know before tipoff",
+      editorialBody: "UTSA (4-3) visit SIUE (3-5) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: First Community Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): SIU Edwardsville Cougars 53.9% vs UTSA Roadrunners 46.1% (ESPN Matchup Predictor).\n\nUTSA Roadrunners (4-3) at SIU-Edwardsville Cougars (3-5) Edwardsville, Illinois; Sunday, 4 p.m. EST BOTTOM LINE: SIU-Edwardsville plays UTSA in a matchup of Division 1 Division squads. The Cougars have gone 3-1 in home games. SIU-Edwardsville is sixth in the OVC with 9.4 offensive rebounds per game led by Brennan Miller averaging 2.3. The Roadrunners are 1-1 in road games. UTSA has a 1-0 record in one-possession games. SIU-Edwardsville averages 70.6 points per game, 5.7 fewer points than the 76.3 UTSA allows. UTSA \n\nWhat to watch: UTSA and SIUE lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926145) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401926145)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926145",
+        headline: "UTSA at SIUE: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UTSA%20SIUE&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+UTSA+vs+SIUE"
+      }
+    },
+    "grarf-MNCAAB-af63091687224ba0995f21aa0140a6aa": {
+      gameId: "grarf-MNCAAB-af63091687224ba0995f21aa0140a6aa",
+      league: "MNCAAB",
+      espnEventId: "401925831",
+      status: "scheduled",
+      awayTeam: "N Dakota St",
+      homeTeam: "Boise St",
+      awayTeamAbbrev: "NDSU",
+      homeTeamAbbrev: "BOIS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-7",
+      homeRecord: "6-2",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
+      editorialHeadline: "N Dakota St at Boise St: what to know before tipoff",
+      editorialBody: "N Dakota St (3-7) visit Boise St (6-2) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Mountain America Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Boise State Broncos 88.4% vs North Dakota State Bison 11.6% (ESPN Matchup Predictor).\n\nNorth Dakota State Bison (3-7) vs. Boise State Broncos (6-2) Idaho Falls, Idaho; Sunday, 4 p.m. EST BOTTOM LINE: North Dakota State and Boise State meet at Mountain America Center in Idaho Falls, Idaho. The Broncos are 6-2 in non-conference play. Boise State is fifth in the Pac-12 in rebounding with 33.4 rebounds. Dovydas Butka paces the Broncos with 8.9 boards. The Bison have a 3-7 record against non-conference oppponents. North Dakota State is sixth in the Summit League giving up 76.5 points while holding opponen\n\nWhat to watch: N Dakota St and Boise St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925831) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401925831)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925831",
+        headline: "N Dakota St at Boise St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=N%20Dakota%20St%20Boise%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+N+Dakota+St+vs+Boise+St"
+      }
+    },
+    "grarf-MNCAAB-1d973196f2004813975f91d4ab5b8a4a": {
+      gameId: "grarf-MNCAAB-1d973196f2004813975f91d4ab5b8a4a",
+      league: "MNCAAB",
+      espnEventId: "401925665",
+      status: "scheduled",
+      awayTeam: "UA Monticello",
+      homeTeam: "Alabama St",
+      awayTeamAbbrev: "UAM",
+      homeTeamAbbrev: "ALST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "2-5",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2028.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png",
+      editorialHeadline: "UA Monticello at Alabama St: what to know before tipoff",
+      editorialBody: "UA Monticello visit Alabama St (2-5) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Dunn-Oliver Acadome. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Alabama State Hornets 98.7% vs Arkansas Monticello Boll Weevils 1.3% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: UA Monticello and Alabama St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: SWAC TV. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925665) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925665",
+        headline: "UA Monticello at Alabama St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UA%20Monticello%20Alabama%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+UA+Monticello+vs+Alabama+St"
+      }
+    },
+    "grarf-MNCAAB-12f81700ed544f67a64afbaebfddf3c9": {
+      gameId: "grarf-MNCAAB-12f81700ed544f67a64afbaebfddf3c9",
+      league: "MNCAAB",
+      espnEventId: "401921192",
+      status: "scheduled",
+      awayTeam: "Iona",
+      homeTeam: "Bryant",
+      awayTeamAbbrev: "IONA",
+      homeTeamAbbrev: "BRY",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-5",
+      homeRecord: "3-5",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/314.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
+      editorialHeadline: "Iona at Bryant: what to know before tipoff",
+      editorialBody: "Iona (3-5) visit Bryant (3-5) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Chace Athletic Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Bryant Bulldogs 47.6% vs Iona Gaels 52.4% (ESPN Matchup Predictor).\n\nIona Gaels (3-5) at Bryant Bulldogs (3-5) Smithfield, Rhode Island; Sunday, 4 p.m. EST BOTTOM LINE: Iona travels to Bryant looking to end its four-game road losing streak. The Bulldogs are 2-1 on their home court. Bryant is second in the America East with 13.4 assists per game led by Ty Tabales averaging 2.5. The Gaels are 0-4 on the road. Iona is third in the MAAC with 24.0 defensive rebounds per game led by Keyshawn Mitchell averaging 5.1. Bryant is shooting 38.9% from the field this season, 0.7 percentage points\n\nWhat to watch: Iona and Bryant lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921192) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401921192)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401921192",
+        headline: "Iona at Bryant: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Iona%20Bryant&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Iona+vs+Bryant"
+      }
+    },
+    "grarf-MNCAAB-ddcd5b9c4a884ded9dfb3aba9cb29ed6": {
+      gameId: "grarf-MNCAAB-ddcd5b9c4a884ded9dfb3aba9cb29ed6",
+      league: "MNCAAB",
+      espnEventId: "401920965",
+      status: "scheduled",
+      awayTeam: "Morehead St",
+      homeTeam: "ETSU",
+      awayTeamAbbrev: "MORE",
+      homeTeamAbbrev: "ETSU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-5",
+      homeRecord: "3-4",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2413.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2193.png",
+      editorialHeadline: "Morehead St at ETSU: what to know before tipoff",
+      editorialBody: "Morehead St (3-5) visit ETSU (3-4) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Freedom Hall (TN). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): East Tennessee State Buccaneers 88.2% vs Morehead State Eagles 11.8% (ESPN Matchup Predictor).\n\nMorehead State Eagles (3-5) at East Tennessee State Buccaneers (3-4) Johnson City, Tennessee; Sunday, 4 p.m. EST BOTTOM LINE: Morehead State visits East Tennessee State after Clayton Parker scored 42 points in Morehead State's 88-86 loss to the Charleston Southern Buccaneers . The Buccaneers have gone 3-1 at home. East Tennessee State averages 10.6 turnovers per game and is 2-1 when it wins the turnover battle. The Eagles are 0-4 in road games. Morehead State ranks fifth in the OVC with 33.6 rebounds per game led b\n\nWhat to watch: Morehead St and ETSU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920965) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920965)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401920965",
+        headline: "Morehead St at ETSU: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Morehead%20St%20ETSU&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Morehead+St+vs+ETSU"
+      }
+    },
+    "grarf-MNCAAB-f68449895dc04342b94df3c603b13635": {
+      gameId: "grarf-MNCAAB-f68449895dc04342b94df3c603b13635",
+      league: "MNCAAB",
+      espnEventId: "401918456",
+      status: "scheduled",
+      awayTeam: "William & Mary",
+      homeTeam: "James Madison",
+      awayTeamAbbrev: "W&M",
+      homeTeamAbbrev: "JMU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-2",
+      homeRecord: "5-2",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2729.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+      editorialHeadline: "William & Mary at James Madison: what to know before tipoff",
+      editorialBody: "William & Mary (6-2) visit James Madison (5-2) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Atlantic Union Bank Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): James Madison Dukes 86.4% vs William & Mary Tribe 13.6% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: William & Mary and James Madison lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401918456) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401918456",
+        headline: "William & Mary at James Madison: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=William%20%26%20Mary%20James%20Madison&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+William+%26+Mary+vs+James+Madison"
+      }
+    },
+    "grarf-MNCAAB-08f0ef0a58144ca78c2c1d0b8a44946f": {
+      gameId: "grarf-MNCAAB-08f0ef0a58144ca78c2c1d0b8a44946f",
+      league: "MNCAAB",
+      espnEventId: "401917552",
+      status: "scheduled",
+      awayTeam: "Portland",
+      homeTeam: "Stanford",
+      awayTeamAbbrev: "PORT",
+      homeTeamAbbrev: "STAN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-4",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2501.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      editorialHeadline: "Portland at Stanford: what to know before tipoff",
+      editorialBody: "Portland (4-4) visit Stanford (5-3) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Maples Pavilion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Stanford Cardinal 90.5% vs Portland Pilots 9.6% (ESPN Matchup Predictor).\n\nPortland Pilots (4-4) at Stanford Cardinal (5-3) Stanford, California; Sunday, 4 p.m. EST BOTTOM LINE: Stanford hosts Portland after Julius Price scored 31 points in Stanford's 66-64 loss to the Saint Louis Billikens . The Cardinal are 5-0 in home games. Stanford is 0-1 in games decided by 3 points or fewer. The Pilots are 2-0 on the road. Portland is 2-1 in games decided by at least 10 points. Stanford averages 73.3 points per game, 6.0 fewer points than the 79.3 Portland gives up. Portland scores 23.4 more points\n\nWhat to watch: Portland and Stanford lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917552) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401917552)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401917552",
+        headline: "Portland at Stanford: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Portland%20Stanford&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Portland+vs+Stanford"
+      }
+    },
+    "grarf-MNCAAB-19499b064d134217860e656da9367b63": {
+      gameId: "grarf-MNCAAB-19499b064d134217860e656da9367b63",
+      league: "MNCAAB",
+      espnEventId: "401912215",
+      status: "scheduled",
+      awayTeam: "Hampton",
+      homeTeam: "American",
+      awayTeamAbbrev: "HAMP",
+      homeTeamAbbrev: "AMER",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "1-6",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2261.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/44.png",
+      editorialHeadline: "Hampton at American: what to know before tipoff",
+      editorialBody: "Hampton (1-6) visit American (5-3) in NCAA Men's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Bender Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): American University Eagles 86.4% vs Hampton Pirates 13.6% (ESPN Matchup Predictor).\n\nHampton Pirates (1-6) at American Eagles (5-3) Washington; Sunday, 4 p.m. EST BOTTOM LINE: American faces Hampton after Madden Collins scored 20 points in American's 63-60 loss to the UMass-Lowell River Hawks. The Eagles have gone 4-1 in home games. American is sixth in the Patriot League scoring 69.3 points while shooting 42.8% from the field. The Pirates have gone 0-4 away from home. Hampton has a 1-5 record in games decided by 10 points or more. American averages 7.6 made 3-pointers per game, 1.9 more made shots\n\nWhat to watch: Hampton and American lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401912215) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401912215)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401912215",
+        headline: "Hampton at American: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Hampton%20American&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Hampton+vs+American"
+      }
+    },
+    "grarf-MNCAAB-5b0a9e81c6314de58a352dd9b46aebd4": {
+      gameId: "grarf-MNCAAB-5b0a9e81c6314de58a352dd9b46aebd4",
+      league: "MNCAAB",
+      espnEventId: "401926754",
+      status: "scheduled",
+      awayTeam: "Point",
+      homeTeam: "Samford",
+      awayTeamAbbrev: "PONT",
+      homeTeamAbbrev: "SAM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "4-2",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png",
+      editorialHeadline: "Point at Samford: what to know before tipoff",
+      editorialBody: "Point visit Samford (4-2) in NCAA Men's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Pete Hanna Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Samford Bulldogs 99.8% vs Point Skyhawks 0.2% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Point and Samford lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926754) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401926754",
+        headline: "Point at Samford: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Point%20Samford&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Point+vs+Samford"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png"
+    },
+    "grarf-MNCAAB-4541e9e8ce5e461a8bb3d0ff5fb396af": {
+      gameId: "grarf-MNCAAB-4541e9e8ce5e461a8bb3d0ff5fb396af",
+      league: "MNCAAB",
+      espnEventId: "401925067",
+      status: "scheduled",
+      awayTeam: "Nicholls",
+      homeTeam: "Texas St",
+      awayTeamAbbrev: "NICH",
+      homeTeamAbbrev: "TXST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-5",
+      homeRecord: "9-0",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2447.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/326.png",
+      editorialHeadline: "Nicholls at Texas St: what to know before tipoff",
+      editorialBody: "Nicholls (2-5) visit Texas St (9-0) in NCAA Men's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Strahan Arena at the University Events Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Texas State Bobcats 94.8% vs Nicholls Colonels 5.2% (ESPN Matchup Predictor).\n\nNicholls State Colonels (2-5) at Texas State Bobcats (9-0) San Marcos, Texas; Sunday, 5 p.m. EST BOTTOM LINE: Nicholls State takes on Texas State after AJ Dent Jr. scored 21 points in Nicholls State's 78-77 loss to the Troy Trojans . The Bobcats have gone 5-0 in home games. Texas State has a 7-0 record against teams over .500. The Colonels have gone 0-3 away from home. Nicholls State is sixth in the Southland with 13.6 assists per game led by Sheridan Sharp averaging 5.0. Texas State makes 52.9% of its shots from t\n\nWhat to watch: Nicholls and Texas St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925067) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401925067)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925067",
+        headline: "Nicholls at Texas St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Nicholls%20Texas%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Nicholls+vs+Texas+St"
+      }
+    },
+    "grarf-MNCAAB-6ff0533b9a7340f28ec63a68db81362c": {
+      gameId: "grarf-MNCAAB-6ff0533b9a7340f28ec63a68db81362c",
+      league: "MNCAAB",
+      espnEventId: "401922213",
+      status: "scheduled",
+      awayTeam: "FGCU",
+      homeTeam: "LSU N Orleans",
+      awayTeamAbbrev: "FGCU",
+      homeTeamAbbrev: "NOLA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-5",
+      homeRecord: "3-3",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2443.png",
+      editorialHeadline: "FGCU at LSU N Orleans: what to know before tipoff",
+      editorialBody: "FGCU (3-5) visit LSU N Orleans (3-3) in NCAA Men's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Lakefront Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): LSU New Orleans Privateers 32.6% vs Florida Gulf Coast Eagles 67.4% (ESPN Matchup Predictor).\n\nFlorida Gulf Coast Eagles (3-5) at New Orleans Privateers (3-3) New Orleans; Sunday, 5 p.m. EST BOTTOM LINE: FGCU visits New Orleans looking to stop its three-game road losing streak. The Privateers have gone 2-1 at home. New Orleans allows 80.7 points to opponents and has been outscored by 7.2 points per game. The Eagles are 0-3 on the road. FGCU has a 0-1 record in games decided by less than 4 points. New Orleans' average of 6.8 made 3-pointers per game this season is only 0.3 fewer made shots on average than the\n\nWhat to watch: FGCU and LSU N Orleans lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922213) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401922213)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401922213",
+        headline: "FGCU at LSU N Orleans: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=FGCU%20LSU%20N%20Orleans&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+FGCU+vs+LSU+N+Orleans"
+      }
+    },
+    "grarf-MNCAAB-eb2122be3a814b69938bd5c226e428d4": {
+      gameId: "grarf-MNCAAB-eb2122be3a814b69938bd5c226e428d4",
+      league: "MNCAAB",
+      espnEventId: "401916320",
+      status: "scheduled",
+      awayTeam: "Lipscomb",
+      homeTeam: "Ohio State",
+      awayTeamAbbrev: "LIP",
+      homeTeamAbbrev: "OSU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-5",
+      homeRecord: "4-3",
+      statusDetail: "11/29 - 5:30 PM EST",
+      startTimeMs: 17959914e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/288.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      editorialHeadline: "Lipscomb at Ohio State: what to know before tipoff",
+      editorialBody: "Lipscomb (4-5) visit Ohio State (4-3) in NCAA Men's Basketball \u2014 11/29 - 5:30 PM EST. Venue: Schottenstein Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Ohio State Buckeyes 95.8% vs Lipscomb Bisons 4.2% (ESPN Matchup Predictor).\n\nLipscomb Bisons (4-5) at Ohio State Buckeyes (4-3) Columbus, Ohio; Sunday, 5:30 p.m. EST BOTTOM LINE: Ohio State hosts Lipscomb after Justin Pippen scored 22 points in Ohio State's 72-66 loss to the Vanderbilt Commodores . The Buckeyes are 4-1 in home games. Ohio State scores 82.4 points and has outscored opponents by 9.5 points per game. The Bisons have gone 1-5 away from home. Lipscomb is seventh in the ASUN giving up 81.1 points while holding opponents to 48.0% shooting. Ohio State's average of 8.9 made 3-pointe\n\nWhat to watch: Lipscomb and Ohio State lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401916320) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401916320)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401916320",
+        headline: "Lipscomb at Ohio State: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Lipscomb%20Ohio%20State&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Lipscomb+vs+Ohio+State"
+      }
+    },
+    "grarf-MNCAAB-3e9ab37ef6ee447c8cc5cec752f56fc6": {
+      gameId: "grarf-MNCAAB-3e9ab37ef6ee447c8cc5cec752f56fc6",
+      league: "MNCAAB",
+      espnEventId: "401929182",
+      status: "scheduled",
+      awayTeam: "S Dakota St",
+      homeTeam: "Fresno St",
+      awayTeamAbbrev: "SDST",
+      homeTeamAbbrev: "FRES",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-3",
+      homeRecord: "5-2",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
+      editorialHeadline: "S Dakota St at Fresno St: what to know before tipoff",
+      editorialBody: "S Dakota St (5-3) visit Fresno St (5-2) in NCAA Men's Basketball \u2014 11/29 - 6:00 PM EST. Venue: Convocation Center (LA). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Fresno State Bulldogs 43.9% vs South Dakota State Jackrabbits 56.1% (ESPN Matchup Predictor).\n\nSouth Dakota State Jackrabbits (5-3) vs. Fresno State Bulldogs (5-2) New Orleans; Sunday, 6 p.m. EST BOTTOM LINE: South Dakota State and Fresno State square off at XULA Convocation Center in New Orleans, Louisiana. The Bulldogs have a 5-2 record in non-conference games. Fresno State has a 1-0 record in one-possession games. The Jackrabbits have a 5-3 record in non-conference play. South Dakota State leads the Summit League with 11.8 offensive rebounds per game led by Alec Squires averaging 3.3. Fresno State scores \n\nWhat to watch: S Dakota St and Fresno St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929182) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401929182)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401929182",
+        headline: "S Dakota St at Fresno St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=S%20Dakota%20St%20Fresno%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+S+Dakota+St+vs+Fresno+St"
+      }
+    },
+    "grarf-MNCAAB-cadb1965b104410bb0b9fc239c4c59a2": {
+      gameId: "grarf-MNCAAB-cadb1965b104410bb0b9fc239c4c59a2",
+      league: "MNCAAB",
+      espnEventId: "401925830",
+      status: "scheduled",
+      awayTeam: "Drake",
+      homeTeam: "North Texas",
+      awayTeamAbbrev: "DRKE",
+      homeTeamAbbrev: "UNT",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-3",
+      homeRecord: "4-3",
+      statusDetail: "11/29 - 6:30 PM EST",
+      startTimeMs: 1795995e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+      editorialHeadline: "Drake at North Texas: what to know before tipoff",
+      editorialBody: "Drake (5-3) visit North Texas (4-3) in NCAA Men's Basketball \u2014 11/29 - 6:30 PM EST. Venue: Mountain America Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): North Texas Mean Green 56.9% vs Drake Bulldogs 43.1% (ESPN Matchup Predictor).\n\nDrake Bulldogs (5-3) vs. North Texas Mean Green (4-3) Idaho Falls, Idaho; Sunday, 6:30 p.m. EST BOTTOM LINE: Drake and North Texas square off at Mountain America Center in Idaho Falls, Idaho. The Mean Green have a 4-3 record in non-conference games. North Texas is fifth in the AAC in team defense, allowing 70.9 points while holding opponents to 41.1% shooting. The Bulldogs are 5-3 in non-conference play. Drake has a 2/3 record against opponents over .500. North Texas is shooting 46.8% from the field this season, 1.\n\nWhat to watch: Drake and North Texas lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925830) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401925830)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925830",
+        headline: "Drake at North Texas: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Drake%20North%20Texas&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Drake+vs+North+Texas"
+      }
+    },
+    "grarf-MNCAAB-4f360e2ef49c4436a1bdcdf59569c612": {
+      gameId: "grarf-MNCAAB-4f360e2ef49c4436a1bdcdf59569c612",
+      league: "MNCAAB",
+      espnEventId: "401925898",
+      status: "scheduled",
+      awayTeam: "Norfolk St",
+      homeTeam: "Washington",
+      awayTeamAbbrev: "NORF",
+      homeTeamAbbrev: "WASH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-6",
+      homeRecord: "5-2",
+      statusDetail: "11/29 - 7:30 PM EST",
+      startTimeMs: 17959986e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      editorialHeadline: "Norfolk St at Washington: what to know before tipoff",
+      editorialBody: "Norfolk St (2-6) visit Washington (5-2) in NCAA Men's Basketball \u2014 11/29 - 7:30 PM EST. Venue: Alaska Airlines Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Washington Huskies 97.8% vs Norfolk State Spartans 2.2% (ESPN Matchup Predictor).\n\nNorfolk State Spartans (2-6) at Washington Huskies (5-2) Seattle; Sunday, 7:30 p.m. EST BOTTOM LINE: Washington hosts Norfolk State after Nikola Dzepina scored 31 points in Washington's 80-78 loss to the VCU Rams . The Huskies are 4-0 on their home court. Washington averages 80.6 points and has outscored opponents by 10.0 points per game. The Spartans are 0-4 in road games. Norfolk State has a 1-5 record in games decided by 10 or more points. Washington's average of 10.7 made 3-pointers per game this season is only\n\nWhat to watch: Norfolk St and Washington lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925898) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401925898)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401925898",
+        headline: "Norfolk St at Washington: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Norfolk%20St%20Washington&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Norfolk+St+vs+Washington"
+      }
+    },
+    "grarf-MNCAAB-9ff810ca39504d9c8a13b64d711ea230": {
+      gameId: "grarf-MNCAAB-9ff810ca39504d9c8a13b64d711ea230",
+      league: "MNCAAB",
+      espnEventId: "401911348",
+      status: "scheduled",
+      awayTeam: "Incarnate Word",
+      homeTeam: "Grand Canyon",
+      awayTeamAbbrev: "UIW",
+      homeTeamAbbrev: "GCU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "1-6",
+      homeRecord: "6-0",
+      statusDetail: "11/29 - 8:00 PM EST",
+      startTimeMs: 17960004e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
+      editorialHeadline: "Incarnate Word at Grand Canyon: what to know before tipoff",
+      editorialBody: "Incarnate Word (1-6) visit Grand Canyon (6-0) in NCAA Men's Basketball \u2014 11/29 - 8:00 PM EST. Venue: Global Credit Union Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Grand Canyon Lopes 98.7% vs Incarnate Word Cardinals 1.3% (ESPN Matchup Predictor).\n\nRider Broncs (2-7) at UConn Huskies (4-2)\n\nWhat to watch: Incarnate Word and Grand Canyon lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: MW+. NCAA Men's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911348) \xB7 [ESPN](http://www.espn.com/ncb/preview?gameId=401920687)",
+      recap: {
+        url: "https://www.espn.com/basketball/mens-college-basketball/game/_/gameId/401911348",
+        headline: "Incarnate Word at Grand Canyon: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Incarnate%20Word%20Grand%20Canyon&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Incarnate+Word+vs+Grand+Canyon"
+      }
+    },
+    "grarf-MOTOGP-08eff80569da473c8bddd30e819c18af": {
+      gameId: "grarf-MOTOGP-08eff80569da473c8bddd30e819c18af",
+      league: "MOTOGP",
+      status: "final",
+      awayTeam: "Gran Premio de la Comunitat Valenciana",
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Completed",
+      startTimeMs: 17959572e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
+      editorialHeadline: "Gran Premio de la Comunitat Valenciana: pre-race preview",
+      editorialBody: "Gran Premio de la Comunitat Valenciana is the featured MOTOGP session on the 2026-11-29 slate in the America/Chicago sports day. Treat coverage as pre-event: championship standings and circuit characteristics entering the weekend matter more than any live timing data. Watch: FS1.\n\nBroadcast: FS1. MOTOGP context above is drawn from pregame feeds only.\n\n[MOTOGP event information](https://www.motorsport.com/motogp/schedule/2026/)",
+      recap: {
+        url: "https://www.motorsport.com/motogp/schedule/2026/",
+        headline: "Gran Premio de la Comunitat Valenciana: pre-race preview"
+      },
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
+    },
+    "grarf-NBA-7d1926babda4470694cc3fe94fbf71ee": {
+      gameId: "grarf-NBA-7d1926babda4470694cc3fe94fbf71ee",
+      league: "NBA",
+      espnEventId: "401910054",
+      status: "scheduled",
+      awayTeam: "Heat",
+      homeTeam: "Cavaliers",
+      awayTeamAbbrev: "MIA",
+      homeTeamAbbrev: "CLE",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "11-7",
+      homeRecord: "9-10",
+      statusDetail: "11/29 - 3:30 PM EST",
+      startTimeMs: 17959842e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+      editorialHeadline: "Heat at Cavaliers: what to know before tipoff",
+      editorialBody: "Heat (11-7) visit Cavaliers (9-10) in NBA \u2014 11/29 - 3:30 PM EST. Venue: Rocket Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: MIA leads series 1-0. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): Cleveland Cavaliers 62.9% vs Miami Heat 37.1% (ESPN Matchup Predictor).\n\nAvailability to monitor: Cavaliers: Nae'Qwan Tomlin (Out), Evan Mobley (Out).\n\nGet real-time NBA Basketball coverage and scores as Miami Heat takes on Cleveland Cavaliers. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\nOklahoma City Thunder (10-10, 10th in the Western Conference) vs. Brooklyn Nets (5-14, 13th in the Eastern Conference)\n\nWhat to watch: Heat and Cavaliers lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910054) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910063) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_MIA@CLE/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910054",
+        headline: "Heat at Cavaliers: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Heat%20Cavaliers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Heat+vs+Cavaliers"
+      }
+    },
+    "grarf-NBA-e5df48756e8e47e8994f7b5aaa3f9358": {
+      gameId: "grarf-NBA-e5df48756e8e47e8994f7b5aaa3f9358",
+      league: "NBA",
+      espnEventId: "401910051",
+      status: "scheduled",
+      awayTeam: "Lakers",
+      homeTeam: "Grizzlies",
+      awayTeamAbbrev: "LAL",
+      homeTeamAbbrev: "MEM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "15-4",
+      homeRecord: "15-5",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+      editorialHeadline: "Lakers at Grizzlies: what to know before tipoff",
+      editorialBody: "Lakers (15-4) visit Grizzlies (15-5) in NBA \u2014 11/29 - 4:00 PM EST. Venue: FedExForum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Memphis Grizzlies 43.2% vs Los Angeles Lakers 56.8% (ESPN Matchup Predictor).\n\nAvailability to monitor: Grizzlies: Zach Edey (Out), Scotty Pippen Jr. (Out), Cameron Boozer (Out), Jerami Grant (Out), GG Jackson (Out).\n\nGet real-time NBA Basketball coverage and scores as Los Angeles Lakers takes on Memphis Grizzlies. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910051) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910051) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_LAL@MEM/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910051",
+        headline: "Lakers at Grizzlies: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Lakers%20Grizzlies&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Lakers+vs+Grizzlies"
+      }
+    },
+    "grarf-NBA-b785129df9584fbda6a92708029036de": {
+      gameId: "grarf-NBA-b785129df9584fbda6a92708029036de",
+      league: "NBA",
+      espnEventId: "401910052",
+      status: "scheduled",
+      awayTeam: "Celtics",
+      homeTeam: "Spurs",
+      awayTeamAbbrev: "BOS",
+      homeTeamAbbrev: "SA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "12-7",
+      homeRecord: "16-4",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+      editorialHeadline: "Celtics at Spurs: what to know before tipoff",
+      editorialBody: "Celtics (12-7) visit Spurs (16-4) in NBA \u2014 11/29 - 4:00 PM EST. Venue: Frost Bank Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 11/29. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): San Antonio Spurs 64.3% vs Boston Celtics 35.7% (ESPN Matchup Predictor).\n\nAvailability to monitor: Celtics: Mitchell Robinson (Out) \xB7 Spurs: Tobias Harris (Out), Jayden Quaintance (Out).\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910052) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910052) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_BOS@SA/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910052",
+        headline: "Celtics at Spurs: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Celtics%20Spurs&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Celtics+vs+Spurs"
+      }
+    },
+    "grarf-NBA-d564ce61279d43649aa77961b71f6315": {
+      gameId: "grarf-NBA-d564ce61279d43649aa77961b71f6315",
+      league: "NBA",
+      espnEventId: "401910053",
+      status: "scheduled",
+      awayTeam: "Suns",
+      homeTeam: "Jazz",
+      awayTeamAbbrev: "PHX",
+      homeTeamAbbrev: "UTAH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "9-9",
+      homeRecord: "3-17",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+      editorialHeadline: "Suns at Jazz: what to know before tipoff",
+      editorialBody: "Suns (9-9) visit Jazz (3-17) in NBA \u2014 11/29 - 5:00 PM EST. Venue: Delta Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: PHX leads series 1-0. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): Utah Jazz 37.9% vs Phoenix Suns 62.1% (ESPN Matchup Predictor).\n\nAvailability to monitor: Suns: Mark Williams (Out) \xB7 Jazz: Mo Bamba (Day-To-Day), Svi Mykhailiuk (Day-To-Day), Lauri Markkanen (Out), Jaren Jackson Jr. (Out).\n\nGet real-time NBA Basketball coverage and scores as Phoenix Suns takes on Utah Jazz. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\nOklahoma City Thunder (10-10, 10th in the Western Conference) vs. Brooklyn Nets (5-14, 13th in the Eastern Conference)\n\nWhat to watch: Suns and Jazz lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910053) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910063) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_PHO@UTA/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910053",
+        headline: "Suns at Jazz: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Suns%20Jazz&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Suns+vs+Jazz"
+      }
+    },
+    "grarf-NBA-15c98066af3242d2b64b8efcc421b7dd": {
+      gameId: "grarf-NBA-15c98066af3242d2b64b8efcc421b7dd",
+      league: "NBA",
+      espnEventId: "401910055",
+      status: "scheduled",
+      awayTeam: "Magic",
+      homeTeam: "Pistons",
+      awayTeamAbbrev: "ORL",
+      homeTeamAbbrev: "DET",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-10",
+      homeRecord: "12-6",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+      editorialHeadline: "Magic at Pistons: what to know before tipoff",
+      editorialBody: "Magic (8-10) visit Pistons (12-6) in NBA \u2014 11/29 - 6:00 PM EST. Venue: Little Caesars Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: DET leads series 1-0. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): Detroit Pistons 67.8% vs Orlando Magic 32.2% (ESPN Matchup Predictor).\n\nAvailability to monitor: Magic: Paolo Banchero (Out), Izaiyah Nelson (Out), Jonathan Isaac (Out), Noah Penda (Out), Kevin Porter Jr. (Out) \xB7 Pistons: Duncan Robinson (Out), Jalen Duren (Out), Cade Cunningham (Out), Ebuka Okorie (Out), Taurean Prince (Out).\n\nGet real-time NBA Basketball coverage and scores as Orlando Magic takes on Detroit Pistons. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\nOklahoma City Thunder (10-10, 10th in the Western Conference) vs. Brooklyn Nets (5-14, 13th in the Eastern Conference)\n\nWhat to watch: Magic and Pistons lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910055) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910063) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_ORL@DET/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910055",
+        headline: "Magic at Pistons: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Magic%20Pistons&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Magic+vs+Pistons"
+      }
+    },
+    "grarf-NBA-0c86b019c6d141968d5e7f2a16676396": {
+      gameId: "grarf-NBA-0c86b019c6d141968d5e7f2a16676396",
+      league: "NBA",
+      espnEventId: "401910056",
+      status: "scheduled",
+      awayTeam: "Hawks",
+      homeTeam: "Knicks",
+      awayTeamAbbrev: "ATL",
+      homeTeamAbbrev: "NY",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "12-6",
+      homeRecord: "12-7",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+      editorialHeadline: "Hawks at Knicks: what to know before tipoff",
+      editorialBody: "Hawks (12-6) visit Knicks (12-7) in NBA \u2014 11/29 - 6:00 PM EST. Venue: Madison Square Garden. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): New York Knicks 68.6% vs Atlanta Hawks 31.4% (ESPN Matchup Predictor).\n\nAvailability to monitor: Hawks: Jock Landale (Out), Asa Newell (Out), CJ McCollum (Out), Mouhamed Gueye (Out), Henri Veesaar (Out) \xB7 Knicks: Jordan Clarkson (Out), Miles McBride (Out), OG Anunoby (Out), Andre Drummond (Out), Josh Hart (Day-To-Day).\n\nGet real-time NBA Basketball coverage and scores as Atlanta Hawks takes on New York Knicks. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910056) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910056) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_ATL@NY/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910056",
+        headline: "Hawks at Knicks: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Hawks%20Knicks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Hawks+vs+Knicks"
+      }
+    },
+    "grarf-NBA-e55f3147c8a0473cb0dff2d786948408": {
+      gameId: "grarf-NBA-e55f3147c8a0473cb0dff2d786948408",
+      league: "NBA",
+      espnEventId: "401910057",
+      status: "scheduled",
+      awayTeam: "Nuggets",
+      homeTeam: "Raptors",
+      awayTeamAbbrev: "DEN",
+      homeTeamAbbrev: "TOR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "11-6",
+      homeRecord: "7-11",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+      editorialHeadline: "Nuggets at Raptors: what to know before tipoff",
+      editorialBody: "Nuggets (11-6) visit Raptors (7-11) in NBA \u2014 11/29 - 6:00 PM EST. Venue: Scotiabank Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: DEN leads series 1-0. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): Toronto Raptors 36.6% vs Denver Nuggets 63.4% (ESPN Matchup Predictor).\n\nAvailability to monitor: Raptors: Immanuel Quickley (Day-To-Day), Collin Murray-Boyles (Day-To-Day), Ja'Kobe Walter (Day-To-Day), Kawhi Leonard (Out), RJ Barrett (Out).\n\nGet real-time NBA Basketball coverage and scores as Denver Nuggets takes on Toronto Raptors. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\nOklahoma City Thunder (10-10, 10th in the Western Conference) vs. Brooklyn Nets (5-14, 13th in the Eastern Conference)\n\nWhat to watch: Nuggets and Raptors lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910057) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910063) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_DEN@TOR/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910057",
+        headline: "Nuggets at Raptors: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Nuggets%20Raptors&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Nuggets+vs+Raptors"
+      }
+    },
+    "grarf-NBA-6d63f38b180b4c4bb7c6d4833aaeda8b": {
+      gameId: "grarf-NBA-6d63f38b180b4c4bb7c6d4833aaeda8b",
+      league: "NBA",
+      espnEventId: "401910058",
+      status: "scheduled",
+      awayTeam: "Pelicans",
+      homeTeam: "Trail Blazers",
+      awayTeamAbbrev: "NO",
+      homeTeamAbbrev: "POR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-14",
+      homeRecord: "13-6",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+      editorialHeadline: "Pelicans at Trail Blazers: what to know before tipoff",
+      editorialBody: "Pelicans (6-14) visit Trail Blazers (13-6) in NBA \u2014 11/29 - 6:00 PM EST. Venue: Moda Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Portland Trail Blazers 83% vs New Orleans Pelicans 17% (ESPN Matchup Predictor).\n\nAvailability to monitor: Pelicans: Bennedict Mathurin (Out), Julian Reese (Day-To-Day), Dejounte Murray (Out) \xB7 Trail Blazers: Chris Youngblood (Out), Ja Morant (Out), Yang Hansen (Out), Damian Lillard (Out), Vit Krejci (Out).\n\nGet real-time NBA Basketball coverage and scores as New Orleans Pelicans takes on Portland Trail Blazers. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910058) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910058) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_NO@POR/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910058",
+        headline: "Pelicans at Trail Blazers: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Pelicans%20Trail%20Blazers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Pelicans+vs+Trail+Blazers"
+      }
+    },
+    "grarf-NBA-4cf38c247a51445094d435ff10f0c0fa": {
+      gameId: "grarf-NBA-4cf38c247a51445094d435ff10f0c0fa",
+      league: "NBA",
+      espnEventId: "401910059",
+      status: "scheduled",
+      awayTeam: "Clippers",
+      homeTeam: "Warriors",
+      awayTeamAbbrev: "LAC",
+      homeTeamAbbrev: "GS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-14",
+      homeRecord: "10-9",
+      statusDetail: "11/29 - 8:30 PM EST",
+      startTimeMs: 17960022e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      editorialHeadline: "Clippers at Warriors: what to know before tipoff",
+      editorialBody: "Clippers (4-14) visit Warriors (10-9) in NBA \u2014 11/29 - 8:30 PM EST. Venue: Chase Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: GS leads series 1-0. That history frames style matchups without relying on today's result.\n\nMatchup projection (ESPN): Golden State Warriors 57.1% vs LA Clippers 42.9% (ESPN Matchup Predictor).\n\nAvailability to monitor: Clippers: Yanic Konan Niederhauser (Day-To-Day), Bradley Beal (Out), Jordan Miller (Out) \xB7 Warriors: Gui Santos (Day-To-Day), Stephen Curry (Out), Kristaps Porzingis (Out), Moses Moody (Out), Jimmy Butler III (Out).\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910059) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910059) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_LAC@GS/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910059",
+        headline: "Clippers at Warriors: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Clippers%20Warriors&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Clippers+vs+Warriors"
+      }
+    },
+    "grarf-NBA-fae431a54b1a433a982076206945aa5c": {
+      gameId: "grarf-NBA-fae431a54b1a433a982076206945aa5c",
+      league: "NBA",
+      espnEventId: "401910060",
+      status: "scheduled",
+      awayTeam: "Timberwolves",
+      homeTeam: "Kings",
+      awayTeamAbbrev: "MIN",
+      homeTeamAbbrev: "SAC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "14-6",
+      homeRecord: "2-16",
+      statusDetail: "11/29 - 9:00 PM EST",
+      startTimeMs: 1796004e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+      editorialHeadline: "Timberwolves at Kings: what to know before tipoff",
+      editorialBody: "Timberwolves (14-6) visit Kings (2-16) in NBA \u2014 11/29 - 9:00 PM EST. Venue: Golden 1 Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Sacramento Kings 24.2% vs Minnesota Timberwolves 75.8% (ESPN Matchup Predictor).\n\nAvailability to monitor: Timberwolves: Jaylen Clark (Out), Rocco Zikarsky (Day-To-Day), Rudy Gobert (Day-To-Day), LaMelo Ball (Out), Donte DiVincenzo (Out) \xB7 Kings: Zach LaVine (Out), Maxime Raynaud (Out), Ben Simmons (Out).\n\nGet real-time NBA Basketball coverage and scores as Minnesota Timberwolves takes on Sacramento Kings. We bring you the latest game previews, live stats, expert picks and recaps on CBSSports.com\n\n[ESPN](https://www.espn.com/basketball/nba/game/_/gameId/401910060) \xB7 [ESPN](http://www.espn.com/nba/preview?gameId=401910060) \xB7 [CBS Sports](https://www.cbssports.com/nba/gametracker/preview/NBA_20261129_MIN@SAC/)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba/game/_/gameId/401910060",
+        headline: "Timberwolves at Kings: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Timberwolves%20Kings&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Timberwolves+vs+Kings"
+      }
+    },
+    "grarf-NBA2K-427c69bd2fb44230b93680c54bfee04a": {
+      gameId: "grarf-NBA2K-427c69bd2fb44230b93680c54bfee04a",
+      league: "NBA2K",
+      espnEventId: "401914620",
+      status: "final",
+      awayTeam: "Go-Go",
+      homeTeam: "Knicks",
+      awayTeamAbbrev: "CAP",
+      homeTeamAbbrev: "WES",
+      awayScore: 138,
+      homeScore: 129,
+      awayRecord: "1-7",
+      homeRecord: "3-4",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/cap.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/wes.png",
+      editorialHeadline: "Go-Go at Knicks: what to know before tipoff",
+      editorialBody: "Go-Go (1-7) visit Knicks (3-4) in NBA G League. Venue: Westchester County Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 1/30. That history frames style matchups without relying on today's result.\n\nWhat to watch: Go-Go and Knicks lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914620)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914620",
+        headline: "Go-Go at Knicks: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Go-Go%20Knicks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Go-Go+vs+Knicks"
+      }
+    },
+    "grarf-NBA2K-7dcb769cfd5f45219f9fc4021ecd9bfe": {
+      gameId: "grarf-NBA2K-7dcb769cfd5f45219f9fc4021ecd9bfe",
+      league: "NBA2K",
+      espnEventId: "401914619",
+      status: "final",
+      awayTeam: "905",
+      homeTeam: "Blue Coats",
+      awayTeamAbbrev: "RAP",
+      homeTeamAbbrev: "DEL",
+      awayScore: 127,
+      homeScore: 125,
+      awayRecord: "4-5",
+      homeRecord: "5-3",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/rap.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/del.png",
+      editorialHeadline: "905 at Blue Coats: what to know before tipoff",
+      editorialBody: "905 (4-5) visit Blue Coats (5-3) in NBA G League. Venue: Chase Fieldhouse. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: 905 and Blue Coats lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA TV. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914619)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914619",
+        headline: "905 at Blue Coats: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=905%20Blue%20Coats&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+905+vs+Blue+Coats"
+      }
+    },
+    "grarf-NBA2K-e062f3171b304dfeb4ab053a48e4d0e1": {
+      gameId: "grarf-NBA2K-e062f3171b304dfeb4ab053a48e4d0e1",
+      league: "NBA2K",
+      espnEventId: "401914621",
+      status: "live",
+      awayTeam: "Bulls",
+      homeTeam: "Cruise",
+      awayTeamAbbrev: "WCB",
+      homeTeamAbbrev: "MCC",
+      awayScore: 24,
+      homeScore: 20,
+      awayRecord: "5-4",
+      homeRecord: "2-5",
+      statusDetail: "2:26 - 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/wcb.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/mcc.png",
+      editorialHeadline: "Bulls at Cruise: what to know before tipoff",
+      editorialBody: "Bulls (5-4) visit Cruise (2-5) in NBA G League. Venue: Wayne State Fieldhouse. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 2/15. That history frames style matchups without relying on today's result.\n\nWhat to watch: Bulls and Cruise lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914621)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914621",
+        headline: "Bulls at Cruise: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Bulls%20Cruise&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Bulls+vs+Cruise"
+      }
+    },
+    "grarf-NBA2K-1a71daaf1c254d6a872c04e485db66c0": {
+      gameId: "grarf-NBA2K-1a71daaf1c254d6a872c04e485db66c0",
+      league: "NBA2K",
+      espnEventId: "401914624",
+      status: "scheduled",
+      awayTeam: "Magic",
+      homeTeam: "Legends",
+      awayTeamAbbrev: "OSC",
+      homeTeamAbbrev: "TEX",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-2",
+      homeRecord: "4-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/osc.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/tex.png",
+      editorialHeadline: "Magic at Legends: what to know before tipoff",
+      editorialBody: "Magic (6-2) visit Legends (4-3) in NBA G League \u2014 11/29 - 4:00 PM EST. Venue: Fifth Third Arena (TX). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Magic and Legends lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914624)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914624",
+        headline: "Magic at Legends: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Magic%20Legends&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Magic+vs+Legends"
+      }
+    },
+    "grarf-NBA2K-3cc37072fcf64fcda5d62b6729d54d7b": {
+      gameId: "grarf-NBA2K-3cc37072fcf64fcda5d62b6729d54d7b",
+      league: "NBA2K",
+      espnEventId: "401914623",
+      status: "scheduled",
+      awayTeam: "Herd",
+      homeTeam: "Skyforce",
+      awayTeamAbbrev: "WIS",
+      homeTeamAbbrev: "SXF",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-3",
+      homeRecord: "7-1",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/wis.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/sxf.png",
+      editorialHeadline: "Herd at Skyforce: what to know before tipoff",
+      editorialBody: "Herd (3-3) visit Skyforce (7-1) in NBA G League \u2014 11/29 - 4:00 PM EST. Venue: Sanford Pentagon. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Herd and Skyforce lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914623)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914623",
+        headline: "Herd at Skyforce: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Herd%20Skyforce&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Herd+vs+Skyforce"
+      }
+    },
+    "grarf-NBA2K-5943f34abf8b4c26bea4f48eb92e9c87": {
+      gameId: "grarf-NBA2K-5943f34abf8b4c26bea4f48eb92e9c87",
+      league: "NBA2K",
+      espnEventId: "401914622",
+      status: "scheduled",
+      awayTeam: "Capitanes",
+      homeTeam: "Spurs",
+      awayTeamAbbrev: "MXC",
+      homeTeamAbbrev: "AUS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-5",
+      homeRecord: "8-0",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/mxc.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/aus.png",
+      editorialHeadline: "Capitanes at Spurs: what to know before tipoff",
+      editorialBody: "Capitanes (3-5) visit Spurs (8-0) in NBA G League \u2014 11/29 - 4:00 PM EST. Venue: H-E-B Center at Cedar Park. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Capitanes and Spurs lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914622)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914622",
+        headline: "Capitanes at Spurs: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Capitanes%20Spurs&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Capitanes+vs+Spurs"
+      }
+    },
+    "grarf-NBA2K-34e922e694c5427daae146ca395fc03b": {
+      gameId: "grarf-NBA2K-34e922e694c5427daae146ca395fc03b",
+      league: "NBA2K",
+      espnEventId: "401914625",
+      status: "scheduled",
+      awayTeam: "Clippers",
+      homeTeam: "Stars",
+      awayTeamAbbrev: "SAN",
+      homeTeamAbbrev: "SLC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-2",
+      homeRecord: "4-3",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/san.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/slc.png",
+      editorialHeadline: "Clippers at Stars: what to know before tipoff",
+      editorialBody: "Clippers (5-2) visit Stars (4-3) in NBA G League \u2014 11/29 - 5:00 PM EST. Venue: Maverik Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 1/8. That history frames style matchups without relying on today's result.\n\nWhat to watch: Clippers and Stars lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914625)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914625",
+        headline: "Clippers at Stars: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Clippers%20Stars&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Clippers+vs+Stars"
+      }
+    },
+    "grarf-NBA2K-5547b1a6c3724bec9161b48b5eb97a58": {
+      gameId: "grarf-NBA2K-5547b1a6c3724bec9161b48b5eb97a58",
+      league: "NBA2K",
+      espnEventId: "401914626",
+      status: "scheduled",
+      awayTeam: "Remix",
+      homeTeam: "Lakers",
+      awayTeamAbbrev: "RCITY",
+      homeTeamAbbrev: "CVL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-3",
+      homeRecord: "6-2",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/rcity.png",
+      homeLogoUrl: "https://a.espncdn.com/guid/ed81f2d5-eaa5-343d-5b76-c685a731f733/logos/default.png",
+      editorialHeadline: "Remix at Lakers: what to know before tipoff",
+      editorialBody: "Remix (3-3) visit Lakers (6-2) in NBA G League \u2014 11/29 - 6:00 PM EST. Venue: Acrisure Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 2/15. That history frames style matchups without relying on today's result.\n\nWhat to watch: Remix and Lakers lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: NBA App. NBA G League context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/nba-development/game/_/gameId/401914626)",
+      recap: {
+        url: "https://www.espn.com/basketball/nba-development/game/_/gameId/401914626",
+        headline: "Remix at Lakers: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Remix%20Lakers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA2K+Remix+vs+Lakers"
+      }
+    },
+    "grarf-NCAAMSOC-9bf424a9abff4179828f66e4b522fbaa": {
+      gameId: "grarf-NCAAMSOC-9bf424a9abff4179828f66e4b522fbaa",
+      league: "NCAAMSOC",
+      espnEventId: "401932616",
+      status: "scheduled",
+      awayTeam: "Grand Canyon",
+      homeTeam: "Cornell",
+      awayTeamAbbrev: "GCU",
+      homeTeamAbbrev: "COR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "15-2-5",
+      homeRecord: "15-1-3",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
+      editorialHeadline: "Grand Canyon at Cornell: what to know before kickoff",
+      editorialBody: "Grand Canyon (15-2-5) visit Cornell (15-1-3) in NCAA Men's Soccer. Venue: Charles F. Berman Field. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Grand Canyon and Cornell lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Soccer context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932616)",
+      recap: {
+        url: "https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932616",
+        headline: "Grand Canyon at Cornell: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Cornell%20Grand%20Canyon&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAAMSOC+Cornell+vs+Grand+Canyon"
+      }
+    },
+    "grarf-NCAAMSOC-1a7e4a0153d5423398aa719aa6ac4a5a": {
+      gameId: "grarf-NCAAMSOC-1a7e4a0153d5423398aa719aa6ac4a5a",
+      league: "NCAAMSOC",
+      espnEventId: "401932612",
+      status: "scheduled",
+      awayTeam: "South Carolina",
+      homeTeam: "North Carolina",
+      awayTeamAbbrev: "SC",
+      homeTeamAbbrev: "UNC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "12-3-6",
+      homeRecord: "12-6-2",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+      editorialHeadline: "South Carolina at North Carolina: what to know before kickoff",
+      editorialBody: "South Carolina (12-3-6) visit North Carolina (12-6-2) in NCAA Men's Soccer. Venue: Dorrance Field. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: South Carolina and North Carolina lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Soccer context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932612)",
+      recap: {
+        url: "https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932612",
+        headline: "South Carolina at North Carolina: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=North%20Carolina%20South%20Carolina&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAAMSOC+North+Carolina+vs+South+Carolina"
+      }
+    },
+    "grarf-NCAAMSOC-2520ddeab5ff4d45931b4c6de05e15ae": {
+      gameId: "grarf-NCAAMSOC-2520ddeab5ff4d45931b4c6de05e15ae",
+      league: "NCAAMSOC",
+      espnEventId: "401932613",
+      status: "scheduled",
+      awayTeam: "Vermont",
+      homeTeam: "Kansas City",
+      awayTeamAbbrev: "UVM",
+      homeTeamAbbrev: "KC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "11-6-2",
+      homeRecord: "11-4-3",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+      editorialHeadline: "Vermont at Kansas City: what to know before kickoff",
+      editorialBody: "Vermont (11-6-2) visit Kansas City (11-4-3) in NCAA Men's Soccer. Venue: Stanley H. Durwood Soccer Stadium & Recreational Field. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Vermont and Kansas City lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Soccer context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932613)",
+      recap: {
+        url: "https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932613",
+        headline: "Vermont at Kansas City: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Kansas%20City%20Vermont&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAAMSOC+Kansas+City+vs+Vermont"
+      }
+    },
+    "grarf-NCAAMSOC-f838826be5f9448da0cd8f06d6a8ddff": {
+      gameId: "grarf-NCAAMSOC-f838826be5f9448da0cd8f06d6a8ddff",
+      league: "NCAAMSOC",
+      espnEventId: "401932617",
+      status: "scheduled",
+      awayTeam: "Washington",
+      homeTeam: "Indiana",
+      awayTeamAbbrev: "WASH",
+      homeTeamAbbrev: "IU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "12-5-4",
+      homeRecord: "15-5-1",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959968e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      editorialHeadline: "Washington at Indiana: what to know before kickoff",
+      editorialBody: "Washington (12-5-4) visit Indiana (15-5-1) in NCAA Men's Soccer. Venue: Bill Armstrong Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: WASH leads series 3-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Washington and Indiana lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Soccer context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932617)",
+      recap: {
+        url: "https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932617",
+        headline: "Washington at Indiana: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Indiana%20Washington&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAAMSOC+Indiana+vs+Washington"
+      }
+    },
+    "grarf-NCAAMSOC-41c2389b848a427a8c191c57ae7cd236": {
+      gameId: "grarf-NCAAMSOC-41c2389b848a427a8c191c57ae7cd236",
+      league: "NCAAMSOC",
+      espnEventId: "401932618",
+      status: "scheduled",
+      awayTeam: "NC State",
+      homeTeam: "Oregon State",
+      awayTeamAbbrev: "NCSU",
+      homeTeamAbbrev: "ORST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "\u2014",
+      statusDetail: "Scheduled",
+      startTimeMs: 1796004e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/152.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      editorialHeadline: "NC State at Oregon State: what to know before kickoff",
+      editorialBody: "NC State visit Oregon State in NCAA Men's Soccer. Venue: Paul Lorenz Field. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: NC State and Oregon State lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Men's Soccer context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932618)",
+      recap: {
+        url: "https://www.espn.com/soccer/usa.ncaa.m.1/game/_/gameId/401932618",
+        headline: "NC State at Oregon State: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Oregon%20State%20NC%20State&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAAMSOC+Oregon+State+vs+NC+State"
+      }
+    },
+    "grarf-NFL-bfe3e47b91fd48ba9ba5fd4106fa647e": {
+      gameId: "grarf-NFL-bfe3e47b91fd48ba9ba5fd4106fa647e",
+      league: "NFL",
+      espnEventId: "401873087",
+      status: "live",
+      awayTeam: "Saints",
+      homeTeam: "Bengals",
+      awayTeamAbbrev: "NO",
+      homeTeamAbbrev: "CIN",
+      awayScore: 3,
+      homeScore: 12,
+      awayRecord: "3-7",
+      homeRecord: "7-3",
+      statusDetail: "10:22 - 4th Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+      editorialHeadline: "Saints at Bengals: what to know before kickoff",
+      editorialBody: "Saints (3-7) visit Bengals (7-3) in NFL. Venue: Paycor Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Saints: Quincy Riley (Questionable), Asim Richards (Out), Taliese Fuaga (Out), CJ Donaldson (Out), Zach Wilson (Out) \xB7 Bengals: Brian Parker II (Out), Dalton Risner (Out), Landon Robinson (Out), Myles Hinton (Out), Tee Higgins (Out).\n\nBengals look to bounce back vs. Saints, protect AFC North lead\n\nNew Orleans Saints vs. Cincinnati Bengals Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Saints and Bengals lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873087) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_NO@CIN/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873087",
+        headline: "Saints at Bengals: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Saints%20Bengals&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Saints+vs+Bengals"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/saints-at-bengals-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-04b36182e6d24384ac7b414a08d7f7cb": {
+      gameId: "grarf-NFL-04b36182e6d24384ac7b414a08d7f7cb",
+      league: "NFL",
+      espnEventId: "401873088",
+      status: "live",
+      awayTeam: "Giants",
+      homeTeam: "Colts",
+      awayTeamAbbrev: "NYG",
+      homeTeamAbbrev: "IND",
+      awayScore: 20,
+      homeScore: 23,
+      awayRecord: "6-3-1",
+      homeRecord: "3-8",
+      statusDetail: "15:00 - 4th Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
+      editorialHeadline: "Giants at Colts: what to know before kickoff",
+      editorialBody: "Giants (6-3-1) visit Colts (3-8) in NFL. Venue: Lucas Oil Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Giants: Dru Phillips (Out), Theo Johnson (Out), Jason Pinnock (Out), Josh Sills (Out), Elijah Campbell (Out) \xB7 Colts: Shane Buechele (Out), Charvarius Ward (Out), Jerry Tillery (Out), Jalen Travis (Out), Will Mallory (Out).\n\nAnthony Richardson to make first start in nearly two years vs. Giants\n\nNew York Giants vs. Indianapolis Colts Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Giants and Colts lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873088) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_NYG@IND/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873088",
+        headline: "Giants at Colts: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Giants%20Colts&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Giants+vs+Colts"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/giants-at-colts-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-e7b450c5e7244b24928a2a1b433e3253": {
+      gameId: "grarf-NFL-e7b450c5e7244b24928a2a1b433e3253",
+      league: "NFL",
+      espnEventId: "401873089",
+      status: "live",
+      awayTeam: "Jets",
+      homeTeam: "Dolphins",
+      awayTeamAbbrev: "NYJ",
+      homeTeamAbbrev: "MIA",
+      awayScore: 17,
+      homeScore: 6,
+      awayRecord: "3-8",
+      homeRecord: "1-9",
+      statusDetail: "5:41 - 3rd Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png",
+      editorialHeadline: "Jets at Dolphins: what to know before kickoff",
+      editorialBody: "Jets (3-8) visit Dolphins (1-9) in NFL. Venue: Hard Rock Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Jets: Jamien Sherwood (Questionable), Jelani Woods (Out), Trevin Wallace (Out), Nate Lynn (Out), Jarvis Brownlee Jr. (Out) \xB7 Dolphins: Austin Jackson (Questionable), Malik Washington (Out), Justin Joly (Out), Jaylin Simpson (Out), Caedan Wallace (Out).\n\nDolphins eye season sweep of Jets as rookie wall looms\n\nNew York Jets vs. Miami Dolphins Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Jets and Dolphins lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873089) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_NYJ@MIA/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873089",
+        headline: "Jets at Dolphins: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Jets%20Dolphins&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Jets+vs+Dolphins"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/jets-at-dolphins-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-6c5c17f2b10c4f868c3267fe3161bc02": {
+      gameId: "grarf-NFL-6c5c17f2b10c4f868c3267fe3161bc02",
+      league: "NFL",
+      espnEventId: "401873084",
+      status: "live",
+      awayTeam: "Falcons",
+      homeTeam: "Vikings",
+      awayTeamAbbrev: "ATL",
+      homeTeamAbbrev: "MIN",
+      awayScore: 14,
+      homeScore: 14,
+      awayRecord: "3-7",
+      homeRecord: "7-3",
+      statusDetail: "13:11 - 4th Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+      editorialHeadline: "Falcons at Vikings: what to know before kickoff",
+      editorialBody: "Falcons (3-7) visit Vikings (7-3) in NFL. Venue: U.S. Bank Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Falcons: Delarrin Turner-Yell (Questionable), Mike Ford Jr. (Questionable), Jack Strand (Out), Cameron Williams (Out), Jahan Dotson (Out) \xB7 Vikings: Carson Wentz (Out), Blake Cashman (Out), Isaiah Rodgers (Out), Theo Jackson (Out), Max Brosmer (Out).\n\nKirk Cousins leads Vikings against former team Falcons\n\nAtlanta Falcons vs. Minnesota Vikings Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Falcons and Vikings lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873084) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_ATL@MIN/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873084",
+        headline: "Falcons at Vikings: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Falcons%20Vikings&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Falcons+vs+Vikings"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/falcons-at-vikings-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-5e382cfbefb64ccdae744d47c5cedddb": {
+      gameId: "grarf-NFL-5e382cfbefb64ccdae744d47c5cedddb",
+      league: "NFL",
+      espnEventId: "401873090",
+      status: "live",
+      awayTeam: "Titans",
+      homeTeam: "Jaguars",
+      awayTeamAbbrev: "TEN",
+      homeTeamAbbrev: "JAX",
+      awayScore: 20,
+      homeScore: 31,
+      awayRecord: "1-9",
+      homeRecord: "7-3",
+      statusDetail: "0:22 - 3rd Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+      editorialHeadline: "Titans at Jaguars: what to know before kickoff",
+      editorialBody: "Titans (1-9) visit Jaguars (7-3) in NFL. Venue: EverBank Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Titans: Chandler Zavala (Questionable), Alontae Taylor (Questionable), Matthew Wright (Out), Nazir Stackhouse (Out), Corey Thornton (Out) \xB7 Jaguars: Wyatt Milum (Questionable), Kaevon Merriweather (Questionable), Danny Striggow (Out), Bhayshul Tuten (Out), Parker Washington (Out).\n\nJaguars look to simplify offense, rebound against reeling Titans\n\nTennessee Titans vs. Jacksonville Jaguars Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Titans and Jaguars lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873090) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_TEN@JAC/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873090",
+        headline: "Titans at Jaguars: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Titans%20Jaguars&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Titans+vs+Jaguars"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/titans-at-jaguars-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-f269bdd1aab3490ead16063d9b8099d3": {
+      gameId: "grarf-NFL-f269bdd1aab3490ead16063d9b8099d3",
+      league: "NFL",
+      espnEventId: "401873085",
+      status: "live",
+      awayTeam: "Ravens",
+      homeTeam: "Texans",
+      awayTeamAbbrev: "BAL",
+      homeTeamAbbrev: "HOU",
+      awayScore: 20,
+      homeScore: 13,
+      awayRecord: "4-7",
+      homeRecord: "4-6",
+      statusDetail: "14:19 - 4th Quarter",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png",
+      editorialHeadline: "Ravens at Texans: what to know before kickoff",
+      editorialBody: "Ravens (4-7) visit Texans (4-6) in NFL. Venue: Reliant Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nAvailability to monitor: Ravens: Elijah Sarratt (Out), Adam Randall (Out), Chandler Rivers (Out), Nnamdi Madubuike (Out), Aeneas Peebles (Out) \xB7 Texans: Jake Hansen (Questionable), Wade Woodaz (Questionable), Will Anderson Jr. (Questionable), Keylan Rutledge (Out), Nate Thomas (Out).\n\nTexans look to stay in playoff hunt as reeling Ravens visit\n\nBaltimore Ravens vs. Houston Texans Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Ravens and Texans lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873085) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_BAL@HOU/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873085",
+        headline: "Ravens at Texans: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Ravens%20Texans&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Ravens+vs+Texans"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/ravens-at-texans-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-2c9c5f31b72045689f46938bb2a6a520": {
+      gameId: "grarf-NFL-2c9c5f31b72045689f46938bb2a6a520",
+      league: "NFL",
+      espnEventId: "401873093",
+      status: "scheduled",
+      awayTeam: "Patriots",
+      homeTeam: "Chargers",
+      awayTeamAbbrev: "NE",
+      homeTeamAbbrev: "LAC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-5",
+      homeRecord: "1-9",
+      statusDetail: "11/29 - 4:05 PM EST",
+      startTimeMs: 17959863e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+      editorialHeadline: "Patriots at Chargers: what to know before kickoff",
+      editorialBody: "Patriots (5-5) visit Chargers (1-9) in NFL \u2014 11/29 - 4:05 PM EST. Venue: SoFi Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Los Angeles Chargers 56.5% vs New England Patriots 43.2% (ESPN Matchup Predictor).\n\nAvailability to monitor: Patriots: Walter Rouse (Out), Drake Maye (Out), Dametrious Crownover (Out), Carlton Davis III (Out), Joshua Farmer (Out) \xB7 Chargers: Akheem Mesidor (Out), Tarheeb Still (Out), Brenen Thompson (Out), Keaton Mitchell (Out), Daiyan Henley (Out).\n\nNew England Patriots vs. Los Angeles Chargers Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Patriots and Chargers lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873093) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_NE@LAC/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873093",
+        headline: "Patriots at Chargers: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Patriots%20Chargers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Patriots+vs+Chargers"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/patriots-at-chargers-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-08f6999693ca42f1aab833542ef8f0a7": {
+      gameId: "grarf-NFL-08f6999693ca42f1aab833542ef8f0a7",
+      league: "NFL",
+      espnEventId: "401873092",
+      status: "scheduled",
+      awayTeam: "Commanders",
+      homeTeam: "Cardinals",
+      awayTeamAbbrev: "WSH",
+      homeTeamAbbrev: "ARI",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-5-1",
+      homeRecord: "3-8",
+      statusDetail: "11/29 - 4:25 PM EST",
+      startTimeMs: 17959875e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+      editorialHeadline: "Commanders at Cardinals: what to know before kickoff",
+      editorialBody: "Commanders (4-5-1) visit Cardinals (3-8) in NFL \u2014 11/29 - 4:25 PM EST. Venue: State Farm Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Arizona Cardinals 35.9% vs Washington Commanders 63.8% (ESPN Matchup Predictor).\n\nAvailability to monitor: Commanders: Athan Kaliakmanis (Out), Amik Robertson (Out), Tanoa Togiai (Out), Robert Henry Jr. (Out), Ricky Barber (Out) \xB7 Cardinals: Starling Thomas V (Out), Kingsley Eguakun (Out), Jon Gaines II (Out), Joey Aguilar (Out), Carson Beck (Out).\n\nWashington Commanders vs. Arizona Cardinals Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Commanders and Cardinals lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873092) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_WAS@ARI/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873092",
+        headline: "Commanders at Cardinals: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Commanders%20Cardinals&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Commanders+vs+Cardinals"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/commanders-at-cardinals-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-694336ebdf194ca6b383c0beee41e286": {
+      gameId: "grarf-NFL-694336ebdf194ca6b383c0beee41e286",
+      league: "NFL",
+      espnEventId: "401873091",
+      status: "scheduled",
+      awayTeam: "Seahawks",
+      homeTeam: "49ers",
+      awayTeamAbbrev: "SEA",
+      homeTeamAbbrev: "SF",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-4",
+      homeRecord: "9-1",
+      statusDetail: "11/29 - 4:25 PM EST",
+      startTimeMs: 17959875e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+      editorialHeadline: "Seahawks at 49ers: what to know before kickoff",
+      editorialBody: "Seahawks (6-4) visit 49ers (9-1) in NFL \u2014 11/29 - 4:25 PM EST. Venue: Levi's Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): San Francisco 49ers 45.3% vs Seattle Seahawks 54.3% (ESPN Matchup Predictor).\n\nAvailability to monitor: Seahawks: Emanuel Wilson (Out), Jalen Milroe (Out), Quenton Nelson (Out), Jarran Reed (Out), Abraham Lucas (Out) \xB7 49ers: Jordan Watkins (Out), Ephesians Prysock (Out), Khalid Kareem (Out), Enrique Cruz Jr. (Out), Brock Purdy (Out).\n\nSeattle Seahawks vs. San Francisco 49ers Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Seahawks and 49ers lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873091) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_SEA@SF/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873091",
+        headline: "Seahawks at 49ers: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Seahawks%2049ers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Seahawks+vs+49ers"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/seahawks-at-49ers-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NFL-b7f72f8004174da7ba1665893f7689fe": {
+      gameId: "grarf-NFL-b7f72f8004174da7ba1665893f7689fe",
+      league: "NFL",
+      espnEventId: "401873086",
+      status: "scheduled",
+      awayTeam: "Raiders",
+      homeTeam: "Browns",
+      awayTeamAbbrev: "LV",
+      homeTeamAbbrev: "CLE",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-7",
+      homeRecord: "6-4",
+      statusDetail: "11/29 - 8:20 PM EST",
+      startTimeMs: 17960016e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+      editorialHeadline: "Raiders at Browns: what to know before kickoff",
+      editorialBody: "Raiders (4-7) visit Browns (6-4) in NFL \u2014 11/29 - 8:20 PM EST. Venue: Huntington Bank Field. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Cleveland Browns 66.9% vs Las Vegas Raiders 32.8% (ESPN Matchup Predictor).\n\nAvailability to monitor: Raiders: Brock Bowers (Questionable), Darrell Luter Jr. (Out), Jackson Powers-Johnson (Injured Reserve), Tim Keenan III (Injured Reserve), Patrick Johnson (Questionable) \xB7 Browns: Denzel Boston (Questionable), Austin Barber (Questionable), Derek Barnett (Out), Michael Burton (Injured Reserve), Kalia Davis (Injured Reserve).\n\nLas Vegas Raiders vs. Cleveland Browns Live Score and Stats - November 29, 2026 Gametracker\n\nWhat to watch: Raiders and Browns lean on different paths to value\u2014down-and-distance efficiency, red-zone trips, and turnover margin are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/football/nfl/game/_/gameId/401873086) \xB7 [CBS Sports](https://www.cbssports.com/nfl/gametracker/preview/NFL_20261129_LV@CLE/)",
+      recap: {
+        url: "https://www.espn.com/football/nfl/game/_/gameId/401873086",
+        headline: "Raiders at Browns: what to know before kickoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Raiders%20Browns&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NFL+Raiders+vs+Browns"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/raiders-at-browns-2026-reg-12?tab=highlights-replays"
+      }
+    },
+    "grarf-NHL-3eb2b46ee9c74678948fdfc1a094ebd0": {
+      gameId: "grarf-NHL-3eb2b46ee9c74678948fdfc1a094ebd0",
       league: "NHL",
-      espnEventId: "401892727",
+      espnEventId: "401892823",
+      status: "live",
+      awayTeam: "Wild",
+      homeTeam: "Blackhawks",
+      awayTeamAbbrev: "MIN",
+      homeTeamAbbrev: "CHI",
+      awayScore: 1,
+      homeScore: 2,
+      awayRecord: "18-4-6",
+      homeRecord: "10-14-2",
+      statusDetail: "11:26 - 2nd Period",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
+      editorialHeadline: "Wild at Blackhawks: what to know before puck drop",
+      editorialBody: "Wild (18-4-6) visit Blackhawks (10-14-2) in NHL. Venue: United Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: MIN -250.\n\nAvailability to monitor: Wild: Danila Yurov (Out), Olli Maatta (Injured Reserve), Quinn Hughes (Injured Reserve) \xB7 Blackhawks: Tyler Bertuzzi (Out), Jordan Greenway (Out), Patrick Kane (Injured Reserve), Connor Bedard (Injured Reserve), Bowen Byram (Injured Reserve).\n\nBlackhawks seek fifth straight win as they host slumping Wild\n\nNHL Game preview for the Minnesota Wild vs. Chicago Blackhawks game on November 29, 2026. Follow every play as it happens throughout the NHL season on CBS Sports and the CBS Sports app.\n\nNHL Gamecenter - Minnesota Wild vs. Chicago Blackhawks, Nov 29, 2026 - summary, stats, boxscore, play by play, recap and more.\n\nOttawa Senators (17-8-3, in the Atlantic Division) vs. Nashville Predators (14-6-6, in the Central Division)\n\nWhat to watch: Wild and Blackhawks lean on different paths to value\u20145-on-5 shot quality, special teams, and goaltending swings are the likeliest swing factors before the opening whistle.\n\n[ESPN](https://www.espn.com/hockey/nhl/game/_/gameId/401892823) \xB7 [ESPN](http://www.espn.com/nhl/preview?gameId=401892825) \xB7 [CBS Sports](https://www.cbssports.com/nhl/gametracker/preview/NHL_20261129_MIN@CHI/)",
+      recap: {
+        url: "https://www.espn.com/hockey/nhl/game/_/gameId/401892823",
+        headline: "Wild at Blackhawks: what to know before puck drop"
+      },
+      gameCenter: {
+        url: "https://www.nhl.com/gamecenter/min-vs-chi/2026/11/29/2026020428"
+      },
+      social: {
+        url: "https://x.com/search?q=Wild%20Blackhawks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Wild+vs+Blackhawks"
+      }
+    },
+    "grarf-NHL-6b09752af9fa499181dd998f9cdbd5b0": {
+      gameId: "grarf-NHL-6b09752af9fa499181dd998f9cdbd5b0",
+      league: "NHL",
+      espnEventId: "401892824",
       status: "scheduled",
       awayTeam: "Canucks",
-      homeTeam: "Mammoth",
+      homeTeam: "Bruins",
       awayTeamAbbrev: "VAN",
-      homeTeamAbbrev: "UTA",
+      homeTeamAbbrev: "BOS",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "3-17-1",
-      homeRecord: "10-8-3",
-      statusDetail: "11/16 - 9:30 PM EST",
-      startTimeMs: 17948826e5,
+      awayRecord: "6-21-1",
+      homeRecord: "15-9-1",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
       awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
-      editorialHeadline: "[Brock Boeser](https://www.google.com/search?q=Brock%20Boeser) powers [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) past [Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth)",
-      editorialBody: "[Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) defeated [Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth) 3-2. [Brock Boeser](https://www.google.com/search?q=Brock%20Boeser) recorded 1 goal and 2 assists (3 points) for [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks). [Jake DeBrusk](https://www.google.com/search?q=Jake%20DeBrusk) recorded 1 goal and 1 assist (2 points) for [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks). [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) and [Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Utah%20Mammoth",
-      awayTeamUrl: "https://www.google.com/search?q=Vancouver%20Canucks",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
+      editorialHeadline: "Canucks at Bruins: what to know before puck drop",
+      editorialBody: "Canucks (6-21-1) visit Bruins (15-9-1) in NHL \u2014 11/29 - 5:00 PM EST. Venue: TD Garden. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series starts 11/29. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: BOS -298.\n\nAvailability to monitor: Canucks: Filip Chytil (Out), Elias Pettersson (Injured Reserve), Brendan Gallagher (Injured Reserve), Guillaume Brisebois (Injured Reserve), Mackenzie MacEachern (Injured Reserve) \xB7 Bruins: David Pastrnak (Out), James Hagens (Injured Reserve).\n\n[ESPN](https://www.espn.com/hockey/nhl/game/_/gameId/401892824) \xB7 [ESPN](http://www.espn.com/nhl/preview?gameId=401892824) \xB7 [CBS Sports](https://www.cbssports.com/nhl/gametracker/preview/NHL_20261129_VAN@BOS/)",
       recap: {
-        url: "https://www.espn.com/nhl/recap?gameId=401892727",
-        headline: "[Brock Boeser](https://www.google.com/search?q=Brock%20Boeser) powers [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) past [Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth)"
+        url: "https://www.espn.com/hockey/nhl/game/_/gameId/401892824",
+        headline: "Canucks at Bruins: what to know before puck drop"
       },
       gameCenter: {
-        url: "https://www.espn.com/nhl/boxscore/_/gameId/401892727"
+        url: "https://www.nhl.com/gamecenter/van-vs-bos/2026/11/29/2026020429"
       },
       social: {
-        url: "https://x.com/search?q=Canucks%20Mammoth&src=typed_query"
+        url: "https://x.com/search?q=Canucks%20Bruins&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NHL+Canucks+vs+Mammoth"
+        url: "https://www.google.com/search?q=NHL+Canucks+vs+Bruins"
       }
     },
-    "grarf-MNCAAB-27f122d7127c4b55b205f89db6a3aff8": {
-      gameId: "grarf-MNCAAB-27f122d7127c4b55b205f89db6a3aff8",
-      league: "MNCAAB",
-      espnEventId: "401911211",
+    "grarf-POR1-2941f46b7ab947f8901a0305c4b880c0": {
+      gameId: "grarf-POR1-2941f46b7ab947f8901a0305c4b880c0",
+      league: "POR1",
+      espnEventId: "401885387",
+      status: "scheduled",
+      awayTeam: "Sporting",
+      homeTeam: "FC Porto",
+      awayTeamAbbrev: "SCP",
+      homeTeamAbbrev: "FCP",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "7-3-1",
+      homeRecord: "11-0-0",
+      statusDetail: "Scheduled",
+      startTimeMs: 17959842e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      editorialHeadline: "Sporting at FC Porto: what to know before kickoff",
+      editorialBody: "Sporting (7-3-1) visit FC Porto (11-0-0) in Primeira Liga. Venue: Est\xE1dio do Drag\xE3o. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 1-1-3. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: FCP -110.\n\nWhat to watch: Sporting and FC Porto lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Primeira Liga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/por.1/game/_/gameId/401885387)",
+      recap: {
+        url: "https://www.espn.com/soccer/por.1/game/_/gameId/401885387",
+        headline: "Sporting at FC Porto: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5887687"
+      },
+      social: {
+        url: "https://x.com/search?q=FC%20Porto%20Sporting&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=POR1+FC+Porto+vs+Sporting"
+      }
+    },
+    "grarf-POR1-d1950926810f4b54b72e993e4575f5da": {
+      gameId: "grarf-POR1-d1950926810f4b54b72e993e4575f5da",
+      league: "POR1",
+      espnEventId: "401885390",
       status: "final",
-      awayTeam: "Ferrum",
-      homeTeam: "G Washington",
-      awayTeamAbbrev: "FC",
-      homeTeamAbbrev: "GW",
+      awayTeam: "Estoril",
+      homeTeam: "Gil Vicente",
+      awayTeamAbbrev: "EPF",
+      homeTeamAbbrev: "GVFC",
+      awayScore: 1,
+      homeScore: 4,
+      awayRecord: "0-2-9",
+      homeRecord: "6-3-3",
+      statusDetail: "FT",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      editorialHeadline: "Estoril at Gil Vicente: what to know before kickoff",
+      editorialBody: "Estoril (0-2-9) visit Gil Vicente (6-3-3) in Primeira Liga. Venue: Est\xE1dio Cidade de Barcelos. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Estoril and Gil Vicente lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Primeira Liga context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/por.1/game/_/gameId/401885390)",
+      recap: {
+        url: "https://www.espn.com/soccer/por.1/game/_/gameId/401885390",
+        headline: "Estoril at Gil Vicente: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5887684"
+      },
+      social: {
+        url: "https://x.com/search?q=Gil%20Vicente%20Estoril&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=POR1+Gil+Vicente+vs+Estoril"
+      }
+    },
+    "grarf-RUGBYTOP14-68439b40e2d743ddae66868713c14629": {
+      gameId: "grarf-RUGBYTOP14-68439b40e2d743ddae66868713c14629",
+      league: "RUGBYTOP14",
+      espnEventId: "604426",
+      status: "live",
+      awayTeam: "Toulon",
+      homeTeam: "Clermont Auvergne",
+      awayTeamAbbrev: "RC",
+      homeTeamAbbrev: "ASM",
+      awayScore: 0,
+      homeScore: 7,
+      awayRecord: "WWWWW",
+      homeRecord: "LWLLL",
+      statusDetail: "1'",
+      startTimeMs: 17959827e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/rugby/teams/500/25986.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/rugby/teams/500/25917.png",
+      editorialHeadline: "Toulon at Clermont Auvergne: what to know before tipoff",
+      editorialBody: "Toulon (WWWWW) visit Clermont Auvergne (LWLLL) in Top 14 \u2014 1'. Venue: Stade Marcel Michelin. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Toulon and Clermont Auvergne lean on different paths to value\u2014efficiency on both ends and late-game execution are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Top 14 context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/rugby/270559/game/_/gameId/604426)",
+      recap: {
+        url: "https://www.espn.com/rugby/270559/game/_/gameId/604426",
+        headline: "Toulon at Clermont Auvergne: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Toulon%20Clermont%20Auvergne&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=RUGBYTOP14+Toulon+vs+Clermont+Auvergne"
+      }
+    },
+    "grarf-SERIEA-29f45c7d0b664c6c8f97d4f8c5b91f9c": {
+      gameId: "grarf-SERIEA-29f45c7d0b664c6c8f97d4f8c5b91f9c",
+      league: "SERIEA",
+      espnEventId: "401874994",
+      status: "live",
+      awayTeam: "Juventus",
+      homeTeam: "Como",
+      awayTeamAbbrev: "JUV",
+      homeTeamAbbrev: "COMO",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-3-3",
+      homeRecord: "8-2-2",
+      statusDetail: "34'",
+      startTimeMs: 17959815e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      editorialHeadline: "Juventus at Como: what to know before kickoff",
+      editorialBody: "Juventus (6-3-3) visit Como (8-2-2) in Serie A \u2014 34'. Venue: Giuseppe Sinigaglia. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: JUV leads series 3-2. That history frames style matchups without relying on today's result.\n\nPregame line noted on the operational snapshot: COMO -115.\n\nWhat to watch: Juventus and Como lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Paramount+. Serie A context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ita.1/game/_/gameId/401874994)",
+      recap: {
+        url: "https://www.espn.com/soccer/ita.1/game/_/gameId/401874994",
+        headline: "Juventus at Como: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/juventus-vs-como/3br5rd#5749762"
+      },
+      social: {
+        url: "https://x.com/search?q=Como%20Juventus&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Como+vs+Juventus"
+      }
+    },
+    "grarf-SERIEA-f122ddd312694a9ebefa47108d5edbb9": {
+      gameId: "grarf-SERIEA-f122ddd312694a9ebefa47108d5edbb9",
+      league: "SERIEA",
+      espnEventId: "401875031",
+      status: "final",
+      awayTeam: "Fiorentina",
+      homeTeam: "Udinese",
+      awayTeamAbbrev: "FIO",
+      homeTeamAbbrev: "UDI",
+      awayScore: 0,
+      homeScore: 1,
+      awayRecord: "2-3-8",
+      homeRecord: "2-3-8",
+      statusDetail: "FT",
+      startTimeMs: 17959518e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+      editorialHeadline: "Fiorentina at Udinese: what to know before kickoff",
+      editorialBody: "Fiorentina (2-3-8) visit Udinese (2-3-8) in Serie A. Venue: Stadio Friuli. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Fiorentina and Udinese lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: CBSSN. Serie A context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ita.1/game/_/gameId/401875031)",
+      recap: {
+        url: "https://www.espn.com/soccer/ita.1/game/_/gameId/401875031",
+        headline: "Fiorentina at Udinese: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/fiorentina-vs-udinese/2few0w#5749768"
+      },
+      social: {
+        url: "https://x.com/search?q=Udinese%20Fiorentina&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Udinese+vs+Fiorentina"
+      },
+      highlights: {
+        url: "https://www.youtube.com/watch?v=TUs4tmgXgRQ"
+      }
+    },
+    "grarf-SERIEA-cd8db9c28dae43b3a375583bf3144e4c": {
+      gameId: "grarf-SERIEA-cd8db9c28dae43b3a375583bf3144e4c",
+      league: "SERIEA",
+      espnEventId: "401874992",
+      status: "final",
+      awayTeam: "Napoli",
+      homeTeam: "Sassuolo",
+      awayTeamAbbrev: "NAP",
+      homeTeamAbbrev: "SAS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-4-4",
+      homeRecord: "2-3-8",
+      statusDetail: "FT",
+      startTimeMs: 17959608e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+      editorialHeadline: "Napoli at Sassuolo: what to know before kickoff",
+      editorialBody: "Napoli (5-4-4) visit Sassuolo (2-3-8) in Serie A. Venue: Mapei Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: NAP leads series 5-0. That history frames style matchups without relying on today's result.\n\nWhat to watch: Napoli and Sassuolo lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: CBSSN. Serie A context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ita.1/game/_/gameId/401874992)",
+      recap: {
+        url: "https://www.espn.com/soccer/ita.1/game/_/gameId/401874992",
+        headline: "Napoli at Sassuolo: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/sassuolo-vs-napoli/2mirhu#5749766"
+      },
+      social: {
+        url: "https://x.com/search?q=Sassuolo%20Napoli&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Sassuolo+vs+Napoli"
+      },
+      highlights: {
+        url: "https://www.youtube.com/watch?v=kUoMFxW18No"
+      }
+    },
+    "grarf-SERIEA-f34d5c6f74e044f5be61f13c948dd103": {
+      gameId: "grarf-SERIEA-f34d5c6f74e044f5be61f13c948dd103",
+      league: "SERIEA",
+      espnEventId: "401874769",
+      status: "final",
+      awayTeam: "Monza",
+      homeTeam: "AS Roma",
+      awayTeamAbbrev: "MON",
+      homeTeamAbbrev: "ROMA",
+      awayScore: 0,
+      homeScore: 4,
+      awayRecord: "3-1-9",
+      homeRecord: "10-3-0",
+      statusDetail: "FT",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      editorialHeadline: "Monza at AS Roma: what to know before kickoff",
+      editorialBody: "Monza (3-1-9) visit AS Roma (10-3-0) in Serie A. Venue: Olimpico. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: ROMA leads series 3-0-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Monza and AS Roma lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: Paramount+. Serie A context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/ita.1/game/_/gameId/401874769)",
+      recap: {
+        url: "https://www.espn.com/soccer/ita.1/game/_/gameId/401874769",
+        headline: "Monza at AS Roma: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/monza-vs-roma/1wp34b#5749760"
+      },
+      social: {
+        url: "https://x.com/search?q=AS%20Roma%20Monza&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+AS+Roma+vs+Monza"
+      }
+    },
+    "grarf-SPFL-c3c54f8efa6f46bc9ae293cea672a08d": {
+      gameId: "grarf-SPFL-c3c54f8efa6f46bc9ae293cea672a08d",
+      league: "SPFL",
+      espnEventId: "401878330",
+      status: "final",
+      awayTeam: "Celtic",
+      homeTeam: "Hearts",
+      awayTeamAbbrev: "CEL",
+      homeTeamAbbrev: "HOM",
+      awayScore: 1,
+      homeScore: 3,
+      awayRecord: "11-1-3",
+      homeRecord: "8-2-4",
+      statusDetail: "FT",
+      startTimeMs: 17959644e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      editorialHeadline: "Celtic at Hearts: what to know before kickoff",
+      editorialBody: "Celtic (11-1-3) visit Hearts (8-2-4) in Scottish Premiership. Venue: Tynecastle Park. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: Series tied 2-2-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Celtic and Hearts lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. Scottish Premiership context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/sco.1/game/_/gameId/401878330)",
+      recap: {
+        url: "https://www.espn.com/soccer/sco.1/game/_/gameId/401878330",
+        headline: "Celtic at Hearts: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5793984"
+      },
+      social: {
+        url: "https://x.com/search?q=Hearts%20Celtic&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SPFL+Hearts+vs+Celtic"
+      }
+    },
+    "grarf-SUPERLIG-0ba3d9f63ef54c18a57baf6813645daa": {
+      gameId: "grarf-SUPERLIG-0ba3d9f63ef54c18a57baf6813645daa",
+      league: "SUPERLIG",
+      espnEventId: "401888367",
+      status: "final",
+      awayTeam: "Kocaelispor",
+      homeTeam: "\xC7orum FK",
+      awayTeamAbbrev: "KOC",
+      homeTeamAbbrev: "COR",
+      awayScore: 1,
+      homeScore: 0,
+      awayRecord: "7-2-4",
+      homeRecord: "5-1-7",
+      statusDetail: "FT",
+      startTimeMs: 17959482e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/995.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      editorialHeadline: "Kocaelispor at \xC7orum FK: what to know before kickoff",
+      editorialBody: "Kocaelispor (7-2-4) visit \xC7orum FK (5-1-7) in S\xFCper Lig. Venue: \xC7orum Sehir Stadyumu. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Kocaelispor and \xC7orum FK lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. S\xFCper Lig context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/tur.1/game/_/gameId/401888367)",
+      recap: {
+        url: "https://www.espn.com/soccer/tur.1/game/_/gameId/401888367",
+        headline: "Kocaelispor at \xC7orum FK: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5904817"
+      },
+      social: {
+        url: "https://x.com/search?q=%C3%87orum%20FK%20Kocaelispor&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SUPERLIG+%C3%87orum+FK+vs+Kocaelispor"
+      },
+      highlights: {
+        url: "https://www.youtube.com/watch?v=J6mx-eT9hqY"
+      }
+    },
+    "grarf-SUPERLIG-b0e83b029b4f497c85ff192d6714d282": {
+      gameId: "grarf-SUPERLIG-b0e83b029b4f497c85ff192d6714d282",
+      league: "SUPERLIG",
+      espnEventId: "401888242",
+      status: "final",
+      awayTeam: "Istanbul BB",
+      homeTeam: "Eyupspor",
+      awayTeamAbbrev: "IBFK",
+      homeTeamAbbrev: "EYU",
+      awayScore: 5,
+      homeScore: 1,
+      awayRecord: "7-2-4",
+      homeRecord: "1-0-12",
+      statusDetail: "FT",
+      startTimeMs: 17959572e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/7914.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/20729.png",
+      editorialHeadline: "Istanbul BB at Eyupspor: what to know before kickoff",
+      editorialBody: "Istanbul BB (7-2-4) visit Eyupspor (1-0-12) in S\xFCper Lig. Venue: Esenyurt Necmi Kadioglu Stadi. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: IBFK leads series 2-0-2. That history frames style matchups without relying on today's result.\n\nWhat to watch: Istanbul BB and Eyupspor lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. S\xFCper Lig context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/tur.1/game/_/gameId/401888242)",
+      recap: {
+        url: "https://www.espn.com/soccer/tur.1/game/_/gameId/401888242",
+        headline: "Istanbul BB at Eyupspor: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5904813"
+      },
+      social: {
+        url: "https://x.com/search?q=Eyupspor%20Istanbul%20BB&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SUPERLIG+Eyupspor+vs+Istanbul+BB"
+      },
+      highlights: {
+        url: "https://www.youtube.com/watch?v=nNlajoFqY08"
+      }
+    },
+    "grarf-SUPERLIG-83cc03f0cf954562aa00822ac626ddef": {
+      gameId: "grarf-SUPERLIG-83cc03f0cf954562aa00822ac626ddef",
+      league: "SUPERLIG",
+      espnEventId: "401888238",
+      status: "final",
+      awayTeam: "Erzurum",
+      homeTeam: "Fenerbahce",
+      awayTeamAbbrev: "ERZ",
+      homeTeamAbbrev: "FEN",
+      awayScore: 0,
+      homeScore: 3,
+      awayRecord: "4-2-7",
+      homeRecord: "7-2-4",
+      statusDetail: "FT",
+      startTimeMs: 1795968e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      editorialHeadline: "Erzurum at Fenerbahce: what to know before kickoff",
+      editorialBody: "Erzurum (4-2-7) visit Fenerbahce (7-2-4) in S\xFCper Lig. Venue: \u015E\xFCkr\xFC Saraco\u011Flu Stadium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nHead-to-head / series context from ESPN's pregame data: FEN leads series 3-0-1. That history frames style matchups without relying on today's result.\n\nWhat to watch: Erzurum and Fenerbahce lean on different paths to value\u2014table position, pressing traps, and who controls midfield tempo are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. S\xFCper Lig context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/soccer/tur.1/game/_/gameId/401888238)",
+      recap: {
+        url: "https://www.espn.com/soccer/tur.1/game/_/gameId/401888238",
+        headline: "Erzurum at Fenerbahce: what to know before kickoff"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5904818"
+      },
+      social: {
+        url: "https://x.com/search?q=Fenerbahce%20Erzurum&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SUPERLIG+Fenerbahce+vs+Erzurum"
+      },
+      highlights: {
+        url: "https://www.youtube.com/watch?v=9ukKtDkau-Y"
+      }
+    },
+    "grarf-WNCAAB-5a9abfa2463a43f6a359870517f3a802": {
+      gameId: "grarf-WNCAAB-5a9abfa2463a43f6a359870517f3a802",
+      league: "WNCAAB",
+      espnEventId: "401906083",
+      status: "final",
+      awayTeam: "ETSU",
+      homeTeam: "Louisville",
+      awayTeamAbbrev: "ETSU",
+      homeTeamAbbrev: "LOU",
+      awayScore: 34,
+      homeScore: 73,
+      awayRecord: "7-1",
+      homeRecord: "10-0",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2193.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
+      editorialHeadline: "ETSU at Louisville: what to know before tipoff",
+      editorialBody: "ETSU (7-1) visit Louisville (10-0) in NCAA Women's Basketball. Venue: KFC Yum! Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: ETSU and Louisville lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906083)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906083",
+        headline: "ETSU at Louisville: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=ETSU%20Louisville&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+ETSU+vs+Louisville"
+      }
+    },
+    "grarf-WNCAAB-9378d2829eb54e12a650f97fdea22564": {
+      gameId: "grarf-WNCAAB-9378d2829eb54e12a650f97fdea22564",
+      league: "WNCAAB",
+      espnEventId: "401930979",
+      status: "final",
+      awayTeam: "NC Central",
+      homeTeam: "Tennessee St",
+      awayTeamAbbrev: "NCCU",
+      homeTeamAbbrev: "TNST",
+      awayScore: 78,
+      homeScore: 81,
+      awayRecord: "2-8",
+      homeRecord: "2-6",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
+      editorialHeadline: "NC Central at Tennessee St: what to know before tipoff",
+      editorialBody: "NC Central (2-8) visit Tennessee St (2-6) in NCAA Women's Basketball. Venue: Colonial Life Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: NC Central and Tennessee St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930979)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930979",
+        headline: "NC Central at Tennessee St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=NC%20Central%20Tennessee%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+NC+Central+vs+Tennessee+St"
+      }
+    },
+    "grarf-WNCAAB-3ca20e4a02804248ae876bfe89a0e3bb": {
+      gameId: "grarf-WNCAAB-3ca20e4a02804248ae876bfe89a0e3bb",
+      league: "WNCAAB",
+      espnEventId: "401916216",
+      status: "final",
+      awayTeam: "Bakersfield",
+      homeTeam: "Quinnipiac",
+      awayTeamAbbrev: "CSUB",
+      homeTeamAbbrev: "QUIN",
       awayScore: 57,
-      homeScore: 94,
-      awayRecord: "\u2014",
-      homeRecord: "5-0",
-      statusDetail: "Final",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/366.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/45.png",
-      editorialHeadline: "[Omari Witherspoon](https://www.google.com/search?q=Omari%20Witherspoon) powers [George Washington Revolutionaries](https://www.google.com/search?q=George%20Washington%20Revolutionaries) past [Ferrum Panthers](https://www.google.com/search?q=Ferrum%20Panthers)",
-      editorialBody: "[George Washington Revolutionaries](https://www.google.com/search?q=George%20Washington%20Revolutionaries) defeated [Ferrum Panthers](https://www.google.com/search?q=Ferrum%20Panthers) 94-57. [Omari Witherspoon](https://www.google.com/search?q=Omari%20Witherspoon) led the way with 12 points, 2 assists, 4 rebounds for [George Washington Revolutionaries](https://www.google.com/search?q=George%20Washington%20Revolutionaries). [Myles McDuffie](https://www.google.com/search?q=Myles%20McDuffie) led the way with 10 points, 2 assists, 2 rebounds for [Ferrum Panthers](https://www.google.com/search?q=Ferrum%20Panthers). [Ferrum Panthers](https://www.google.com/search?q=Ferrum%20Panthers) and [George Washington Revolutionaries](https://www.google.com/search?q=George%20Washington%20Revolutionaries) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=George%20Washington%20Revolutionaries",
-      awayTeamUrl: "https://www.google.com/search?q=Ferrum%20Panthers",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401911211",
-        headline: "[Omari Witherspoon](https://www.google.com/search?q=Omari%20Witherspoon) powers [George Washington Revolutionaries](https://www.google.com/search?q=George%20Washington%20Revolutionaries) past [Ferrum Panthers](https://www.google.com/search?q=Ferrum%20Panthers)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401911211"
-      },
-      social: {
-        url: "https://x.com/search?q=Ferrum%20G%20Washington&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+Ferrum+vs+G+Washington"
-      }
-    },
-    "grarf-MNCAAB-315c9154af764e6b99b63a04622e855c": {
-      gameId: "grarf-MNCAAB-315c9154af764e6b99b63a04622e855c",
-      league: "MNCAAB",
-      espnEventId: "401921804",
-      status: "final",
-      awayTeam: "Grambling",
-      homeTeam: "Kentucky",
-      awayTeamAbbrev: "GRAM",
-      homeTeamAbbrev: "UK",
-      awayScore: 59,
-      homeScore: 88,
-      awayRecord: "1-2",
-      homeRecord: "4-1",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
-      editorialHeadline: "[Malachi Moreno](https://www.google.com/search?q=Malachi%20Moreno) powers [Kentucky Wildcats](https://www.google.com/search?q=Kentucky%20Wildcats) past [Grambling Tigers](https://www.google.com/search?q=Grambling%20Tigers)",
-      editorialBody: "[Kentucky Wildcats](https://www.google.com/search?q=Kentucky%20Wildcats) defeated [Grambling Tigers](https://www.google.com/search?q=Grambling%20Tigers) 88-59. [Malachi Moreno](https://www.google.com/search?q=Malachi%20Moreno) led the way with 22 points, 1 assists, 12 rebounds for [Kentucky Wildcats](https://www.google.com/search?q=Kentucky%20Wildcats). [Isaiah Miranda](https://www.google.com/search?q=Isaiah%20Miranda) led the way with 18 points, 1 assists, 5 rebounds for [Grambling Tigers](https://www.google.com/search?q=Grambling%20Tigers). [Grambling Tigers](https://www.google.com/search?q=Grambling%20Tigers) and [Kentucky Wildcats](https://www.google.com/search?q=Kentucky%20Wildcats) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Kentucky%20Wildcats",
-      awayTeamUrl: "https://www.google.com/search?q=Grambling%20Tigers",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401921804",
-        headline: "[Malachi Moreno](https://www.google.com/search?q=Malachi%20Moreno) powers [Kentucky Wildcats](https://www.google.com/search?q=Kentucky%20Wildcats) past [Grambling Tigers](https://www.google.com/search?q=Grambling%20Tigers)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401921804"
-      },
-      social: {
-        url: "https://x.com/search?q=Grambling%20Kentucky&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+Grambling+vs+Kentucky"
-      }
-    },
-    "grarf-MNCAAB-a163047cacf94cddb4c163c549616ee7": {
-      gameId: "grarf-MNCAAB-a163047cacf94cddb4c163c549616ee7",
-      league: "MNCAAB",
-      espnEventId: "401928841",
-      status: "final",
-      awayTeam: "E Kentucky",
-      homeTeam: "Kent State",
-      awayTeamAbbrev: "EKU",
-      homeTeamAbbrev: "KENT",
-      awayScore: 65,
       homeScore: 49,
-      awayRecord: "4-1",
-      homeRecord: "1-3",
+      awayRecord: "1-4",
+      homeRecord: "3-5",
       statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2198.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
-      editorialHeadline: "[Chansey Willis Jr.](https://www.google.com/search?q=Chansey%20Willis%20Jr.) powers [Eastern Kentucky Colonels](https://www.google.com/search?q=Eastern%20Kentucky%20Colonels) past [Kent State Golden Flashes](https://www.google.com/search?q=Kent%20State%20Golden%20Flashes)",
-      editorialBody: "[Eastern Kentucky Colonels](https://www.google.com/search?q=Eastern%20Kentucky%20Colonels) defeated [Kent State Golden Flashes](https://www.google.com/search?q=Kent%20State%20Golden%20Flashes) 65-49. [Chansey Willis Jr.](https://www.google.com/search?q=Chansey%20Willis%20Jr.) led the way with 15 points, 3 assists, 2 rebounds for [Kent State Golden Flashes](https://www.google.com/search?q=Kent%20State%20Golden%20Flashes). [Jackson Holt](https://www.google.com/search?q=Jackson%20Holt) led the way with 13 points, 1 rebounds for [Eastern Kentucky Colonels](https://www.google.com/search?q=Eastern%20Kentucky%20Colonels). [Eastern Kentucky Colonels](https://www.google.com/search?q=Eastern%20Kentucky%20Colonels) and [Kent State Golden Flashes](https://www.google.com/search?q=Kent%20State%20Golden%20Flashes) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Kent%20State%20Golden%20Flashes",
-      awayTeamUrl: "https://www.google.com/search?q=Eastern%20Kentucky%20Colonels",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2514.png",
+      editorialHeadline: "Bakersfield at Quinnipiac: what to know before tipoff",
+      editorialBody: "Bakersfield (1-4) visit Quinnipiac (3-5) in NCAA Women's Basketball. Venue: Desert Financial Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Bakersfield and Quinnipiac lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916216)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401928841",
-        headline: "[Chansey Willis Jr.](https://www.google.com/search?q=Chansey%20Willis%20Jr.) powers [Eastern Kentucky Colonels](https://www.google.com/search?q=Eastern%20Kentucky%20Colonels) past [Kent State Golden Flashes](https://www.google.com/search?q=Kent%20State%20Golden%20Flashes)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401928841"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916216",
+        headline: "Bakersfield at Quinnipiac: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=E%20Kentucky%20Kent%20State&src=typed_query"
+        url: "https://x.com/search?q=Bakersfield%20Quinnipiac&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+E+Kentucky+vs+Kent+State"
+        url: "https://www.google.com/search?q=WNCAAB+Bakersfield+vs+Quinnipiac"
       }
     },
-    "grarf-MNCAAB-7e24e27bbc9547be9d6052265a8774ff": {
-      gameId: "grarf-MNCAAB-7e24e27bbc9547be9d6052265a8774ff",
-      league: "MNCAAB",
-      espnEventId: "401927352",
+    "grarf-WNCAAB-d949b13af39749389a84c11a43287bb0": {
+      gameId: "grarf-WNCAAB-d949b13af39749389a84c11a43287bb0",
+      league: "WNCAAB",
+      espnEventId: "401915788",
       status: "final",
-      awayTeam: "VA Lynchburg",
-      homeTeam: "NC Central",
-      awayTeamAbbrev: "VUL",
-      homeTeamAbbrev: "NCCU",
-      awayScore: 71,
-      homeScore: 117,
-      awayRecord: "\u2014",
-      homeRecord: "1-4",
+      awayTeam: "Florida St",
+      homeTeam: "VCU",
+      awayTeamAbbrev: "FSU",
+      homeTeamAbbrev: "VCU",
+      awayScore: 62,
+      homeScore: 54,
+      awayRecord: "7-1",
+      homeRecord: "4-3",
       statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
-      editorialHeadline: "[Cristian Sanon](https://www.google.com/search?q=Cristian%20Sanon) powers [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) past [Virginia Lynchburg Dragons](https://www.google.com/search?q=Virginia%20Lynchburg%20Dragons)",
-      editorialBody: "[North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) defeated [Virginia Lynchburg Dragons](https://www.google.com/search?q=Virginia%20Lynchburg%20Dragons) 117-71. [Cristian Sanon](https://www.google.com/search?q=Cristian%20Sanon) led the way with 27 points, 1 assists for [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles). [Duor Duor](https://www.google.com/search?q=Duor%20Duor) led the way with 18 points, 2 assists, 8 rebounds for [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles). [Virginia Lynchburg Dragons](https://www.google.com/search?q=Virginia%20Lynchburg%20Dragons) and [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=North%20Carolina%20Central%20Eagles",
-      awayTeamUrl: "https://www.google.com/search?q=Virginia%20Lynchburg%20Dragons",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2670.png",
+      editorialHeadline: "Florida St at VCU: what to know before tipoff",
+      editorialBody: "Florida St (7-1) visit VCU (4-3) in NCAA Women's Basketball. Venue: Henrico Sports & Events Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Florida St and VCU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915788)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401927352",
-        headline: "[Cristian Sanon](https://www.google.com/search?q=Cristian%20Sanon) powers [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) past [Virginia Lynchburg Dragons](https://www.google.com/search?q=Virginia%20Lynchburg%20Dragons)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401927352"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915788",
+        headline: "Florida St at VCU: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=VA%20Lynchburg%20NC%20Central&src=typed_query"
+        url: "https://x.com/search?q=Florida%20St%20VCU&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+VA+Lynchburg+vs+NC+Central"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png"
+        url: "https://www.google.com/search?q=WNCAAB+Florida+St+vs+VCU"
+      }
     },
-    "grarf-MNCAAB-86d22e82730948b0aa0940ee50777524": {
-      gameId: "grarf-MNCAAB-86d22e82730948b0aa0940ee50777524",
-      league: "MNCAAB",
-      espnEventId: "401922240",
+    "grarf-WNCAAB-fff60f6ecd2f4bfca49948dea0a7dc01": {
+      gameId: "grarf-WNCAAB-fff60f6ecd2f4bfca49948dea0a7dc01",
+      league: "WNCAAB",
+      espnEventId: "401918833",
       status: "final",
-      awayTeam: "FL Memorial",
-      homeTeam: "Stetson",
-      awayTeamAbbrev: "FMU",
-      homeTeamAbbrev: "STET",
-      awayScore: 56,
-      homeScore: 91,
-      awayRecord: "\u2014",
-      homeRecord: "1-4",
+      awayTeam: "Georgia St",
+      homeTeam: "Vanderbilt",
+      awayTeamAbbrev: "GAST",
+      homeTeamAbbrev: "VAN",
+      awayScore: 34,
+      homeScore: 88,
+      awayRecord: "1-6",
+      homeRecord: "7-1",
       statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png",
-      editorialHeadline: "[Collin Kuhl](https://www.google.com/search?q=Collin%20Kuhl) powers [Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters) past [Florida Memorial Lions](https://www.google.com/search?q=Florida%20Memorial%20Lions)",
-      editorialBody: "[Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters) defeated [Florida Memorial Lions](https://www.google.com/search?q=Florida%20Memorial%20Lions) 91-56. [Collin Kuhl](https://www.google.com/search?q=Collin%20Kuhl) led the way with 21 points, 6 rebounds for [Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters). [Magnus Entenmann](https://www.google.com/search?q=Magnus%20Entenmann) led the way with 14 points, 1 assists, 6 rebounds for [Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters). [Florida Memorial Lions](https://www.google.com/search?q=Florida%20Memorial%20Lions) and [Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Stetson%20Hatters",
-      awayTeamUrl: "https://www.google.com/search?q=Florida%20Memorial%20Lions",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
+      editorialHeadline: "Georgia St at Vanderbilt: what to know before tipoff",
+      editorialBody: "Georgia St (1-6) visit Vanderbilt (7-1) in NCAA Women's Basketball. Venue: Memorial Gymnasium (TN). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Georgia St and Vanderbilt lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: SEC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918833)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401922240",
-        headline: "[Collin Kuhl](https://www.google.com/search?q=Collin%20Kuhl) powers [Stetson Hatters](https://www.google.com/search?q=Stetson%20Hatters) past [Florida Memorial Lions](https://www.google.com/search?q=Florida%20Memorial%20Lions)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401922240"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918833",
+        headline: "Georgia St at Vanderbilt: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=FL%20Memorial%20Stetson&src=typed_query"
+        url: "https://x.com/search?q=Georgia%20St%20Vanderbilt&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+FL+Memorial+vs+Stetson"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png"
+        url: "https://www.google.com/search?q=WNCAAB+Georgia+St+vs+Vanderbilt"
+      }
     },
-    "grarf-MNCAAB-de0e026c341d4c898a11e495afe533d1": {
-      gameId: "grarf-MNCAAB-de0e026c341d4c898a11e495afe533d1",
-      league: "MNCAAB",
-      espnEventId: "401919807",
+    "grarf-WNCAAB-44471f60ddaf4877b064a33032810e4e": {
+      gameId: "grarf-WNCAAB-44471f60ddaf4877b064a33032810e4e",
+      league: "WNCAAB",
+      espnEventId: "401927838",
       status: "final",
-      awayTeam: "St Thomas",
-      homeTeam: "Long Island",
-      awayTeamAbbrev: "STMN",
-      homeTeamAbbrev: "LIU",
-      awayScore: 79,
-      homeScore: 70,
+      awayTeam: "UMass",
+      homeTeam: "Washington",
+      awayTeamAbbrev: "MASS",
+      homeTeamAbbrev: "WASH",
+      awayScore: 52,
+      homeScore: 82,
+      awayRecord: "3-4",
+      homeRecord: "7-0",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/113.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      editorialHeadline: "UMass at Washington: what to know before tipoff",
+      editorialBody: "UMass (3-4) visit Washington (7-0) in NCAA Women's Basketball. Venue: Alico Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: UMass and Washington lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927838)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927838",
+        headline: "UMass at Washington: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UMass%20Washington&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+UMass+vs+Washington"
+      }
+    },
+    "grarf-WNCAAB-0e50c655a75b4b67b42e0b268f542d16": {
+      gameId: "grarf-WNCAAB-0e50c655a75b4b67b42e0b268f542d16",
+      league: "WNCAAB",
+      espnEventId: "401929140",
+      status: "final",
+      awayTeam: "Youngstown St",
+      homeTeam: "Kent State",
+      awayTeamAbbrev: "YSU",
+      homeTeamAbbrev: "KENT",
+      awayScore: 66,
+      homeScore: 61,
       awayRecord: "3-3",
-      homeRecord: "0-6",
+      homeRecord: "1-4",
       statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/112358.png",
-      editorialHeadline: "[Justin Johnson](https://www.google.com/search?q=Justin%20Johnson) powers [St. Thomas Tommies](https://www.google.com/search?q=St.%20Thomas%20Tommies) past [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks)",
-      editorialBody: "[St. Thomas Tommies](https://www.google.com/search?q=St.%20Thomas%20Tommies) defeated [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks) 79-70. [Justin Johnson](https://www.google.com/search?q=Justin%20Johnson) led the way with 20 points, 1 assists, 3 rebounds for [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks). [Daquan Davis](https://www.google.com/search?q=Daquan%20Davis) led the way with 18 points, 7 assists, 5 rebounds for [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks). [St. Thomas Tommies](https://www.google.com/search?q=St.%20Thomas%20Tommies) and [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Long%20Island%20University%20Sharks",
-      awayTeamUrl: "https://www.google.com/search?q=St.%20Thomas%20Tommies",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2754.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
+      editorialHeadline: "Youngstown St at Kent State: what to know before tipoff",
+      editorialBody: "Youngstown St (3-3) visit Kent State (1-4) in NCAA Women's Basketball. Venue: M.A.C. Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Youngstown St and Kent State lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929140)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401919807",
-        headline: "[Justin Johnson](https://www.google.com/search?q=Justin%20Johnson) powers [St. Thomas Tommies](https://www.google.com/search?q=St.%20Thomas%20Tommies) past [Long Island University Sharks](https://www.google.com/search?q=Long%20Island%20University%20Sharks)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401919807"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929140",
+        headline: "Youngstown St at Kent State: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=St%20Thomas%20Long%20Island&src=typed_query"
+        url: "https://x.com/search?q=Youngstown%20St%20Kent%20State&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+St+Thomas+vs+Long+Island"
+        url: "https://www.google.com/search?q=WNCAAB+Youngstown+St+vs+Kent+State"
       }
     },
-    "grarf-MNCAAB-b703abf7f0e0453a8a9c7cf4adfad185": {
-      gameId: "grarf-MNCAAB-b703abf7f0e0453a8a9c7cf4adfad185",
-      league: "MNCAAB",
-      espnEventId: "401918075",
+    "grarf-WNCAAB-f183b0f1c74547ef9ce6603792707f29": {
+      gameId: "grarf-WNCAAB-f183b0f1c74547ef9ce6603792707f29",
+      league: "WNCAAB",
+      espnEventId: "401929111",
       status: "final",
-      awayTeam: "The Citadel",
-      homeTeam: "Clemson",
-      awayTeamAbbrev: "CIT",
-      homeTeamAbbrev: "CLEM",
-      awayScore: 51,
-      homeScore: 87,
-      awayRecord: "3-2",
-      homeRecord: "4-1",
+      awayTeam: "Robert Morris",
+      homeTeam: "Ball State",
+      awayTeamAbbrev: "RMU",
+      homeTeamAbbrev: "BALL",
+      awayScore: 69,
+      homeScore: 74,
+      awayRecord: "4-3",
+      homeRecord: "1-5",
       statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2643.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
-      editorialHeadline: "[Cole Certa](https://www.google.com/search?q=Cole%20Certa) powers [Clemson Tigers](https://www.google.com/search?q=Clemson%20Tigers) past [The Citadel Bulldogs](https://www.google.com/search?q=The%20Citadel%20Bulldogs)",
-      editorialBody: "[Clemson Tigers](https://www.google.com/search?q=Clemson%20Tigers) defeated [The Citadel Bulldogs](https://www.google.com/search?q=The%20Citadel%20Bulldogs) 87-51. [Cole Certa](https://www.google.com/search?q=Cole%20Certa) led the way with 20 points, 2 assists, 7 rebounds for [Clemson Tigers](https://www.google.com/search?q=Clemson%20Tigers). [Aaron Ekwere](https://www.google.com/search?q=Aaron%20Ekwere) led the way with 13 points, 10 rebounds for [The Citadel Bulldogs](https://www.google.com/search?q=The%20Citadel%20Bulldogs). [The Citadel Bulldogs](https://www.google.com/search?q=The%20Citadel%20Bulldogs) and [Clemson Tigers](https://www.google.com/search?q=Clemson%20Tigers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Clemson%20Tigers",
-      awayTeamUrl: "https://www.google.com/search?q=The%20Citadel%20Bulldogs",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2050.png",
+      editorialHeadline: "Robert Morris at Ball State: what to know before tipoff",
+      editorialBody: "Robert Morris (4-3) visit Ball State (1-5) in NCAA Women's Basketball. Venue: Worthen Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Robert Morris and Ball State lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929111)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401918075",
-        headline: "[Cole Certa](https://www.google.com/search?q=Cole%20Certa) powers [Clemson Tigers](https://www.google.com/search?q=Clemson%20Tigers) past [The Citadel Bulldogs](https://www.google.com/search?q=The%20Citadel%20Bulldogs)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401918075"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929111",
+        headline: "Robert Morris at Ball State: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=The%20Citadel%20Clemson&src=typed_query"
+        url: "https://x.com/search?q=Robert%20Morris%20Ball%20State&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+The+Citadel+vs+Clemson"
+        url: "https://www.google.com/search?q=WNCAAB+Robert+Morris+vs+Ball+State"
       }
     },
-    "grarf-MNCAAB-ca4a7400583e4c3e9b61250a1035faf9": {
-      gameId: "grarf-MNCAAB-ca4a7400583e4c3e9b61250a1035faf9",
-      league: "MNCAAB",
-      espnEventId: "401927364",
+    "grarf-WNCAAB-d3573880226e4771aa20151d267e96e4": {
+      gameId: "grarf-WNCAAB-d3573880226e4771aa20151d267e96e4",
+      league: "WNCAAB",
+      espnEventId: "401927978",
       status: "final",
-      awayTeam: "Tarleton St",
-      homeTeam: "Drake",
-      awayTeamAbbrev: "TAR",
-      homeTeamAbbrev: "DRKE",
-      awayScore: 83,
-      homeScore: 79,
-      awayRecord: "4-1",
-      homeRecord: "3-1",
-      statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2627.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
-      editorialHeadline: "[JaVar Daniel](https://www.google.com/search?q=JaVar%20Daniel) powers [Tarleton State Texans](https://www.google.com/search?q=Tarleton%20State%20Texans) past [Drake Bulldogs](https://www.google.com/search?q=Drake%20Bulldogs)",
-      editorialBody: "[Tarleton State Texans](https://www.google.com/search?q=Tarleton%20State%20Texans) defeated [Drake Bulldogs](https://www.google.com/search?q=Drake%20Bulldogs) 83-79. [JaVar Daniel](https://www.google.com/search?q=JaVar%20Daniel) led the way with 20 points, 1 rebounds for [Tarleton State Texans](https://www.google.com/search?q=Tarleton%20State%20Texans). [Dre Kindell](https://www.google.com/search?q=Dre%20Kindell) led the way with 17 points, 5 assists, 5 rebounds for [Drake Bulldogs](https://www.google.com/search?q=Drake%20Bulldogs). [Tarleton State Texans](https://www.google.com/search?q=Tarleton%20State%20Texans) and [Drake Bulldogs](https://www.google.com/search?q=Drake%20Bulldogs) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Drake%20Bulldogs",
-      awayTeamUrl: "https://www.google.com/search?q=Tarleton%20State%20Texans",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401927364",
-        headline: "[JaVar Daniel](https://www.google.com/search?q=JaVar%20Daniel) powers [Tarleton State Texans](https://www.google.com/search?q=Tarleton%20State%20Texans) past [Drake Bulldogs](https://www.google.com/search?q=Drake%20Bulldogs)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401927364"
-      },
-      social: {
-        url: "https://x.com/search?q=Tarleton%20St%20Drake&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+Tarleton+St+vs+Drake"
-      }
-    },
-    "grarf-MNCAAB-52d3f2605dd3420c84000f4cf7afacaa": {
-      gameId: "grarf-MNCAAB-52d3f2605dd3420c84000f4cf7afacaa",
-      league: "MNCAAB",
-      espnEventId: "401926153",
-      status: "final",
-      awayTeam: "Midway",
-      homeTeam: "SE Missouri",
-      awayTeamAbbrev: "MIDW",
-      homeTeamAbbrev: "SEMO",
-      awayScore: 45,
-      homeScore: 115,
+      awayTeam: "Mount Olive",
+      homeTeam: "UNC Wilmington",
+      awayTeamAbbrev: "UMO",
+      homeTeamAbbrev: "UNCW",
+      awayScore: 32,
+      homeScore: 59,
       awayRecord: "\u2014",
       homeRecord: "3-2",
       statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
-      editorialHeadline: "[Marcus Eaves](https://www.google.com/search?q=Marcus%20Eaves) powers [Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks) past [Midway Eagles](https://www.google.com/search?q=Midway%20Eagles)",
-      editorialBody: "[Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks) defeated [Midway Eagles](https://www.google.com/search?q=Midway%20Eagles) 115-45. [Marcus Eaves](https://www.google.com/search?q=Marcus%20Eaves) led the way with 20 points, 1 assists for [Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks). [Axton Perry](https://www.google.com/search?q=Axton%20Perry) led the way with 19 points, 6 rebounds for [Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks). [Midway Eagles](https://www.google.com/search?q=Midway%20Eagles) and [Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks",
-      awayTeamUrl: "https://www.google.com/search?q=Midway%20Eagles",
+      startTimeMs: 17959752e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/350.png",
+      editorialHeadline: "Mount Olive at UNC Wilmington: what to know before tipoff",
+      editorialBody: "Mount Olive visit UNC Wilmington (3-2) in NCAA Women's Basketball. Venue: Trask Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Mount Olive and UNC Wilmington lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927978)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401926153",
-        headline: "[Marcus Eaves](https://www.google.com/search?q=Marcus%20Eaves) powers [Southeast Missouri State Redhawks](https://www.google.com/search?q=Southeast%20Missouri%20State%20Redhawks) past [Midway Eagles](https://www.google.com/search?q=Midway%20Eagles)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401926153"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927978",
+        headline: "Mount Olive at UNC Wilmington: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Midway%20SE%20Missouri&src=typed_query"
+        url: "https://x.com/search?q=Mount%20Olive%20UNC%20Wilmington&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+Midway+vs+SE+Missouri"
+        url: "https://www.google.com/search?q=WNCAAB+Mount+Olive+vs+UNC+Wilmington"
       },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png"
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/350.png"
     },
-    "grarf-MNCAAB-97556b42397842338b5d0752b7544abc": {
-      gameId: "grarf-MNCAAB-97556b42397842338b5d0752b7544abc",
-      league: "MNCAAB",
-      espnEventId: "401929411",
+    "grarf-WNCAAB-2dea1a37e9354ba9904e314653a566ca": {
+      gameId: "grarf-WNCAAB-2dea1a37e9354ba9904e314653a566ca",
+      league: "WNCAAB",
+      espnEventId: "401919917",
       status: "final",
-      awayTeam: "Mayville St",
-      homeTeam: "S Dakota St",
-      awayTeamAbbrev: "MYSU",
-      homeTeamAbbrev: "SDST",
-      awayScore: 67,
-      homeScore: 107,
-      awayRecord: "\u2014",
-      homeRecord: "5-0",
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
-      editorialHeadline: "[Jon Mekonnen](https://www.google.com/search?q=Jon%20Mekonnen) powers [South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits) past [Mayville State Comets](https://www.google.com/search?q=Mayville%20State%20Comets)",
-      editorialBody: "[South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits) defeated [Mayville State Comets](https://www.google.com/search?q=Mayville%20State%20Comets) 107-67. [Jon Mekonnen](https://www.google.com/search?q=Jon%20Mekonnen) led the way with 20 points, 1 assists, 1 rebounds for [South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits). [Joe Sayler](https://www.google.com/search?q=Joe%20Sayler) led the way with 17 points, 5 assists, 4 rebounds for [South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits). [Mayville State Comets](https://www.google.com/search?q=Mayville%20State%20Comets) and [South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits",
-      awayTeamUrl: "https://www.google.com/search?q=Mayville%20State%20Comets",
+      awayTeam: "Lafayette",
+      homeTeam: "Le Moyne",
+      awayTeamAbbrev: "LAF",
+      homeTeamAbbrev: "LEM",
+      awayScore: 64,
+      homeScore: 73,
+      awayRecord: "1-5",
+      homeRecord: "1-6",
+      statusDetail: "Final/OT",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/322.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2330.png",
+      editorialHeadline: "Lafayette at Le Moyne: what to know before tipoff",
+      editorialBody: "Lafayette (1-5) visit Le Moyne (1-6) in NCAA Women's Basketball \u2014 Final/OT. Venue: Ted Grant Court. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Lafayette and Le Moyne lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: NEC Front Row. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919917)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401929411",
-        headline: "[Jon Mekonnen](https://www.google.com/search?q=Jon%20Mekonnen) powers [South Dakota State Jackrabbits](https://www.google.com/search?q=South%20Dakota%20State%20Jackrabbits) past [Mayville State Comets](https://www.google.com/search?q=Mayville%20State%20Comets)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401929411"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919917",
+        headline: "Lafayette at Le Moyne: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Mayville%20St%20S%20Dakota%20St&src=typed_query"
+        url: "https://x.com/search?q=Lafayette%20Le%20Moyne&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+Mayville+St+vs+S+Dakota+St"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png"
-    },
-    "grarf-MNCAAB-449efc7301984d1889b84ccb29c06a90": {
-      gameId: "grarf-MNCAAB-449efc7301984d1889b84ccb29c06a90",
-      league: "MNCAAB",
-      espnEventId: "401917917",
-      status: "final",
-      awayTeam: "C Arkansas",
-      homeTeam: "Oklahoma St",
-      awayTeamAbbrev: "CARK",
-      homeTeamAbbrev: "OKST",
-      awayScore: 66,
-      homeScore: 99,
-      awayRecord: "2-3",
-      homeRecord: "3-1",
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2110.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
-      editorialHeadline: "[Ty Robinson](https://www.google.com/search?q=Ty%20Robinson) powers [Oklahoma State Cowboys](https://www.google.com/search?q=Oklahoma%20State%20Cowboys) past [Central Arkansas Bears](https://www.google.com/search?q=Central%20Arkansas%20Bears)",
-      editorialBody: "[Oklahoma State Cowboys](https://www.google.com/search?q=Oklahoma%20State%20Cowboys) defeated [Central Arkansas Bears](https://www.google.com/search?q=Central%20Arkansas%20Bears) 99-66. [Ty Robinson](https://www.google.com/search?q=Ty%20Robinson) led the way with 23 points, 3 assists, 3 rebounds for [Central Arkansas Bears](https://www.google.com/search?q=Central%20Arkansas%20Bears). [Jordan Burks](https://www.google.com/search?q=Jordan%20Burks) led the way with 20 points, 1 rebounds for [Oklahoma State Cowboys](https://www.google.com/search?q=Oklahoma%20State%20Cowboys). [Central Arkansas Bears](https://www.google.com/search?q=Central%20Arkansas%20Bears) and [Oklahoma State Cowboys](https://www.google.com/search?q=Oklahoma%20State%20Cowboys) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Oklahoma%20State%20Cowboys",
-      awayTeamUrl: "https://www.google.com/search?q=Central%20Arkansas%20Bears",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401917917",
-        headline: "[Ty Robinson](https://www.google.com/search?q=Ty%20Robinson) powers [Oklahoma State Cowboys](https://www.google.com/search?q=Oklahoma%20State%20Cowboys) past [Central Arkansas Bears](https://www.google.com/search?q=Central%20Arkansas%20Bears)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401917917"
-      },
-      social: {
-        url: "https://x.com/search?q=C%20Arkansas%20Oklahoma%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+C+Arkansas+vs+Oklahoma+St"
+        url: "https://www.google.com/search?q=WNCAAB+Lafayette+vs+Le+Moyne"
       }
     },
-    "grarf-MNCAAB-0a5d4a6cf005461994d6371aa1dad754": {
-      gameId: "grarf-MNCAAB-0a5d4a6cf005461994d6371aa1dad754",
-      league: "MNCAAB",
-      espnEventId: "401916307",
+    "grarf-WNCAAB-6599cecdab1944848201b6812373d659": {
+      gameId: "grarf-WNCAAB-6599cecdab1944848201b6812373d659",
+      league: "WNCAAB",
+      espnEventId: "401919899",
       status: "final",
-      awayTeam: "W Illinois",
-      homeTeam: "Minnesota",
-      awayTeamAbbrev: "WIU",
-      homeTeamAbbrev: "MINN",
+      awayTeam: "FDU",
+      homeTeam: "Monmouth",
+      awayTeamAbbrev: "FDU",
+      homeTeamAbbrev: "MONM",
+      awayScore: 46,
+      homeScore: 54,
+      awayRecord: "4-4",
+      homeRecord: "5-2",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2405.png",
+      editorialHeadline: "FDU at Monmouth: what to know before tipoff",
+      editorialBody: "FDU (4-4) visit Monmouth (5-2) in NCAA Women's Basketball. Venue: Hackensack Meridian Athletic Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: FDU and Monmouth lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919899)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919899",
+        headline: "FDU at Monmouth: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=FDU%20Monmouth&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+FDU+vs+Monmouth"
+      }
+    },
+    "grarf-WNCAAB-742daf3ee6f6404f93b8193492258a0d": {
+      gameId: "grarf-WNCAAB-742daf3ee6f6404f93b8193492258a0d",
+      league: "WNCAAB",
+      espnEventId: "401918690",
+      status: "final",
+      awayTeam: "GA Southern",
+      homeTeam: "Furman",
+      awayTeamAbbrev: "GASO",
+      homeTeamAbbrev: "FUR",
+      awayScore: 72,
+      homeScore: 75,
+      awayRecord: "3-5",
+      homeRecord: "4-4",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/231.png",
+      editorialHeadline: "GA Southern at Furman: what to know before tipoff",
+      editorialBody: "GA Southern (3-5) visit Furman (4-4) in NCAA Women's Basketball. Venue: Timmons Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: GA Southern and Furman lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918690)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918690",
+        headline: "GA Southern at Furman: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=GA%20Southern%20Furman&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+GA+Southern+vs+Furman"
+      }
+    },
+    "grarf-WNCAAB-0eafc599fa8a4cf1945462a92f424b60": {
+      gameId: "grarf-WNCAAB-0eafc599fa8a4cf1945462a92f424b60",
+      league: "WNCAAB",
+      espnEventId: "401916198",
+      status: "final",
+      awayTeam: "Monroe (NY)",
+      homeTeam: "Niagara",
+      awayTeamAbbrev: "MONR",
+      homeTeamAbbrev: "NIA",
+      awayScore: 57,
+      homeScore: 73,
+      awayRecord: "\u2014",
+      homeRecord: "1-7",
+      statusDetail: "Final",
+      startTimeMs: 17959752e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/315.png",
+      editorialHeadline: "Monroe (NY) at Niagara: what to know before tipoff",
+      editorialBody: "Monroe (NY) visit Niagara (1-7) in NCAA Women's Basketball. Venue: Gallagher Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Monroe (NY) and Niagara lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916198)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916198",
+        headline: "Monroe (NY) at Niagara: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Monroe%20(NY)%20Niagara&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Monroe+(NY)+vs+Niagara"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/315.png"
+    },
+    "grarf-WNCAAB-44854d63ee1f49b7ad2d2d9cb9831416": {
+      gameId: "grarf-WNCAAB-44854d63ee1f49b7ad2d2d9cb9831416",
+      league: "WNCAAB",
+      espnEventId: "401913779",
+      status: "final",
+      awayTeam: "New Hampshire",
+      homeTeam: "C Connecticut",
+      awayTeamAbbrev: "UNH",
+      homeTeamAbbrev: "CCSU",
       awayScore: 63,
-      homeScore: 99,
-      awayRecord: "1-4",
-      homeRecord: "5-0",
+      homeScore: 71,
+      awayRecord: "5-3",
+      homeRecord: "2-6",
       statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2710.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
-      editorialHeadline: "[Isaac Asuma](https://www.google.com/search?q=Isaac%20Asuma) powers [Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers) past [Western Illinois Leathernecks](https://www.google.com/search?q=Western%20Illinois%20Leathernecks)",
-      editorialBody: "[Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers) defeated [Western Illinois Leathernecks](https://www.google.com/search?q=Western%20Illinois%20Leathernecks) 99-63. [Isaac Asuma](https://www.google.com/search?q=Isaac%20Asuma) led the way with 21 points, 7 assists, 2 rebounds for [Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers). [Kyan Evans](https://www.google.com/search?q=Kyan%20Evans) led the way with 16 points, 10 assists, 3 rebounds for [Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers). [Western Illinois Leathernecks](https://www.google.com/search?q=Western%20Illinois%20Leathernecks) and [Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Minnesota%20Golden%20Gophers",
-      awayTeamUrl: "https://www.google.com/search?q=Western%20Illinois%20Leathernecks",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2115.png",
+      editorialHeadline: "New Hampshire at C Connecticut: what to know before tipoff",
+      editorialBody: "New Hampshire (5-3) visit C Connecticut (2-6) in NCAA Women's Basketball. Venue: Detrick Gymnasium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: New Hampshire and C Connecticut lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913779)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401916307",
-        headline: "[Isaac Asuma](https://www.google.com/search?q=Isaac%20Asuma) powers [Minnesota Golden Gophers](https://www.google.com/search?q=Minnesota%20Golden%20Gophers) past [Western Illinois Leathernecks](https://www.google.com/search?q=Western%20Illinois%20Leathernecks)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401916307"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913779",
+        headline: "New Hampshire at C Connecticut: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=W%20Illinois%20Minnesota&src=typed_query"
+        url: "https://x.com/search?q=New%20Hampshire%20C%20Connecticut&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+W+Illinois+vs+Minnesota"
+        url: "https://www.google.com/search?q=WNCAAB+New+Hampshire+vs+C+Connecticut"
       }
     },
-    "grarf-MNCAAB-eb894980b6fd4e6784aa63b06a34678d": {
-      gameId: "grarf-MNCAAB-eb894980b6fd4e6784aa63b06a34678d",
-      league: "MNCAAB",
-      espnEventId: "401920808",
+    "grarf-WNCAAB-e193f98dbf4744159ab071aa70445d9f": {
+      gameId: "grarf-WNCAAB-e193f98dbf4744159ab071aa70445d9f",
+      league: "WNCAAB",
+      espnEventId: "401913760",
       status: "final",
-      awayTeam: "SE Louisiana",
-      homeTeam: "Texas A&M",
-      awayTeamAbbrev: "SELA",
-      homeTeamAbbrev: "TA&M",
-      awayScore: 69,
-      homeScore: 101,
-      awayRecord: "1-3",
-      homeRecord: "5-0",
+      awayTeam: "Boston U",
+      homeTeam: "Bryant",
+      awayTeamAbbrev: "BU",
+      homeTeamAbbrev: "BRY",
+      awayScore: 49,
+      homeScore: 55,
+      awayRecord: "2-5",
+      homeRecord: "6-1",
       statusDetail: "Final",
-      startTimeMs: 1794879e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2545.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
-      editorialHeadline: "[Tyler Rolison](https://www.google.com/search?q=Tyler%20Rolison) powers [Texas A&M Aggies](https://www.google.com/search?q=Texas%20A%26M%20Aggies) past [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions)",
-      editorialBody: "[Texas A&M Aggies](https://www.google.com/search?q=Texas%20A%26M%20Aggies) defeated [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions) 101-69. [Tyler Rolison](https://www.google.com/search?q=Tyler%20Rolison) led the way with 27 points, 8 assists, 2 rebounds for [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions). [Quincy Allen](https://www.google.com/search?q=Quincy%20Allen) led the way with 19 points, 10 rebounds for [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions). [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions) and [Texas A&M Aggies](https://www.google.com/search?q=Texas%20A%26M%20Aggies) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Texas%20A%26M%20Aggies",
-      awayTeamUrl: "https://www.google.com/search?q=SE%20Louisiana%20Lions",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/104.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
+      editorialHeadline: "Boston U at Bryant: what to know before tipoff",
+      editorialBody: "Boston U (2-5) visit Bryant (6-1) in NCAA Women's Basketball. Venue: Chace Athletic Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Boston U and Bryant lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913760)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401920808",
-        headline: "[Tyler Rolison](https://www.google.com/search?q=Tyler%20Rolison) powers [Texas A&M Aggies](https://www.google.com/search?q=Texas%20A%26M%20Aggies) past [SE Louisiana Lions](https://www.google.com/search?q=SE%20Louisiana%20Lions)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401920808"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913760",
+        headline: "Boston U at Bryant: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=SE%20Louisiana%20Texas%20A%26M&src=typed_query"
+        url: "https://x.com/search?q=Boston%20U%20Bryant&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+SE+Louisiana+vs+Texas+A%26M"
+        url: "https://www.google.com/search?q=WNCAAB+Boston+U+vs+Bryant"
       }
     },
-    "grarf-MNCAAB-64b463b4c31142e091ddab98ebbe6565": {
-      gameId: "grarf-MNCAAB-64b463b4c31142e091ddab98ebbe6565",
-      league: "MNCAAB",
-      espnEventId: "401917981",
+    "grarf-WNCAAB-ad956f58dd4943f1bcbbec2ef72902ca": {
+      gameId: "grarf-WNCAAB-ad956f58dd4943f1bcbbec2ef72902ca",
+      league: "WNCAAB",
+      espnEventId: "401911770",
       status: "final",
-      awayTeam: "Dallas Chrstn",
-      homeTeam: "UL Monroe",
-      awayTeamAbbrev: "DCC",
-      homeTeamAbbrev: "ULM",
-      awayScore: 81,
-      homeScore: 118,
-      awayRecord: "\u2014",
+      awayTeam: "St Bonaventure",
+      homeTeam: "Canisius",
+      awayTeamAbbrev: "SBU",
+      homeTeamAbbrev: "CAN",
+      awayScore: 50,
+      homeScore: 54,
+      awayRecord: "5-1",
       homeRecord: "2-5",
       statusDetail: "Final",
-      startTimeMs: 1794879e6,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
-      editorialHeadline: "[Dayjaun Anderson](https://www.google.com/search?q=Dayjaun%20Anderson) powers [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) past [Dallas Christian Crusaders](https://www.google.com/search?q=Dallas%20Christian%20Crusaders)",
-      editorialBody: "[UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) defeated [Dallas Christian Crusaders](https://www.google.com/search?q=Dallas%20Christian%20Crusaders) 118-81. [Dayjaun Anderson](https://www.google.com/search?q=Dayjaun%20Anderson) led the way with 24 points, 2 assists, 5 rebounds for [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks). [Jason Ezeadiugwu](https://www.google.com/search?q=Jason%20Ezeadiugwu) led the way with 20 points, 4 assists, 1 rebounds for [Dallas Christian Crusaders](https://www.google.com/search?q=Dallas%20Christian%20Crusaders). [Dallas Christian Crusaders](https://www.google.com/search?q=Dallas%20Christian%20Crusaders) and [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=UL%20Monroe%20Warhawks",
-      awayTeamUrl: "https://www.google.com/search?q=Dallas%20Christian%20Crusaders",
+      startTimeMs: 17959752e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/179.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2099.png",
+      editorialHeadline: "St Bonaventure at Canisius: what to know before tipoff",
+      editorialBody: "St Bonaventure (5-1) visit Canisius (2-5) in NCAA Women's Basketball. Venue: Koessler Athletic Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: St Bonaventure and Canisius lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911770)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401917981",
-        headline: "[Dayjaun Anderson](https://www.google.com/search?q=Dayjaun%20Anderson) powers [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) past [Dallas Christian Crusaders](https://www.google.com/search?q=Dallas%20Christian%20Crusaders)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401917981"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911770",
+        headline: "St Bonaventure at Canisius: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Dallas%20Chrstn%20UL%20Monroe&src=typed_query"
+        url: "https://x.com/search?q=St%20Bonaventure%20Canisius&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+Dallas+Chrstn+vs+UL+Monroe"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png"
-    },
-    "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab": {
-      gameId: "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab",
-      league: "MNCAAB",
-      espnEventId: "401924265",
-      status: "final",
-      awayTeam: "Long Beach St",
-      homeTeam: "UCLA",
-      awayTeamAbbrev: "LBSU",
-      homeTeamAbbrev: "UCLA",
-      awayScore: 66,
-      homeScore: 105,
-      awayRecord: "1-3",
-      homeRecord: "4-0",
-      statusDetail: "Final",
-      startTimeMs: 17948844e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/299.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
-      editorialHeadline: "[Eric Dailey Jr.](https://www.google.com/search?q=Eric%20Dailey%20Jr.) powers [UCLA Bruins](https://www.google.com/search?q=UCLA%20Bruins) past [Long Beach State Beach](https://www.google.com/search?q=Long%20Beach%20State%20Beach)",
-      editorialBody: "[UCLA Bruins](https://www.google.com/search?q=UCLA%20Bruins) defeated [Long Beach State Beach](https://www.google.com/search?q=Long%20Beach%20State%20Beach) 105-66. [Eric Dailey Jr.](https://www.google.com/search?q=Eric%20Dailey%20Jr.) led the way with 25 points, 1 assists, 5 rebounds for [UCLA Bruins](https://www.google.com/search?q=UCLA%20Bruins). [McCaden Adams](https://www.google.com/search?q=McCaden%20Adams) led the way with 19 points, 1 assists, 1 rebounds for [Long Beach State Beach](https://www.google.com/search?q=Long%20Beach%20State%20Beach). [Long Beach State Beach](https://www.google.com/search?q=Long%20Beach%20State%20Beach) and [UCLA Bruins](https://www.google.com/search?q=UCLA%20Bruins) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=UCLA%20Bruins",
-      awayTeamUrl: "https://www.google.com/search?q=Long%20Beach%20State%20Beach",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401924265",
-        headline: "[Eric Dailey Jr.](https://www.google.com/search?q=Eric%20Dailey%20Jr.) powers [UCLA Bruins](https://www.google.com/search?q=UCLA%20Bruins) past [Long Beach State Beach](https://www.google.com/search?q=Long%20Beach%20State%20Beach)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401924265"
-      },
-      social: {
-        url: "https://x.com/search?q=Long%20Beach%20St%20UCLA&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+Long+Beach+St+vs+UCLA"
+        url: "https://www.google.com/search?q=WNCAAB+St+Bonaventure+vs+Canisius"
       }
     },
-    "grarf-MNCAAB-d45bea9e8ee6401da70bc88d6046357e": {
-      gameId: "grarf-MNCAAB-d45bea9e8ee6401da70bc88d6046357e",
-      league: "MNCAAB",
-      espnEventId: "401926228",
+    "grarf-WNCAAB-d79fb0e2386a4a9f9c8d0f14f041bbfe": {
+      gameId: "grarf-WNCAAB-d79fb0e2386a4a9f9c8d0f14f041bbfe",
+      league: "WNCAAB",
+      espnEventId: "401917934",
       status: "final",
-      awayTeam: "UC Col Springs",
-      homeTeam: "Denver",
-      awayTeamAbbrev: "UCCS",
-      homeTeamAbbrev: "DEN",
-      awayScore: 63,
-      homeScore: 101,
+      awayTeam: "Iowa State",
+      homeTeam: "USC",
+      awayTeamAbbrev: "ISU",
+      homeTeamAbbrev: "USC",
+      awayScore: 59,
+      homeScore: 90,
+      awayRecord: "8-0",
+      homeRecord: "6-1",
+      statusDetail: "Final",
+      startTimeMs: 1795977e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/66.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+      editorialHeadline: "Iowa State at USC: what to know before tipoff",
+      editorialBody: "Iowa State (8-0) visit USC (6-1) in NCAA Women's Basketball. Venue: Baha Mar Convention Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Iowa State and USC lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: BDG Sports Live. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401917934)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401917934",
+        headline: "Iowa State at USC: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Iowa%20State%20USC&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Iowa+State+vs+USC"
+      }
+    },
+    "grarf-WNCAAB-29f3d9de18704dd3992ac405b0de76d6": {
+      gameId: "grarf-WNCAAB-29f3d9de18704dd3992ac405b0de76d6",
+      league: "WNCAAB",
+      espnEventId: "401930120",
+      status: "live",
+      awayTeam: "Manhattan",
+      homeTeam: "FIU",
+      awayTeamAbbrev: "MAN",
+      homeTeamAbbrev: "FIU",
+      awayScore: 51,
+      homeScore: 75,
+      awayRecord: "3-4",
+      homeRecord: "1-4",
+      statusDetail: "3:09 - 4th Quarter",
+      startTimeMs: 1795977e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2363.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2229.png",
+      editorialHeadline: "Manhattan at FIU: what to know before tipoff",
+      editorialBody: "Manhattan (3-4) visit FIU (1-4) in NCAA Women's Basketball. Venue: Ocean Bank Convocation Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Manhattan and FIU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930120)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930120",
+        headline: "Manhattan at FIU: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Manhattan%20FIU&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Manhattan+vs+FIU"
+      }
+    },
+    "grarf-WNCAAB-db5ccae229d643d484b3c7939d581f60": {
+      gameId: "grarf-WNCAAB-db5ccae229d643d484b3c7939d581f60",
+      league: "WNCAAB",
+      espnEventId: "401920469",
+      status: "live",
+      awayTeam: "New Mexico St",
+      homeTeam: "UC Davis",
+      awayTeamAbbrev: "NMSU",
+      homeTeamAbbrev: "UCD",
+      awayScore: 60,
+      homeScore: 65,
+      awayRecord: "4-3",
+      homeRecord: "4-4",
+      statusDetail: "End of 4th Quarter",
+      startTimeMs: 1795977e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
+      editorialHeadline: "New Mexico St at UC Davis: what to know before tipoff",
+      editorialBody: "New Mexico St (4-3) visit UC Davis (4-4) in NCAA Women's Basketball \u2014 End of 4th Quarter. Venue: Lawlor Events Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: New Mexico St and UC Davis lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401920469)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401920469",
+        headline: "New Mexico St at UC Davis: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=New%20Mexico%20St%20UC%20Davis&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+New+Mexico+St+vs+UC+Davis"
+      }
+    },
+    "grarf-WNCAAB-e89cca06f1764c1dac4bf52907558146": {
+      gameId: "grarf-WNCAAB-e89cca06f1764c1dac4bf52907558146",
+      league: "WNCAAB",
+      espnEventId: "401927077",
+      status: "live",
+      awayTeam: "E Michigan",
+      homeTeam: "Michigan St",
+      awayTeamAbbrev: "EMU",
+      homeTeamAbbrev: "MSU",
+      awayScore: 38,
+      homeScore: 56,
+      awayRecord: "0-6",
+      homeRecord: "6-1",
+      statusDetail: "4:37 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2199.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+      editorialHeadline: "E Michigan at Michigan St: what to know before tipoff",
+      editorialBody: "E Michigan (0-6) visit Michigan St (6-1) in NCAA Women's Basketball. Venue: Breslin Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: E Michigan and Michigan St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: B1G+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927077)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401927077",
+        headline: "E Michigan at Michigan St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=E%20Michigan%20Michigan%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+E+Michigan+vs+Michigan+St"
+      }
+    },
+    "grarf-WNCAAB-a94e637aa4dd49089f559c67c72440f6": {
+      gameId: "grarf-WNCAAB-a94e637aa4dd49089f559c67c72440f6",
+      league: "WNCAAB",
+      espnEventId: "401926096",
+      status: "live",
+      awayTeam: "Brescia",
+      homeTeam: "Bellarmine",
+      awayTeamAbbrev: "BRES",
+      homeTeamAbbrev: "BELL",
+      awayScore: 37,
+      homeScore: 38,
       awayRecord: "\u2014",
-      homeRecord: "1-3",
-      statusDetail: "Final",
-      startTimeMs: 17948844e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2145.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
-      editorialHeadline: "[Carson Johnson](https://www.google.com/search?q=Carson%20Johnson) powers [Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers) past [Colorado Colorado Springs Mountain Lions](https://www.google.com/search?q=Colorado%20Colorado%20Springs%20Mountain%20Lions)",
-      editorialBody: "[Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers) defeated [Colorado Colorado Springs Mountain Lions](https://www.google.com/search?q=Colorado%20Colorado%20Springs%20Mountain%20Lions) 101-63. [Carson Johnson](https://www.google.com/search?q=Carson%20Johnson) led the way with 22 points, 6 assists, 1 rebounds for [Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers). [Shaun Wysocki](https://www.google.com/search?q=Shaun%20Wysocki) led the way with 19 points, 2 assists, 6 rebounds for [Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers). [Colorado Colorado Springs Mountain Lions](https://www.google.com/search?q=Colorado%20Colorado%20Springs%20Mountain%20Lions) and [Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Denver%20Pioneers",
-      awayTeamUrl: "https://www.google.com/search?q=Colorado%20Colorado%20Springs%20Mountain%20Lions",
+      homeRecord: "2-5",
+      statusDetail: "5:19 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/91.png",
+      editorialHeadline: "Brescia at Bellarmine: what to know before tipoff",
+      editorialBody: "Brescia visit Bellarmine (2-5) in NCAA Women's Basketball. Venue: Knights Hall. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Brescia and Bellarmine lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401926096)",
       recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401926228",
-        headline: "[Carson Johnson](https://www.google.com/search?q=Carson%20Johnson) powers [Denver Pioneers](https://www.google.com/search?q=Denver%20Pioneers) past [Colorado Colorado Springs Mountain Lions](https://www.google.com/search?q=Colorado%20Colorado%20Springs%20Mountain%20Lions)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401926228"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401926096",
+        headline: "Brescia at Bellarmine: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=UC%20Col%20Springs%20Denver&src=typed_query"
+        url: "https://x.com/search?q=Brescia%20Bellarmine&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=MNCAAB+UC+Col+Springs+vs+Denver"
-      }
+        url: "https://www.google.com/search?q=WNCAAB+Brescia+vs+Bellarmine"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/91.png"
     },
-    "grarf-MNCAAB-1cab627b65624de0a42cc65bca558bd9": {
-      gameId: "grarf-MNCAAB-1cab627b65624de0a42cc65bca558bd9",
-      league: "MNCAAB",
-      espnEventId: "401920373",
-      status: "final",
-      awayTeam: "Texas Southern",
-      homeTeam: "UC San Diego",
-      awayTeamAbbrev: "TXSO",
-      homeTeamAbbrev: "UCSD",
-      awayScore: 92,
-      homeScore: 97,
-      awayRecord: "1-4",
-      homeRecord: "3-1",
-      statusDetail: "Final",
-      startTimeMs: 17948844e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/28.png",
-      editorialHeadline: "[Karris Bilal](https://www.google.com/search?q=Karris%20Bilal) powers [UC San Diego Tritons](https://www.google.com/search?q=UC%20San%20Diego%20Tritons) past [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers)",
-      editorialBody: "[UC San Diego Tritons](https://www.google.com/search?q=UC%20San%20Diego%20Tritons) defeated [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers) 97-92. [Karris Bilal](https://www.google.com/search?q=Karris%20Bilal) led the way with 36 points, 3 assists, 8 rebounds for [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers). [Ahmed Nedal](https://www.google.com/search?q=Ahmed%20Nedal) led the way with 20 points, 1 assists, 1 rebounds for [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers). [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers) and [UC San Diego Tritons](https://www.google.com/search?q=UC%20San%20Diego%20Tritons) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=UC%20San%20Diego%20Tritons",
-      awayTeamUrl: "https://www.google.com/search?q=Texas%20Southern%20Tigers",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401920373",
-        headline: "[Karris Bilal](https://www.google.com/search?q=Karris%20Bilal) powers [UC San Diego Tritons](https://www.google.com/search?q=UC%20San%20Diego%20Tritons) past [Texas Southern Tigers](https://www.google.com/search?q=Texas%20Southern%20Tigers)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/mncaab/boxscore/_/gameId/401920373"
-      },
-      social: {
-        url: "https://x.com/search?q=Texas%20Southern%20UC%20San%20Diego&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=MNCAAB+Texas+Southern+vs+UC+San+Diego"
-      }
-    },
-    "grarf-WNCAAB-fdfb89e79e654827aaf591cebba199fd": {
-      gameId: "grarf-WNCAAB-fdfb89e79e654827aaf591cebba199fd",
+    "grarf-WNCAAB-c1ca330488e4422eb45b18cbf9e87515": {
+      gameId: "grarf-WNCAAB-c1ca330488e4422eb45b18cbf9e87515",
       league: "WNCAAB",
-      espnEventId: "401929164",
-      status: "scheduled",
-      awayTeam: "Lawrence Tech",
-      homeTeam: "Bowling Green",
-      awayTeamAbbrev: "LTC",
-      homeTeamAbbrev: "BGSU",
-      awayScore: 0,
-      homeScore: 0,
+      espnEventId: "401925982",
+      status: "live",
+      awayTeam: "SC State",
+      homeTeam: "South Alabama",
+      awayTeamAbbrev: "SCST",
+      homeTeamAbbrev: "USA",
+      awayScore: 31,
+      homeScore: 27,
+      awayRecord: "2-5",
+      homeRecord: "3-5",
+      statusDetail: "Halftime",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
+      editorialHeadline: "SC State at South Alabama: what to know before tipoff",
+      editorialBody: "SC State (2-5) visit South Alabama (3-5) in NCAA Women's Basketball. Venue: Mitchell Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: SC State and South Alabama lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401925982)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401925982",
+        headline: "SC State at South Alabama: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=SC%20State%20South%20Alabama&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+SC+State+vs+South+Alabama"
+      }
+    },
+    "grarf-WNCAAB-f52a90d1fbff4721bcbfc274ddee6ef8": {
+      gameId: "grarf-WNCAAB-f52a90d1fbff4721bcbfc274ddee6ef8",
+      league: "WNCAAB",
+      espnEventId: "401923004",
+      status: "live",
+      awayTeam: "St Thomas TX",
+      homeTeam: "Hou Christian",
+      awayTeamAbbrev: "STTX",
+      homeTeamAbbrev: "HCU",
+      awayScore: 25,
+      homeScore: 53,
       awayRecord: "\u2014",
-      homeRecord: "3-0",
-      statusDetail: "11/16 - 11:00 AM EST",
-      startTimeMs: 17948448e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
-      editorialHeadline: "[Aurelie Vanderstraeten](https://www.google.com/search?q=Aurelie%20Vanderstraeten) powers [Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons) past [Lawrence Tech Blue Devils](https://www.google.com/search?q=Lawrence%20Tech%20Blue%20Devils)",
-      editorialBody: "[Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons) defeated [Lawrence Tech Blue Devils](https://www.google.com/search?q=Lawrence%20Tech%20Blue%20Devils) 120-38. [Aurelie Vanderstraeten](https://www.google.com/search?q=Aurelie%20Vanderstraeten) led the way with 18 points, 1 assists, 3 rebounds for [Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons). [Sara Caetano](https://www.google.com/search?q=Sara%20Caetano) led the way with 15 points, 2 assists, 6 rebounds for [Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons). [Lawrence Tech Blue Devils](https://www.google.com/search?q=Lawrence%20Tech%20Blue%20Devils) and [Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Bowling%20Green%20Falcons",
-      awayTeamUrl: "https://www.google.com/search?q=Lawrence%20Tech%20Blue%20Devils",
+      homeRecord: "1-6",
+      statusDetail: "3:37 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2277.png",
+      editorialHeadline: "St Thomas TX at Hou Christian: what to know before tipoff",
+      editorialBody: "St Thomas TX visit Hou Christian (1-6) in NCAA Women's Basketball. Venue: Sharp Gymnasium. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: St Thomas TX and Hou Christian lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401923004)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401929164",
-        headline: "[Aurelie Vanderstraeten](https://www.google.com/search?q=Aurelie%20Vanderstraeten) powers [Bowling Green Falcons](https://www.google.com/search?q=Bowling%20Green%20Falcons) past [Lawrence Tech Blue Devils](https://www.google.com/search?q=Lawrence%20Tech%20Blue%20Devils)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401929164"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401923004",
+        headline: "St Thomas TX at Hou Christian: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Lawrence%20Tech%20Bowling%20Green&src=typed_query"
+        url: "https://x.com/search?q=St%20Thomas%20TX%20Hou%20Christian&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Lawrence+Tech+vs+Bowling+Green"
+        url: "https://www.google.com/search?q=WNCAAB+St+Thomas+TX+vs+Hou+Christian"
       },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png"
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2277.png"
     },
-    "grarf-WNCAAB-39c0c5511f2740f5aae0f7601d8433fd": {
-      gameId: "grarf-WNCAAB-39c0c5511f2740f5aae0f7601d8433fd",
+    "grarf-WNCAAB-f740e68473e740ba8ba90a7ce2157833": {
+      gameId: "grarf-WNCAAB-f740e68473e740ba8ba90a7ce2157833",
       league: "WNCAAB",
-      espnEventId: "401913727",
-      status: "scheduled",
-      awayTeam: "Le Moyne",
-      homeTeam: "Miami",
-      awayTeamAbbrev: "LEM",
-      homeTeamAbbrev: "MIA",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-3",
-      homeRecord: "4-0",
-      statusDetail: "11/16 - 11:00 AM EST",
-      startTimeMs: 17948448e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2330.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
-      editorialHeadline: "[Dayana Mendes](https://www.google.com/search?q=Dayana%20Mendes) powers [Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes) past [Le Moyne Dolphins](https://www.google.com/search?q=Le%20Moyne%20Dolphins)",
-      editorialBody: "[Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes) defeated [Le Moyne Dolphins](https://www.google.com/search?q=Le%20Moyne%20Dolphins) 87-40. [Dayana Mendes](https://www.google.com/search?q=Dayana%20Mendes) led the way with 16 points, 4 rebounds for [Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes). [Gal Raviv](https://www.google.com/search?q=Gal%20Raviv) led the way with 15 points, 10 assists, 7 rebounds for [Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes). [Le Moyne Dolphins](https://www.google.com/search?q=Le%20Moyne%20Dolphins) and [Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Miami%20Hurricanes",
-      awayTeamUrl: "https://www.google.com/search?q=Le%20Moyne%20Dolphins",
+      espnEventId: "401919944",
+      status: "live",
+      awayTeam: "Thiel",
+      homeTeam: "Mercyhurst",
+      awayTeamAbbrev: "THI",
+      homeTeamAbbrev: "MERC",
+      awayScore: 14,
+      homeScore: 58,
+      awayRecord: "\u2014",
+      homeRecord: "2-6",
+      statusDetail: "10:00 - 4th Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2644.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png",
+      editorialHeadline: "Thiel at Mercyhurst: what to know before tipoff",
+      editorialBody: "Thiel visit Mercyhurst (2-6) in NCAA Women's Basketball. Venue: Mercyhurst Athletic Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Thiel and Mercyhurst lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: NEC Front Row. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919944)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401913727",
-        headline: "[Dayana Mendes](https://www.google.com/search?q=Dayana%20Mendes) powers [Miami Hurricanes](https://www.google.com/search?q=Miami%20Hurricanes) past [Le Moyne Dolphins](https://www.google.com/search?q=Le%20Moyne%20Dolphins)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401913727"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919944",
+        headline: "Thiel at Mercyhurst: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Le%20Moyne%20Miami&src=typed_query"
+        url: "https://x.com/search?q=Thiel%20Mercyhurst&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Le+Moyne+vs+Miami"
+        url: "https://www.google.com/search?q=WNCAAB+Thiel+vs+Mercyhurst"
       }
     },
-    "grarf-WNCAAB-3e026440d5654968997c23cefa8e8b5a": {
-      gameId: "grarf-WNCAAB-3e026440d5654968997c23cefa8e8b5a",
+    "grarf-WNCAAB-51dc1108bfb1427f9eb0307614494a30": {
+      gameId: "grarf-WNCAAB-51dc1108bfb1427f9eb0307614494a30",
       league: "WNCAAB",
-      espnEventId: "401918648",
-      status: "scheduled",
-      awayTeam: "AR-Pine Bluff",
-      homeTeam: "UL Monroe",
-      awayTeamAbbrev: "UAPB",
-      homeTeamAbbrev: "ULM",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-3",
-      homeRecord: "1-2",
-      statusDetail: "11/16 - 6:00 PM EST",
-      startTimeMs: 179487e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2029.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2433.png",
-      editorialHeadline: "[Jakyra Jackson](https://www.google.com/search?q=Jakyra%20Jackson) powers [Arkansas-Pine Bluff Golden Lions](https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions) past [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks)",
-      editorialBody: "[Arkansas-Pine Bluff Golden Lions](https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions) defeated [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) 64-62. [Jakyra Jackson](https://www.google.com/search?q=Jakyra%20Jackson) led the way with 17 points, 5 assists, 9 rebounds for [Arkansas-Pine Bluff Golden Lions](https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions). [Nevaeh Scott](https://www.google.com/search?q=Nevaeh%20Scott) led the way with 14 points, 2 assists, 2 rebounds for [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks). [Arkansas-Pine Bluff Golden Lions](https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions) and [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=UL%20Monroe%20Warhawks",
-      awayTeamUrl: "https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions",
+      espnEventId: "401919703",
+      status: "live",
+      awayTeam: "Chicago St",
+      homeTeam: "Indiana St",
+      awayTeamAbbrev: "CHST",
+      homeTeamAbbrev: "INST",
+      awayScore: 37,
+      homeScore: 59,
+      awayRecord: "2-7",
+      homeRecord: "4-3",
+      statusDetail: "5:15 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2130.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/282.png",
+      editorialHeadline: "Chicago St at Indiana St: what to know before tipoff",
+      editorialBody: "Chicago St (2-7) visit Indiana St (4-3) in NCAA Women's Basketball. Venue: Hulman Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Chicago St and Indiana St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919703)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401918648",
-        headline: "[Jakyra Jackson](https://www.google.com/search?q=Jakyra%20Jackson) powers [Arkansas-Pine Bluff Golden Lions](https://www.google.com/search?q=Arkansas-Pine%20Bluff%20Golden%20Lions) past [UL Monroe Warhawks](https://www.google.com/search?q=UL%20Monroe%20Warhawks)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401918648"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919703",
+        headline: "Chicago St at Indiana St: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=AR-Pine%20Bluff%20UL%20Monroe&src=typed_query"
+        url: "https://x.com/search?q=Chicago%20St%20Indiana%20St&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+AR-Pine+Bluff+vs+UL+Monroe"
+        url: "https://www.google.com/search?q=WNCAAB+Chicago+St+vs+Indiana+St"
       }
     },
-    "grarf-WNCAAB-3ec5eeeff8714d47b332deb7e0482afa": {
-      gameId: "grarf-WNCAAB-3ec5eeeff8714d47b332deb7e0482afa",
+    "grarf-WNCAAB-a8a3d9e9ffdb4d8288d98a3050bef792": {
+      gameId: "grarf-WNCAAB-a8a3d9e9ffdb4d8288d98a3050bef792",
       league: "WNCAAB",
-      espnEventId: "401915784",
-      status: "scheduled",
-      awayTeam: "NC Central",
-      homeTeam: "VCU",
-      awayTeamAbbrev: "NCCU",
-      homeTeamAbbrev: "VCU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-4",
-      homeRecord: "1-1",
-      statusDetail: "11/16 - 6:00 PM EST",
-      startTimeMs: 179487e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2670.png",
-      editorialHeadline: "[Macy Spencer](https://www.google.com/search?q=Macy%20Spencer) powers [VCU Rams](https://www.google.com/search?q=VCU%20Rams) past [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles)",
-      editorialBody: "[VCU Rams](https://www.google.com/search?q=VCU%20Rams) defeated [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) 87-36. [Macy Spencer](https://www.google.com/search?q=Macy%20Spencer) led the way with 28 points, 1 assists, 2 rebounds for [VCU Rams](https://www.google.com/search?q=VCU%20Rams). [Cyriah Griffin](https://www.google.com/search?q=Cyriah%20Griffin) led the way with 20 points, 4 rebounds for [VCU Rams](https://www.google.com/search?q=VCU%20Rams). [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles) and [VCU Rams](https://www.google.com/search?q=VCU%20Rams) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=VCU%20Rams",
-      awayTeamUrl: "https://www.google.com/search?q=North%20Carolina%20Central%20Eagles",
+      espnEventId: "401919555",
+      status: "live",
+      awayTeam: "Misericordia",
+      homeTeam: "Colgate",
+      awayTeamAbbrev: "MISE",
+      homeTeamAbbrev: "COLG",
+      awayScore: 33,
+      homeScore: 64,
+      awayRecord: "\u2014",
+      homeRecord: "2-4",
+      statusDetail: "7:35 - 4th Quarter",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
+      editorialHeadline: "Misericordia at Colgate: what to know before tipoff",
+      editorialBody: "Misericordia visit Colgate (2-4) in NCAA Women's Basketball. Venue: Cotterell Court. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Misericordia and Colgate lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919555)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401915784",
-        headline: "[Macy Spencer](https://www.google.com/search?q=Macy%20Spencer) powers [VCU Rams](https://www.google.com/search?q=VCU%20Rams) past [North Carolina Central Eagles](https://www.google.com/search?q=North%20Carolina%20Central%20Eagles)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401915784"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919555",
+        headline: "Misericordia at Colgate: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=NC%20Central%20VCU&src=typed_query"
+        url: "https://x.com/search?q=Misericordia%20Colgate&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+NC+Central+vs+VCU"
+        url: "https://www.google.com/search?q=WNCAAB+Misericordia+vs+Colgate"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png"
+    },
+    "grarf-WNCAAB-d35da39b056e491e95016ef0af099566": {
+      gameId: "grarf-WNCAAB-d35da39b056e491e95016ef0af099566",
+      league: "WNCAAB",
+      espnEventId: "401919494",
+      status: "live",
+      awayTeam: "Army",
+      homeTeam: "High Point",
+      awayTeamAbbrev: "ARMY",
+      homeTeamAbbrev: "HPU",
+      awayScore: 40,
+      homeScore: 43,
+      awayRecord: "5-2",
+      homeRecord: "6-3",
+      statusDetail: "9:37 - 4th Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2272.png",
+      editorialHeadline: "Army at High Point: what to know before tipoff",
+      editorialBody: "Army (5-2) visit High Point (6-3) in NCAA Women's Basketball. Venue: Qubein Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Army and High Point lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919494)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919494",
+        headline: "Army at High Point: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Army%20High%20Point&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Army+vs+High+Point"
       }
     },
-    "grarf-WNCAAB-c2dd7decfd244132a7ccecea468ac00b": {
-      gameId: "grarf-WNCAAB-c2dd7decfd244132a7ccecea468ac00b",
+    "grarf-WNCAAB-ae2d391e4c0e4c6c9b4808e098500687": {
+      gameId: "grarf-WNCAAB-ae2d391e4c0e4c6c9b4808e098500687",
       league: "WNCAAB",
-      espnEventId: "401915766",
-      status: "scheduled",
-      awayTeam: "Robert Morris",
+      espnEventId: "401918822",
+      status: "live",
+      awayTeam: "Park (MO)",
+      homeTeam: "Kansas City",
+      awayTeamAbbrev: "PARK",
+      homeTeamAbbrev: "KC",
+      awayScore: 31,
+      homeScore: 67,
+      awayRecord: "\u2014",
+      homeRecord: "3-5",
+      statusDetail: "0:40 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+      editorialHeadline: "Park (MO) at Kansas City: what to know before tipoff",
+      editorialBody: "Park (MO) visit Kansas City (3-5) in NCAA Women's Basketball. Venue: Swinney Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Park (MO) and Kansas City lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: Summit League Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918822)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918822",
+        headline: "Park (MO) at Kansas City: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Park%20(MO)%20Kansas%20City&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Park+(MO)+vs+Kansas+City"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png"
+    },
+    "grarf-WNCAAB-41a1cd82a7b64b30a195c7100bde924c": {
+      gameId: "grarf-WNCAAB-41a1cd82a7b64b30a195c7100bde924c",
+      league: "WNCAAB",
+      espnEventId: "401918700",
+      status: "live",
+      awayTeam: "Coastal",
+      homeTeam: "Campbell",
+      awayTeamAbbrev: "CCU",
+      homeTeamAbbrev: "CAM",
+      awayScore: 56,
+      homeScore: 44,
+      awayRecord: "4-3",
+      homeRecord: "1-7",
+      statusDetail: "1:36 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/324.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
+      editorialHeadline: "Coastal at Campbell: what to know before tipoff",
+      editorialBody: "Coastal (4-3) visit Campbell (1-7) in NCAA Women's Basketball. Venue: John W. Pope Jr. Convocation Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Coastal and Campbell lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918700)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918700",
+        headline: "Coastal at Campbell: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Coastal%20Campbell&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Coastal+vs+Campbell"
+      }
+    },
+    "grarf-WNCAAB-e6e6d9fff56b4d079c9f5310f0df4a9b": {
+      gameId: "grarf-WNCAAB-e6e6d9fff56b4d079c9f5310f0df4a9b",
+      league: "WNCAAB",
+      espnEventId: "401918587",
+      status: "live",
+      awayTeam: "Bethune",
+      homeTeam: "LSU N Orleans",
+      awayTeamAbbrev: "BCU",
+      homeTeamAbbrev: "NOLA",
+      awayScore: 49,
+      homeScore: 35,
+      awayRecord: "3-4",
+      homeRecord: "1-6",
+      statusDetail: "0:14 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2443.png",
+      editorialHeadline: "Bethune at LSU N Orleans: what to know before tipoff",
+      editorialBody: "Bethune (3-4) visit LSU N Orleans (1-6) in NCAA Women's Basketball. Venue: Lakefront Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Bethune and LSU N Orleans lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918587)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918587",
+        headline: "Bethune at LSU N Orleans: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Bethune%20LSU%20N%20Orleans&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Bethune+vs+LSU+N+Orleans"
+      }
+    },
+    "grarf-WNCAAB-21b13b5b4b4b4fb590ff74a02e29c743": {
+      gameId: "grarf-WNCAAB-21b13b5b4b4b4fb590ff74a02e29c743",
+      league: "WNCAAB",
+      espnEventId: "401918513",
+      status: "live",
+      awayTeam: "Transylvania",
+      homeTeam: "E Kentucky",
+      awayTeamAbbrev: "TRNS",
+      homeTeamAbbrev: "EKU",
+      awayScore: 29,
+      homeScore: 60,
+      awayRecord: "\u2014",
+      homeRecord: "6-2",
+      statusDetail: "1:44 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2198.png",
+      editorialHeadline: "Transylvania at E Kentucky: what to know before tipoff",
+      editorialBody: "Transylvania visit E Kentucky (6-2) in NCAA Women's Basketball. Venue: Baptist Health Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Transylvania and E Kentucky lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918513)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918513",
+        headline: "Transylvania at E Kentucky: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Transylvania%20E%20Kentucky&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Transylvania+vs+E+Kentucky"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2198.png"
+    },
+    "grarf-WNCAAB-c29842018b24478fa846f3a8491e368b": {
+      gameId: "grarf-WNCAAB-c29842018b24478fa846f3a8491e368b",
+      league: "WNCAAB",
+      espnEventId: "401918428",
+      status: "live",
+      awayTeam: "Samford",
+      homeTeam: "West Georgia",
+      awayTeamAbbrev: "SAM",
+      homeTeamAbbrev: "WGA",
+      awayScore: 77,
+      homeScore: 53,
+      awayRecord: "3-5",
+      homeRecord: "5-1",
+      statusDetail: "7:55 - 4th Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+      editorialHeadline: "Samford at West Georgia: what to know before tipoff",
+      editorialBody: "Samford (3-5) visit West Georgia (5-1) in NCAA Women's Basketball. Venue: The Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Samford and West Georgia lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918428)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918428",
+        headline: "Samford at West Georgia: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Samford%20West%20Georgia&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Samford+vs+West+Georgia"
+      }
+    },
+    "grarf-WNCAAB-1f504556413a4a3eaa5c156888d1dec3": {
+      gameId: "grarf-WNCAAB-1f504556413a4a3eaa5c156888d1dec3",
+      league: "WNCAAB",
+      espnEventId: "401916020",
+      status: "live",
+      awayTeam: "UNC Greensboro",
+      homeTeam: "Virginia Tech",
+      awayTeamAbbrev: "UNCG",
+      homeTeamAbbrev: "VT",
+      awayScore: 29,
+      homeScore: 68,
+      awayRecord: "5-2",
+      homeRecord: "7-0",
+      statusDetail: "1:14 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2430.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/259.png",
+      editorialHeadline: "UNC Greensboro at Virginia Tech: what to know before tipoff",
+      editorialBody: "UNC Greensboro (5-2) visit Virginia Tech (7-0) in NCAA Women's Basketball. Venue: Cassell Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: UNC Greensboro and Virginia Tech lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACCNX. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916020)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401916020",
+        headline: "UNC Greensboro at Virginia Tech: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UNC%20Greensboro%20Virginia%20Tech&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+UNC+Greensboro+vs+Virginia+Tech"
+      }
+    },
+    "grarf-WNCAAB-d4ec550ac29b49e9beab24f7c39d2c1e": {
+      gameId: "grarf-WNCAAB-d4ec550ac29b49e9beab24f7c39d2c1e",
+      league: "WNCAAB",
+      espnEventId: "401915890",
+      status: "live",
+      awayTeam: "Elon",
+      homeTeam: "Clemson",
+      awayTeamAbbrev: "ELON",
+      homeTeamAbbrev: "CLEM",
+      awayScore: 28,
+      homeScore: 45,
+      awayRecord: "4-2",
+      homeRecord: "8-1",
+      statusDetail: "3:58 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2210.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+      editorialHeadline: "Elon at Clemson: what to know before tipoff",
+      editorialBody: "Elon (4-2) visit Clemson (8-1) in NCAA Women's Basketball. Venue: Littlejohn Coliseum. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: CLEM -23.5.\n\nWhat to watch: Elon and Clemson lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915890)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915890",
+        headline: "Elon at Clemson: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Elon%20Clemson&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Elon+vs+Clemson"
+      }
+    },
+    "grarf-WNCAAB-1bab15fa8feb4c1b8a091f971023989e": {
+      gameId: "grarf-WNCAAB-1bab15fa8feb4c1b8a091f971023989e",
+      league: "WNCAAB",
+      espnEventId: "401915769",
+      status: "live",
+      awayTeam: "West Liberty",
       homeTeam: "Duquesne",
-      awayTeamAbbrev: "RMU",
+      awayTeamAbbrev: "WLU",
       homeTeamAbbrev: "DUQ",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-1",
-      homeRecord: "3-1",
-      statusDetail: "11/16 - 6:00 PM EST",
-      startTimeMs: 179487e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
+      awayScore: 34,
+      homeScore: 77,
+      awayRecord: "\u2014",
+      homeRecord: "7-1",
+      statusDetail: "1:24 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2699.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
-      editorialHeadline: "[Carla Viegas](https://www.google.com/search?q=Carla%20Viegas) powers [Duquesne Dukes](https://www.google.com/search?q=Duquesne%20Dukes) past [Robert Morris Colonials](https://www.google.com/search?q=Robert%20Morris%20Colonials)",
-      editorialBody: "[Duquesne Dukes](https://www.google.com/search?q=Duquesne%20Dukes) defeated [Robert Morris Colonials](https://www.google.com/search?q=Robert%20Morris%20Colonials) 73-68. [Carla Viegas](https://www.google.com/search?q=Carla%20Viegas) led the way with 22 points, 1 assists, 2 rebounds for [Duquesne Dukes](https://www.google.com/search?q=Duquesne%20Dukes). [Teigh Yeast](https://www.google.com/search?q=Teigh%20Yeast) led the way with 20 points, 3 assists, 6 rebounds for [Robert Morris Colonials](https://www.google.com/search?q=Robert%20Morris%20Colonials). [Robert Morris Colonials](https://www.google.com/search?q=Robert%20Morris%20Colonials) and [Duquesne Dukes](https://www.google.com/search?q=Duquesne%20Dukes) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Duquesne%20Dukes",
-      awayTeamUrl: "https://www.google.com/search?q=Robert%20Morris%20Colonials",
+      editorialHeadline: "West Liberty at Duquesne: what to know before tipoff",
+      editorialBody: "West Liberty visit Duquesne (7-1) in NCAA Women's Basketball. Venue: UPMC Cooper Fieldhouse. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: West Liberty and Duquesne lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915769)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401915766",
-        headline: "[Carla Viegas](https://www.google.com/search?q=Carla%20Viegas) powers [Duquesne Dukes](https://www.google.com/search?q=Duquesne%20Dukes) past [Robert Morris Colonials](https://www.google.com/search?q=Robert%20Morris%20Colonials)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401915766"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915769",
+        headline: "West Liberty at Duquesne: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Robert%20Morris%20Duquesne&src=typed_query"
+        url: "https://x.com/search?q=West%20Liberty%20Duquesne&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Robert+Morris+vs+Duquesne"
+        url: "https://www.google.com/search?q=WNCAAB+West+Liberty+vs+Duquesne"
       }
     },
-    "grarf-WNCAAB-6a1e920a45224e318773b1b848611a17": {
-      gameId: "grarf-WNCAAB-6a1e920a45224e318773b1b848611a17",
+    "grarf-WNCAAB-c64c07f197e24b5c992739eab103b6d2": {
+      gameId: "grarf-WNCAAB-c64c07f197e24b5c992739eab103b6d2",
       league: "WNCAAB",
-      espnEventId: "401919554",
+      espnEventId: "401913804",
+      status: "live",
+      awayTeam: "Stonehill",
+      homeTeam: "UAlbany",
+      awayTeamAbbrev: "STO",
+      homeTeamAbbrev: "UALB",
+      awayScore: 37,
+      homeScore: 65,
+      awayRecord: "1-6",
+      homeRecord: "6-2",
+      statusDetail: "0:27 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/399.png",
+      editorialHeadline: "Stonehill at UAlbany: what to know before tipoff",
+      editorialBody: "Stonehill (1-6) visit UAlbany (6-2) in NCAA Women's Basketball. Venue: Broadview Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Stonehill and UAlbany lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913804)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913804",
+        headline: "Stonehill at UAlbany: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Stonehill%20UAlbany&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Stonehill+vs+UAlbany"
+      }
+    },
+    "grarf-WNCAAB-183a291bb63a4ae29d8a368f3c5fcdd1": {
+      gameId: "grarf-WNCAAB-183a291bb63a4ae29d8a368f3c5fcdd1",
+      league: "WNCAAB",
+      espnEventId: "401913730",
+      status: "live",
+      awayTeam: "AR-Pine Bluff",
+      homeTeam: "Miami",
+      awayTeamAbbrev: "UAPB",
+      homeTeamAbbrev: "MIA",
+      awayScore: 28,
+      homeScore: 66,
+      awayRecord: "2-5",
+      homeRecord: "7-1",
+      statusDetail: "End of 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2029.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+      editorialHeadline: "AR-Pine Bluff at Miami: what to know before tipoff",
+      editorialBody: "AR-Pine Bluff (2-5) visit Miami (7-1) in NCAA Women's Basketball \u2014 End of 3rd Quarter. Venue: Watsco Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: AR-Pine Bluff and Miami lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACCNX. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913730)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913730",
+        headline: "AR-Pine Bluff at Miami: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=AR-Pine%20Bluff%20Miami&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+AR-Pine+Bluff+vs+Miami"
+      }
+    },
+    "grarf-WNCAAB-a474b2d321f94dd48450be65ebf55aa3": {
+      gameId: "grarf-WNCAAB-a474b2d321f94dd48450be65ebf55aa3",
+      league: "WNCAAB",
+      espnEventId: "401911760",
+      status: "live",
+      awayTeam: "Valparaiso",
+      homeTeam: "Loyola Chicago",
+      awayTeamAbbrev: "VAL",
+      homeTeamAbbrev: "LUC",
+      awayScore: 47,
+      homeScore: 55,
+      awayRecord: "1-6",
+      homeRecord: "2-5",
+      statusDetail: "End of 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2674.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+      editorialHeadline: "Valparaiso at Loyola Chicago: what to know before tipoff",
+      editorialBody: "Valparaiso (1-6) visit Loyola Chicago (2-5) in NCAA Women's Basketball \u2014 End of 3rd Quarter. Venue: Gentile Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Valparaiso and Loyola Chicago lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911760)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911760",
+        headline: "Valparaiso at Loyola Chicago: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Valparaiso%20Loyola%20Chicago&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Valparaiso+vs+Loyola+Chicago"
+      }
+    },
+    "grarf-WNCAAB-52db1aeef18247778a6437eafae06cbe": {
+      gameId: "grarf-WNCAAB-52db1aeef18247778a6437eafae06cbe",
+      league: "WNCAAB",
+      espnEventId: "401911510",
+      status: "live",
+      awayTeam: "Norfolk St",
+      homeTeam: "Radford",
+      awayTeamAbbrev: "NORF",
+      homeTeamAbbrev: "RAD",
+      awayScore: 30,
+      homeScore: 38,
+      awayRecord: "5-3",
+      homeRecord: "4-3",
+      statusDetail: "2:30 - 3rd Quarter",
+      startTimeMs: 17959788e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2515.png",
+      editorialHeadline: "Norfolk St at Radford: what to know before tipoff",
+      editorialBody: "Norfolk St (5-3) visit Radford (4-3) in NCAA Women's Basketball. Venue: The Dedmon Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Norfolk St and Radford lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911510)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911510",
+        headline: "Norfolk St at Radford: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Norfolk%20St%20Radford&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Norfolk+St+vs+Radford"
+      }
+    },
+    "grarf-WNCAAB-53d09f3923284dbdae3e00f7df7278ea": {
+      gameId: "grarf-WNCAAB-53d09f3923284dbdae3e00f7df7278ea",
+      league: "WNCAAB",
+      espnEventId: "401930980",
+      status: "live",
+      awayTeam: "Alabama A&M",
+      homeTeam: "South Carolina",
+      awayTeamAbbrev: "AAMU",
+      homeTeamAbbrev: "SC",
+      awayScore: 15,
+      homeScore: 60,
+      awayRecord: "3-5",
+      homeRecord: "8-0",
+      statusDetail: "Halftime",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+      editorialHeadline: "Alabama A&M at South Carolina: what to know before tipoff",
+      editorialBody: "Alabama A&M (3-5) visit South Carolina (8-0) in NCAA Women's Basketball. Venue: Colonial Life Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Alabama A&M and South Carolina lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930980)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930980",
+        headline: "Alabama A&M at South Carolina: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Alabama%20A%26M%20South%20Carolina&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Alabama+A%26M+vs+South+Carolina"
+      }
+    },
+    "grarf-WNCAAB-02a0ecec30344579b996c7aeaa518a4f": {
+      gameId: "grarf-WNCAAB-02a0ecec30344579b996c7aeaa518a4f",
+      league: "WNCAAB",
+      espnEventId: "401929637",
+      status: "live",
+      awayTeam: "Pitt",
+      homeTeam: "Liberty",
+      awayTeamAbbrev: "PITT",
+      homeTeamAbbrev: "LIB",
+      awayScore: 18,
+      homeScore: 32,
+      awayRecord: "6-1",
+      homeRecord: "4-3",
+      statusDetail: "0:50 - 2nd Quarter",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png",
+      editorialHeadline: "Pitt at Liberty: what to know before tipoff",
+      editorialBody: "Pitt (6-1) visit Liberty (4-3) in NCAA Women's Basketball. Venue: Stabler Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Pitt and Liberty lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929637)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929637",
+        headline: "Pitt at Liberty: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Pitt%20Liberty&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Pitt+vs+Liberty"
+      }
+    },
+    "grarf-WNCAAB-a080a825f99849d497aec0b7c4a484b1": {
+      gameId: "grarf-WNCAAB-a080a825f99849d497aec0b7c4a484b1",
+      league: "WNCAAB",
+      espnEventId: "401906110",
+      status: "live",
+      awayTeam: "Wake Forest",
+      homeTeam: "Arizona St",
+      awayTeamAbbrev: "WAKE",
+      homeTeamAbbrev: "ASU",
+      awayScore: 29,
+      homeScore: 44,
+      awayRecord: "6-2",
+      homeRecord: "8-0",
+      statusDetail: "Halftime",
+      startTimeMs: 17959806e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+      editorialHeadline: "Wake Forest at Arizona St: what to know before tipoff",
+      editorialBody: "Wake Forest (6-2) visit Arizona St (8-0) in NCAA Women's Basketball. Venue: Desert Financial Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Wake Forest and Arizona St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906110)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906110",
+        headline: "Wake Forest at Arizona St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Wake%20Forest%20Arizona%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Wake+Forest+vs+Arizona+St"
+      }
+    },
+    "grarf-WNCAAB-e4359d795e0541608528569946e716a4": {
+      gameId: "grarf-WNCAAB-e4359d795e0541608528569946e716a4",
+      league: "WNCAAB",
+      espnEventId: "401918846",
+      status: "live",
+      awayTeam: "Texas",
+      homeTeam: "SE Missouri",
+      awayTeamAbbrev: "TEX",
+      homeTeamAbbrev: "SEMO",
+      awayScore: 26,
+      homeScore: 6,
+      awayRecord: "7-0",
+      homeRecord: "4-6",
+      statusDetail: "2:01 - 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
+      editorialHeadline: "Texas at SE Missouri: what to know before tipoff",
+      editorialBody: "Texas (7-0) visit SE Missouri (4-6) in NCAA Women's Basketball. Venue: Show Me Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: TEX -53.5.\n\nWhat to watch: Texas and SE Missouri lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918846)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918846",
+        headline: "Texas at SE Missouri: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Texas%20SE%20Missouri&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Texas+vs+SE+Missouri"
+      }
+    },
+    "grarf-WNCAAB-db7b149b5bae4a3988bda77244e06a48": {
+      gameId: "grarf-WNCAAB-db7b149b5bae4a3988bda77244e06a48",
+      league: "WNCAAB",
+      espnEventId: "401924635",
+      status: "live",
+      awayTeam: "Memphis",
+      homeTeam: "Ole Miss",
+      awayTeamAbbrev: "MEM",
+      homeTeamAbbrev: "MISS",
+      awayScore: 18,
+      homeScore: 17,
+      awayRecord: "7-0",
+      homeRecord: "5-1",
+      statusDetail: "End of 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+      editorialHeadline: "Memphis at Ole Miss: what to know before tipoff",
+      editorialBody: "Memphis (7-0) visit Ole Miss (5-1) in NCAA Women's Basketball \u2014 End of 1st Quarter. Venue: The Sandy and John Black Pavilion at Ole Miss. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nPregame line noted on the operational snapshot: MISS -21.5.\n\nWhat to watch: Memphis and Ole Miss lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: SEC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401924635)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401924635",
+        headline: "Memphis at Ole Miss: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Memphis%20Ole%20Miss&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Memphis+vs+Ole+Miss"
+      }
+    },
+    "grarf-WNCAAB-49f5fd837115423cb9254046aa0326b4": {
+      gameId: "grarf-WNCAAB-49f5fd837115423cb9254046aa0326b4",
+      league: "WNCAAB",
+      espnEventId: "401929028",
+      status: "live",
+      awayTeam: "Toledo",
+      homeTeam: "Milwaukee",
+      awayTeamAbbrev: "TOL",
+      homeTeamAbbrev: "MILW",
+      awayScore: 22,
+      homeScore: 12,
+      awayRecord: "4-3",
+      homeRecord: "3-5",
+      statusDetail: "End of 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/270.png",
+      editorialHeadline: "Toledo at Milwaukee: what to know before tipoff",
+      editorialBody: "Toledo (4-3) visit Milwaukee (3-5) in NCAA Women's Basketball \u2014 End of 1st Quarter. Venue: Klotsche Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Toledo and Milwaukee lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929028)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929028",
+        headline: "Toledo at Milwaukee: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Toledo%20Milwaukee&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Toledo+vs+Milwaukee"
+      }
+    },
+    "grarf-WNCAAB-24fa61f5c97a4818a03723db201828e0": {
+      gameId: "grarf-WNCAAB-24fa61f5c97a4818a03723db201828e0",
+      league: "WNCAAB",
+      espnEventId: "401928005",
+      status: "live",
+      awayTeam: "Louisiana Tech",
+      homeTeam: "Arkansas",
+      awayTeamAbbrev: "LT",
+      homeTeamAbbrev: "ARK",
+      awayScore: 15,
+      homeScore: 17,
+      awayRecord: "6-2",
+      homeRecord: "7-0",
+      statusDetail: "End of 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
+      editorialHeadline: "Louisiana Tech at Arkansas: what to know before tipoff",
+      editorialBody: "Louisiana Tech (6-2) visit Arkansas (7-0) in NCAA Women's Basketball \u2014 End of 1st Quarter. Venue: Bud Walton Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Louisiana Tech and Arkansas lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: SECN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401928005)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401928005",
+        headline: "Louisiana Tech at Arkansas: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Louisiana%20Tech%20Arkansas&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Louisiana+Tech+vs+Arkansas"
+      }
+    },
+    "grarf-WNCAAB-db7131bcbf2841c99cdb304b4fa1d2a8": {
+      gameId: "grarf-WNCAAB-db7131bcbf2841c99cdb304b4fa1d2a8",
+      league: "WNCAAB",
+      espnEventId: "401923418",
+      status: "live",
+      awayTeam: "Miss Valley St",
+      homeTeam: "UAB",
+      awayTeamAbbrev: "MVSU",
+      homeTeamAbbrev: "UAB",
+      awayScore: 15,
+      homeScore: 15,
+      awayRecord: "0-7",
+      homeRecord: "3-3",
+      statusDetail: "2:27 - 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/5.png",
+      editorialHeadline: "Miss Valley St at UAB: what to know before tipoff",
+      editorialBody: "Miss Valley St (0-7) visit UAB (3-3) in NCAA Women's Basketball. Venue: Bartow Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Miss Valley St and UAB lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401923418)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401923418",
+        headline: "Miss Valley St at UAB: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Miss%20Valley%20St%20UAB&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Miss+Valley+St+vs+UAB"
+      }
+    },
+    "grarf-WNCAAB-7fd974e6f0794bddb4f6713832e51684": {
+      gameId: "grarf-WNCAAB-7fd974e6f0794bddb4f6713832e51684",
+      league: "WNCAAB",
+      espnEventId: "401913051",
+      status: "live",
+      awayTeam: "Bucknell",
+      homeTeam: "DePaul",
+      awayTeamAbbrev: "BUCK",
+      homeTeamAbbrev: "DEP",
+      awayScore: 9,
+      homeScore: 23,
+      awayRecord: "3-5",
+      homeRecord: "8-1",
+      statusDetail: "End of 1st Quarter",
+      startTimeMs: 17959824e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2083.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+      editorialHeadline: "Bucknell at DePaul: what to know before tipoff",
+      editorialBody: "Bucknell (3-5) visit DePaul (8-1) in NCAA Women's Basketball \u2014 End of 1st Quarter. Venue: Wintrust Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Bucknell and DePaul lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913051)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913051",
+        headline: "Bucknell at DePaul: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Bucknell%20DePaul&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Bucknell+vs+DePaul"
+      }
+    },
+    "grarf-WNCAAB-075beac86a5c4a0c959756e476eb7dd7": {
+      gameId: "grarf-WNCAAB-075beac86a5c4a0c959756e476eb7dd7",
+      league: "WNCAAB",
+      espnEventId: "401906096",
       status: "scheduled",
-      awayTeam: "Colgate",
-      homeTeam: "C Connecticut",
-      awayTeamAbbrev: "COLG",
-      homeTeamAbbrev: "CCSU",
+      awayTeam: "Brown",
+      homeTeam: "North Carolina",
+      awayTeamAbbrev: "BRWN",
+      homeTeamAbbrev: "UNC",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "1-2",
-      homeRecord: "0-5",
-      statusDetail: "11/16 - 7:00 PM EST",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2115.png",
-      editorialHeadline: "[Ella Meabon](https://www.google.com/search?q=Ella%20Meabon) powers [Central Connecticut Blue Devils](https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils) past [Colgate Raiders](https://www.google.com/search?q=Colgate%20Raiders)",
-      editorialBody: "[Central Connecticut Blue Devils](https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils) defeated [Colgate Raiders](https://www.google.com/search?q=Colgate%20Raiders) 68-61. [Ella Meabon](https://www.google.com/search?q=Ella%20Meabon) led the way with 16 points, 5 assists, 7 rebounds for [Colgate Raiders](https://www.google.com/search?q=Colgate%20Raiders). [Liana Salamone](https://www.google.com/search?q=Liana%20Salamone) led the way with 15 points, 2 assists, 5 rebounds for [Central Connecticut Blue Devils](https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils). [Colgate Raiders](https://www.google.com/search?q=Colgate%20Raiders) and [Central Connecticut Blue Devils](https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils",
-      awayTeamUrl: "https://www.google.com/search?q=Colgate%20Raiders",
+      awayRecord: "4-4",
+      homeRecord: "6-2",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/225.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+      editorialHeadline: "Brown at North Carolina: what to know before tipoff",
+      editorialBody: "Brown (4-4) visit North Carolina (6-2) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Carmichael Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): North Carolina Tar Heels 99.7% vs Brown Bears 0.3% (ESPN Matchup Predictor).\n\nWhat to watch: Brown and North Carolina lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906096)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401919554",
-        headline: "[Ella Meabon](https://www.google.com/search?q=Ella%20Meabon) powers [Central Connecticut Blue Devils](https://www.google.com/search?q=Central%20Connecticut%20Blue%20Devils) past [Colgate Raiders](https://www.google.com/search?q=Colgate%20Raiders)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401919554"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401906096",
+        headline: "Brown at North Carolina: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Colgate%20C%20Connecticut&src=typed_query"
+        url: "https://x.com/search?q=Brown%20North%20Carolina&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Colgate+vs+C+Connecticut"
+        url: "https://www.google.com/search?q=WNCAAB+Brown+vs+North+Carolina"
       }
     },
-    "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c": {
-      gameId: "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c",
+    "grarf-WNCAAB-12ad1d818bcf43dc98aa2d961218fda8": {
+      gameId: "grarf-WNCAAB-12ad1d818bcf43dc98aa2d961218fda8",
       league: "WNCAAB",
-      espnEventId: "401927069",
+      espnEventId: "401929190",
       status: "scheduled",
-      awayTeam: "Michigan",
-      homeTeam: "C Michigan",
-      awayTeamAbbrev: "MICH",
-      homeTeamAbbrev: "CMU",
+      awayTeam: "Creighton",
+      homeTeam: "FGCU",
+      awayTeamAbbrev: "CREI",
+      homeTeamAbbrev: "FGCU",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "3-0",
-      homeRecord: "0-3",
-      statusDetail: "11/16 - 8:00 PM EST",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
-      editorialHeadline: "[Olivia Olson](https://www.google.com/search?q=Olivia%20Olson) powers [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) past [Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas)",
-      editorialBody: "[Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) defeated [Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas) 101-30. [Olivia Olson](https://www.google.com/search?q=Olivia%20Olson) led the way with 16 points, 3 assists, 7 rebounds for [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines). [Syla Swords](https://www.google.com/search?q=Syla%20Swords) led the way with 13 points, 4 assists, 4 rebounds for [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines). [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) and [Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Central%20Michigan%20Chippewas",
-      awayTeamUrl: "https://www.google.com/search?q=Michigan%20Wolverines",
+      awayRecord: "4-3",
+      homeRecord: "4-4",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/156.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+      editorialHeadline: "Creighton at FGCU: what to know before tipoff",
+      editorialBody: "Creighton (4-3) visit FGCU (4-4) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Alico Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Florida Gulf Coast Eagles 57.6% vs Creighton Bluejays 42.4% (ESPN Matchup Predictor).\n\nWhat to watch: Creighton and FGCU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929190)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401927069",
-        headline: "[Olivia Olson](https://www.google.com/search?q=Olivia%20Olson) powers [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) past [Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401927069"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929190",
+        headline: "Creighton at FGCU: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Michigan%20C%20Michigan&src=typed_query"
+        url: "https://x.com/search?q=Creighton%20FGCU&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Michigan+vs+C+Michigan"
+        url: "https://www.google.com/search?q=WNCAAB+Creighton+vs+FGCU"
       }
     },
-    "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f": {
-      gameId: "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f",
+    "grarf-WNCAAB-fddc61752067481195f5f7003b4a56b0": {
+      gameId: "grarf-WNCAAB-fddc61752067481195f5f7003b4a56b0",
       league: "WNCAAB",
-      espnEventId: "401912968",
+      espnEventId: "401925806",
+      status: "scheduled",
+      awayTeam: "Lady of Lake",
+      homeTeam: "Incarnate Word",
+      awayTeamAbbrev: "OLLU",
+      homeTeamAbbrev: "UIW",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "2-5",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
+      editorialHeadline: "Lady of Lake at Incarnate Word: what to know before tipoff",
+      editorialBody: "Lady of Lake visit Incarnate Word (2-5) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: McDermott Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Incarnate Word Cardinals 99.7% vs Our Lady of the Lake Saints 0.3% (ESPN Matchup Predictor).\n\nWhat to watch: Lady of Lake and Incarnate Word lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401925806)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401925806",
+        headline: "Lady of Lake at Incarnate Word: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Lady%20of%20Lake%20Incarnate%20Word&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Lady+of+Lake+vs+Incarnate+Word"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png"
+    },
+    "grarf-WNCAAB-0ece9fcec2584e48b8baf1b728d8fba1": {
+      gameId: "grarf-WNCAAB-0ece9fcec2584e48b8baf1b728d8fba1",
+      league: "WNCAAB",
+      espnEventId: "401920271",
       status: "scheduled",
       awayTeam: "Troy",
-      homeTeam: "LSU",
+      homeTeam: "Nevada",
       awayTeamAbbrev: "TROY",
-      homeTeamAbbrev: "LSU",
+      homeTeamAbbrev: "NEV",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "2-2",
-      homeRecord: "4-0",
-      statusDetail: "11/16 - 8:00 PM EST",
-      startTimeMs: 17948772e5,
+      awayRecord: "2-5",
+      homeRecord: "1-6",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
       awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2653.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
-      editorialHeadline: "[ZaKiyah Johnson](https://www.google.com/search?q=ZaKiyah%20Johnson) powers [LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) past [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans)",
-      editorialBody: "[LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) defeated [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans) 116-70. [ZaKiyah Johnson](https://www.google.com/search?q=ZaKiyah%20Johnson) led the way with 25 points, 2 assists, 11 rebounds for [LSU Tigers](https://www.google.com/search?q=LSU%20Tigers). [Mikaylah Williams](https://www.google.com/search?q=Mikaylah%20Williams) led the way with 21 points, 6 assists, 4 rebounds for [LSU Tigers](https://www.google.com/search?q=LSU%20Tigers). [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans) and [LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=LSU%20Tigers",
-      awayTeamUrl: "https://www.google.com/search?q=Troy%20Trojans",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2440.png",
+      editorialHeadline: "Troy at Nevada: what to know before tipoff",
+      editorialBody: "Troy (2-5) visit Nevada (1-6) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Lawlor Events Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Nevada Wolf Pack 20.8% vs Troy Trojans 79.2% (ESPN Matchup Predictor).\n\nWhat to watch: Troy and Nevada lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: MW+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401920271)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401912968",
-        headline: "[ZaKiyah Johnson](https://www.google.com/search?q=ZaKiyah%20Johnson) powers [LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) past [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401912968"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401920271",
+        headline: "Troy at Nevada: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Troy%20LSU&src=typed_query"
+        url: "https://x.com/search?q=Troy%20Nevada&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+Troy+vs+LSU"
+        url: "https://www.google.com/search?q=WNCAAB+Troy+vs+Nevada"
       }
     },
-    "grarf-WNCAAB-c595b68b99a148f68494565f21832124": {
-      gameId: "grarf-WNCAAB-c595b68b99a148f68494565f21832124",
+    "grarf-WNCAAB-68f0db3e95ac41fda80dc6ded074f7c4": {
+      gameId: "grarf-WNCAAB-68f0db3e95ac41fda80dc6ded074f7c4",
       league: "WNCAAB",
-      espnEventId: "401920405",
+      espnEventId: "401919079",
       status: "scheduled",
-      awayTeam: "UC Davis",
-      homeTeam: "N Colorado",
-      awayTeamAbbrev: "UCD",
-      homeTeamAbbrev: "UNCO",
+      awayTeam: "Marquette",
+      homeTeam: "Belmont",
+      awayTeamAbbrev: "MARQ",
+      homeTeamAbbrev: "BEL",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "2-2",
-      homeRecord: "3-1",
-      statusDetail: "11/16 - 8:00 PM EST",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
-      editorialHeadline: "[Heather Baymon](https://www.google.com/search?q=Heather%20Baymon) powers [Northern Colorado Bears](https://www.google.com/search?q=Northern%20Colorado%20Bears) past [UC Davis Aggies](https://www.google.com/search?q=UC%20Davis%20Aggies)",
-      editorialBody: "[Northern Colorado Bears](https://www.google.com/search?q=Northern%20Colorado%20Bears) defeated [UC Davis Aggies](https://www.google.com/search?q=UC%20Davis%20Aggies) 88-59. [Heather Baymon](https://www.google.com/search?q=Heather%20Baymon) led the way with 28 points, 3 assists, 2 rebounds for [Northern Colorado Bears](https://www.google.com/search?q=Northern%20Colorado%20Bears). [Marta Forsline](https://www.google.com/search?q=Marta%20Forsline) led the way with 21 points, 1 assists, 5 rebounds for [UC Davis Aggies](https://www.google.com/search?q=UC%20Davis%20Aggies). [UC Davis Aggies](https://www.google.com/search?q=UC%20Davis%20Aggies) and [Northern Colorado Bears](https://www.google.com/search?q=Northern%20Colorado%20Bears) settle the outcome on the official scoreboard for this sports day.",
-      homeTeamUrl: "https://www.google.com/search?q=Northern%20Colorado%20Bears",
-      awayTeamUrl: "https://www.google.com/search?q=UC%20Davis%20Aggies",
+      awayRecord: "5-3",
+      homeRecord: "1-7",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/269.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2057.png",
+      editorialHeadline: "Marquette at Belmont: what to know before tipoff",
+      editorialBody: "Marquette (5-3) visit Belmont (1-7) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Baha Mar Convention Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Belmont Bruins 22.4% vs Marquette Golden Eagles 77.6% (ESPN Matchup Predictor).\n\nWhat to watch: Marquette and Belmont lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: FloSports. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919079)",
       recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401920405",
-        headline: "[Heather Baymon](https://www.google.com/search?q=Heather%20Baymon) powers [Northern Colorado Bears](https://www.google.com/search?q=Northern%20Colorado%20Bears) past [UC Davis Aggies](https://www.google.com/search?q=UC%20Davis%20Aggies)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401920405"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401919079",
+        headline: "Marquette at Belmont: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=UC%20Davis%20N%20Colorado&src=typed_query"
+        url: "https://x.com/search?q=Marquette%20Belmont&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+UC+Davis+vs+N+Colorado"
+        url: "https://www.google.com/search?q=WNCAAB+Marquette+vs+Belmont"
       }
     },
-    "grarf-WNCAAB-5850dcd58b274d6a9efb9f13d118bb26": {
-      gameId: "grarf-WNCAAB-5850dcd58b274d6a9efb9f13d118bb26",
+    "grarf-WNCAAB-bca6ac741dc549e182360c5f03abf91c": {
+      gameId: "grarf-WNCAAB-bca6ac741dc549e182360c5f03abf91c",
       league: "WNCAAB",
-      espnEventId: "401921615",
+      espnEventId: "401917730",
       status: "scheduled",
-      awayTeam: "UC Irvine",
+      awayTeam: "Montana",
+      homeTeam: "Seattle U",
+      awayTeamAbbrev: "MONT",
+      homeTeamAbbrev: "SEA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-4",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/149.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2547.png",
+      editorialHeadline: "Montana at Seattle U: what to know before tipoff",
+      editorialBody: "Montana (3-4) visit Seattle U (5-3) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Redhawk Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Seattle U Redhawks 61.2% vs Montana Lady Griz 38.8% (ESPN Matchup Predictor).\n\nWhat to watch: Montana and Seattle U lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401917730)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401917730",
+        headline: "Montana at Seattle U: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Montana%20Seattle%20U&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Montana+vs+Seattle+U"
+      }
+    },
+    "grarf-WNCAAB-aca56dd1f71949cbb4e8c43d2505c170": {
+      gameId: "grarf-WNCAAB-aca56dd1f71949cbb4e8c43d2505c170",
+      league: "WNCAAB",
+      espnEventId: "401915986",
+      status: "scheduled",
+      awayTeam: "Stanford",
+      homeTeam: "Hawai'i",
+      awayTeamAbbrev: "STAN",
+      homeTeamAbbrev: "HAW",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-4",
+      homeRecord: "2-6",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
+      editorialHeadline: "Stanford at Hawai'i: what to know before tipoff",
+      editorialBody: "Stanford (5-4) visit Hawai'i (2-6) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Stan Sheriff Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Hawai'i Rainbow Wahine 22.6% vs Stanford Cardinal 77.4% (ESPN Matchup Predictor).\n\nWhat to watch: Stanford and Hawai'i lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: MW+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915986)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401915986",
+        headline: "Stanford at Hawai'i: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Stanford%20Hawai'i&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Stanford+vs+Hawai'i"
+      }
+    },
+    "grarf-WNCAAB-3c951b76b20a44e6b6295c58acb346dc": {
+      gameId: "grarf-WNCAAB-3c951b76b20a44e6b6295c58acb346dc",
+      league: "WNCAAB",
+      espnEventId: "401913061",
+      status: "scheduled",
+      awayTeam: "Sacramento St",
+      homeTeam: "Arizona",
+      awayTeamAbbrev: "SAC",
+      homeTeamAbbrev: "ARIZ",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-1",
+      homeRecord: "5-2",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/16.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+      editorialHeadline: "Sacramento St at Arizona: what to know before tipoff",
+      editorialBody: "Sacramento St (5-1) visit Arizona (5-2) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: McKale Center at ALKEME Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Arizona Wildcats 78.3% vs Sacramento State Hornets 21.7% (ESPN Matchup Predictor).\n\nWhat to watch: Sacramento St and Arizona lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913061)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913061",
+        headline: "Sacramento St at Arizona: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Sacramento%20St%20Arizona&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Sacramento+St+vs+Arizona"
+      }
+    },
+    "grarf-WNCAAB-bce26c0b0ee24c058e8e2bc7a455677d": {
+      gameId: "grarf-WNCAAB-bce26c0b0ee24c058e8e2bc7a455677d",
+      league: "WNCAAB",
+      espnEventId: "401911748",
+      status: "scheduled",
+      awayTeam: "Hofstra",
+      homeTeam: "Fordham",
+      awayTeamAbbrev: "HOF",
+      homeTeamAbbrev: "FOR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-3",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 4:00 PM EST",
+      startTimeMs: 1795986e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2275.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2230.png",
+      editorialHeadline: "Hofstra at Fordham: what to know before tipoff",
+      editorialBody: "Hofstra (2-3) visit Fordham (5-3) in NCAA Women's Basketball \u2014 11/29 - 4:00 PM EST. Venue: Rose Hill Gym. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Fordham Rams 54.3% vs Hofstra Pride 45.7% (ESPN Matchup Predictor).\n\nWhat to watch: Hofstra and Fordham lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911748)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401911748",
+        headline: "Hofstra at Fordham: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Hofstra%20Fordham&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Hofstra+vs+Fordham"
+      }
+    },
+    "grarf-WNCAAB-10c2c762b1d04dd5b1f20d1f6837738f": {
+      gameId: "grarf-WNCAAB-10c2c762b1d04dd5b1f20d1f6837738f",
+      league: "WNCAAB",
+      espnEventId: "401918522",
+      status: "scheduled",
+      awayTeam: "C Arkansas",
+      homeTeam: "Arkansas St",
+      awayTeamAbbrev: "CARK",
+      homeTeamAbbrev: "ARST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-3",
+      homeRecord: "2-4",
+      statusDetail: "11/29 - 4:30 PM EST",
+      startTimeMs: 17959878e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2110.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+      editorialHeadline: "C Arkansas at Arkansas St: what to know before tipoff",
+      editorialBody: "C Arkansas (3-3) visit Arkansas St (2-4) in NCAA Women's Basketball \u2014 11/29 - 4:30 PM EST. Venue: First National Bank Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Arkansas State Red Wolves 54.7% vs Central Arkansas Sugar Bears 45.3% (ESPN Matchup Predictor).\n\nWhat to watch: C Arkansas and Arkansas St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918522)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918522",
+        headline: "C Arkansas at Arkansas St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=C%20Arkansas%20Arkansas%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+C+Arkansas+vs+Arkansas+St"
+      }
+    },
+    "grarf-WNCAAB-640c41a876074802b87c8ffdb1188040": {
+      gameId: "grarf-WNCAAB-640c41a876074802b87c8ffdb1188040",
+      league: "WNCAAB",
+      espnEventId: "401918899",
+      status: "scheduled",
+      awayTeam: "Penn",
+      homeTeam: "UCLA",
+      awayTeamAbbrev: "PENN",
+      homeTeamAbbrev: "UCLA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-1",
+      homeRecord: "7-0",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+      editorialHeadline: "Penn at UCLA: what to know before tipoff",
+      editorialBody: "Penn (8-1) visit UCLA (7-0) in NCAA Women's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Pauley Pavilion. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): UCLA Bruins 97% vs Pennsylvania Quakers 3% (ESPN Matchup Predictor).\n\nWhat to watch: Penn and UCLA lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: B1G+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918899)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918899",
+        headline: "Penn at UCLA: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Penn%20UCLA&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Penn+vs+UCLA"
+      }
+    },
+    "grarf-WNCAAB-4495fb47d97d4accbffc9a6030735166": {
+      gameId: "grarf-WNCAAB-4495fb47d97d4accbffc9a6030735166",
+      league: "WNCAAB",
+      espnEventId: "401929638",
+      status: "scheduled",
+      awayTeam: "Harvard",
+      homeTeam: "Lehigh",
+      awayTeamAbbrev: "HARV",
+      homeTeamAbbrev: "LEH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "7-3",
+      homeRecord: "3-4",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/108.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2329.png",
+      editorialHeadline: "Harvard at Lehigh: what to know before tipoff",
+      editorialBody: "Harvard (7-3) visit Lehigh (3-4) in NCAA Women's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Stabler Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Lehigh Mountain Hawks 12.9% vs Harvard Crimson 87.1% (ESPN Matchup Predictor).\n\nWhat to watch: Harvard and Lehigh lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929638)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929638",
+        headline: "Harvard at Lehigh: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Harvard%20Lehigh&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Harvard+vs+Lehigh"
+      }
+    },
+    "grarf-WNCAAB-80a4e922803b4157a20351f9082669c4": {
+      gameId: "grarf-WNCAAB-80a4e922803b4157a20351f9082669c4",
+      league: "WNCAAB",
+      espnEventId: "401929241",
+      status: "scheduled",
+      awayTeam: "La Sierra",
+      homeTeam: "UC Riverside",
+      awayTeamAbbrev: "LSIU",
+      homeTeamAbbrev: "UCR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "1-5",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/27.png",
+      editorialHeadline: "La Sierra at UC Riverside: what to know before tipoff",
+      editorialBody: "La Sierra visit UC Riverside (1-5) in NCAA Women's Basketball \u2014 11/29 - 5:00 PM EST. Venue: SRC Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): UC Riverside Highlanders 99.6% vs La Sierra Golden Eagles 0.4% (ESPN Matchup Predictor).\n\nWhat to watch: La Sierra and UC Riverside lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929241)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929241",
+        headline: "La Sierra at UC Riverside: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=La%20Sierra%20UC%20Riverside&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+La+Sierra+vs+UC+Riverside"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/27.png"
+    },
+    "grarf-WNCAAB-39cc0d35461f4d328e4fe67ac3573c13": {
+      gameId: "grarf-WNCAAB-39cc0d35461f4d328e4fe67ac3573c13",
+      league: "WNCAAB",
+      espnEventId: "401926955",
+      status: "scheduled",
+      awayTeam: "Gonzaga",
       homeTeam: "E Washington",
-      awayTeamAbbrev: "UCI",
+      awayTeamAbbrev: "GONZ",
       homeTeamAbbrev: "EWU",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "1-1",
-      homeRecord: "2-2",
-      statusDetail: "11/16 - 9:00 PM EST",
-      startTimeMs: 17948808e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/300.png",
+      awayRecord: "4-4",
+      homeRecord: "4-2",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2250.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
-      editorialHeadline: "Away at Home canceled",
-      editorialBody: "The scheduled game between [Away](https://www.google.com/search?q=Away) and [Home](https://www.google.com/search?q=Home) was canceled. GRARF removed live tracking for the matchup once the status changed on the official scoreboard.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/wncaab/boxscore/_/gameId/401921615"
+      editorialHeadline: "Gonzaga at E Washington: what to know before tipoff",
+      editorialBody: "Gonzaga (4-4) visit E Washington (4-2) in NCAA Women's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Reese Court. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Eastern Washington Eagles 30% vs Gonzaga Bulldogs 70% (ESPN Matchup Predictor).\n\nWhat to watch: Gonzaga and E Washington lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401926955)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401926955",
+        headline: "Gonzaga at E Washington: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=UC%20Irvine%20E%20Washington&src=typed_query"
+        url: "https://x.com/search?q=Gonzaga%20E%20Washington&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=WNCAAB+UC+Irvine+vs+E+Washington"
+        url: "https://www.google.com/search?q=WNCAAB+Gonzaga+vs+E+Washington"
       }
     },
-    "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94": {
-      gameId: "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94",
-      league: "NATIONS",
-      espnEventId: "401861180",
-      status: "final",
-      awayTeam: "Moldova",
-      homeTeam: "Faroe Islands",
-      awayTeamAbbrev: "MDA",
-      homeTeamAbbrev: "FRO",
+    "grarf-WNCAAB-1cc24598dce440528b4e0c87fdadacb5": {
+      gameId: "grarf-WNCAAB-1cc24598dce440528b4e0c87fdadacb5",
+      league: "WNCAAB",
+      espnEventId: "401918558",
+      status: "scheduled",
+      awayTeam: "Jackson St",
+      homeTeam: "Louisiana",
+      awayTeamAbbrev: "JKST",
+      homeTeamAbbrev: "UL",
       awayScore: 0,
-      homeScore: 1,
-      awayRecord: "2-1-3",
-      homeRecord: "1-5-0",
-      statusDetail: "FT",
-      startTimeMs: 17948412e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fro.png",
-      editorialHeadline: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) tops [Moldova](https://www.google.com/search?q=Moldova) 1-0",
-      editorialBody: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) defeated [Moldova](https://www.google.com/search?q=Moldova) 1-0. [Moldova](https://www.google.com/search?q=Moldova) and [Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Faroe%20Islands",
-      awayTeamUrl: "https://www.google.com/search?q=Moldova",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861180",
-        headline: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) tops [Moldova](https://www.google.com/search?q=Moldova) 1-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861180"
-      },
-      social: {
-        url: "https://x.com/search?q=Faroe%20Islands%20Moldova&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Faroe+Islands+vs+Moldova"
-      }
-    },
-    "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13": {
-      gameId: "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13",
-      league: "NATIONS",
-      espnEventId: "401861181",
-      status: "final",
-      awayTeam: "Slovakia",
-      homeTeam: "Kazakhstan",
-      awayTeamAbbrev: "SVK",
-      homeTeamAbbrev: "KAZ",
-      awayScore: 2,
-      homeScore: 2,
-      awayRecord: "3-3-0",
-      homeRecord: "0-3-3",
-      statusDetail: "FT",
-      startTimeMs: 17948412e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/svk.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
-      editorialHeadline: "[Kazakhstan](https://www.google.com/search?q=Kazakhstan) tops [Slovakia](https://www.google.com/search?q=Slovakia) 2-2",
-      editorialBody: "[Slovakia](https://www.google.com/search?q=Slovakia) and [Kazakhstan](https://www.google.com/search?q=Kazakhstan) finished tied 2-2. [Slovakia](https://www.google.com/search?q=Slovakia) and [Kazakhstan](https://www.google.com/search?q=Kazakhstan) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Kazakhstan",
-      awayTeamUrl: "https://www.google.com/search?q=Slovakia",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861181",
-        headline: "[Kazakhstan](https://www.google.com/search?q=Kazakhstan) tops [Slovakia](https://www.google.com/search?q=Slovakia) 2-2"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861181"
-      },
-      social: {
-        url: "https://x.com/search?q=Kazakhstan%20Slovakia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Kazakhstan+vs+Slovakia"
-      }
-    },
-    "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc": {
-      gameId: "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc",
-      league: "NATIONS",
-      espnEventId: "401861183",
-      status: "final",
-      awayTeam: "Bulgaria",
-      homeTeam: "Estonia",
-      awayTeamAbbrev: "BUL",
-      homeTeamAbbrev: "EST",
-      awayScore: 1,
-      homeScore: 2,
-      awayRecord: "1-1-4",
-      homeRecord: "3-3-0",
-      statusDetail: "FT",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/est.png",
-      editorialHeadline: "[Estonia](https://www.google.com/search?q=Estonia) tops [Bulgaria](https://www.google.com/search?q=Bulgaria) 2-1",
-      editorialBody: "[Estonia](https://www.google.com/search?q=Estonia) defeated [Bulgaria](https://www.google.com/search?q=Bulgaria) 2-1. [Bulgaria](https://www.google.com/search?q=Bulgaria) and [Estonia](https://www.google.com/search?q=Estonia) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Estonia",
-      awayTeamUrl: "https://www.google.com/search?q=Bulgaria",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861183",
-        headline: "[Estonia](https://www.google.com/search?q=Estonia) tops [Bulgaria](https://www.google.com/search?q=Bulgaria) 2-1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861183"
-      },
-      social: {
-        url: "https://x.com/search?q=Estonia%20Bulgaria&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Estonia+vs+Bulgaria"
-      }
-    },
-    "grarf-NATIONS-f177bbb762d54689a465e548db7809ff": {
-      gameId: "grarf-NATIONS-f177bbb762d54689a465e548db7809ff",
-      league: "NATIONS",
-      espnEventId: "401861182",
-      status: "final",
-      awayTeam: "Luxembourg",
-      homeTeam: "Iceland",
-      awayTeamAbbrev: "LUX",
-      homeTeamAbbrev: "ISL",
-      awayScore: 0,
-      homeScore: 3,
-      awayRecord: "1-0-5",
-      homeRecord: "4-2-0",
-      statusDetail: "FT",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/lux.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
-      editorialHeadline: "[Iceland](https://www.google.com/search?q=Iceland) tops [Luxembourg](https://www.google.com/search?q=Luxembourg) 3-0",
-      editorialBody: "[Iceland](https://www.google.com/search?q=Iceland) defeated [Luxembourg](https://www.google.com/search?q=Luxembourg) 3-0. [Luxembourg](https://www.google.com/search?q=Luxembourg) and [Iceland](https://www.google.com/search?q=Iceland) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Iceland",
-      awayTeamUrl: "https://www.google.com/search?q=Luxembourg",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861182",
-        headline: "[Iceland](https://www.google.com/search?q=Iceland) tops [Luxembourg](https://www.google.com/search?q=Luxembourg) 3-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861182"
-      },
-      social: {
-        url: "https://x.com/search?q=Iceland%20Luxembourg&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Iceland+vs+Luxembourg"
-      }
-    },
-    "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4": {
-      gameId: "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4",
-      league: "NATIONS",
-      espnEventId: "401861184",
-      status: "final",
-      awayTeam: "Liechtenstein",
-      homeTeam: "Lithuania",
-      awayTeamAbbrev: "LIE",
-      homeTeamAbbrev: "LTU",
-      awayScore: 1,
-      homeScore: 2,
-      awayRecord: "0-1-3",
-      homeRecord: "2-1-1",
-      statusDetail: "FT",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/lie.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ltu.png",
-      editorialHeadline: "[Lithuania](https://www.google.com/search?q=Lithuania) tops [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 2-1",
-      editorialBody: "[Lithuania](https://www.google.com/search?q=Lithuania) defeated [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 2-1. [Liechtenstein](https://www.google.com/search?q=Liechtenstein) and [Lithuania](https://www.google.com/search?q=Lithuania) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Lithuania",
-      awayTeamUrl: "https://www.google.com/search?q=Liechtenstein",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861184",
-        headline: "[Lithuania](https://www.google.com/search?q=Lithuania) tops [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 2-1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861184"
-      },
-      social: {
-        url: "https://x.com/search?q=Lithuania%20Liechtenstein&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Lithuania+vs+Liechtenstein"
-      }
-    },
-    "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699": {
-      gameId: "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699",
-      league: "NATIONS",
-      espnEventId: "401861185",
-      status: "final",
-      awayTeam: "Netherlands",
-      homeTeam: "Germany",
-      awayTeamAbbrev: "NED",
-      homeTeamAbbrev: "GER",
-      awayScore: 0,
-      homeScore: 5,
-      awayRecord: "3-2-1",
-      homeRecord: "3-2-1",
-      statusDetail: "FT",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
-      editorialHeadline: "[Germany](https://www.google.com/search?q=Germany) tops [Netherlands](https://www.google.com/search?q=Netherlands) 5-0",
-      editorialBody: "[Germany](https://www.google.com/search?q=Germany) defeated [Netherlands](https://www.google.com/search?q=Netherlands) 5-0. [Netherlands](https://www.google.com/search?q=Netherlands) and [Germany](https://www.google.com/search?q=Germany) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Germany",
-      awayTeamUrl: "https://www.google.com/search?q=Netherlands",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861185",
-        headline: "[Germany](https://www.google.com/search?q=Germany) tops [Netherlands](https://www.google.com/search?q=Netherlands) 5-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861185"
-      },
-      social: {
-        url: "https://x.com/search?q=Germany%20Netherlands&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Germany+vs+Netherlands"
-      }
-    },
-    "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67": {
-      gameId: "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67",
-      league: "NATIONS",
-      espnEventId: "401861179",
-      status: "final",
-      awayTeam: "Malta",
-      homeTeam: "Gibraltar",
-      awayTeamAbbrev: "MLT",
-      homeTeamAbbrev: "GIB",
-      awayScore: 1,
-      homeScore: 1,
-      awayRecord: "2-2-0",
-      homeRecord: "0-3-1",
-      statusDetail: "FT",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mlt.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gib.png",
-      editorialHeadline: "[Gibraltar](https://www.google.com/search?q=Gibraltar) tops [Malta](https://www.google.com/search?q=Malta) 1-1",
-      editorialBody: "[Malta](https://www.google.com/search?q=Malta) and [Gibraltar](https://www.google.com/search?q=Gibraltar) finished tied 1-1. [Malta](https://www.google.com/search?q=Malta) and [Gibraltar](https://www.google.com/search?q=Gibraltar) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Gibraltar",
-      awayTeamUrl: "https://www.google.com/search?q=Malta",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861179",
-        headline: "[Gibraltar](https://www.google.com/search?q=Gibraltar) tops [Malta](https://www.google.com/search?q=Malta) 1-1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861179"
-      },
-      social: {
-        url: "https://x.com/search?q=Gibraltar%20Malta&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Gibraltar+vs+Malta"
-      }
-    },
-    "grarf-NATIONS-2862929e53f24922ac466c49d2035cff": {
-      gameId: "grarf-NATIONS-2862929e53f24922ac466c49d2035cff",
-      league: "NATIONS",
-      espnEventId: "401861188",
-      status: "final",
-      awayTeam: "Serbia",
-      homeTeam: "Greece",
-      awayTeamAbbrev: "SRB",
-      homeTeamAbbrev: "GRE",
-      awayScore: 0,
-      homeScore: 1,
-      awayRecord: "0-0-6",
-      homeRecord: "3-2-1",
-      statusDetail: "FT",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sba.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gre.png",
-      editorialHeadline: "[Greece](https://www.google.com/search?q=Greece) tops [Serbia](https://www.google.com/search?q=Serbia) 1-0",
-      editorialBody: "[Greece](https://www.google.com/search?q=Greece) defeated [Serbia](https://www.google.com/search?q=Serbia) 1-0. [Serbia](https://www.google.com/search?q=Serbia) and [Greece](https://www.google.com/search?q=Greece) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Greece",
-      awayTeamUrl: "https://www.google.com/search?q=Serbia",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861188",
-        headline: "[Greece](https://www.google.com/search?q=Greece) tops [Serbia](https://www.google.com/search?q=Serbia) 1-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861188"
-      },
-      social: {
-        url: "https://x.com/search?q=Greece%20Serbia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NATIONS+Greece+vs+Serbia"
-      }
-    },
-    "grarf-NATIONS-fb9773551737433ca7135833933541c3": {
-      gameId: "grarf-NATIONS-fb9773551737433ca7135833933541c3",
-      league: "NATIONS",
-      espnEventId: "401861187",
-      status: "final",
-      awayTeam: "Slovenia",
-      homeTeam: "North Macedonia",
-      awayTeamAbbrev: "SVN",
-      homeTeamAbbrev: "MKD",
-      awayScore: 3,
       homeScore: 0,
-      awayRecord: "3-2-1",
-      homeRecord: "0-0-6",
-      statusDetail: "FT",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/svn.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mkd.png",
-      editorialHeadline: "[Slovenia](https://www.google.com/search?q=Slovenia) tops [North Macedonia](https://www.google.com/search?q=North%20Macedonia) 3-0",
-      editorialBody: "[Slovenia](https://www.google.com/search?q=Slovenia) defeated [North Macedonia](https://www.google.com/search?q=North%20Macedonia) 3-0. [Slovenia](https://www.google.com/search?q=Slovenia) and [North Macedonia](https://www.google.com/search?q=North%20Macedonia) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=North%20Macedonia",
-      awayTeamUrl: "https://www.google.com/search?q=Slovenia",
+      awayRecord: "1-5",
+      homeRecord: "4-4",
+      statusDetail: "11/29 - 5:00 PM EST",
+      startTimeMs: 17959896e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png",
+      editorialHeadline: "Jackson St at Louisiana: what to know before tipoff",
+      editorialBody: "Jackson St (1-5) visit Louisiana (4-4) in NCAA Women's Basketball \u2014 11/29 - 5:00 PM EST. Venue: Cajundome. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Louisiana Ragin' Cajuns 72.4% vs Jackson State Lady Tigers 27.6% (ESPN Matchup Predictor).\n\nWhat to watch: Jackson St and Louisiana lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918558)",
       recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861187",
-        headline: "[Slovenia](https://www.google.com/search?q=Slovenia) tops [North Macedonia](https://www.google.com/search?q=North%20Macedonia) 3-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861187"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918558",
+        headline: "Jackson St at Louisiana: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=North%20Macedonia%20Slovenia&src=typed_query"
+        url: "https://x.com/search?q=Jackson%20St%20Louisiana&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NATIONS+North+Macedonia+vs+Slovenia"
+        url: "https://www.google.com/search?q=WNCAAB+Jackson+St+vs+Louisiana"
       }
     },
-    "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4": {
-      gameId: "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4",
-      league: "NATIONS",
-      espnEventId: "401861186",
-      status: "final",
-      awayTeam: "Scotland",
-      homeTeam: "Switzerland",
-      awayTeamAbbrev: "SCO",
-      homeTeamAbbrev: "SUI",
+    "grarf-WNCAAB-10a8b1176be8496fae662eff8f311f7f": {
+      gameId: "grarf-WNCAAB-10a8b1176be8496fae662eff8f311f7f",
+      league: "WNCAAB",
+      espnEventId: "401918255",
+      status: "scheduled",
+      awayTeam: "Virginia",
+      homeTeam: "SMU",
+      awayTeamAbbrev: "UVA",
+      homeTeamAbbrev: "SMU",
       awayScore: 0,
-      homeScore: 4,
-      awayRecord: "2-1-3",
-      homeRecord: "5-1-0",
-      statusDetail: "FT",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sco.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
-      editorialHeadline: "[Switzerland](https://www.google.com/search?q=Switzerland) tops [Scotland](https://www.google.com/search?q=Scotland) 4-0",
-      editorialBody: "[Switzerland](https://www.google.com/search?q=Switzerland) defeated [Scotland](https://www.google.com/search?q=Scotland) 4-0. [Scotland](https://www.google.com/search?q=Scotland) and [Switzerland](https://www.google.com/search?q=Switzerland) settle the outcome on the official scoreboard for this sports day. Full line score and recap details are available through the linked game center and recap when posted.",
-      homeTeamUrl: "https://www.google.com/search?q=Switzerland",
-      awayTeamUrl: "https://www.google.com/search?q=Scotland",
+      homeScore: 0,
+      awayRecord: "7-1",
+      homeRecord: "7-2",
+      statusDetail: "11/29 - 6:00 PM EST",
+      startTimeMs: 17959932e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
+      editorialHeadline: "Virginia at SMU: what to know before tipoff",
+      editorialBody: "Virginia (7-1) visit SMU (7-2) in NCAA Women's Basketball \u2014 11/29 - 6:00 PM EST. Venue: Moody Coliseum (Dallas). This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): SMU Mustangs 14.5% vs Virginia Cavaliers 85.5% (ESPN Matchup Predictor).\n\nWhat to watch: Virginia and SMU lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ACC Network. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918255)",
       recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861186",
-        headline: "[Switzerland](https://www.google.com/search?q=Switzerland) tops [Scotland](https://www.google.com/search?q=Scotland) 4-0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nations/boxscore/_/gameId/401861186"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918255",
+        headline: "Virginia at SMU: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Switzerland%20Scotland&src=typed_query"
+        url: "https://x.com/search?q=Virginia%20SMU&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NATIONS+Switzerland+vs+Scotland"
+        url: "https://www.google.com/search?q=WNCAAB+Virginia+vs+SMU"
       }
     },
-    "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525": {
-      gameId: "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525",
-      league: "CONCACAF_NG",
-      espnEventId: "401929707",
-      status: "final",
-      awayTeam: "Grenada",
-      homeTeam: "Cuba",
-      awayTeamAbbrev: "GRN",
-      homeTeamAbbrev: "CUB",
+    "grarf-WNCAAB-217b46239e054559950da1e1eb1b54c2": {
+      gameId: "grarf-WNCAAB-217b46239e054559950da1e1eb1b54c2",
+      league: "WNCAAB",
+      espnEventId: "401929191",
+      status: "scheduled",
+      awayTeam: "Tennessee",
+      homeTeam: "Houston",
+      awayTeamAbbrev: "TENN",
+      homeTeamAbbrev: "HOU",
       awayScore: 0,
-      homeScore: 9,
-      awayRecord: "2-0-4",
-      homeRecord: "4-2-0",
-      statusDetail: "Final",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/grn.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cub.png",
-      editorialHeadline: "[Cuba](https://www.google.com/search?q=Cuba%20national%20football%20team) routs [Grenada](https://www.google.com/search?q=Grenada%20national%20football%20team) 9-0 to clinch League B Group C",
-      editorialBody: "[Cuba](https://www.google.com/search?q=Cuba%20national%20football%20team) put an emphatic finish on its League B campaign, overwhelming [Grenada](https://www.google.com/search?q=Grenada%20national%20football%20team) 9-0 in Havana. [Jorge Aguirre](https://www.google.com/search?q=Jorge%20Aguirre%20soccer) scored twice, with seven additional goals completing the rout. Cuba finished unbeaten, claimed the Group C title, earned promotion to the League B Championship and qualified for the 2027 Gold Cup.",
-      homeTeamUrl: "https://www.google.com/search?q=Cuba%20national%20football%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Grenada%20national%20football%20team",
+      homeScore: 0,
+      awayRecord: "7-1",
+      homeRecord: "8-0",
+      statusDetail: "11/29 - 6:30 PM EST",
+      startTimeMs: 1795995e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2633_ncw.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+      editorialHeadline: "Tennessee at Houston: what to know before tipoff",
+      editorialBody: "Tennessee (7-1) visit Houston (8-0) in NCAA Women's Basketball \u2014 11/29 - 6:30 PM EST. Venue: Alico Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Houston Cougars 4.5% vs Tennessee Lady Volunteers 95.5% (ESPN Matchup Predictor).\n\nWhat to watch: Tennessee and Houston lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929191)",
       recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929707",
-        headline: "[Cuba](https://www.google.com/search?q=Cuba%20national%20football%20team) routs [Grenada](https://www.google.com/search?q=Grenada%20national%20football%20team) 9-0 to clinch League B Group C"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929707"
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401929191",
+        headline: "Tennessee at Houston: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=Cuba%20Grenada&src=typed_query"
+        url: "https://x.com/search?q=Tennessee%20Houston&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Cuba+vs+Grenada"
+        url: "https://www.google.com/search?q=WNCAAB+Tennessee+vs+Houston"
       }
     },
-    "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096": {
-      gameId: "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096",
-      league: "CONCACAF_NG",
-      espnEventId: "401929771",
-      status: "final",
-      awayTeam: "Bermuda",
-      homeTeam: "Guadeloupe",
-      awayTeamAbbrev: "BER",
-      homeTeamAbbrev: "GDL",
-      awayScore: 1,
-      homeScore: 4,
-      awayRecord: "0-0-6",
-      homeRecord: "3-1-2",
-      statusDetail: "Final",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ber.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gdl.png",
-      editorialHeadline: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe%20national%20football%20team) closes Group B with a 4-1 win over [Bermuda](https://www.google.com/search?q=Bermuda%20national%20football%20team)",
-      editorialBody: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe%20national%20football%20team) closed its Group B campaign with a convincing 4-1 victory over [Bermuda](https://www.google.com/search?q=Bermuda%20national%20football%20team). [Kendy Giblaca](https://www.google.com/search?q=Kendy%20Giblaca) and [Claudio Beauvue](https://www.google.com/search?q=Claudio%20Beauvue) gave Guadeloupe control before Bermuda briefly threatened a comeback. Two late goals put the result beyond doubt, and Guadeloupe finished second in the group.",
-      homeTeamUrl: "https://www.google.com/search?q=Guadeloupe%20national%20football%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Bermuda%20national%20football%20team",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929771",
-        headline: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe%20national%20football%20team) closes Group B with a 4-1 win over [Bermuda](https://www.google.com/search?q=Bermuda%20national%20football%20team)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929771"
-      },
-      social: {
-        url: "https://x.com/search?q=Guadeloupe%20Bermuda&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Guadeloupe+vs+Bermuda"
-      }
-    },
-    "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571": {
-      gameId: "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571",
-      league: "CONCACAF_NG",
-      espnEventId: "401929708",
-      status: "final",
-      awayTeam: "Puerto Rico",
-      homeTeam: "Guyana",
-      awayTeamAbbrev: "PUR",
-      homeTeamAbbrev: "GUY",
-      awayScore: 2,
-      homeScore: 4,
-      awayRecord: "4-0-2",
-      homeRecord: "6-0-0",
-      statusDetail: "Final",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/11766.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/guy.png",
-      editorialHeadline: "[Guyana](https://www.google.com/search?q=Guyana%20national%20football%20team) rallies past [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico%20national%20football%20team) to complete a perfect Group A run",
-      editorialBody: "[Guyana](https://www.google.com/search?q=Guyana%20national%20football%20team) rallied from a halftime deficit to defeat [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico%20national%20football%20team) 4-2 and complete a perfect six-win Group A campaign. [Isaiah Jones](https://www.google.com/search?q=Isaiah%20Jones%20soccer), [Osaze De Rosario](https://www.google.com/search?q=Osaze%20De%20Rosario), [Stephen Duke-McKenna](https://www.google.com/search?q=Stephen%20Duke-McKenna) and [Deon Moore](https://www.google.com/search?q=Deon%20Moore%20soccer) scored after the break. The victory secured the group championship and qualification for the 2027 Gold Cup.",
-      homeTeamUrl: "https://www.google.com/search?q=Guyana%20national%20football%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Puerto%20Rico%20national%20football%20team",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929708",
-        headline: "[Guyana](https://www.google.com/search?q=Guyana%20national%20football%20team) rallies past [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico%20national%20football%20team) to complete a perfect Group A run"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929708"
-      },
-      social: {
-        url: "https://x.com/search?q=Guyana%20Puerto%20Rico&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Guyana+vs+Puerto+Rico"
-      }
-    },
-    "grarf-CONCACAF_NG-5f7bcb46b1d44751ab296faf6bfa6c78": {
-      gameId: "grarf-CONCACAF_NG-5f7bcb46b1d44751ab296faf6bfa6c78",
-      league: "CONCACAF_NG",
-      espnEventId: "401929706",
-      status: "final",
-      awayTeam: "Aruba",
-      homeTeam: "Martinique",
-      awayTeamAbbrev: "ARU",
-      homeTeamAbbrev: "MTQ",
-      awayScore: 1,
-      homeScore: 1,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/aru.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/marq.png",
-      editorialHeadline: "[Aruba](https://www.google.com/search?q=Aruba%20national%20football%20team) advances on away goals after 1-1 draw at [Martinique](https://www.google.com/search?q=Martinique%20national%20football%20team)",
-      editorialBody: "[Aruba](https://www.google.com/search?q=Aruba%20national%20football%20team) advanced to the 2027 Gold Cup Prelims after drawing [Martinique](https://www.google.com/search?q=Martinique%20national%20football%20team) 1-1 and winning the series on the away-goals rule. [Bradley Martis](https://www.google.com/search?q=Bradley%20Martis) scored for Aruba before a Martinique own goal leveled the match. The aggregate score finished 1-1, but Aruba progressed.",
-      homeTeamUrl: "https://www.google.com/search?q=Martinique%20national%20football%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Aruba%20national%20football%20team",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929706",
-        headline: "[Aruba](https://www.google.com/search?q=Aruba%20national%20football%20team) advances on away goals after 1-1 draw at [Martinique](https://www.google.com/search?q=Martinique%20national%20football%20team)"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929706"
-      },
-      social: {
-        url: "https://x.com/search?q=Martinique%20Aruba&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Martinique+vs+Aruba"
-      }
-    },
-    "grarf-CONCACAF_NG-2cbfa192873e42c6b3fbefb63f23ada2": {
-      gameId: "grarf-CONCACAF_NG-2cbfa192873e42c6b3fbefb63f23ada2",
-      league: "CONCACAF_NG",
-      espnEventId: "401929705",
-      status: "final",
-      awayTeam: "Antigua Barbuda",
-      homeTeam: "Trin & Tob",
-      awayTeamAbbrev: "ATG",
-      homeTeamAbbrev: "TRI",
-      awayScore: 1,
-      homeScore: 1,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/atg.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/tri.png",
-      editorialHeadline: "[Trinidad and Tobago](https://www.google.com/search?q=Trinidad%20and%20Tobago%20national%20football%20team) advances 4-3 on aggregate after 1-1 second leg",
-      editorialBody: "[Trinidad and Tobago](https://www.google.com/search?q=Trinidad%20and%20Tobago%20national%20football%20team) advanced with a 4-3 aggregate victory over [Antigua and Barbuda](https://www.google.com/search?q=Antigua%20and%20Barbuda%20national%20football%20team) after drawing the second leg 1-1. [Daryl Massicot](https://www.google.com/search?q=Daryl%20Massicot) gave Antigua and Barbuda an early lead, but [Dantaye Gilbert](https://www.google.com/search?q=Dantaye%20Gilbert) equalized just before halftime. The result sent the Soca Warriors through to the Gold Cup Prelims.",
-      homeTeamUrl: "https://www.google.com/search?q=Trinidad%20and%20Tobago%20national%20football%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Antigua%20and%20Barbuda%20national%20football%20team",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929705",
-        headline: "[Trinidad and Tobago](https://www.google.com/search?q=Trinidad%20and%20Tobago%20national%20football%20team) advances 4-3 on aggregate after 1-1 second leg"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929705"
-      },
-      social: {
-        url: "https://x.com/search?q=Trin%20%26%20Tob%20Antigua%20Barbuda&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Trin+%26+Tob+vs+Antigua+Barbuda"
-      }
-    },
-    "grarf-CONCACAF_NG-cf2cf892b2f0483d95a97d6457749376": {
-      gameId: "grarf-CONCACAF_NG-cf2cf892b2f0483d95a97d6457749376",
-      league: "CONCACAF_NG",
-      espnEventId: "401929770",
-      status: "final",
-      awayTeam: "Guatemala",
-      homeTeam: "Canada",
-      awayTeamAbbrev: "GUA",
-      homeTeamAbbrev: "CAN",
-      awayScore: 1,
-      homeScore: 4,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gua.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
-      editorialHeadline: "[Canada](https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team) rallies past [Guatemala](https://www.google.com/search?q=Guatemala%20national%20football%20team) 4-1 to reach Nations League Finals",
-      editorialBody: "[Canada](https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team) overturned an early deficit to beat [Guatemala](https://www.google.com/search?q=Guatemala%20national%20football%20team) 4-1 in Toronto, winning the quarterfinal 7-3 on aggregate. [\xD3scar Santis](https://www.google.com/search?q=%C3%93scar%20Santis) initially put Guatemala ahead, but [Jonathan David](https://www.google.com/search?q=Jonathan%20David) equalized from the penalty spot. [Tani Oluwaseyi](https://www.google.com/search?q=Tani%20Oluwaseyi) scored twice, with [Tajon Buchanan](https://www.google.com/search?q=Tajon%20Buchanan) adding another, as Canada booked its place in the Nations League Finals for the third time.",
-      homeTeamUrl: "https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team",
-      awayTeamUrl: "https://www.google.com/search?q=Guatemala%20national%20football%20team",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929770",
-        headline: "[Canada](https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team) rallies past [Guatemala](https://www.google.com/search?q=Guatemala%20national%20football%20team) 4-1 to reach Nations League Finals"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/concacaf_ng/boxscore/_/gameId/401929770"
-      },
-      social: {
-        url: "https://x.com/search?q=Canada%20Guatemala&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF+Nations+League+Canada+vs+Guatemala"
-      }
-    },
-    "grarf-ATP-a49917372f0a484e95c7601a0fce89b7": {
-      gameId: "grarf-ATP-a49917372f0a484e95c7601a0fce89b7",
-      league: "ATP",
-      espnEventId: "187511",
+    "grarf-WNCAAB-314c665f72904800a97071faeb69d62b": {
+      gameId: "grarf-WNCAAB-314c665f72904800a97071faeb69d62b",
+      league: "WNCAAB",
+      espnEventId: "401918886",
       status: "scheduled",
-      awayTeam: "F. Tiafoe",
-      homeTeam: "C. Alcaraz",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy \xB7 Inalpi Arena",
-      startTimeMs: 1794834e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187511"
+      awayTeam: "San Diego St",
+      homeTeam: "Columbia",
+      awayTeamAbbrev: "SDSU",
+      homeTeamAbbrev: "COLU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-4",
+      homeRecord: "5-3",
+      statusDetail: "11/29 - 6:30 PM EST",
+      startTimeMs: 1795995e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/171.png",
+      editorialHeadline: "San Diego St at Columbia: what to know before tipoff",
+      editorialBody: "San Diego St (4-4) visit Columbia (5-3) in NCAA Women's Basketball \u2014 11/29 - 6:30 PM EST. Venue: Stan Sheriff Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nMatchup projection (ESPN): Columbia Lions 81.9% vs San Diego State Aztecs 18.1% (ESPN Matchup Predictor).\n\nWhat to watch: San Diego St and Columbia lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918886)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401918886",
+        headline: "San Diego St at Columbia: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=C.%20Alcaraz%20F.%20Tiafoe&src=typed_query"
+        url: "https://x.com/search?q=San%20Diego%20St%20Columbia&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+C.+Alcaraz+vs+F.+Tiafoe"
+        url: "https://www.google.com/search?q=WNCAAB+San+Diego+St+vs+Columbia"
       }
     },
-    "grarf-ATP-b22e77d2c949425296ff6f92e6c5d572": {
-      gameId: "grarf-ATP-b22e77d2c949425296ff6f92e6c5d572",
-      league: "ATP",
-      espnEventId: "187512",
-      status: "scheduled",
-      awayTeam: "F. Cobolli",
-      homeTeam: "D. Medvedev",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy \xB7 Inalpi Arena",
-      startTimeMs: 17948574e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187512"
+    "grarf-WNCAAB-b1db56e51f354b98836f8e980ada0706": {
+      gameId: "grarf-WNCAAB-b1db56e51f354b98836f8e980ada0706",
+      league: "WNCAAB",
+      espnEventId: "401921244",
+      status: "final",
+      awayTeam: "Illinois",
+      homeTeam: "Saint Joseph's",
+      awayTeamAbbrev: "ILL",
+      homeTeamAbbrev: "JOES",
+      awayScore: 73,
+      homeScore: 59,
+      awayRecord: "6-0",
+      homeRecord: "4-3",
+      statusDetail: "Final",
+      startTimeMs: 1795968e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2603.png",
+      editorialHeadline: "Illinois at Saint Joseph's: what to know before tipoff",
+      editorialBody: "Illinois (6-0) visit Saint Joseph's (4-3) in NCAA Women's Basketball. Venue: Baha Mar Convention Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Illinois and Saint Joseph's lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: BDG Sports Live. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401921244)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401921244",
+        headline: "Illinois at Saint Joseph's: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=D.%20Medvedev%20F.%20Cobolli&src=typed_query"
+        url: "https://x.com/search?q=Illinois%20Saint%20Joseph's&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+D.+Medvedev+vs+F.+Cobolli"
+        url: "https://www.google.com/search?q=WNCAAB+Illinois+vs+Saint+Joseph's"
       }
     },
-    "grarf-ATP-dad0d7ec81c9436598fc35f3b1c6b8e9": {
-      gameId: "grarf-ATP-dad0d7ec81c9436598fc35f3b1c6b8e9",
-      league: "ATP",
-      espnEventId: "187504",
-      status: "scheduled",
-      awayTeam: "A. Fils",
-      homeTeam: "A. Zverev",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187504"
+    "grarf-WNCAAB-91744895fc39432596522da213bd2445": {
+      gameId: "grarf-WNCAAB-91744895fc39432596522da213bd2445",
+      league: "WNCAAB",
+      espnEventId: "401930119",
+      status: "final",
+      awayTeam: "N Illinois",
+      homeTeam: "North Dakota",
+      awayTeamAbbrev: "NIU",
+      homeTeamAbbrev: "UND",
+      awayScore: 71,
+      homeScore: 78,
+      awayRecord: "4-4",
+      homeRecord: "3-4",
+      statusDetail: "Final",
+      startTimeMs: 1795968e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2459.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+      editorialHeadline: "N Illinois at North Dakota: what to know before tipoff",
+      editorialBody: "N Illinois (4-4) visit North Dakota (3-4) in NCAA Women's Basketball. Venue: Ocean Bank Convocation Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: N Illinois and North Dakota lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: ESPN+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930119)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401930119",
+        headline: "N Illinois at North Dakota: what to know before tipoff"
       },
       social: {
-        url: "https://x.com/search?q=A.%20Zverev%20A.%20Fils&src=typed_query"
+        url: "https://x.com/search?q=N%20Illinois%20North%20Dakota&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+A.+Zverev+vs+A.+Fils"
+        url: "https://www.google.com/search?q=WNCAAB+N+Illinois+vs+North+Dakota"
       }
     },
-    "grarf-ATP-14ed6693fbff43c083e3f4f3128bce1b": {
-      gameId: "grarf-ATP-14ed6693fbff43c083e3f4f3128bce1b",
-      league: "ATP",
-      espnEventId: "187514",
-      status: "scheduled",
-      awayTeam: "F. Tiafoe",
-      homeTeam: "F. Cobolli",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
+    "grarf-WNCAAB-7b59cedc9ab24669a9cde736825ff193": {
+      gameId: "grarf-WNCAAB-7b59cedc9ab24669a9cde736825ff193",
+      league: "WNCAAB",
+      espnEventId: "401921455",
+      status: "final",
+      awayTeam: "UT Martin",
+      homeTeam: "Purdue",
+      awayTeamAbbrev: "UTM",
+      homeTeamAbbrev: "PUR",
+      awayScore: 67,
+      homeScore: 85,
+      awayRecord: "3-6",
+      homeRecord: "6-2",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2630.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+      editorialHeadline: "UT Martin at Purdue: what to know before tipoff",
+      editorialBody: "UT Martin (3-6) visit Purdue (6-2) in NCAA Women's Basketball. Venue: Mackey Arena. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: UT Martin and Purdue lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: B1G+. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401921455)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401921455",
+        headline: "UT Martin at Purdue: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=UT%20Martin%20Purdue&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+UT+Martin+vs+Purdue"
+      }
+    },
+    "grarf-WNCAAB-1a57d2a7bc4749b680d90bf191e9cc23": {
+      gameId: "grarf-WNCAAB-1a57d2a7bc4749b680d90bf191e9cc23",
+      league: "WNCAAB",
+      espnEventId: "401913878",
+      status: "final",
+      awayTeam: "Charleston So",
+      homeTeam: "Wichita St",
+      awayTeamAbbrev: "CHSO",
+      homeTeamAbbrev: "WICH",
+      awayScore: 37,
+      homeScore: 58,
+      awayRecord: "1-8",
+      homeRecord: "3-5",
+      statusDetail: "Final",
+      startTimeMs: 17959716e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2127.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+      editorialHeadline: "Charleston So at Wichita St: what to know before tipoff",
+      editorialBody: "Charleston So (1-8) visit Wichita St (3-5) in NCAA Women's Basketball. Venue: Mitchell Center. This preview treats the matchup as scheduled, using only information appropriate before the event began.\n\nWhat to watch: Charleston So and Wichita St lean on different paths to value\u2014turnover pressure, offensive rebounding, and bench scoring are the likeliest swing factors before the opening whistle.\n\nBroadcast: TV TBD. NCAA Women's Basketball context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913878)",
+      recap: {
+        url: "https://www.espn.com/basketball/womens-college-basketball/game/_/gameId/401913878",
+        headline: "Charleston So at Wichita St: what to know before tipoff"
+      },
+      social: {
+        url: "https://x.com/search?q=Charleston%20So%20Wichita%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Charleston+So+vs+Wichita+St"
+      }
+    },
+    "grarf-WTA-9cd1cb43d33946189798044616c246ab": {
+      gameId: "grarf-WTA-9cd1cb43d33946189798044616c246ab",
+      league: "WTA",
+      espnEventId: "186849",
+      status: "final",
+      awayTeam: "A. Akli / A. Rencheli",
+      homeTeam: "N. Brancaccio / I. Oz",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "IEB+ Argentina Open \xB7 Final \xB7 Nuria Brancaccio (ITA) & Ipek Oz (TUR) bt Ayana Akli (USA) & Abigail Rencheli (USA) 6-1 6-1",
+      startTimeMs: 17959614e5,
       awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187514"
+      editorialHeadline: "A. Akli / A. Rencheli at N. Brancaccio / I. Oz: what to know before first serve",
+      editorialBody: "A. Akli / A. Rencheli and N. Brancaccio / I. Oz meet in IEB+ Argentina Open (Final). Rankings, surface, and recent hard-court or clay form entering the match are the main pre-match lenses\u2014verify injury news before first ball.\n\nBroadcast: TV TBD. WTA context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186849)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186849",
+        headline: "A. Akli / A. Rencheli at N. Brancaccio / I. Oz: what to know before first serve"
       },
       social: {
-        url: "https://x.com/search?q=F.%20Cobolli%20F.%20Tiafoe&src=typed_query"
+        url: "https://x.com/search?q=N.%20Brancaccio%20%2F%20I.%20Oz%20A.%20Akli%20%2F%20A.%20Rencheli&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+F.+Cobolli+vs+F.+Tiafoe"
+        url: "https://www.google.com/search?q=WTA+N.+Brancaccio+%2F+I.+Oz+vs+A.+Akli+%2F+A.+Rencheli"
       }
     },
-    "grarf-ATP-935dbbe3fbc242b1919c5c0e744fb9c9": {
-      gameId: "grarf-ATP-935dbbe3fbc242b1919c5c0e744fb9c9",
-      league: "ATP",
-      espnEventId: "187513",
-      status: "scheduled",
-      awayTeam: "F. Tiafoe",
-      homeTeam: "D. Medvedev",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187513"
-      },
-      social: {
-        url: "https://x.com/search?q=D.%20Medvedev%20F.%20Tiafoe&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+D.+Medvedev+vs+F.+Tiafoe"
-      }
-    },
-    "grarf-ATP-153450aeb2bd420d8d368cae9878363f": {
-      gameId: "grarf-ATP-153450aeb2bd420d8d368cae9878363f",
-      league: "ATP",
-      espnEventId: "187510",
-      status: "scheduled",
-      awayTeam: "F. Cobolli",
-      homeTeam: "C. Alcaraz",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187510"
-      },
-      social: {
-        url: "https://x.com/search?q=C.%20Alcaraz%20F.%20Cobolli&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+C.+Alcaraz+vs+F.+Cobolli"
-      }
-    },
-    "grarf-ATP-aad40fc35b9944df9688c26f01d80338": {
-      gameId: "grarf-ATP-aad40fc35b9944df9688c26f01d80338",
-      league: "ATP",
-      espnEventId: "187509",
-      status: "scheduled",
-      awayTeam: "D. Medvedev",
-      homeTeam: "C. Alcaraz",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187509"
-      },
-      social: {
-        url: "https://x.com/search?q=C.%20Alcaraz%20D.%20Medvedev&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+C.+Alcaraz+vs+D.+Medvedev"
-      }
-    },
-    "grarf-ATP-e8f6b04f7abc4458b064c0b9769c3a68": {
-      gameId: "grarf-ATP-e8f6b04f7abc4458b064c0b9769c3a68",
-      league: "ATP",
-      espnEventId: "187508",
-      status: "scheduled",
-      awayTeam: "R. Jodar",
-      homeTeam: "A. Fils",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
+    "grarf-WTA-e1e77f82056147d5a250adf142bf9496": {
+      gameId: "grarf-WTA-e1e77f82056147d5a250adf142bf9496",
+      league: "WTA",
+      espnEventId: "186843",
+      status: "final",
+      awayTeam: "G. Maristany Zuleta De Reales",
+      homeTeam: "V. Erjavec",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "IEB+ Argentina Open \xB7 Final \xB7 (8) Veronika Erjavec (SLO) bt (6) Guiomar Maristany Zuleta De Reales (ESP) 6-4 6-4",
+      startTimeMs: 17959686e5,
       awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/slo.png",
+      editorialHeadline: "G. Maristany Zuleta De Reales at V. Erjavec: what to know before first serve",
+      editorialBody: "G. Maristany Zuleta De Reales and V. Erjavec meet in IEB+ Argentina Open (Final). Rankings, surface, and recent hard-court or clay form entering the match are the main pre-match lenses\u2014verify injury news before first ball.\n\nBroadcast: TV TBD. WTA context above is drawn from pregame feeds only.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186843)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186843",
+        headline: "G. Maristany Zuleta De Reales at V. Erjavec: what to know before first serve"
+      },
       gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187508"
+        url: "https://www.flashscoreusa.com/game/tennis/erjavec-veronika-rsErY1Yt/maristany-zuleta-de-reales-guiomar-G4F8vGbd/?mid=fVvGJeEk"
       },
       social: {
-        url: "https://x.com/search?q=A.%20Fils%20R.%20Jodar&src=typed_query"
+        url: "https://x.com/search?q=V.%20Erjavec%20G.%20Maristany%20Zuleta%20De%20Reales&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+A.+Fils+vs+R.+Jodar"
+        url: "https://www.google.com/search?q=WTA+V.+Erjavec+vs+G.+Maristany+Zuleta+De+Reales"
       }
     },
-    "grarf-ATP-26904af83c034e5fa6b3cf8713f7a969": {
-      gameId: "grarf-ATP-26904af83c034e5fa6b3cf8713f7a969",
-      league: "ATP",
-      espnEventId: "187507",
+    "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27": {
+      gameId: "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27",
+      league: "WTA",
+      espnEventId: "186890",
       status: "scheduled",
-      awayTeam: "R. Jodar",
-      homeTeam: "B. Shelton",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187507"
-      },
-      social: {
-        url: "https://x.com/search?q=B.%20Shelton%20R.%20Jodar&src=typed_query"
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186890)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186890",
+        headline: "Quito Open: matchup pending draw confirmation"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+B.+Shelton+vs+R.+Jodar"
-      }
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
     },
-    "grarf-ATP-206b7e90df804fc1a348cfd631baa86f": {
-      gameId: "grarf-ATP-206b7e90df804fc1a348cfd631baa86f",
-      league: "ATP",
-      espnEventId: "187503",
+    "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c": {
+      gameId: "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c",
+      league: "WTA",
+      espnEventId: "186907",
       status: "scheduled",
-      awayTeam: "B. Shelton",
-      homeTeam: "A. Zverev",
-      statusDetail: "Nitto ATP Finals \xB7 Group Stage \xB7 Turin, Italy",
-      startTimeMs: 17948916e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
-      editorialHeadline: "[Home](https://www.google.com/search?q=Home) tops [Away](https://www.google.com/search?q=Away) 0-0",
-      editorialBody: "This matchup remained on the slate without a verified final at editorial close. Check the official game center for the latest score and recap when it posts.",
-      homeTeamUrl: "https://www.google.com/search?q=Home",
-      awayTeamUrl: "https://www.google.com/search?q=Away",
-      gameCenter: {
-        url: "https://www.espn.com/atp/boxscore/_/gameId/187503"
-      },
-      social: {
-        url: "https://x.com/search?q=A.%20Zverev%20B.%20Shelton&src=typed_query"
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186907)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186907",
+        headline: "Quito Open: matchup pending draw confirmation"
       },
       search: {
-        url: "https://www.google.com/search?q=ATP+A.+Zverev+vs+B.+Shelton"
-      }
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f": {
+      gameId: "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f",
+      league: "WTA",
+      espnEventId: "186906",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186906)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186906",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-6c27e2eea0ea4496857899deea3b5808": {
+      gameId: "grarf-WTA-6c27e2eea0ea4496857899deea3b5808",
+      league: "WTA",
+      espnEventId: "186904",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186904)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186904",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-6a0a767299074992af8ae0751d3d20ca": {
+      gameId: "grarf-WTA-6a0a767299074992af8ae0751d3d20ca",
+      league: "WTA",
+      espnEventId: "186903",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186903)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186903",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0": {
+      gameId: "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0",
+      league: "WTA",
+      espnEventId: "186902",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186902)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186902",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-9195f331d96648dbabcf5f3b98cca329": {
+      gameId: "grarf-WTA-9195f331d96648dbabcf5f3b98cca329",
+      league: "WTA",
+      espnEventId: "186889",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186889)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186889",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-4454cc362e3840ff9337478d8afe537a": {
+      gameId: "grarf-WTA-4454cc362e3840ff9337478d8afe537a",
+      league: "WTA",
+      espnEventId: "186900",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186900)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186900",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7": {
+      gameId: "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7",
+      league: "WTA",
+      espnEventId: "186899",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186899)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186899",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2": {
+      gameId: "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2",
+      league: "WTA",
+      espnEventId: "186898",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186898)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186898",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-1940c0359ce54d46b4a107d641fcc834": {
+      gameId: "grarf-WTA-1940c0359ce54d46b4a107d641fcc834",
+      league: "WTA",
+      espnEventId: "186897",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186897)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186897",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14": {
+      gameId: "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14",
+      league: "WTA",
+      espnEventId: "186896",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186896)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186896",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-8d1590154ff04e83902db53dd890e6f6": {
+      gameId: "grarf-WTA-8d1590154ff04e83902db53dd890e6f6",
+      league: "WTA",
+      espnEventId: "186895",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186895)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186895",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834": {
+      gameId: "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834",
+      league: "WTA",
+      espnEventId: "186894",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186894)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186894",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc": {
+      gameId: "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc",
+      league: "WTA",
+      espnEventId: "186893",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186893)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186893",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e": {
+      gameId: "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e",
+      league: "WTA",
+      espnEventId: "186892",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186892)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186892",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
+    },
+    "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd": {
+      gameId: "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd",
+      league: "WTA",
+      espnEventId: "186891",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17960148e5,
+      editorialHeadline: "Quito Open: matchup pending draw confirmation",
+      editorialBody: "Quito Open \xB7 Round 1 is on the November 29 slate, but the production snapshot still lists both competitors as TBD. The operational snapshot did not include player identities for this draw slot as of ingest. Follow the tournament draw and order of play for Quito to see which players are scheduled once opponents are assigned. This entry is preserved exactly as in the R2 snapshot\u2014no fictional player names were added.\n\n[ESPN](https://www.espn.com/tennis/wta/game/_/gameId/186891)",
+      recap: {
+        url: "https://www.espn.com/tennis/wta/game/_/gameId/186891",
+        headline: "Quito Open: matchup pending draw confirmation"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+TBD+vs+TBD"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/wta.png"
     }
   },
   dailySummary: {
-    title: "GRARF Daily \u2014 2026-11-16",
-    sourceLabel: "Monday recap editorial",
+    title: "Today's Slate \u2014 2026-11-29",
+    sourceLabel: "beginning_of_day_pregame",
     structured: {
       leagues: [
         {
-          leagueKey: "NFL",
-          leagueLabel: "NFL",
-          headline: "[Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) steered the [Los Angeles Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) to a Monday Night Football road win at [Baltimore](https://www.google.com/search?q=Baltimore), the headline act on a short pro slate.",
+          leagueKey: "ARG1",
+          leagueLabel: "Argentine Primera",
           gameIds: [
-            "grarf-NFL-d133a13d38dc4438a347bb4b0191e018"
+            "grarf-ARG1-686a39c910b1480792632ab5abce84fa",
+            "grarf-ARG1-b3e1711384d74f3abc91cdf4dde3d3c5"
           ]
         },
         {
-          leagueKey: "NBA",
-          leagueLabel: "NBA",
-          headline: "Eight NBA games dotted the Monday board: [Orlando](https://www.google.com/search?q=Orlando) won at [Boston](https://www.google.com/search?q=Boston), [Cleveland](https://www.google.com/search?q=Cleveland) rolled past [Chicago](https://www.google.com/search?q=Chicago), and [Denver](https://www.google.com/search?q=Denver) held off [Phoenix](https://www.google.com/search?q=Phoenix) in the late window.",
+          leagueKey: "BEL1",
+          leagueLabel: "Belgian Pro League",
           gameIds: [
-            "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72",
-            "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c",
-            "grarf-NBA-83fdae7838304e05b79e137ff0325c44",
-            "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb",
-            "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917",
-            "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7",
-            "grarf-NBA-168777f75a9b4629bace6143a518824d",
-            "grarf-NBA-9e39e17ae96a4c64996f1987bd237056"
+            "grarf-BEL1-51314adf79d4472ea8fbaf13359b2dd6",
+            "grarf-BEL1-6f56993e3522457b950fa44999e59cce",
+            "grarf-BEL1-09a9559a4b9347c7b2e36a59fd86a3a0",
+            "grarf-BEL1-06dfc80011294e0393d044b0450fc6fe"
           ]
         },
         {
-          leagueKey: "NHL",
-          leagueLabel: "NHL",
-          headline: "[New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) and [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) each collected road wins on a two-game NHL Monday.",
+          leagueKey: "BRA1",
+          leagueLabel: "Brasileir\xE3o",
           gameIds: [
-            "grarf-NHL-a4fead0a9176426d8f7846de0161266a",
-            "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597"
+            "grarf-BRA1-459486c6577e4ecbb0b1afb6b3df89f9",
+            "grarf-BRA1-f8ac93bd8e814e2b9f534b3a23777802",
+            "grarf-BRA1-a8d780e139dc42a2a0ae24111d786cea",
+            "grarf-BRA1-b1f4da463b6349ba81adffa21f95a9c3",
+            "grarf-BRA1-d7eaac2f06c44c1c9bfde0094f890222",
+            "grarf-BRA1-9ff0364c5091437b9039f59d0bc31af7"
+          ]
+        },
+        {
+          leagueKey: "BUNDESLIGA",
+          leagueLabel: "Bundesliga",
+          gameIds: [
+            "grarf-BUNDESLIGA-49d399c7a078493386e8979fb6d5c9d8",
+            "grarf-BUNDESLIGA-61bff6244db44465815e53c2ec5f149e",
+            "grarf-BUNDESLIGA-68f051ea46f64f4b8d1b711a18b9afa1"
+          ]
+        },
+        {
+          leagueKey: "CHAMPIONSHIP",
+          leagueLabel: "EFL Championship",
+          gameIds: [
+            "grarf-CHAMPIONSHIP-c705676914154396a58fa28f3fc7d425"
+          ]
+        },
+        {
+          leagueKey: "CLUBFRIENDLY",
+          leagueLabel: "Club Friendly",
+          gameIds: [
+            "grarf-CLUBFRIENDLY-b315b9215f864097bb8e63e2b4d848cd"
+          ]
+        },
+        {
+          leagueKey: "EPL",
+          leagueLabel: "Premier League",
+          gameIds: [
+            "grarf-EPL-9b40b83f34534f84a64ebbac99d96464",
+            "grarf-EPL-b64a829ddd3e47c388026e570cb6fd55",
+            "grarf-EPL-fb5d0dcd947d4c8493b3d6b413347633",
+            "grarf-EPL-9c13eeb6c7f44351a62b68394e88562c",
+            "grarf-EPL-e01f1ac529e54a2fb07e47741d6bdf8e",
+            "grarf-EPL-08500e82eaa445bca57a66fb6bafcdda"
+          ]
+        },
+        {
+          leagueKey: "EREDIVISIE",
+          leagueLabel: "Eredivisie",
+          gameIds: [
+            "grarf-EREDIVISIE-4879a9c73ff746e5b5ce7bdf7bd9e53f",
+            "grarf-EREDIVISIE-fe85031a09514890a13af952d2df3fda",
+            "grarf-EREDIVISIE-6dbf40a17ac04da1990d5b7fc7874f0d",
+            "grarf-EREDIVISIE-37c5aa5abc7246eab25ae956d7921bf6",
+            "grarf-EREDIVISIE-0c23e3b48bc04126b8a3410ec5813414"
+          ]
+        },
+        {
+          leagueKey: "F1",
+          leagueLabel: "Formula 1",
+          gameIds: [
+            "grarf-F1-8986df080fc7477ea4965c77c069a9b7"
+          ]
+        },
+        {
+          leagueKey: "LALIGA",
+          leagueLabel: "LaLiga",
+          gameIds: [
+            "grarf-LALIGA-0763213da8d4402ea478874bf8fc7e99",
+            "grarf-LALIGA-1a34853cde0d4157ba5173914c9b6f90",
+            "grarf-LALIGA-d118ec9a55454427a67100757b3696a3",
+            "grarf-LALIGA-c3397b240503434cb634dee1c864a689"
+          ]
+        },
+        {
+          leagueKey: "LIGAMX",
+          leagueLabel: "Liga MX",
+          gameIds: [
+            "grarf-LIGAMX-d59d01709bc24288b2fac5bf93cdcd54",
+            "grarf-LIGAMX-dfd72261ea47404e94a8669ab2c6be81"
+          ]
+        },
+        {
+          leagueKey: "LIGUE1",
+          leagueLabel: "Ligue 1",
+          gameIds: [
+            "grarf-LIGUE1-3614b0c26b3b42c89e60b8f0fbd64924",
+            "grarf-LIGUE1-cc6ebde058f14e99b94e97019ec64c3c",
+            "grarf-LIGUE1-e3260c168e484e91978e853b776f811f"
           ]
         },
         {
           leagueKey: "MNCAAB",
           leagueLabel: "NCAA Men's Basketball",
-          headline: "A 17-game men's board mixed power-conference tests with a [Tarleton State](https://www.google.com/search?q=Tarleton%20State) shocker at [Drake](https://www.google.com/search?q=Drake) in the Missouri Valley.",
           gameIds: [
-            "grarf-MNCAAB-27f122d7127c4b55b205f89db6a3aff8",
-            "grarf-MNCAAB-315c9154af764e6b99b63a04622e855c",
-            "grarf-MNCAAB-a163047cacf94cddb4c163c549616ee7",
-            "grarf-MNCAAB-7e24e27bbc9547be9d6052265a8774ff",
-            "grarf-MNCAAB-86d22e82730948b0aa0940ee50777524",
-            "grarf-MNCAAB-de0e026c341d4c898a11e495afe533d1",
-            "grarf-MNCAAB-b703abf7f0e0453a8a9c7cf4adfad185",
-            "grarf-MNCAAB-ca4a7400583e4c3e9b61250a1035faf9",
-            "grarf-MNCAAB-52d3f2605dd3420c84000f4cf7afacaa",
-            "grarf-MNCAAB-97556b42397842338b5d0752b7544abc",
-            "grarf-MNCAAB-449efc7301984d1889b84ccb29c06a90",
-            "grarf-MNCAAB-0a5d4a6cf005461994d6371aa1dad754",
-            "grarf-MNCAAB-eb894980b6fd4e6784aa63b06a34678d",
-            "grarf-MNCAAB-64b463b4c31142e091ddab98ebbe6565",
-            "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab",
-            "grarf-MNCAAB-d45bea9e8ee6401da70bc88d6046357e",
-            "grarf-MNCAAB-1cab627b65624de0a42cc65bca558bd9"
+            "grarf-MNCAAB-eba0719bdf7242138a9d3eb2057a9da6",
+            "grarf-MNCAAB-cfe844eb55564e758cdffd6f9fd8d64f",
+            "grarf-MNCAAB-2fcfb27847d548fa9669f8c7325525e9",
+            "grarf-MNCAAB-c61c3ed74cf246359e23277cd80fb9fc",
+            "grarf-MNCAAB-b931d5f4eea04740b64eee096f2b83ea",
+            "grarf-MNCAAB-01a52b04eeee403886a0d081f40dc015",
+            "grarf-MNCAAB-e10c3c332de1450eb2fa3ab114b8962c",
+            "grarf-MNCAAB-1d74b3239a31447798c39adce76e94cd",
+            "grarf-MNCAAB-8604fb1c3ffa401683cd8259f9b9c862",
+            "grarf-MNCAAB-b608fd499e964adeab41826de830fdf8",
+            "grarf-MNCAAB-8e616f58f3bd40d2a400038dc3408ece",
+            "grarf-MNCAAB-8987d0b897a946c6b61a0389e05001a1",
+            "grarf-MNCAAB-0d7dc75b47544735a7cb98d42c7b1d63",
+            "grarf-MNCAAB-33a7dd53b635403a87a36ded36241dad",
+            "grarf-MNCAAB-c95a1da570b147a398471c1c1fa40cdb",
+            "grarf-MNCAAB-684a3020a63a448eab5c691fc27a9311",
+            "grarf-MNCAAB-6b16f3b968904bfdb8e38dbe2556efbc",
+            "grarf-MNCAAB-57b4ddd163f84382b511d9da4d574754",
+            "grarf-MNCAAB-7e83c38650774933b0db459c37f7dc8a",
+            "grarf-MNCAAB-7848dc2faf25461993db0e9a53b814eb",
+            "grarf-MNCAAB-ff91470205204171b87ec6c7623bac54",
+            "grarf-MNCAAB-7c5adce55d1e413ebb27aa31c3e1a319",
+            "grarf-MNCAAB-efda3fd1db4d4b51b89eff40c6601f55",
+            "grarf-MNCAAB-caa5cff0ba2a4fb9a45390b4639f8aa9",
+            "grarf-MNCAAB-47af28a3513a43f197f4fa39c2182cc5",
+            "grarf-MNCAAB-0832f5161ab044f7bfed08be169bfa46",
+            "grarf-MNCAAB-df35dde9eddf4f77b75ab5f6c17d1041",
+            "grarf-MNCAAB-a6c82dc5a0d74dfa9be3b8890608adee",
+            "grarf-MNCAAB-78fd13cca0c44e2a97977ab8f9a3f0d1",
+            "grarf-MNCAAB-35b4b23d7e654ea38d862872802070c5",
+            "grarf-MNCAAB-40e2ba90bb2d4f7aab7d2564a83285f0",
+            "grarf-MNCAAB-51a7f476fe66451a9bc0a421ec29ae63",
+            "grarf-MNCAAB-876670e8ecb34664b83c3fc6effdf65c",
+            "grarf-MNCAAB-5586a26c16cc4efa99009c826bf40088",
+            "grarf-MNCAAB-88126a73f8624fd88cd6bb46f2484f6e",
+            "grarf-MNCAAB-af63091687224ba0995f21aa0140a6aa",
+            "grarf-MNCAAB-1d973196f2004813975f91d4ab5b8a4a",
+            "grarf-MNCAAB-12f81700ed544f67a64afbaebfddf3c9",
+            "grarf-MNCAAB-ddcd5b9c4a884ded9dfb3aba9cb29ed6",
+            "grarf-MNCAAB-f68449895dc04342b94df3c603b13635",
+            "grarf-MNCAAB-08f0ef0a58144ca78c2c1d0b8a44946f",
+            "grarf-MNCAAB-19499b064d134217860e656da9367b63",
+            "grarf-MNCAAB-5b0a9e81c6314de58a352dd9b46aebd4",
+            "grarf-MNCAAB-4541e9e8ce5e461a8bb3d0ff5fb396af",
+            "grarf-MNCAAB-6ff0533b9a7340f28ec63a68db81362c",
+            "grarf-MNCAAB-eb2122be3a814b69938bd5c226e428d4",
+            "grarf-MNCAAB-3e9ab37ef6ee447c8cc5cec752f56fc6",
+            "grarf-MNCAAB-cadb1965b104410bb0b9fc239c4c59a2",
+            "grarf-MNCAAB-4f360e2ef49c4436a1bdcdf59569c612",
+            "grarf-MNCAAB-9ff810ca39504d9c8a13b64d711ea230"
+          ]
+        },
+        {
+          leagueKey: "MOTOGP",
+          leagueLabel: "MotoGP",
+          gameIds: [
+            "grarf-MOTOGP-08eff80569da473c8bddd30e819c18af"
+          ]
+        },
+        {
+          leagueKey: "NBA",
+          leagueLabel: "NBA",
+          gameIds: [
+            "grarf-NBA-7d1926babda4470694cc3fe94fbf71ee",
+            "grarf-NBA-e5df48756e8e47e8994f7b5aaa3f9358",
+            "grarf-NBA-b785129df9584fbda6a92708029036de",
+            "grarf-NBA-d564ce61279d43649aa77961b71f6315",
+            "grarf-NBA-15c98066af3242d2b64b8efcc421b7dd",
+            "grarf-NBA-0c86b019c6d141968d5e7f2a16676396",
+            "grarf-NBA-e55f3147c8a0473cb0dff2d786948408",
+            "grarf-NBA-6d63f38b180b4c4bb7c6d4833aaeda8b",
+            "grarf-NBA-4cf38c247a51445094d435ff10f0c0fa",
+            "grarf-NBA-fae431a54b1a433a982076206945aa5c"
+          ]
+        },
+        {
+          leagueKey: "NBA2K",
+          leagueLabel: "NBA G League",
+          gameIds: [
+            "grarf-NBA2K-427c69bd2fb44230b93680c54bfee04a",
+            "grarf-NBA2K-7dcb769cfd5f45219f9fc4021ecd9bfe",
+            "grarf-NBA2K-e062f3171b304dfeb4ab053a48e4d0e1",
+            "grarf-NBA2K-1a71daaf1c254d6a872c04e485db66c0",
+            "grarf-NBA2K-3cc37072fcf64fcda5d62b6729d54d7b",
+            "grarf-NBA2K-5943f34abf8b4c26bea4f48eb92e9c87",
+            "grarf-NBA2K-34e922e694c5427daae146ca395fc03b",
+            "grarf-NBA2K-5547b1a6c3724bec9161b48b5eb97a58"
+          ]
+        },
+        {
+          leagueKey: "NCAAMSOC",
+          leagueLabel: "NCAA Men's Soccer",
+          gameIds: [
+            "grarf-NCAAMSOC-9bf424a9abff4179828f66e4b522fbaa",
+            "grarf-NCAAMSOC-1a7e4a0153d5423398aa719aa6ac4a5a",
+            "grarf-NCAAMSOC-2520ddeab5ff4d45931b4c6de05e15ae",
+            "grarf-NCAAMSOC-f838826be5f9448da0cd8f06d6a8ddff",
+            "grarf-NCAAMSOC-41c2389b848a427a8c191c57ae7cd236"
+          ]
+        },
+        {
+          leagueKey: "NFL",
+          leagueLabel: "NFL",
+          gameIds: [
+            "grarf-NFL-bfe3e47b91fd48ba9ba5fd4106fa647e",
+            "grarf-NFL-04b36182e6d24384ac7b414a08d7f7cb",
+            "grarf-NFL-e7b450c5e7244b24928a2a1b433e3253",
+            "grarf-NFL-6c5c17f2b10c4f868c3267fe3161bc02",
+            "grarf-NFL-5e382cfbefb64ccdae744d47c5cedddb",
+            "grarf-NFL-f269bdd1aab3490ead16063d9b8099d3",
+            "grarf-NFL-2c9c5f31b72045689f46938bb2a6a520",
+            "grarf-NFL-08f6999693ca42f1aab833542ef8f0a7",
+            "grarf-NFL-694336ebdf194ca6b383c0beee41e286",
+            "grarf-NFL-b7f72f8004174da7ba1665893f7689fe"
+          ]
+        },
+        {
+          leagueKey: "NHL",
+          leagueLabel: "NHL",
+          gameIds: [
+            "grarf-NHL-3eb2b46ee9c74678948fdfc1a094ebd0",
+            "grarf-NHL-6b09752af9fa499181dd998f9cdbd5b0"
+          ]
+        },
+        {
+          leagueKey: "POR1",
+          leagueLabel: "Primeira Liga",
+          gameIds: [
+            "grarf-POR1-2941f46b7ab947f8901a0305c4b880c0",
+            "grarf-POR1-d1950926810f4b54b72e993e4575f5da"
+          ]
+        },
+        {
+          leagueKey: "RUGBYTOP14",
+          leagueLabel: "Top 14",
+          gameIds: [
+            "grarf-RUGBYTOP14-68439b40e2d743ddae66868713c14629"
+          ]
+        },
+        {
+          leagueKey: "SERIEA",
+          leagueLabel: "Serie A",
+          gameIds: [
+            "grarf-SERIEA-29f45c7d0b664c6c8f97d4f8c5b91f9c",
+            "grarf-SERIEA-f122ddd312694a9ebefa47108d5edbb9",
+            "grarf-SERIEA-cd8db9c28dae43b3a375583bf3144e4c",
+            "grarf-SERIEA-f34d5c6f74e044f5be61f13c948dd103"
+          ]
+        },
+        {
+          leagueKey: "SPFL",
+          leagueLabel: "Scottish Premiership",
+          gameIds: [
+            "grarf-SPFL-c3c54f8efa6f46bc9ae293cea672a08d"
+          ]
+        },
+        {
+          leagueKey: "SUPERLIG",
+          leagueLabel: "S\xFCper Lig",
+          gameIds: [
+            "grarf-SUPERLIG-0ba3d9f63ef54c18a57baf6813645daa",
+            "grarf-SUPERLIG-b0e83b029b4f497c85ff192d6714d282",
+            "grarf-SUPERLIG-83cc03f0cf954562aa00822ac626ddef"
           ]
         },
         {
           leagueKey: "WNCAAB",
           leagueLabel: "NCAA Women's Basketball",
-          headline: "Ranked programs dominated the women's slate, with blowouts from [Michigan](https://www.google.com/search?q=Michigan) and [LSU](https://www.google.com/search?q=LSU) plus an overtime escape for [Central Connecticut](https://www.google.com/search?q=Central%20Connecticut).",
           gameIds: [
-            "grarf-WNCAAB-fdfb89e79e654827aaf591cebba199fd",
-            "grarf-WNCAAB-39c0c5511f2740f5aae0f7601d8433fd",
-            "grarf-WNCAAB-3e026440d5654968997c23cefa8e8b5a",
-            "grarf-WNCAAB-3ec5eeeff8714d47b332deb7e0482afa",
-            "grarf-WNCAAB-c2dd7decfd244132a7ccecea468ac00b",
-            "grarf-WNCAAB-6a1e920a45224e318773b1b848611a17",
-            "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c",
-            "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f",
-            "grarf-WNCAAB-c595b68b99a148f68494565f21832124",
-            "grarf-WNCAAB-5850dcd58b274d6a9efb9f13d118bb26"
+            "grarf-WNCAAB-5a9abfa2463a43f6a359870517f3a802",
+            "grarf-WNCAAB-9378d2829eb54e12a650f97fdea22564",
+            "grarf-WNCAAB-3ca20e4a02804248ae876bfe89a0e3bb",
+            "grarf-WNCAAB-d949b13af39749389a84c11a43287bb0",
+            "grarf-WNCAAB-fff60f6ecd2f4bfca49948dea0a7dc01",
+            "grarf-WNCAAB-44471f60ddaf4877b064a33032810e4e",
+            "grarf-WNCAAB-0e50c655a75b4b67b42e0b268f542d16",
+            "grarf-WNCAAB-f183b0f1c74547ef9ce6603792707f29",
+            "grarf-WNCAAB-d3573880226e4771aa20151d267e96e4",
+            "grarf-WNCAAB-2dea1a37e9354ba9904e314653a566ca",
+            "grarf-WNCAAB-6599cecdab1944848201b6812373d659",
+            "grarf-WNCAAB-742daf3ee6f6404f93b8193492258a0d",
+            "grarf-WNCAAB-0eafc599fa8a4cf1945462a92f424b60",
+            "grarf-WNCAAB-44854d63ee1f49b7ad2d2d9cb9831416",
+            "grarf-WNCAAB-e193f98dbf4744159ab071aa70445d9f",
+            "grarf-WNCAAB-ad956f58dd4943f1bcbbec2ef72902ca",
+            "grarf-WNCAAB-d79fb0e2386a4a9f9c8d0f14f041bbfe",
+            "grarf-WNCAAB-29f3d9de18704dd3992ac405b0de76d6",
+            "grarf-WNCAAB-db5ccae229d643d484b3c7939d581f60",
+            "grarf-WNCAAB-e89cca06f1764c1dac4bf52907558146",
+            "grarf-WNCAAB-a94e637aa4dd49089f559c67c72440f6",
+            "grarf-WNCAAB-c1ca330488e4422eb45b18cbf9e87515",
+            "grarf-WNCAAB-f52a90d1fbff4721bcbfc274ddee6ef8",
+            "grarf-WNCAAB-f740e68473e740ba8ba90a7ce2157833",
+            "grarf-WNCAAB-51dc1108bfb1427f9eb0307614494a30",
+            "grarf-WNCAAB-a8a3d9e9ffdb4d8288d98a3050bef792",
+            "grarf-WNCAAB-d35da39b056e491e95016ef0af099566",
+            "grarf-WNCAAB-ae2d391e4c0e4c6c9b4808e098500687",
+            "grarf-WNCAAB-41a1cd82a7b64b30a195c7100bde924c",
+            "grarf-WNCAAB-e6e6d9fff56b4d079c9f5310f0df4a9b",
+            "grarf-WNCAAB-21b13b5b4b4b4fb590ff74a02e29c743",
+            "grarf-WNCAAB-c29842018b24478fa846f3a8491e368b",
+            "grarf-WNCAAB-1f504556413a4a3eaa5c156888d1dec3",
+            "grarf-WNCAAB-d4ec550ac29b49e9beab24f7c39d2c1e",
+            "grarf-WNCAAB-1bab15fa8feb4c1b8a091f971023989e",
+            "grarf-WNCAAB-c64c07f197e24b5c992739eab103b6d2",
+            "grarf-WNCAAB-183a291bb63a4ae29d8a368f3c5fcdd1",
+            "grarf-WNCAAB-a474b2d321f94dd48450be65ebf55aa3",
+            "grarf-WNCAAB-52db1aeef18247778a6437eafae06cbe",
+            "grarf-WNCAAB-53d09f3923284dbdae3e00f7df7278ea",
+            "grarf-WNCAAB-02a0ecec30344579b996c7aeaa518a4f",
+            "grarf-WNCAAB-a080a825f99849d497aec0b7c4a484b1",
+            "grarf-WNCAAB-e4359d795e0541608528569946e716a4",
+            "grarf-WNCAAB-db7b149b5bae4a3988bda77244e06a48",
+            "grarf-WNCAAB-49f5fd837115423cb9254046aa0326b4",
+            "grarf-WNCAAB-24fa61f5c97a4818a03723db201828e0",
+            "grarf-WNCAAB-db7131bcbf2841c99cdb304b4fa1d2a8",
+            "grarf-WNCAAB-7fd974e6f0794bddb4f6713832e51684",
+            "grarf-WNCAAB-075beac86a5c4a0c959756e476eb7dd7",
+            "grarf-WNCAAB-12ad1d818bcf43dc98aa2d961218fda8",
+            "grarf-WNCAAB-fddc61752067481195f5f7003b4a56b0",
+            "grarf-WNCAAB-0ece9fcec2584e48b8baf1b728d8fba1",
+            "grarf-WNCAAB-68f0db3e95ac41fda80dc6ded074f7c4",
+            "grarf-WNCAAB-bca6ac741dc549e182360c5f03abf91c",
+            "grarf-WNCAAB-aca56dd1f71949cbb4e8c43d2505c170",
+            "grarf-WNCAAB-3c951b76b20a44e6b6295c58acb346dc",
+            "grarf-WNCAAB-bce26c0b0ee24c058e8e2bc7a455677d",
+            "grarf-WNCAAB-10c2c762b1d04dd5b1f20d1f6837738f",
+            "grarf-WNCAAB-640c41a876074802b87c8ffdb1188040",
+            "grarf-WNCAAB-4495fb47d97d4accbffc9a6030735166",
+            "grarf-WNCAAB-80a4e922803b4157a20351f9082669c4",
+            "grarf-WNCAAB-39cc0d35461f4d328e4fe67ac3573c13",
+            "grarf-WNCAAB-1cc24598dce440528b4e0c87fdadacb5",
+            "grarf-WNCAAB-10a8b1176be8496fae662eff8f311f7f",
+            "grarf-WNCAAB-217b46239e054559950da1e1eb1b54c2",
+            "grarf-WNCAAB-314c665f72904800a97071faeb69d62b",
+            "grarf-WNCAAB-b1db56e51f354b98836f8e980ada0706",
+            "grarf-WNCAAB-91744895fc39432596522da213bd2445",
+            "grarf-WNCAAB-7b59cedc9ab24669a9cde736825ff193",
+            "grarf-WNCAAB-1a57d2a7bc4749b680d90bf191e9cc23"
           ]
         },
         {
-          leagueKey: "NATIONS",
-          leagueLabel: "UEFA Nations League",
-          headline: "Germany's rout of the [Netherlands](https://www.google.com/search?q=Netherlands) led Nations League Monday, with [Switzerland](https://www.google.com/search?q=Switzerland) and [Iceland](https://www.google.com/search?q=Iceland) also posting emphatic scorelines.",
+          leagueKey: "WTA",
+          leagueLabel: "WTA",
           gameIds: [
-            "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94",
-            "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13",
-            "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc",
-            "grarf-NATIONS-f177bbb762d54689a465e548db7809ff",
-            "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4",
-            "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699",
-            "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67",
-            "grarf-NATIONS-2862929e53f24922ac466c49d2035cff",
-            "grarf-NATIONS-fb9773551737433ca7135833933541c3",
-            "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4"
-          ]
-        },
-        {
-          leagueKey: "CONCACAF_NG",
-          leagueLabel: "CONCACAF Nations League",
-          headline: "It was a night of group titles, qualification celebrations and quarterfinal drama across CONCACAF. [Cuba](https://www.google.com/search?q=Cuba%20national%20football%20team) delivered the biggest result, crushing [Grenada](https://www.google.com/search?q=Grenada%20national%20football%20team) 9-0 to finish unbeaten and win League B Group C. [Guyana](https://www.google.com/search?q=Guyana%20national%20football%20team) also completed a perfect group campaign, [Canada](https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team) advanced to the Nations League Finals, and [Aruba](https://www.google.com/search?q=Aruba%20national%20football%20team) and [Trinidad and Tobago](https://www.google.com/search?q=Trinidad%20and%20Tobago%20national%20football%20team) each progressed through Gold Cup Play-In ties.",
-          gameIds: [
-            "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525",
-            "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096",
-            "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571",
-            "grarf-CONCACAF_NG-5f7bcb46b1d44751ab296faf6bfa6c78",
-            "grarf-CONCACAF_NG-2cbfa192873e42c6b3fbefb63f23ada2",
-            "grarf-CONCACAF_NG-cf2cf892b2f0483d95a97d6457749376"
-          ]
-        },
-        {
-          leagueKey: "ATP",
-          leagueLabel: "ATP Tour",
-          headline: "Nitto ATP Finals singles matchups continued in Turin; confirm individual results on ATP and ESPN match centers as sessions go final.",
-          gameIds: [
-            "grarf-ATP-a49917372f0a484e95c7601a0fce89b7",
-            "grarf-ATP-b22e77d2c949425296ff6f92e6c5d572",
-            "grarf-ATP-dad0d7ec81c9436598fc35f3b1c6b8e9",
-            "grarf-ATP-14ed6693fbff43c083e3f4f3128bce1b",
-            "grarf-ATP-935dbbe3fbc242b1919c5c0e744fb9c9",
-            "grarf-ATP-153450aeb2bd420d8d368cae9878363f",
-            "grarf-ATP-aad40fc35b9944df9688c26f01d80338",
-            "grarf-ATP-e8f6b04f7abc4458b064c0b9769c3a68",
-            "grarf-ATP-26904af83c034e5fa6b3cf8713f7a969",
-            "grarf-ATP-206b7e90df804fc1a348cfd631baa86f"
+            "grarf-WTA-9cd1cb43d33946189798044616c246ab",
+            "grarf-WTA-e1e77f82056147d5a250adf142bf9496",
+            "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27",
+            "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c",
+            "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f",
+            "grarf-WTA-6c27e2eea0ea4496857899deea3b5808",
+            "grarf-WTA-6a0a767299074992af8ae0751d3d20ca",
+            "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0",
+            "grarf-WTA-9195f331d96648dbabcf5f3b98cca329",
+            "grarf-WTA-4454cc362e3840ff9337478d8afe537a",
+            "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7",
+            "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2",
+            "grarf-WTA-1940c0359ce54d46b4a107d641fcc834",
+            "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14",
+            "grarf-WTA-8d1590154ff04e83902db53dd890e6f6",
+            "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834",
+            "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc",
+            "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e",
+            "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd"
           ]
         }
       ]
     },
-    gameReferences: [],
-    bodyMarkdown: "Monday's recap orbit starts in the NFL: [Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) and the [Chargers](https://www.google.com/search?q=Chargers) beat the [Ravens](https://www.google.com/search?q=Ravens) 23-20 to reach 9-2. The NBA ran eight finals, headlined by [Orlando](https://www.google.com/search?q=Orlando) at [Boston](https://www.google.com/search?q=Boston) and high-scoring windows in [Memphis](https://www.google.com/search?q=Memphis), [Philadelphia](https://www.google.com/search?q=Philadelphia), and [Denver](https://www.google.com/search?q=Denver). College hoops delivered 27 games between the men's and women's boards, UEFA Nations League play stretched across Europe, and CONCACAF brought group titles and quarterfinal drama: [Cuba](https://www.google.com/search?q=Cuba%20national%20football%20team)'s 9-0 rout of [Grenada](https://www.google.com/search?q=Grenada%20national%20football%20team), [Guyana](https://www.google.com/search?q=Guyana%20national%20football%20team)'s perfect Group A finish, and [Canada](https://www.google.com/search?q=Canada%20men%27s%20national%20soccer%20team) advancing to the Nations League Finals. The Nitto ATP Finals singles slate kept rolling in Turin."
+    gameReferences: []
   },
-  contentHash: "dba90987111e68637a20339badaa6f8e28b19182dc7506a7bc7b4f5125357f7b"
+  contentHash: "075392ff2c469c37160549400b0b41b383caa35afd14e5eb8fb172a5246ebe79"
 };
 
 // ../grarf/desktop/src/extensionHost/resolveInitialExtensionDailyEditorialPackage.ts
@@ -91464,6 +96351,21 @@ init_isGrarfWebRenderer();
 init_define_import_meta_env();
 init_operationalWorkerUrl();
 init_isGrarfWebRenderer();
+
+// ../grarf/desktop/src/lib/editorial/graftBundledStructuredDailyBriefing.ts
+init_define_import_meta_env();
+function graftBundledStructuredDailyBriefingWhenMissing(remote, bundled) {
+  if (!bundled?.dailySummary?.structured?.leagues?.length) return remote;
+  if (remote.sportsDayKey.trim() !== bundled.sportsDayKey.trim()) return remote;
+  if (dailyEditorialPackageHasBriefingContent(remote)) return remote;
+  return {
+    ...remote,
+    dailySummary: bundled.dailySummary,
+    games: mergeDailyEditorialPackageGamesPreservingEditorialCopy(bundled.games, remote.games)
+  };
+}
+
+// ../grarf/desktop/src/services/editorial/fetchDailyEditorialPackage.ts
 async function fetchDailyEditorialPackage() {
   if (isGrarfExtensionPresentationDataAcquisitionBlocked()) {
     const r22 = await fetchGrarfPublishedR2ArtifactJson(DAILY_EDITORIAL_PACKAGE_R2_OBJECT_KEY, {
@@ -91484,7 +96386,13 @@ async function fetchDailyEditorialPackage() {
         if (cached2) return { ok: true, package: cached2, etag: getRemoteDailyEditorialPackageEtag() };
         return { ok: false };
       }
-      const pkg = r22.body;
+      let pkg = r22.body;
+      if (isGrarfExtensionRenderer() && !dailyEditorialPackageHasBriefingContent(pkg)) {
+        const bundled = await fetchBundledExtensionDailyEditorialPackage();
+        if (bundled) {
+          pkg = graftBundledStructuredDailyBriefingWhenMissing(pkg, bundled);
+        }
+      }
       setRemoteDailyEditorialPackage(pkg, r22.etag);
       return { ok: true, package: pkg, etag: r22.etag };
     }
@@ -93171,7 +98079,7 @@ function AppShellLayout() {
 
 // ../grarf/desktop/src/pages/HomePage.tsx
 init_define_import_meta_env();
-var import_react354 = __toESM(require_react(), 1);
+var import_react355 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/homeMvp/HomeCenterPanePrimaryNav.tsx
 init_define_import_meta_env();
@@ -170796,7 +175704,7 @@ function SportsBrowserPrototypeCommandCenterWorkspace({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeLeftNav.tsx
 init_define_import_meta_env();
-var import_react350 = __toESM(require_react(), 1);
+var import_react351 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/applyGrarfExtensionAiSearchNavigationScope.ts
 init_define_import_meta_env();
@@ -207716,7 +212624,7 @@ function useGrarfExtensionSidebarLeagueExpandScrollHold() {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchHomeSection.tsx
 init_define_import_meta_env();
-var import_react340 = __toESM(require_react(), 1);
+var import_react341 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchHomeFollowExploreSuggestions.tsx
 init_define_import_meta_env();
@@ -208743,7 +213651,7 @@ function GrarfExtensionAiSearchEntityLogoMark({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeYesterdayTodayLayout.tsx
 init_define_import_meta_env();
-var import_react339 = __toESM(require_react(), 1);
+var import_react340 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionRemoteDailyEditorialPackage.ts
 init_define_import_meta_env();
@@ -209648,7 +214556,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryPackageLeagueCard.tsx
 init_define_import_meta_env();
-var import_react338 = __toESM(require_react(), 1);
+var import_react339 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLeagueHangingTab.tsx
 init_define_import_meta_env();
@@ -209705,47 +214613,97 @@ function GrarfExtensionLeagueNewsSourceList({
 init_define_import_meta_env();
 var import_react332 = __toESM(require_react(), 1);
 var import_jsx_runtime314 = __toESM(require_jsx_runtime(), 1);
+var EMPTY_CHROME = {
+  bodyLeagueKey: null,
+  cardLeagueKey: null,
+  newsLeagueKey: null,
+  focusedLeagueKey: null
+};
+function resolveDailySummaryLeagueChromeHasAnyExpansion(chrome2) {
+  return Boolean(chrome2.bodyLeagueKey || chrome2.cardLeagueKey || chrome2.newsLeagueKey);
+}
+function resolveDailySummaryLeagueIsActive(chrome2, leagueKey) {
+  const key2 = leagueKey.trim();
+  if (!key2) return false;
+  if (chrome2.focusedLeagueKey === key2) return true;
+  return chrome2.bodyLeagueKey === key2 || chrome2.cardLeagueKey === key2 || chrome2.newsLeagueKey === key2;
+}
+function applyFocusedLeagueKeyAfterMutation(next, interactingLeagueKey) {
+  const hasExpansion = Boolean(next.bodyLeagueKey || next.cardLeagueKey || next.newsLeagueKey);
+  if (!hasExpansion) {
+    return { ...next, focusedLeagueKey: null };
+  }
+  const key2 = interactingLeagueKey.trim();
+  return { ...next, focusedLeagueKey: key2 || next.cardLeagueKey || next.bodyLeagueKey || next.newsLeagueKey };
+}
+function resolveNextDailySummaryLeagueChromeOnActivateOnly(leagueKey) {
+  const key2 = leagueKey.trim();
+  if (!key2) return EMPTY_CHROME;
+  return { bodyLeagueKey: null, cardLeagueKey: null, newsLeagueKey: null, focusedLeagueKey: key2 };
+}
 function resolveNextDailySummaryLeagueChromeOnBodyToggle(previous, leagueKey) {
   const key2 = leagueKey.trim();
   if (!key2) return previous;
   const willExpand = previous.bodyLeagueKey !== key2;
   if (!willExpand) {
     const cardLeagueKey = previous.cardLeagueKey === key2 ? null : previous.cardLeagueKey;
-    return { ...previous, bodyLeagueKey: null, cardLeagueKey };
+    return applyFocusedLeagueKeyAfterMutation(
+      { bodyLeagueKey: null, cardLeagueKey, newsLeagueKey: previous.newsLeagueKey },
+      key2
+    );
   }
   const newsLeagueKey = previous.newsLeagueKey !== null && previous.newsLeagueKey !== key2 ? null : previous.newsLeagueKey;
-  return { bodyLeagueKey: key2, cardLeagueKey: previous.cardLeagueKey, newsLeagueKey };
+  return applyFocusedLeagueKeyAfterMutation(
+    { bodyLeagueKey: key2, cardLeagueKey: previous.cardLeagueKey, newsLeagueKey },
+    key2
+  );
 }
 function resolveNextDailySummaryLeagueChromeOnCardToggle(previous, leagueKey) {
   const key2 = leagueKey.trim();
   if (!key2) return previous;
   const willExpand = previous.cardLeagueKey !== key2;
   if (!willExpand) {
-    return { ...previous, cardLeagueKey: null };
+    return applyFocusedLeagueKeyAfterMutation(
+      {
+        bodyLeagueKey: previous.bodyLeagueKey,
+        cardLeagueKey: null,
+        newsLeagueKey: previous.newsLeagueKey
+      },
+      key2
+    );
   }
   const bodyLeagueKey = previous.bodyLeagueKey !== null && previous.bodyLeagueKey !== key2 ? null : previous.bodyLeagueKey;
   const newsLeagueKey = previous.newsLeagueKey !== null && previous.newsLeagueKey !== key2 ? null : previous.newsLeagueKey;
-  return { bodyLeagueKey, cardLeagueKey: key2, newsLeagueKey };
+  return applyFocusedLeagueKeyAfterMutation(
+    { bodyLeagueKey, cardLeagueKey: key2, newsLeagueKey },
+    key2
+  );
 }
 function resolveNextDailySummaryLeagueChromeOnNewsToggle(previous, leagueKey) {
   const key2 = leagueKey.trim();
   if (!key2) return previous;
   if (previous.newsLeagueKey === key2) {
-    return { ...previous, newsLeagueKey: null };
+    return applyFocusedLeagueKeyAfterMutation(
+      {
+        bodyLeagueKey: previous.bodyLeagueKey,
+        cardLeagueKey: previous.cardLeagueKey,
+        newsLeagueKey: null
+      },
+      key2
+    );
   }
   const cardLeagueKey = previous.cardLeagueKey !== null && previous.cardLeagueKey !== key2 ? null : previous.cardLeagueKey;
   const bodyLeagueKey = previous.bodyLeagueKey !== null && previous.bodyLeagueKey !== key2 ? null : previous.bodyLeagueKey;
-  return { bodyLeagueKey, cardLeagueKey, newsLeagueKey: key2 };
+  return applyFocusedLeagueKeyAfterMutation(
+    { bodyLeagueKey, cardLeagueKey, newsLeagueKey: key2 },
+    key2
+  );
 }
 var LeagueExpansionContext = (0, import_react332.createContext)(null);
 function GrarfExtensionDailySummaryLeagueExpansionProvider({
   children
 }) {
-  const [chrome2, setChrome] = (0, import_react332.useState)({
-    bodyLeagueKey: null,
-    cardLeagueKey: null,
-    newsLeagueKey: null
-  });
+  const [chrome2, setChrome] = (0, import_react332.useState)(EMPTY_CHROME);
   const toggleBodyExpanded = (0, import_react332.useCallback)((leagueKey) => {
     setChrome((previous) => resolveNextDailySummaryLeagueChromeOnBodyToggle(previous, leagueKey));
   }, []);
@@ -209755,9 +214713,12 @@ function GrarfExtensionDailySummaryLeagueExpansionProvider({
   const toggleNewsExpanded = (0, import_react332.useCallback)((leagueKey) => {
     setChrome((previous) => resolveNextDailySummaryLeagueChromeOnNewsToggle(previous, leagueKey));
   }, []);
+  const activateLeague = (0, import_react332.useCallback)((leagueKey) => {
+    setChrome(() => resolveNextDailySummaryLeagueChromeOnActivateOnly(leagueKey));
+  }, []);
   const value = (0, import_react332.useMemo)(
-    () => ({ chrome: chrome2, toggleBodyExpanded, toggleCardExpanded, toggleNewsExpanded }),
-    [chrome2, toggleBodyExpanded, toggleCardExpanded, toggleNewsExpanded]
+    () => ({ chrome: chrome2, toggleBodyExpanded, toggleCardExpanded, toggleNewsExpanded, activateLeague }),
+    [chrome2, toggleBodyExpanded, toggleCardExpanded, toggleNewsExpanded, activateLeague]
   );
   return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(LeagueExpansionContext.Provider, { value, children });
 }
@@ -209785,15 +214746,21 @@ function useGrarfExtensionDailySummaryLeagueExpanded(leagueKey) {
 }
 function useGrarfExtensionDailySummaryLeagueChrome() {
   const context2 = (0, import_react332.useContext)(LeagueExpansionContext);
-  return context2?.chrome ?? {
-    bodyLeagueKey: null,
-    cardLeagueKey: null,
-    newsLeagueKey: null
-  };
+  return context2?.chrome ?? EMPTY_CHROME;
 }
 function useGrarfExtensionDailySummaryLeagueChromeHasFocus() {
   const chrome2 = useGrarfExtensionDailySummaryLeagueChrome();
-  return Boolean(chrome2.bodyLeagueKey || chrome2.cardLeagueKey || chrome2.newsLeagueKey);
+  return Boolean(
+    chrome2.focusedLeagueKey || resolveDailySummaryLeagueChromeHasAnyExpansion(chrome2)
+  );
+}
+function useGrarfExtensionDailySummaryLeagueIsActive(leagueKey) {
+  const chrome2 = useGrarfExtensionDailySummaryLeagueChrome();
+  return resolveDailySummaryLeagueIsActive(chrome2, leagueKey);
+}
+function useGrarfExtensionDailySummaryLeagueActivate() {
+  const context2 = (0, import_react332.useContext)(LeagueExpansionContext);
+  return context2?.activateLeague ?? (() => void 0);
 }
 function useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey) {
   const context2 = (0, import_react332.useContext)(LeagueExpansionContext);
@@ -210026,6 +214993,43 @@ function renderGrarfExtensionDailySummaryEditorialMarkdownContent(text2) {
   }) });
 }
 
+// ../grarf/desktop/src/extensionHost/splitGrarfExtensionDailySummaryGamePreviewSentenceParagraphs.ts
+init_define_import_meta_env();
+function segmentSentencesWithIntl(text2) {
+  if (typeof Intl === "undefined" || !("Segmenter" in Intl)) return null;
+  const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const sentences = [];
+  for (const { segment } of segmenter.segment(text2)) {
+    const trimmed = segment.trim();
+    if (trimmed) sentences.push(trimmed);
+  }
+  return sentences.length > 0 ? sentences : null;
+}
+function segmentSentencesFallback(text2) {
+  const sentences = [];
+  const pattern = /[^.!?]*(?:[.!?]+(?=\s|$)|$)/g;
+  let match;
+  while ((match = pattern.exec(text2)) !== null) {
+    const piece = match[0].trim();
+    if (piece) sentences.push(piece);
+  }
+  return sentences.length > 0 ? sentences : [text2];
+}
+function segmentSentences(text2) {
+  const normalized = text2.replace(/\s+/g, " ").trim();
+  if (!normalized) return [];
+  return segmentSentencesWithIntl(normalized) ?? segmentSentencesFallback(normalized);
+}
+function splitGrarfExtensionDailySummaryGamePreviewSentenceParagraphs(text2) {
+  const trimmed = text2.trim();
+  if (!trimmed) return [];
+  const blocks = trimmed.split(/\n\n+/).map((part) => part.trim()).filter(Boolean);
+  return blocks.flatMap((block) => {
+    const inline3 = block.replace(/\n+/g, " ").trim();
+    return segmentSentences(inline3);
+  });
+}
+
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryEditorialMarkdown.tsx
 var import_jsx_runtime317 = __toESM(require_jsx_runtime(), 1);
 function splitGrarfExtensionDailySummaryEditorialParagraphs(text2) {
@@ -210035,9 +215039,10 @@ function splitGrarfExtensionDailySummaryEditorialParagraphs(text2) {
 }
 function GrarfExtensionDailySummaryEditorialMarkdown({
   text: text2,
-  paragraphClassName
+  paragraphClassName,
+  oneParagraphPerSentence = false
 }) {
-  const paragraphs = splitGrarfExtensionDailySummaryEditorialParagraphs(text2);
+  const paragraphs = oneParagraphPerSentence ? splitGrarfExtensionDailySummaryGamePreviewSentenceParagraphs(text2) : splitGrarfExtensionDailySummaryEditorialParagraphs(text2);
   if (paragraphs.length === 0) return null;
   if (!paragraphClassName) {
     return renderGrarfExtensionDailySummaryEditorialMarkdownContent(paragraphs[0] ?? text2);
@@ -210050,9 +215055,15 @@ function GrarfExtensionDailySummaryEditorialMarkdown({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLeagueHeadlineRow.tsx
 var import_jsx_runtime318 = __toESM(require_jsx_runtime(), 1);
-function resolveGrarfExtensionDailySummaryLeagueShowGamesControl(headline, bodyExpanded) {
-  const { body } = splitGrarfExtensionDailySummaryLeagueHeadline(headline);
-  const summaryRevealed = bodyExpanded && Boolean(body);
+function resolveGrarfExtensionDailySummaryLeagueShowGamesControl(input) {
+  if (input.summarizedGameCount > 0) {
+    if (input.leagueEditorialBody?.trim()) return true;
+    const { body: body2 } = splitGrarfExtensionDailySummaryLeagueHeadline(input.headline);
+    const summaryRevealed2 = input.bodyExpanded && Boolean(body2);
+    return summaryRevealed2 || !body2;
+  }
+  const { body } = splitGrarfExtensionDailySummaryLeagueHeadline(input.headline);
+  const summaryRevealed = input.bodyExpanded && Boolean(body);
   return summaryRevealed || !body;
 }
 function GrarfExtensionDailySummaryLeagueGamesToggle({
@@ -210070,6 +215081,21 @@ function GrarfExtensionDailySummaryLeagueGamesToggle({
     }
   );
 }
+function GrarfExtensionDailySummaryLeagueMoreGamesToggle({
+  moreExpanded,
+  onToggleMore
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime318.jsx)(
+    "button",
+    {
+      type: "button",
+      className: "grarf-extension-daily-summary-league__expand-inline grarf-extension-daily-summary-league__expand-more-games",
+      "aria-expanded": moreExpanded,
+      onClick: onToggleMore,
+      children: moreExpanded ? "More games in this league \u2191" : "More games in this league \u2193"
+    }
+  );
+}
 function splitGrarfExtensionDailySummaryLeagueHeadline(headline) {
   const trimmed = headline.trim();
   if (!trimmed) return { title: "", body: null };
@@ -210081,10 +215107,13 @@ function splitGrarfExtensionDailySummaryLeagueHeadline(headline) {
 }
 function GrarfExtensionDailySummaryLeagueHeadlineRow({
   headline,
+  leagueEditorialBody,
   bodyExpanded,
   onToggleBody
 }) {
-  const { title, body } = splitGrarfExtensionDailySummaryLeagueHeadline(headline);
+  const split = splitGrarfExtensionDailySummaryLeagueHeadline(headline);
+  const title = leagueEditorialBody?.trim() ? headline.trim() : split.title;
+  const body = leagueEditorialBody?.trim() || split.body;
   const summaryRevealed = bodyExpanded && Boolean(body);
   return /* @__PURE__ */ (0, import_jsx_runtime318.jsxs)("div", { className: "grarf-extension-daily-summary-league__headline-row", children: [
     /* @__PURE__ */ (0, import_jsx_runtime318.jsxs)(
@@ -210109,6 +215138,18 @@ function GrarfExtensionDailySummaryLeagueHeadlineRow({
       }
     ) : null
   ] });
+}
+
+// ../grarf/desktop/src/extensionHost/handleGrarfExtensionDailySummaryInactiveLeagueCardActivate.ts
+init_define_import_meta_env();
+function handleGrarfExtensionDailySummaryInactiveLeagueCardActivate(event, input) {
+  if (!input.focusMode || input.isActive) return;
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest("button, a, [role='button'], input, textarea, select, [contenteditable='true']")) {
+    return;
+  }
+  input.activate(input.leagueKey.trim());
 }
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryPackageQuickLinks.ts
@@ -210264,12 +215305,21 @@ function overlayOperationalScoresOnDailySummaryPackageGame(packaged, operational
   const packagedAway = dailyEditorialGameEntryHasDisplayableScore(packaged.awayScore);
   const packagedHome = dailyEditorialGameEntryHasDisplayableScore(packaged.homeScore);
   const shouldOverlay = operationalFinal || operationalAway && operationalHome && !(packagedAway && packagedHome);
-  if (!shouldOverlay) return packaged;
+  const overlayPollRanks = leagueUsesEspnCuratedPollRank(operational.league ?? packaged.league) && (operational.awayPollRank != null || operational.homePollRank != null);
+  if (!shouldOverlay && !overlayPollRanks) return packaged;
   return {
     ...packaged,
     ...operational.status ? { status: operational.status } : {},
     ...operationalAway ? { awayScore: operational.awayScore } : {},
-    ...operationalHome ? { homeScore: operational.homeScore } : {}
+    ...operationalHome ? { homeScore: operational.homeScore } : {},
+    ...operational.time ? { time: operational.time } : {},
+    ...operational.statusLine ? { statusLine: operational.statusLine } : {},
+    ...operational.channels?.length ? { channels: operational.channels } : {},
+    ...operational.broadcasts?.length ? { broadcasts: operational.broadcasts } : {},
+    ...overlayPollRanks ? {
+      ...operational.awayPollRank != null ? { awayPollRank: operational.awayPollRank } : {},
+      ...operational.homePollRank != null ? { homePollRank: operational.homePollRank } : {}
+    } : {}
   };
 }
 function buildGrarfExtensionDailySummaryDisplayGameFromPackageEntry(entry4) {
@@ -210296,7 +215346,7 @@ function useGrarfExtensionDailySummaryPackageDisplayGames(gameEntries) {
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueCard.tsx
 init_define_import_meta_env();
-var import_react337 = __toESM(require_react(), 1);
+var import_react338 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryTeamAbbrev.ts
 init_define_import_meta_env();
@@ -210580,6 +215630,34 @@ function resolveGrarfExtensionDailySummaryLeagueGameEditorialCopy(input) {
   return input.editorial?.trim() ?? "";
 }
 
+// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueStickyChromeOffset.ts
+init_define_import_meta_env();
+var import_react337 = __toESM(require_react(), 1);
+function useGrarfExtensionDailySummaryLeagueStickyChromeOffset(sectionRef, stickyChromeRef, enabled) {
+  (0, import_react337.useEffect)(() => {
+    const section = sectionRef.current;
+    if (!enabled || !section) {
+      section?.style.removeProperty("--grarf-daily-summary-league-sticky-offset");
+      return;
+    }
+    const sticky = stickyChromeRef.current;
+    if (!sticky) return;
+    const apply = () => {
+      section.style.setProperty(
+        "--grarf-daily-summary-league-sticky-offset",
+        `${Math.ceil(sticky.getBoundingClientRect().height)}px`
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(sticky);
+    return () => {
+      observer.disconnect();
+      section.style.removeProperty("--grarf-daily-summary-league-sticky-offset");
+    };
+  }, [enabled, sectionRef, stickyChromeRef]);
+}
+
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueCard.tsx
 var import_jsx_runtime322 = __toESM(require_jsx_runtime(), 1);
 function formatCompetitionRecord(record) {
@@ -210596,6 +215674,7 @@ function TeamScoreCell({
   const ingestTeamName = side === "home" ? game.homeTeam : game.awayTeam;
   const abbrev = resolveGrarfExtensionDailySummaryTeamAbbrev(game, side);
   const name = teamUrl?.trim() ? ingestTeamName?.trim() || abbrev : abbrev;
+  const pollRank = resolveNcaafTeamPollRank(game, side);
   const record = formatCompetitionRecord(side === "home" ? game.homeRecord : game.awayRecord);
   const logoUrl = resolveGrarfExtensionDailySummaryIngestTeamLogoUrl(game, side);
   const accentStyle = resolveGrarfExtensionCommandCenterTeamAccentCssProperties(
@@ -210634,6 +215713,7 @@ function TeamScoreCell({
               winnerSide != null && winnerSide !== side && "grarf-extension-daily-summary-league__team-name--loser"
             ),
             children: [
+              pollRank != null ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className: "grarf-extension-daily-summary-league__team-poll-rank", "aria-hidden": true, children: pollRank }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
                 GrarfExtensionDailySummaryTeamNameLink,
                 {
@@ -210654,6 +215734,13 @@ function resolveScoreDigits(value) {
   if (value == null || value === "") return "\u2013";
   return String(value);
 }
+function formatDailySummaryGameScheduleMeta(game) {
+  const schedule = [game.time?.trim(), game.statusLine?.trim()].filter(Boolean)[0];
+  const broadcast = [...game.channels ?? [], ...game.broadcasts ?? []].map((row) => String(row ?? "").trim()).filter(Boolean);
+  const uniqueBroadcast = [...new Set(broadcast)].join(", ");
+  const parts = [schedule, uniqueBroadcast ? `TV: ${uniqueBroadcast}` : ""].filter(Boolean);
+  return parts.length ? parts.join(" \xB7 ") : null;
+}
 function GrarfExtensionDailySummaryLeagueGameBlock({
   game,
   editorial,
@@ -210662,11 +215749,12 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
   matchCenterUrl,
   homeTeamUrl,
   awayTeamUrl,
-  packageQuickLinks
+  packageQuickLinks,
+  useLayeredEditorial = false
 }) {
   const packageIncludesHighlights = packageQuickLinks?.some((link) => link.kind === "highlights") ?? false;
-  const [highlightsUrl, setHighlightsUrl] = (0, import_react337.useState)(null);
-  (0, import_react337.useEffect)(() => {
+  const [highlightsUrl, setHighlightsUrl] = (0, import_react338.useState)(null);
+  (0, import_react338.useEffect)(() => {
     if (packageIncludesHighlights) return;
     let active2 = true;
     void resolveGrarfExtensionCatchUpHighlightsUrlForGame(game).then((url) => {
@@ -210678,7 +215766,7 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
       active2 = false;
     };
   }, [game, packageIncludesHighlights]);
-  const quickLinks = (0, import_react337.useMemo)(() => {
+  const quickLinks = (0, import_react338.useMemo)(() => {
     if (packageQuickLinks?.length) {
       return mergeGrarfExtensionDailySummaryPackageQuickLinksWithResolvedHighlights(
         packageQuickLinks,
@@ -210690,91 +215778,158 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
       highlightsUrl
     });
   }, [game, highlightsUrl, matchCenterUrl, packageQuickLinks]);
-  const winnerSide = (0, import_react337.useMemo)(() => resolveGamesSpineFinalWinnerSide(game), [game]);
-  const [firstSide, secondSide] = (0, import_react337.useMemo)(
+  const winnerSide = (0, import_react338.useMemo)(() => resolveGamesSpineFinalWinnerSide(game), [game]);
+  const [firstSide, secondSide] = (0, import_react338.useMemo)(
     () => [...resolveGamesSpineMatchupSideOrder(game)],
     [game]
   );
-  const editorialCopy = (0, import_react337.useMemo)(
-    () => resolveGrarfExtensionDailySummaryLeagueGameEditorialCopy({ editorial, editorialBody }),
-    [editorial, editorialBody]
-  );
+  const [previewExpanded, setPreviewExpanded] = (0, import_react338.useState)(false);
+  const editorialCopy = (0, import_react338.useMemo)(() => {
+    if (useLayeredEditorial) {
+      return previewExpanded ? editorialBody?.trim() ?? "" : "";
+    }
+    return resolveGrarfExtensionDailySummaryLeagueGameEditorialCopy({ editorial, editorialBody });
+  }, [editorial, editorialBody, previewExpanded, useLayeredEditorial]);
+  const compactHeadline = editorial?.trim() ?? "";
+  const hasExpandableBody = Boolean(useLayeredEditorial && editorialBody?.trim());
+  const fullPreviewVisible = useLayeredEditorial ? previewExpanded && Boolean(editorialBody?.trim()) : Boolean(editorialBody?.trim());
+  const scheduleMeta = (0, import_react338.useMemo)(() => formatDailySummaryGameScheduleMeta(game), [game]);
+  const stickyMatchupActive = fullPreviewVisible && Boolean(editorialCopy);
   const sideScore = (side) => side === "home" ? game.homeScore : game.awayScore;
   const firstTeamName = firstSide === "home" ? game.homeTeam : game.awayTeam;
   const secondTeamName = secondSide === "home" ? game.homeTeam : game.awayTeam;
-  return /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)("div", { className: "grarf-extension-daily-summary-league__game", "data-grarf-daily-summary-league-game": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
-      "div",
-      {
-        className: "grarf-extension-daily-summary-league__score-grid",
-        role: "row",
-        "aria-label": `${firstTeamName} vs ${secondTeamName} final score`,
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className: "grarf-extension-daily-summary-league__team-a", role: "cell", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-            TeamScoreCell,
-            {
-              game,
-              side: firstSide,
-              winnerSide,
-              teamUrl: firstSide === "home" ? homeTeamUrl : awayTeamUrl
-            }
-          ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-            "span",
-            {
-              className: cn2(
-                "grarf-extension-daily-summary-league__score-a",
-                winnerSide === firstSide && "grarf-extension-daily-summary-league__score--winner",
-                winnerSide != null && winnerSide !== firstSide && "grarf-extension-daily-summary-league__score--loser"
+  return /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
+    "div",
+    {
+      className: "grarf-extension-daily-summary-league__game",
+      "data-grarf-daily-summary-league-game": "",
+      "data-preview-expanded": stickyMatchupActive ? "" : void 0,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
+          "div",
+          {
+            className: "grarf-extension-daily-summary-league__game-preview-scroll",
+            "data-grarf-daily-summary-game-preview-scroll": "",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
+                "div",
+                {
+                  className: cn2(
+                    "grarf-extension-daily-summary-league__game-matchup-sticky",
+                    stickyMatchupActive && "grarf-extension-daily-summary-league__game-matchup-sticky--active"
+                  ),
+                  "data-grarf-daily-summary-game-matchup-sticky": "",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
+                      "div",
+                      {
+                        className: "grarf-extension-daily-summary-league__score-grid",
+                        role: "row",
+                        "aria-label": `${firstTeamName} vs ${secondTeamName} final score`,
+                        children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className: "grarf-extension-daily-summary-league__team-a", role: "cell", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                            TeamScoreCell,
+                            {
+                              game,
+                              side: firstSide,
+                              winnerSide,
+                              teamUrl: firstSide === "home" ? homeTeamUrl : awayTeamUrl
+                            }
+                          ) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                            "span",
+                            {
+                              className: cn2(
+                                "grarf-extension-daily-summary-league__score-a",
+                                winnerSide === firstSide && "grarf-extension-daily-summary-league__score--winner",
+                                winnerSide != null && winnerSide !== firstSide && "grarf-extension-daily-summary-league__score--loser"
+                              ),
+                              role: "cell",
+                              children: resolveScoreDigits(sideScore(firstSide))
+                            }
+                          ),
+                          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className: "grarf-extension-daily-summary-league__team-b", role: "cell", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                            TeamScoreCell,
+                            {
+                              game,
+                              side: secondSide,
+                              winnerSide,
+                              teamUrl: secondSide === "home" ? homeTeamUrl : awayTeamUrl
+                            }
+                          ) }),
+                          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                            "span",
+                            {
+                              className: cn2(
+                                "grarf-extension-daily-summary-league__score-b",
+                                winnerSide === secondSide && "grarf-extension-daily-summary-league__score--winner",
+                                winnerSide != null && winnerSide !== secondSide && "grarf-extension-daily-summary-league__score--loser"
+                              ),
+                              role: "cell",
+                              children: resolveScoreDigits(sideScore(secondSide))
+                            }
+                          )
+                        ]
+                      }
+                    ),
+                    useLayeredEditorial && (compactHeadline || scheduleMeta) ? /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)("div", { className: "grarf-extension-daily-summary-league__game-compact-meta", children: [
+                      scheduleMeta ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("p", { className: "grarf-extension-daily-summary-league__game-schedule", children: scheduleMeta }) : null,
+                      compactHeadline ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("p", { className: "grarf-extension-daily-summary-league__game-headline", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(GrarfExtensionDailySummaryEditorialMarkdown, { text: compactHeadline }) }) : null
+                    ] }) : null
+                  ]
+                }
               ),
-              role: "cell",
-              children: resolveScoreDigits(sideScore(firstSide))
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className: "grarf-extension-daily-summary-league__team-b", role: "cell", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-            TeamScoreCell,
-            {
-              game,
-              side: secondSide,
-              winnerSide,
-              teamUrl: secondSide === "home" ? homeTeamUrl : awayTeamUrl
-            }
-          ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-            "span",
-            {
-              className: cn2(
-                "grarf-extension-daily-summary-league__score-b",
-                winnerSide === secondSide && "grarf-extension-daily-summary-league__score--winner",
-                winnerSide != null && winnerSide !== secondSide && "grarf-extension-daily-summary-league__score--loser"
-              ),
-              role: "cell",
-              children: resolveScoreDigits(sideScore(secondSide))
-            }
-          )
-        ]
-      }
-    ),
-    editorialCopy ? /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)("div", { className: "grarf-extension-daily-summary-league__game-editorial-block", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-        GrarfExtensionDailySummaryEditorialMarkdown,
-        {
-          text: editorialCopy,
-          paragraphClassName: "grarf-extension-daily-summary-league__game-editorial"
-        }
-      ),
-      recapUrl ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
-        "button",
-        {
-          type: "button",
-          className: "grarf-extension-daily-summary-league__recap-inline",
-          onClick: () => navigateGrarfExtensionHostExternalUrl(recapUrl),
-          children: "Recap \u2192"
-        }
-      ) : null
-    ] }) : null,
-    quickLinks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("div", { className: "grarf-extension-daily-summary-league__quick-links", children: quickLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(GrarfExtensionDailySummaryLeagueQuickLinkButton, { link }, link.kind)) }) : null
-  ] });
+              hasExpandableBody ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "grarf-extension-daily-summary-league__expand-inline grarf-extension-daily-summary-league__expand-game-preview",
+                  "aria-expanded": previewExpanded,
+                  onClick: () => setPreviewExpanded((open) => !open),
+                  children: previewExpanded ? "Collapse preview \u2191" : "Read preview \u2193"
+                }
+              ) : null,
+              editorialCopy ? /* @__PURE__ */ (0, import_jsx_runtime322.jsxs)(
+                "div",
+                {
+                  className: cn2(
+                    "grarf-extension-daily-summary-league__game-editorial-block",
+                    fullPreviewVisible && "grarf-extension-daily-summary-league__game-editorial-block--sentence-paragraphs"
+                  ),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                      GrarfExtensionDailySummaryEditorialMarkdown,
+                      {
+                        text: editorialCopy,
+                        paragraphClassName: "grarf-extension-daily-summary-league__game-editorial",
+                        oneParagraphPerSentence: fullPreviewVisible
+                      }
+                    ),
+                    recapUrl ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "grarf-extension-daily-summary-league__recap-inline",
+                        onClick: () => navigateGrarfExtensionHostExternalUrl(recapUrl),
+                        children: "Recap \u2192"
+                      }
+                    ) : null
+                  ]
+                }
+              ) : !useLayeredEditorial && compactHeadline ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("div", { className: "grarf-extension-daily-summary-league__game-editorial-block", children: /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(
+                GrarfExtensionDailySummaryEditorialMarkdown,
+                {
+                  text: compactHeadline,
+                  paragraphClassName: "grarf-extension-daily-summary-league__game-editorial"
+                }
+              ) }) : null
+            ]
+          }
+        ),
+        quickLinks.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("div", { className: "grarf-extension-daily-summary-league__quick-links", children: quickLinks.map((link) => /* @__PURE__ */ (0, import_jsx_runtime322.jsx)(GrarfExtensionDailySummaryLeagueQuickLinkButton, { link }, link.kind)) }) : null
+      ]
+    }
+  );
 }
 function GrarfExtensionDailySummaryLeagueHeader({
   leagueKey,
@@ -210832,107 +215987,190 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
   const { expanded: bodyExpanded, toggleExpanded: toggleBodyExpanded } = useGrarfExtensionDailySummaryLeagueBodyExpanded(leagueKey);
   const { expanded: gamesExpanded, toggleExpanded: toggleGamesExpanded } = useGrarfExtensionDailySummaryLeagueExpanded(leagueKey);
   const { expanded: leagueNewsExpanded } = useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey);
-  const leagueChromeScrollable = bodyExpanded || gamesExpanded || leagueNewsExpanded;
+  const [moreGamesExpanded, setMoreGamesExpanded] = (0, import_react339.useState)(false);
+  const unsummarizedIds = league2.unsummarizedGameIds ?? [];
+  const leagueChromeScrollable = bodyExpanded || gamesExpanded || leagueNewsExpanded || moreGamesExpanded;
+  const leagueFocusMode = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
+  const leagueIsActive = useGrarfExtensionDailySummaryLeagueIsActive(leagueKey);
+  const activateLeague = useGrarfExtensionDailySummaryLeagueActivate();
+  (0, import_react339.useEffect)(() => {
+    if (!leagueIsActive) {
+      setMoreGamesExpanded(false);
+    }
+  }, [leagueIsActive]);
   const gameEntries = league2.gameIds.map((id) => gamesById[id]).filter((entry4) => Boolean(entry4));
   const displayGames = useGrarfExtensionDailySummaryPackageDisplayGames(gameEntries);
+  const moreGameEntries = unsummarizedIds.map((id) => gamesById[id]).filter((entry4) => Boolean(entry4));
+  const moreDisplayGames = useGrarfExtensionDailySummaryPackageDisplayGames(moreGameEntries);
   const leagueHeadline = league2.headline ?? league2.leagueLabel;
-  const showGamesControl = resolveGrarfExtensionDailySummaryLeagueShowGamesControl(
-    leagueHeadline,
-    bodyExpanded
-  );
-  const leagueHangingTabLinks = (0, import_react338.useMemo)(
+  const showGamesControl = resolveGrarfExtensionDailySummaryLeagueShowGamesControl({
+    headline: leagueHeadline,
+    leagueEditorialBody: league2.editorialBody,
+    bodyExpanded,
+    summarizedGameCount: gameEntries.length
+  });
+  const leagueHangingTabLinks = (0, import_react339.useMemo)(
     () => buildGrarfExtensionDailySummaryLeagueHangingTabLinks(leagueKey, {
       newsUrlFallback: resolvePackageLeagueOfficialUrl(leagueKey)
     }),
     [leagueKey]
   );
+  const sectionRef = (0, import_react339.useRef)(null);
+  const stickyChromeRef = (0, import_react339.useRef)(null);
+  useGrarfExtensionDailySummaryLeagueStickyChromeOffset(
+    sectionRef,
+    stickyChromeRef,
+    leagueChromeScrollable
+  );
+  const onCardShellClick = (event) => {
+    handleGrarfExtensionDailySummaryInactiveLeagueCardActivate(event, {
+      leagueKey,
+      isActive: leagueIsActive,
+      focusMode: leagueFocusMode,
+      activate: activateLeague
+    });
+  };
   return /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
     "section",
     {
+      ref: sectionRef,
       className: "grarf-extension-daily-summary-league",
       "data-grarf-extension-daily-summary-league": "",
       "data-league": leagueKey,
       "data-expanded": leagueChromeScrollable ? "" : void 0,
-      children: /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)("div", { className: "grarf-extension-daily-summary-league__card-shell", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-          "div",
-          {
-            className: "grarf-extension-daily-summary-league__sticky-chrome",
-            "data-grarf-extension-daily-summary-league-sticky": "",
-            children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-              GrarfExtensionDailySummaryLeagueHeader,
+      "data-active": leagueIsActive ? "" : void 0,
+      children: /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)(
+        "div",
+        {
+          className: "grarf-extension-daily-summary-league__card-shell",
+          onClick: onCardShellClick,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+              "div",
               {
-                leagueKey,
-                leagueLabel: league2.leagueLabel,
-                logoContextGame: displayGames[0]
+                ref: stickyChromeRef,
+                className: "grarf-extension-daily-summary-league__sticky-chrome",
+                "data-grarf-extension-daily-summary-league-sticky": "",
+                children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                  GrarfExtensionDailySummaryLeagueHeader,
+                  {
+                    leagueKey,
+                    leagueLabel: league2.leagueLabel,
+                    logoContextGame: displayGames[0] ?? moreDisplayGames[0]
+                  }
+                )
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+              "div",
+              {
+                className: "grarf-extension-daily-summary-league__card-panel",
+                "data-grarf-daily-summary-league-card-panel": "",
+                children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                  GrarfExtensionDailySummaryLeagueHeadlineRow,
+                  {
+                    headline: leagueHeadline,
+                    leagueEditorialBody: league2.editorialBody,
+                    bodyExpanded,
+                    onToggleBody: toggleBodyExpanded
+                  }
+                )
+              }
+            ),
+            showGamesControl ? /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)(
+              "div",
+              {
+                className: "grarf-extension-daily-summary-league__games-block",
+                "data-grarf-daily-summary-league-games": "",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                    GrarfExtensionDailySummaryLeagueGamesToggle,
+                    {
+                      gamesExpanded,
+                      onToggleGames: toggleGamesExpanded
+                    }
+                  ),
+                  gamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime323.jsx)("div", { className: "grarf-extension-daily-summary-league__expanded", children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                    "div",
+                    {
+                      className: "grarf-extension-daily-summary-league__score-board",
+                      "data-grarf-daily-summary-league-score-board": "",
+                      children: gameEntries.map((entry4, index2) => {
+                        const game = displayGames[index2];
+                        const editorialHeadline = entry4.editorialHeadline?.trim() ?? entry4.recap?.headline?.trim() ?? "";
+                        const useLayeredEditorial = Boolean(
+                          editorialHeadline && entry4.editorialBody?.trim()
+                        );
+                        return /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                          GrarfExtensionDailySummaryLeagueGameBlock,
+                          {
+                            game,
+                            editorial: editorialHeadline,
+                            editorialBody: entry4.editorialBody,
+                            useLayeredEditorial,
+                            recapUrl: entry4.recap?.url?.trim() ?? null,
+                            matchCenterUrl: entry4.gameCenter?.url?.trim() ?? null,
+                            homeTeamUrl: entry4.homeTeamUrl,
+                            awayTeamUrl: entry4.awayTeamUrl,
+                            packageQuickLinks: resolveGrarfExtensionDailySummaryPackageQuickLinks(entry4)
+                          },
+                          entry4.gameId
+                        );
+                      })
+                    }
+                  ) }) : null
+                ]
+              }
+            ) : null,
+            unsummarizedIds.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)(
+              "div",
+              {
+                className: "grarf-extension-daily-summary-league__more-games-block",
+                "data-grarf-daily-summary-league-more-games": "",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                    GrarfExtensionDailySummaryLeagueMoreGamesToggle,
+                    {
+                      moreExpanded: moreGamesExpanded,
+                      onToggleMore: () => setMoreGamesExpanded((prev) => !prev)
+                    }
+                  ),
+                  moreGamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime323.jsx)("div", { className: "grarf-extension-daily-summary-league__expanded", children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                    "div",
+                    {
+                      className: "grarf-extension-daily-summary-league__score-board",
+                      "data-grarf-daily-summary-league-score-board": "",
+                      children: moreGameEntries.map((entry4, index2) => {
+                        const game = moreDisplayGames[index2];
+                        return /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+                          GrarfExtensionDailySummaryLeagueGameBlock,
+                          {
+                            game,
+                            editorial: "",
+                            recapUrl: entry4.recap?.url?.trim() ?? null,
+                            matchCenterUrl: entry4.gameCenter?.url?.trim() ?? null,
+                            homeTeamUrl: entry4.homeTeamUrl,
+                            awayTeamUrl: entry4.awayTeamUrl,
+                            packageQuickLinks: resolveGrarfExtensionDailySummaryPackageQuickLinks(entry4)
+                          },
+                          entry4.gameId
+                        );
+                      })
+                    }
+                  ) }) : null
+                ]
+              }
+            ) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
+              GrarfExtensionDailySummaryLeagueHangingTab,
+              {
+                links: leagueHangingTabLinks,
+                leagueKey
               }
             )
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-          "div",
-          {
-            className: "grarf-extension-daily-summary-league__card-panel",
-            "data-grarf-daily-summary-league-card-panel": "",
-            children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-              GrarfExtensionDailySummaryLeagueHeadlineRow,
-              {
-                headline: leagueHeadline,
-                bodyExpanded,
-                onToggleBody: toggleBodyExpanded
-              }
-            )
-          }
-        ),
-        showGamesControl ? /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)(
-          "div",
-          {
-            className: "grarf-extension-daily-summary-league__games-block",
-            "data-grarf-daily-summary-league-games": "",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-                GrarfExtensionDailySummaryLeagueGamesToggle,
-                {
-                  gamesExpanded,
-                  onToggleGames: toggleGamesExpanded
-                }
-              ),
-              gamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime323.jsx)("div", { className: "grarf-extension-daily-summary-league__expanded", children: /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-                "div",
-                {
-                  className: "grarf-extension-daily-summary-league__score-board",
-                  "data-grarf-daily-summary-league-score-board": "",
-                  children: gameEntries.map((entry4, index2) => {
-                    const game = displayGames[index2];
-                    const editorialHeadline = entry4.editorialHeadline?.trim() ?? entry4.recap?.headline?.trim() ?? "";
-                    return /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-                      GrarfExtensionDailySummaryLeagueGameBlock,
-                      {
-                        game,
-                        editorial: editorialHeadline,
-                        editorialBody: entry4.editorialBody,
-                        recapUrl: entry4.recap?.url?.trim() ?? null,
-                        matchCenterUrl: entry4.gameCenter?.url?.trim() ?? null,
-                        homeTeamUrl: entry4.homeTeamUrl,
-                        awayTeamUrl: entry4.awayTeamUrl,
-                        packageQuickLinks: resolveGrarfExtensionDailySummaryPackageQuickLinks(entry4)
-                      },
-                      entry4.gameId
-                    );
-                  })
-                }
-              ) }) : null
-            ]
-          }
-        ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
-          GrarfExtensionDailySummaryLeagueHangingTab,
-          {
-            links: leagueHangingTabLinks,
-            leagueKey
-          }
-        )
-      ] })
+          ]
+        }
+      )
     }
   );
 }
@@ -211028,991 +216266,1297 @@ init_define_import_meta_env();
 // ../grarf/desktop/bundled/daily-editorial-package-today.json
 var daily_editorial_package_today_default = {
   version: 1,
-  sportsDayKey: "2026-11-16",
-  generatedAt: "2026-11-17T16:56:26.167Z",
-  sourceSnapshotGeneratedAt: "2026-11-17T16:55:43.677Z",
+  sportsDayKey: "2026-11-30",
+  generatedAt: "2026-11-30T20:10:47.763Z",
+  sourceSnapshotGeneratedAt: "2026-11-30T20:10:33.495Z",
   games: {
-    "grarf-NFL-d133a13d38dc4438a347bb4b0191e018": {
-      gameId: "grarf-NFL-d133a13d38dc4438a347bb4b0191e018",
+    "grarf-NFL-6637b1cc537243c29919b29450e41b72": {
+      gameId: "grarf-NFL-6637b1cc537243c29919b29450e41b72",
       league: "NFL",
-      espnEventId: "401873065",
+      espnEventId: "401873094",
       status: "scheduled",
-      awayTeam: "Chargers",
-      homeTeam: "Ravens",
-      awayTeamAbbrev: "LAC",
-      homeTeamAbbrev: "BAL",
+      awayTeam: "Panthers",
+      homeTeam: "Buccaneers",
+      awayTeamAbbrev: "CAR",
+      homeTeamAbbrev: "TB",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "0-8",
-      homeRecord: "4-5",
-      statusDetail: "11/16 - 8:15 PM EST",
-      startTimeMs: 17948781e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
-      editorialHeadline: "[Herbert](https://www.google.com/search?q=Justin%20Herbert) drives the winning march as [Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) top [Ravens](https://www.google.com/search?q=Baltimore%20Ravens)",
-      editorialBody: "[Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) went 24 of 37 for 256 yards and directed a poised closing drive as the [Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) defeated the [Ravens](https://www.google.com/search?q=Baltimore%20Ravens) 23-20 on Monday Night Football. Baltimore rallied twice from at least 10 down, but Los Angeles finished with a third straight win to reach 9-2.",
-      recap: {
-        url: "https://www.espn.com/nfl/recap?gameId=401873065",
-        headline: "[Herbert](https://www.google.com/search?q=Justin%20Herbert) drives the winning march as [Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) top [Ravens](https://www.google.com/search?q=Baltimore%20Ravens)"
-      },
+      awayRecord: "5-5",
+      homeRecord: "3-7",
+      statusDetail: "11/30 - 8:15 PM EST",
+      startTimeMs: 17960877e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
+      editorialHeadline: "Panthers take a two-game division lead into a pivotal Monday night rematch with Tampa Bay",
+      editorialBody: "Carolina arrives in Tampa at 5\u20135 and atop the NFC South, two games clear of the Buccaneers, who are 3\u20137 and running short on time to revive their division hopes. Tampa Bay has a powerful reference point from the first meeting: the Buccaneers overwhelmed Carolina 43\u201313 in Week Seven, rushing for 258 yards while recording five sacks and four takeaways. But the Panthers have since changed defensive coordinators, with interim coordinator Todd Wash simplifying the scheme and emphasizing a more aggressive front. Carolina also brings a productive ground game of its own: Chuba Hubbard ran for 120 yards and two touchdowns against Baltimore last week. The availability of key defensive players will matter, with Tampa Bay missing safety Antoine Winfield Jr. and cornerbacks Benjamin Morrison and Josh Hayes, while Carolina is without linebackers Bobby Okereke and Patrick Jones. A Buccaneers win would keep the division race alive; a Panthers victory would strengthen their grip on first place.",
       gameCenter: {
-        url: "https://www.espn.com/nfl/boxscore/_/gameId/401873065"
+        url: "https://www.buccaneers.com/game-day/2026/reg-week12/panthers-at-buccaneers/"
       },
       social: {
-        url: "https://x.com/search?q=Chargers%20Ravens&src=typed_query"
+        url: "https://x.com/search?q=Panthers%20Buccaneers&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NFL%20Chargers%20vs%20Ravens%20recap%20November%2016%202026"
+        url: "https://www.google.com/search?q=NFL+Panthers+vs+Buccaneers"
       },
       highlights: {
-        url: "https://www.nfl.com/games/chargers-at-ravens-2026-reg-10?tab=highlights-replays"
+        url: "https://www.nfl.com/games/panthers-at-buccaneers-2026-reg-12?tab=highlights-replays"
       }
     },
-    "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72": {
-      gameId: "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72",
+    "grarf-NBA-467d4334243748da8ef88bfa7c8987ab": {
+      gameId: "grarf-NBA-467d4334243748da8ef88bfa7c8987ab",
       league: "NBA",
-      espnEventId: "401909994",
-      status: "final",
-      awayTeam: "Magic",
-      homeTeam: "Celtics",
-      awayTeamAbbrev: "ORL",
-      homeTeamAbbrev: "BOS",
-      awayScore: 115,
-      homeScore: 105,
-      awayRecord: "6-7",
-      homeRecord: "11-3",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-      editorialHeadline: "[Magic](https://www.google.com/search?q=Magic) 115, [Celtics](https://www.google.com/search?q=Celtics) 105",
-      editorialBody: "[Magic](https://www.google.com/search?q=Magic) defeated [Celtics](https://www.google.com/search?q=Celtics) 115-105.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909994",
-        headline: "[Magic](https://www.google.com/search?q=Magic) 115, [Celtics](https://www.google.com/search?q=Celtics) 105"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909994"
-      },
-      social: {
-        url: "https://x.com/search?q=Magic%20Celtics&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Magic%20vs%20Celtics%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c": {
-      gameId: "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c",
-      league: "NBA",
-      espnEventId: "401909995",
-      status: "final",
-      awayTeam: "Bulls",
-      homeTeam: "Cavaliers",
-      awayTeamAbbrev: "CHI",
-      homeTeamAbbrev: "CLE",
-      awayScore: 115,
-      homeScore: 126,
-      awayRecord: "3-10",
-      homeRecord: "8-7",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-      editorialHeadline: "[Bulls](https://www.google.com/search?q=Bulls) 115, [Cavaliers](https://www.google.com/search?q=Cavaliers) 126",
-      editorialBody: "[Cavaliers](https://www.google.com/search?q=Cavaliers) defeated [Bulls](https://www.google.com/search?q=Bulls) 126-115.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909995",
-        headline: "[Bulls](https://www.google.com/search?q=Bulls) 115, [Cavaliers](https://www.google.com/search?q=Cavaliers) 126"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909995"
-      },
-      social: {
-        url: "https://x.com/search?q=Bulls%20Cavaliers&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Bulls%20vs%20Cavaliers%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-83fdae7838304e05b79e137ff0325c44": {
-      gameId: "grarf-NBA-83fdae7838304e05b79e137ff0325c44",
-      league: "NBA",
-      espnEventId: "401909996",
-      status: "final",
-      awayTeam: "Grizzlies",
-      homeTeam: "Wizards",
-      awayTeamAbbrev: "MEM",
-      homeTeamAbbrev: "WSH",
-      awayScore: 136,
-      homeScore: 120,
-      awayRecord: "10-4",
-      homeRecord: "4-11",
-      statusDetail: "Final",
-      startTimeMs: 17948736e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-      editorialHeadline: "[Grizzlies](https://www.google.com/search?q=Grizzlies) 136, [Wizards](https://www.google.com/search?q=Wizards) 120",
-      editorialBody: "[Grizzlies](https://www.google.com/search?q=Grizzlies) defeated [Wizards](https://www.google.com/search?q=Wizards) 136-120.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909996",
-        headline: "[Grizzlies](https://www.google.com/search?q=Grizzlies) 136, [Wizards](https://www.google.com/search?q=Wizards) 120"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909996"
-      },
-      social: {
-        url: "https://x.com/search?q=Grizzlies%20Wizards&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Grizzlies%20vs%20Wizards%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb": {
-      gameId: "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb",
-      league: "NBA",
-      espnEventId: "401909997",
-      status: "final",
-      awayTeam: "76ers",
-      homeTeam: "Nets",
-      awayTeamAbbrev: "PHI",
-      homeTeamAbbrev: "BKN",
-      awayScore: 135,
-      homeScore: 123,
-      awayRecord: "12-3",
-      homeRecord: "3-10",
-      statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-      editorialHeadline: "[76ers](https://www.google.com/search?q=76ers) 135, [Nets](https://www.google.com/search?q=Nets) 123",
-      editorialBody: "[76ers](https://www.google.com/search?q=76ers) defeated [Nets](https://www.google.com/search?q=Nets) 135-123.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909997",
-        headline: "[76ers](https://www.google.com/search?q=76ers) 135, [Nets](https://www.google.com/search?q=Nets) 123"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909997"
-      },
-      social: {
-        url: "https://x.com/search?q=76ers%20Nets&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%2076ers%20vs%20Nets%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917": {
-      gameId: "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917",
-      league: "NBA",
-      espnEventId: "401909998",
-      status: "final",
-      awayTeam: "Rockets",
-      homeTeam: "Heat",
-      awayTeamAbbrev: "HOU",
-      homeTeamAbbrev: "MIA",
-      awayScore: 110,
-      homeScore: 128,
-      awayRecord: "11-4",
-      homeRecord: "8-6",
-      statusDetail: "Final",
-      startTimeMs: 17948754e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-      editorialHeadline: "[Rockets](https://www.google.com/search?q=Rockets) 110, [Heat](https://www.google.com/search?q=Heat) 128",
-      editorialBody: "[Heat](https://www.google.com/search?q=Heat) defeated [Rockets](https://www.google.com/search?q=Rockets) 128-110.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909998",
-        headline: "[Rockets](https://www.google.com/search?q=Rockets) 110, [Heat](https://www.google.com/search?q=Heat) 128"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909998"
-      },
-      social: {
-        url: "https://x.com/search?q=Rockets%20Heat&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Rockets%20vs%20Heat%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7": {
-      gameId: "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7",
-      league: "NBA",
-      espnEventId: "401909999",
-      status: "final",
-      awayTeam: "Trail Blazers",
-      homeTeam: "Timberwolves",
-      awayTeamAbbrev: "POR",
-      homeTeamAbbrev: "MIN",
-      awayScore: 98,
-      homeScore: 106,
-      awayRecord: "9-4",
-      homeRecord: "10-4",
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-      editorialHeadline: "[Trail Blazers](https://www.google.com/search?q=Trail%20Blazers) 98, [Timberwolves](https://www.google.com/search?q=Timberwolves) 106",
-      editorialBody: "[Timberwolves](https://www.google.com/search?q=Timberwolves) defeated [Trail Blazers](https://www.google.com/search?q=Trail%20Blazers) 106-98.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401909999",
-        headline: "[Trail Blazers](https://www.google.com/search?q=Trail%20Blazers) 98, [Timberwolves](https://www.google.com/search?q=Timberwolves) 106"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401909999"
-      },
-      social: {
-        url: "https://x.com/search?q=Trail%20Blazers%20Timberwolves&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Trail%20Blazers%20vs%20Timberwolves%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-168777f75a9b4629bace6143a518824d": {
-      gameId: "grarf-NBA-168777f75a9b4629bace6143a518824d",
-      league: "NBA",
-      espnEventId: "401910000",
-      status: "final",
-      awayTeam: "Warriors",
-      homeTeam: "Pelicans",
-      awayTeamAbbrev: "GS",
-      homeTeamAbbrev: "NO",
-      awayScore: 94,
-      homeScore: 115,
-      awayRecord: "8-6",
-      homeRecord: "5-10",
-      statusDetail: "Final",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-      editorialHeadline: "[Warriors](https://www.google.com/search?q=Warriors) 94, [Pelicans](https://www.google.com/search?q=Pelicans) 115",
-      editorialBody: "[Pelicans](https://www.google.com/search?q=Pelicans) defeated [Warriors](https://www.google.com/search?q=Warriors) 115-94.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401910000",
-        headline: "[Warriors](https://www.google.com/search?q=Warriors) 94, [Pelicans](https://www.google.com/search?q=Pelicans) 115"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401910000"
-      },
-      social: {
-        url: "https://x.com/search?q=Warriors%20Pelicans&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Warriors%20vs%20Pelicans%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NBA-9e39e17ae96a4c64996f1987bd237056": {
-      gameId: "grarf-NBA-9e39e17ae96a4c64996f1987bd237056",
-      league: "NBA",
-      espnEventId: "401910001",
-      status: "final",
-      awayTeam: "Suns",
-      homeTeam: "Nuggets",
-      awayTeamAbbrev: "PHX",
-      homeTeamAbbrev: "DEN",
-      awayScore: 117,
-      homeScore: 105,
-      awayRecord: "6-7",
-      homeRecord: "7-5",
-      statusDetail: "Final",
-      startTimeMs: 17948808e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-      editorialHeadline: "[Suns](https://www.google.com/search?q=Suns) 117, [Nuggets](https://www.google.com/search?q=Nuggets) 105",
-      editorialBody: "[Suns](https://www.google.com/search?q=Suns) defeated [Nuggets](https://www.google.com/search?q=Nuggets) 117-105.",
-      recap: {
-        url: "https://www.espn.com/nba/recap?gameId=401910001",
-        headline: "[Suns](https://www.google.com/search?q=Suns) 117, [Nuggets](https://www.google.com/search?q=Nuggets) 105"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/nba/boxscore/_/gameId/401910001"
-      },
-      social: {
-        url: "https://x.com/search?q=Suns%20Nuggets&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA%20Suns%20vs%20Nuggets%20recap%20November%2016%202026"
-      }
-    },
-    "grarf-NHL-a4fead0a9176426d8f7846de0161266a": {
-      gameId: "grarf-NHL-a4fead0a9176426d8f7846de0161266a",
-      league: "NHL",
-      espnEventId: "401892726",
+      espnEventId: "401910061",
       status: "scheduled",
-      awayTeam: "Canadiens",
+      awayTeam: "Wizards",
+      homeTeam: "Hornets",
+      awayTeamAbbrev: "WSH",
+      homeTeamAbbrev: "CHA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "7-13",
+      homeRecord: "4-14",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+      editorialHeadline: "Washington begins the Adam Caporn era against a struggling Charlotte team",
+      editorialBody: "The Wizards arrive in Charlotte with a new voice on the sideline after firing Brian Keefe over the weekend and naming assistant Adam Caporn interim head coach. Washington's 7\u201313 record is better than Charlotte's 4\u201314, but the change comes after a series of heavy defeats and leaves Caporn with an immediate challenge: finding a more effective mix. The Hornets have lost seven straight and will be without Kon Knueppel and Dennis Schr\xF6der, while Washington is also missing several players, including Justin Champagnie and Tristan Vukcevic. The teams split their two October meetings, giving this matchup a recent competitive baseline. The central question is whether a coaching change can produce an immediate response from Washington against a Charlotte team desperate to stop its slide.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600312"
+      },
+      social: {
+        url: "https://x.com/search?q=Wizards%20Hornets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Wizards+vs+Hornets"
+      }
+    },
+    "grarf-NBA-0d04c1f651a544d6962eccc8b176545d": {
+      gameId: "grarf-NBA-0d04c1f651a544d6962eccc8b176545d",
+      league: "NBA",
+      espnEventId: "401910062",
+      status: "scheduled",
+      awayTeam: "Nuggets",
+      homeTeam: "Pistons",
+      awayTeamAbbrev: "DEN",
+      homeTeamAbbrev: "DET",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "11-7",
+      homeRecord: "12-7",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+      editorialHeadline: "Short-handed Detroit faces a difficult rebounding test against Nikola Joki\u0107 and Denver",
+      editorialBody: "Both teams are playing the second night of a back-to-back after losing Sunday, but Detroit's personnel problems make its assignment particularly difficult. Cade Cunningham, Jalen Duren and Duncan Robinson have all been sidelined, and the Pistons are expected to be without the trio again. Their 108\u2013101 loss to Orlando exposed the consequences: the Magic won the rebounding battle 51\u201331 and generated 25 second-chance points. Denver also arrives after a frustrating defeat, falling 118\u2013105 in Toronto after missing all 12 of its fourth-quarter three-point attempts. Nikola Joki\u0107 remains the matchup's defining presence, but Denver coach David Adelman has raised the possibility of resting regulars. The availability of Joki\u0107 and Detroit's injured starters could fundamentally change the contest.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600313"
+      },
+      social: {
+        url: "https://x.com/search?q=Nuggets%20Pistons&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Nuggets+vs+Pistons"
+      }
+    },
+    "grarf-NBA-8ec7bcaf8b7b457faaa127ac7f6cfb7a": {
+      gameId: "grarf-NBA-8ec7bcaf8b7b457faaa127ac7f6cfb7a",
+      league: "NBA",
+      espnEventId: "401910063",
+      status: "scheduled",
+      awayTeam: "Thunder",
+      homeTeam: "Nets",
+      awayTeamAbbrev: "OKC",
+      homeTeamAbbrev: "BKN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "10-10",
+      homeRecord: "5-14",
+      statusDetail: "11/30 - 7:30 PM EST",
+      startTimeMs: 1796085e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      editorialHeadline: "Injury-hit Oklahoma City looks to halt a four-game skid in Brooklyn",
+      editorialBody: "Oklahoma City enters an unfamiliar stretch, sitting around .500 and trying to stop a four-game losing streak. The Thunder have gone 2\u20138 over their past 10 games while allowing 117.4 points per contest during that span, with injuries and offseason departures disrupting the rotation. Chet Holmgren, Cason Wallace and Jalen Williams have been among the significant absences, leaving Shai Gilgeous-Alexander with an enormous share of the responsibility. He has scored at least 30 points in eight consecutive games, but the team's defensive problems have become difficult to overcome. Brooklyn comes in after edging Charlotte 118\u2013116, despite nearly giving away a 27-point lead, and is still searching for its first pair of consecutive wins this season. The Thunder need a more complete performance; the Nets have an opportunity to take advantage of a vulnerable opponent.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600314"
+      },
+      social: {
+        url: "https://x.com/search?q=Thunder%20Nets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Thunder+vs+Nets"
+      }
+    },
+    "grarf-NBA-a4e7bb81eaf34094b8ae1ae5b35a782f": {
+      gameId: "grarf-NBA-a4e7bb81eaf34094b8ae1ae5b35a782f",
+      league: "NBA",
+      espnEventId: "401910064",
+      status: "scheduled",
+      awayTeam: "Lakers",
+      homeTeam: "Rockets",
+      awayTeamAbbrev: "LAL",
+      homeTeamAbbrev: "HOU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "16-4",
+      homeRecord: "15-5",
+      statusDetail: "11/30 - 7:30 PM EST",
+      startTimeMs: 1796085e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+      editorialHeadline: "Houston's explosive offense meets a Lakers team powered by Luka Don\u010Di\u0107",
+      editorialBody: "Houston has won eight of its last 10 and opened a six-game homestand with three straight victories, establishing itself as one of the West's strongest early-season teams. The Rockets overwhelmed Philadelphia 131\u201393 on Saturday, shooting 59.3 percent from the field and recording 36 assists on 51 made baskets. Their offensive rating of 122.8 leads the league. The Lakers arrive at 16\u20134 after recovering from a late collapse to beat Memphis 103\u201395 on Sunday. Luka Don\u010Di\u0107 scored 38 points in that game and is the league's leading scorer, averaging 36.3 points entering the matchup. Houston's collective ball movement and depth will be tested against a Lakers team with an elite individual creator and a strong recent record of its own. This is an early-season Western Conference measuring stick for both sides.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600315"
+      },
+      social: {
+        url: "https://x.com/search?q=Lakers%20Rockets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Lakers+vs+Rockets"
+      }
+    },
+    "grarf-NBA-f85097b1519a4858a0043f0acc827de8": {
+      gameId: "grarf-NBA-f85097b1519a4858a0043f0acc827de8",
+      league: "NBA",
+      espnEventId: "401910065",
+      status: "scheduled",
+      awayTeam: "Celtics",
+      homeTeam: "Mavericks",
+      awayTeamAbbrev: "BOS",
+      homeTeamAbbrev: "DAL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "12-8",
+      homeRecord: "12-7",
+      statusDetail: "11/30 - 8:00 PM EST",
+      startTimeMs: 17960868e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+      editorialHeadline: "Dallas rides Cooper Flagg's breakout and a five-game streak into a Celtics rematch",
+      editorialBody: "The Mavericks have won five straight and now get another meeting with the Boston team that handed them a 37-point defeat on November 15. Cooper Flagg has been central to Dallas's turnaround, averaging 24.8 points, 6.8 assists and 6.3 rebounds, and he delivered 34 points, eight assists, seven rebounds, five steals and four blocks in Friday's comeback win over Phoenix. Dallas erased a 21-point third-quarter deficit and finished with a 35\u201314 fourth quarter, doing so without injured Kyrie Irving. Boston arrives in the opposite form: the Celtics have lost six of their last seven and have struggled to close games, including costly second-half collapses against Atlanta and San Antonio. Turnovers and three-point shooting have become particular problems. The contrast between Dallas's momentum and Boston's recent slide makes this rematch a significant test for both teams.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600316"
+      },
+      social: {
+        url: "https://x.com/search?q=Celtics%20Mavericks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Celtics+vs+Mavericks"
+      }
+    },
+    "grarf-NBA-670856e94b084b1eb8697a4026fa2a46": {
+      gameId: "grarf-NBA-670856e94b084b1eb8697a4026fa2a46",
+      league: "NBA",
+      espnEventId: "401910066",
+      status: "scheduled",
+      awayTeam: "Spurs",
+      homeTeam: "Bucks",
+      awayTeamAbbrev: "SA",
+      homeTeamAbbrev: "MIL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "17-4",
+      homeRecord: "3-18",
+      statusDetail: "11/30 - 8:00 PM EST",
+      startTimeMs: 17960868e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+      editorialHeadline: "Victor Wembanyama's dominant start meets a Milwaukee team searching for consistency",
+      editorialBody: "San Antonio arrives in Milwaukee after one of its most impressive wins of the season, a 126\u2013105 defeat of Boston led by Victor Wembanyama's 40 points, 10 rebounds and seven blocks. The Spurs have won five of their last six and are on a 17\u20132 run after opening the season 0\u20132. Wembanyama is averaging 30.9 points, 12.6 rebounds and 3.9 blocks, while San Antonio also leads the league in rebounds and blocks per game. Milwaukee did manage a 119\u2013111 win over Oklahoma City on Saturday despite missing several of its leading scorers, with Kel'el Ware producing a career-high 30 points and 13 rebounds. The Bucks have shown signs of recovery after a 13-game losing streak, but face a major challenge against Wembanyama and a Spurs team that has won three straight meetings between the clubs.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600317"
+      },
+      social: {
+        url: "https://x.com/search?q=Spurs%20Bucks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Spurs+vs+Bucks"
+      }
+    },
+    "grarf-NBA-702c8565d6604a5ca83868a0182bb28f": {
+      gameId: "grarf-NBA-702c8565d6604a5ca83868a0182bb28f",
+      league: "NBA",
+      espnEventId: "401910067",
+      status: "scheduled",
+      awayTeam: "Pelicans",
+      homeTeam: "Kings",
+      awayTeamAbbrev: "NO",
+      homeTeamAbbrev: "SAC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-15",
+      homeRecord: "2-17",
+      statusDetail: "11/30 - 10:00 PM EST",
+      startTimeMs: 1796094e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+      editorialHeadline: "New Orleans hopes Zion Williamson's return can help turn around its season against Sacramento",
+      editorialBody: "The Pelicans expect Zion Williamson back after resting him for Sunday's game in Portland, where New Orleans fell 112\u2013109 despite Trey Murphy III scoring 30 points. Murphy has returned from a knee issue with consecutive 25- and 30-point performances, giving the Pelicans another important offensive option. Sacramento is also hoping for a key return: Zach LaVine has missed two games with right knee soreness. The Kings enter at 2\u201317, while New Orleans is 6\u201315, making this an important opportunity for both teams to find traction. The Pelicans won the first meeting 132\u2013120 in October, with Williamson scoring 22 points and LaVine putting up 21 for Sacramento. Another key storyline is rookie Darius Acuff Jr., who scored 31 on Sunday and is learning to handle the defensive attention opponents are directing his way.",
+      gameCenter: {
+        url: "https://www.nba.com/game/0022600318"
+      },
+      social: {
+        url: "https://x.com/search?q=Pelicans%20Kings&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Pelicans+vs+Kings"
+      }
+    },
+    "grarf-NHL-f723647799ca40a783efdf46c727cec7": {
+      gameId: "grarf-NHL-f723647799ca40a783efdf46c727cec7",
+      league: "NHL",
+      espnEventId: "401892825",
+      status: "live",
+      awayTeam: "Senators",
+      homeTeam: "Predators",
+      awayTeamAbbrev: "OTT",
+      homeTeamAbbrev: "NSH",
+      awayScore: 2,
+      homeScore: 2,
+      awayRecord: "17-8-3",
+      homeRecord: "14-6-6",
+      statusDetail: "14:40 - 3rd Period",
+      startTimeMs: 17960616e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
+      editorialHeadline: "A European showcase puts St\xFCtzle and Forsberg in the spotlight as Nashville's resurgence meets Ottawa's challenge",
+      editorialBody: "Ottawa visits Nashville for the NHL's first Monday Night Hockey broadcast, a new initiative designed to bring live games to European audiences during local primetime. German-born Senators center Tim St\xFCtzle enters with 33 points in 28 games, while Swedish forward Filip Forsberg has four goals and three assists during a six-game point streak. Nashville has collected points in 10 of its last 13 games and has allowed just 2.62 goals per game over that stretch, with a 92 percent penalty kill. The Predators also collected five of a possible six points over their three games during the Thanksgiving weekend, while Ottawa arrives after a narrow loss in Carolina. The teams are meeting for the second and final time this season after Ottawa won their October meeting in a shootout.",
+      gameCenter: {
+        url: "https://www.nhl.com/gamecenter/ott-vs-nsh/2026/11/30/2026020430"
+      },
+      social: {
+        url: "https://x.com/search?q=Senators%20Predators&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Senators+vs+Predators"
+      }
+    },
+    "grarf-NHL-adbdcd32903046b6a5226c666b64fe43": {
+      gameId: "grarf-NHL-adbdcd32903046b6a5226c666b64fe43",
+      league: "NHL",
+      espnEventId: "401892826",
+      status: "scheduled",
+      awayTeam: "Hurricanes",
       homeTeam: "Rangers",
-      awayTeamAbbrev: "MTL",
+      awayTeamAbbrev: "CAR",
       homeTeamAbbrev: "NYR",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "12-4-4",
-      homeRecord: "12-8-1",
-      statusDetail: "11/16 - 7:30 PM EST",
-      startTimeMs: 17948754e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+      awayRecord: "20-3-3",
+      homeRecord: "14-11-1",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
-      editorialHeadline: "[New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) beat [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens) 3-1",
-      editorialBody: "The [Rangers](https://www.google.com/search?q=New%20York%20Rangers) scored three straight goals after a slow start and topped the [Canadiens](https://www.google.com/search?q=Montreal%20Canadiens) 3-1. New York tightened up defensively in the second and third periods, and its power-play execution made the difference in a narrow Metropolitan Division matchup.",
-      recap: {
-        url: "https://www.espn.com/nhl/recap?gameId=401892726",
-        headline: "[New York Rangers](https://www.google.com/search?q=New%20York%20Rangers) beat [Montreal Canadiens](https://www.google.com/search?q=Montreal%20Canadiens) 3-1"
-      },
+      editorialHeadline: "Carolina's league-leading run meets a Rangers team that has made Madison Square Garden a stronghold",
+      editorialBody: "Carolina arrives in New York having won four straight and earned points in nine consecutive games, going 8-0-1 during that stretch. The defending Stanley Cup champions became the NHL's first team to reach 20 wins, doing so in just 26 games, and have outscored opponents 42-18 during their current point streak. The Rangers snapped a three-game losing streak with a 1-0 win over Calgary on Saturday and have been particularly strong at home, where they are 10-3-0. Carolina won the previous meeting at Madison Square Garden 5-2 on November 22, and will try to extend its dominance in the matchup while New York looks to build on its latest win despite a significant injury list.",
       gameCenter: {
-        url: "https://www.espn.com/nhl/boxscore/_/gameId/401892726"
+        url: "https://www.nhl.com/gamecenter/car-vs-nyr/2026/11/30/2026020431"
       },
       social: {
-        url: "https://x.com/search?q=Canadiens%20Rangers&src=typed_query"
+        url: "https://x.com/search?q=Hurricanes%20Rangers&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NHL%20Montreal%20Canadiens%20vs%20New%20York%20Rangers%20recap%20November%2016%202026"
+        url: "https://www.google.com/search?q=NHL+Hurricanes+vs+Rangers"
       }
     },
-    "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597": {
-      gameId: "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597",
+    "grarf-NHL-0ce0b386549e4ebf8ac2b9e9f104341e": {
+      gameId: "grarf-NHL-0ce0b386549e4ebf8ac2b9e9f104341e",
       league: "NHL",
-      espnEventId: "401892727",
+      espnEventId: "401892827",
       status: "scheduled",
-      awayTeam: "Canucks",
+      awayTeam: "Blue Jackets",
+      homeTeam: "Penguins",
+      awayTeamAbbrev: "CBJ",
+      homeTeamAbbrev: "PIT",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "9-14-1",
+      homeRecord: "9-15-2",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+      editorialHeadline: "Pittsburgh's extraordinary home streak against Columbus faces another test",
+      editorialBody: "The Penguins have earned points in 20 of their last 21 games against Columbus and carry an active 19-game home point streak against the Blue Jackets, an NHL record against a single opponent. Pittsburgh has gone 16-0-3 at home in that run, while the teams arrive with nearly identical overall records. The Penguins' veteran core of Sidney Crosby, Evgeni Malkin and Kris Letang is also approaching a historic milestone: the trio is set to appear in its 1,040th game together, tying the NHL record for games played by a trio of teammates. Columbus enters on a three-game losing streak and begins a four-game road trip, making the challenge of ending Pittsburgh's home dominance particularly significant.",
+      gameCenter: {
+        url: "https://www.nhl.com/gamecenter/cbj-vs-pit/2026/11/30/2026020432"
+      },
+      social: {
+        url: "https://x.com/search?q=Blue%20Jackets%20Penguins&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Blue+Jackets+vs+Penguins"
+      }
+    },
+    "grarf-NHL-ff46bba3e33845d182492f4a0a999bd4": {
+      gameId: "grarf-NHL-ff46bba3e33845d182492f4a0a999bd4",
+      league: "NHL",
+      espnEventId: "401892828",
+      status: "scheduled",
+      awayTeam: "Flyers",
+      homeTeam: "Maple Leafs",
+      awayTeamAbbrev: "PHI",
+      homeTeamAbbrev: "TOR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "10-13-6",
+      homeRecord: "10-14-4",
+      statusDetail: "11/30 - 7:30 PM EST",
+      startTimeMs: 1796085e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png",
+      editorialHeadline: "Matthews closes in on Brian Leetch as Toronto and Philadelphia look to build momentum",
+      editorialBody: "Auston Matthews enters Toronto's matchup with Philadelphia one multipoint game away from tying Brian Leetch for 12th all-time among U.S.-born skaters. Matthews has recorded 233 multipoint games in his NHL career and leads the Maple Leafs with 34 points in 28 games. Toronto has begun to stabilize after a nine-game skid, collecting points in three straight games and winning two of them. Philadelphia, meanwhile, arrives after a 2-1 home loss to the Islanders and will look to turn a difficult season around on the road. This is the first of three meetings between the teams this season.",
+      gameCenter: {
+        url: "https://www.nhl.com/gamecenter/phi-vs-tor/2026/11/30/2026020433"
+      },
+      social: {
+        url: "https://x.com/search?q=Flyers%20Maple%20Leafs&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Flyers+vs+Maple+Leafs"
+      }
+    },
+    "grarf-NHL-b1008523432346abadc99df2c8acd83b": {
+      gameId: "grarf-NHL-b1008523432346abadc99df2c8acd83b",
+      league: "NHL",
+      espnEventId: "401892829",
+      status: "scheduled",
+      awayTeam: "Blackhawks",
+      homeTeam: "Jets",
+      awayTeamAbbrev: "CHI",
+      homeTeamAbbrev: "WPG",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "11-14-2",
+      homeRecord: "14-10-4",
+      statusDetail: "11/30 - 7:30 PM EST",
+      startTimeMs: 1796085e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
+      editorialHeadline: "Chicago's five-game revival runs into a Winnipeg team that had been one of the league's hottest",
+      editorialBody: "Chicago begins a three-game road trip carrying its first five-game winning streak in nearly four years. After opening the season 4-13-1, the Blackhawks have gone 7-1-1 over their more recent stretch and own the NHL's best power-play percentage for November at 42.4 percent. Defenseman Sam Rinzel has contributed 14 points during that turnaround. Winnipeg had been on a 10-1-1 run before losing 2-1 to New Jersey on Saturday, with Kyle Connor recording 23 points during that strong stretch. The matchup pits Chicago's sudden momentum against a Jets team that will want to reassert itself at home.",
+      gameCenter: {
+        url: "https://www.nhl.com/gamecenter/chi-vs-wpg/2026/11/30/2026020434"
+      },
+      social: {
+        url: "https://x.com/search?q=Blackhawks%20Jets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Blackhawks+vs+Jets"
+      }
+    },
+    "grarf-NHL-097bb4330e7843d896ac2e3a15d8fec0": {
+      gameId: "grarf-NHL-097bb4330e7843d896ac2e3a15d8fec0",
+      league: "NHL",
+      espnEventId: "401892830",
+      status: "scheduled",
+      awayTeam: "Canadiens",
       homeTeam: "Mammoth",
-      awayTeamAbbrev: "VAN",
+      awayTeamAbbrev: "MTL",
       homeTeamAbbrev: "UTA",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "3-17-1",
-      homeRecord: "10-8-3",
-      statusDetail: "11/16 - 9:30 PM EST",
-      startTimeMs: 17948826e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
+      awayRecord: "14-9-4",
+      homeRecord: "14-11-3",
+      statusDetail: "11/30 - 9:30 PM EST",
+      startTimeMs: 17960922e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
-      editorialHeadline: "[Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth) beat [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) 2-3",
-      editorialBody: "The [Canucks](https://www.google.com/search?q=Vancouver%20Canucks) answered every push from the [Mammoth](https://www.google.com/search?q=Utah%20Mammoth) and escaped with a 3-2 road win. Vancouver\u2019s transition game created the extra looks it needed after Utah tied the score late.",
-      recap: {
-        url: "https://www.espn.com/nhl/recap?gameId=401892727",
-        headline: "[Utah Mammoth](https://www.google.com/search?q=Utah%20Mammoth) beat [Vancouver Canucks](https://www.google.com/search?q=Vancouver%20Canucks) 2-3"
-      },
+      editorialHeadline: "Montreal seeks a reset in Utah as both teams try to recover from recent defeats",
+      editorialBody: "Montreal closes its road trip in Salt Lake City looking to end a four-game losing streak and reverse a difficult stretch of results. The Canadiens won the first meeting between these teams 5-4 in overtime on November 5, giving them a recent head-to-head success to draw on. Utah returns home after a 7-4 loss to Dallas, despite two goals from Logan Cooley, and has won four of its last six games. Cooley leads the Mammoth with 15 goals, while captain Clayton Keller leads the team in assists. Both clubs have reasons to view this as an important opportunity to regain momentum before the season moves further into December.",
       gameCenter: {
-        url: "https://www.espn.com/nhl/boxscore/_/gameId/401892727"
+        url: "https://www.nhl.com/gamecenter/mtl-vs-uta/2026/11/30/2026020435"
       },
       social: {
-        url: "https://x.com/search?q=Canucks%20Mammoth&src=typed_query"
+        url: "https://x.com/search?q=Canadiens%20Mammoth&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NHL%20Vancouver%20Canucks%20vs%20Utah%20Mammoth%20recap%20November%2016%202026"
+        url: "https://www.google.com/search?q=NHL+Canadiens+vs+Mammoth"
       }
     },
-    "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab": {
-      gameId: "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab",
+    "grarf-MNCAAB-c2e3b6f25fa343a7bbda0eb0a6b294d4": {
+      gameId: "grarf-MNCAAB-c2e3b6f25fa343a7bbda0eb0a6b294d4",
       league: "MNCAAB",
-      espnEventId: "401924265",
+      espnEventId: "401920687",
       status: "scheduled",
-      awayTeam: "Long Beach St",
-      homeTeam: "UCLA",
-      awayTeamAbbrev: "LBSU",
-      homeTeamAbbrev: "UCLA",
+      awayTeam: "Rider",
+      homeTeam: "UConn",
+      awayTeamAbbrev: "RID",
+      homeTeamAbbrev: "CONN",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "1-2",
-      homeRecord: "3-0",
-      statusDetail: "11/16 - 10:00 PM EST",
-      startTimeMs: 17948844e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/299.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
-      editorialHeadline: "[UCLA](https://www.google.com/search?q=UCLA%20Bruins) roll past [Long Beach State](https://www.google.com/search?q=Long%20Beach%20State%20Beach)",
-      editorialBody: "[UCLA](https://www.google.com/search?q=UCLA%20Bruins) used balanced scoring to defeat [Long Beach State](https://www.google.com/search?q=Long%20Beach%20State%20Beach) 105-66 at home in Big Ten play.",
-      recap: {
-        url: "https://www.espn.com/mens-college-basketball/recap?gameId=401924265",
-        headline: "[UCLA](https://www.google.com/search?q=UCLA%20Bruins) roll past [Long Beach State](https://www.google.com/search?q=Long%20Beach%20State%20Beach)"
-      },
+      awayRecord: "2-7",
+      homeRecord: "4-2",
+      statusDetail: "11/30 - 6:30 PM EST",
+      startTimeMs: 17960814e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2520.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+      editorialHeadline: "No. 10 UConn looks to end its two-game slide against a rebuilding Rider roster",
+      editorialBody: "UConn returns to Gampel Pavilion looking to regroup after consecutive losses to Arizona and Duke, an unusual early-season stumble for a program coming off another deep NCAA Tournament run. The 4\u20132 Huskies have five players averaging double figures, led by Braylon Mullins at 19.3 points per game, while point guard Silas Demary Jr. has been especially effective at protecting the ball. Rider is 2\u20137 and arrives after a heartbreaking 65\u201364 loss at Army, where the Broncs briefly took the lead in the final seconds before Dillon Watt's free throws decided the game. Rider has rebuilt its roster almost entirely, with no returning players from last season, and forward Rich Brisco has emerged as a defensive presence with 13 blocks. The teams have met only once before: UConn beat Rider 64\u201346 in the 1994 NCAA Tournament. The Huskies need a sharper offensive performance, while Rider faces a major challenge against a nationally ranked opponent.",
       gameCenter: {
-        url: "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401924265"
+        url: "https://gobroncs.com/news/2026/11/29/mens-basketball-visits-uconn-for-nationally-televised-tilt-monday.aspx"
       },
       social: {
-        url: "https://x.com/search?q=Long%20Beach%20St%20UCLA&src=typed_query"
+        url: "https://x.com/search?q=Rider%20UConn&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=UCLA%20vs%20Long%20Beach%20State%20basketball%20recap%20November%2016%202026"
+        url: "https://www.google.com/search?q=MNCAAB+Rider+vs+UConn"
       }
     },
-    "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c": {
-      gameId: "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c",
-      league: "WNCAAB",
-      espnEventId: "401927069",
+    "grarf-MNCAAB-3ef3a610d64b43aba27461cbd112ef36": {
+      gameId: "grarf-MNCAAB-3ef3a610d64b43aba27461cbd112ef36",
+      league: "MNCAAB",
+      espnEventId: "401919034",
       status: "scheduled",
-      awayTeam: "Michigan",
-      homeTeam: "C Michigan",
-      awayTeamAbbrev: "MICH",
-      homeTeamAbbrev: "CMU",
+      awayTeam: "SE Missouri",
+      homeTeam: "Wichita St",
+      awayTeamAbbrev: "SEMO",
+      homeTeamAbbrev: "WICH",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "3-0",
-      homeRecord: "0-3",
-      statusDetail: "11/16 - 8:00 PM EST",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
-      editorialHeadline: "[Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas) 30, [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) 101",
-      editorialBody: "[Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas) defeated [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) 30-101.",
-      recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401927069",
-        headline: "[Central Michigan Chippewas](https://www.google.com/search?q=Central%20Michigan%20Chippewas) 30, [Michigan Wolverines](https://www.google.com/search?q=Michigan%20Wolverines) 101"
-      },
+      awayRecord: "3-5",
+      homeRecord: "7-1",
+      statusDetail: "11/30 - 7:30 PM EST",
+      startTimeMs: 1796085e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+      editorialHeadline: "Wichita State brings a six-game winning streak home after stunning Kentucky in overtime",
+      editorialBody: "Wichita State enters its meeting with Southeast Missouri riding a six-game winning streak and fresh from one of the program's biggest early-season results: a 73\u201371 overtime win at Kentucky. The Shockers erased a 14-point deficit at Rupp Arena, with William Berg delivering 16 points and a career-high 20 rebounds and Dillon Battie adding 16 points and 17 boards. Berg is averaging 13 rebounds per game and has already recorded five double-doubles, giving Wichita State a major advantage on the glass. Southeast Missouri is 3\u20135 and playing its second road game in three days after an 91\u201383 loss at Kansas City, where the Redhawks led late before surrendering a decisive run. The visitors have lost five of their last six and are still searching for their first road win. Wichita State will look to impose its size and rebounding strength, while SEMO needs to avoid foul trouble and find enough scoring to stay competitive.",
       gameCenter: {
-        url: "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401927069"
+        url: "https://goshockers.com/news/2026/11/29/mens-basketball-mbb-preview-southeast-missouri-nov-30.aspx"
       },
       social: {
-        url: "https://x.com/search?q=Michigan%20C%20Michigan&src=typed_query"
+        url: "https://x.com/search?q=SE%20Missouri%20Wichita%20St&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=Women's%20college%20basketball%20Michigan%20Wolverines%20vs%20Central%20Michigan%20Chippewas%20recap"
+        url: "https://www.google.com/search?q=MNCAAB+SE+Missouri+vs+Wichita+St"
       }
     },
-    "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f": {
-      gameId: "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f",
-      league: "WNCAAB",
-      espnEventId: "401912968",
+    "grarf-MNCAAB-fa4997b34c2a4c84aebae259d44749c2": {
+      gameId: "grarf-MNCAAB-fa4997b34c2a4c84aebae259d44749c2",
+      league: "MNCAAB",
+      espnEventId: "401927383",
       status: "scheduled",
-      awayTeam: "Troy",
-      homeTeam: "LSU",
-      awayTeamAbbrev: "TROY",
-      homeTeamAbbrev: "LSU",
+      awayTeam: "Washington St",
+      homeTeam: "Murray St",
+      awayTeamAbbrev: "WSU",
+      homeTeamAbbrev: "MUR",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "2-2",
-      homeRecord: "4-0",
-      statusDetail: "11/16 - 8:00 PM EST",
-      startTimeMs: 17948772e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2653.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
-      editorialHeadline: "[LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) 116, [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans) 70",
-      editorialBody: "[LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) defeated [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans) 116-70.",
-      recap: {
-        url: "https://www.espn.com/womens-college-basketball/recap?gameId=401912968",
-        headline: "[LSU Tigers](https://www.google.com/search?q=LSU%20Tigers) 116, [Troy Trojans](https://www.google.com/search?q=Troy%20Trojans) 70"
-      },
+      awayRecord: "4-4",
+      homeRecord: "6-1",
+      statusDetail: "11/30 - 8:00 PM EST",
+      startTimeMs: 17960868e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/265.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/93.png",
+      editorialHeadline: "Murray State's fast start meets a Washington State team finally finding momentum",
+      editorialBody: "Washington State travels to Murray for the first meeting between the programs, with the Cougars looking to make it three straight wins after opening the season 0\u20133. They have recovered by beating Sam Houston State and Idaho, including a 69\u201361 win over the Vandals on Friday in which Ronnie Harrison posted 20 points and a career-high 13 rebounds. The Cougars have also generated pressure defensively, recording 10 steals against Idaho and holding the Vandals without a field goal for 13 minutes in the first half. Murray State enters at 6\u20131 and has been one of the more productive offensive teams in the early season, with a fast pace and strong work on the offensive glass. The Racers' size and rebounding will test a Washington State group still integrating a roster with 14 newcomers. The matchup offers a useful measure of whether the Cougars' recent defensive improvement can hold up against a more explosive opponent.",
       gameCenter: {
-        url: "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401912968"
+        url: "https://wsucougars.com/news/2026/11/29/cougars-look-for-third-straight-win-in-first-ever-meeting-against-racers"
       },
       social: {
-        url: "https://x.com/search?q=Troy%20LSU&src=typed_query"
+        url: "https://x.com/search?q=Washington%20St%20Murray%20St&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=Women's%20college%20basketball%20Troy%20Trojans%20vs%20LSU%20Tigers%20recap"
+        url: "https://www.google.com/search?q=MNCAAB+Washington+St+vs+Murray+St"
       }
     },
-    "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94": {
-      gameId: "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94",
-      league: "NATIONS",
-      espnEventId: "401861180",
+    "grarf-MNCAAB-38da97ddd8a74e60b0eb056edb9f7072": {
+      gameId: "grarf-MNCAAB-38da97ddd8a74e60b0eb056edb9f7072",
+      league: "MNCAAB",
+      espnEventId: "401921735",
       status: "scheduled",
-      awayTeam: "Moldova",
-      homeTeam: "Faroe Islands",
-      awayTeamAbbrev: "MDA",
-      homeTeamAbbrev: "FRO",
+      awayTeam: "Montana",
+      homeTeam: "Arizona St",
+      awayTeamAbbrev: "MONT",
+      homeTeamAbbrev: "ASU",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "2-1-2",
-      homeRecord: "0-5-0",
+      awayRecord: "3-3",
+      homeRecord: "5-2",
+      statusDetail: "11/30 - 9:00 PM EST",
+      startTimeMs: 17960904e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/149.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+      editorialHeadline: "Arizona State returns home with Paulius Murauskas leading a high-scoring attack against Montana",
+      editorialBody: "Arizona State returns to Tempe after consecutive losses to LSU and South Carolina at the Acrisure Series, looking to protect its strong home form against Montana. The Sun Devils are 5\u20132 and have won their first five home games this season, while Montana arrives at 3\u20133 after a difficult early schedule that included road losses at Kansas State and Oregon. Paulius Murauskas has been the standout for Arizona State, averaging 26 points and 8.6 rebounds while scoring at least 20 in each of his first seven games. He had 29 points and eight rebounds against South Carolina, while teammate Dillan Shaw recorded his third consecutive double-double. Montana's best route into the game is likely through its defensive discipline: the Grizzlies have allowed only 66.8 points per game and held opponents to 42.7 percent shooting. Arizona State's scoring and rebounding strength will be tested by a Montana defense that has shown it can make opponents work for points.",
+      gameCenter: {
+        url: "https://thesundevils.com/news/2026/11/29/sun-devil-mens-basketball-returns-home-to-host-montana"
+      },
+      social: {
+        url: "https://x.com/search?q=Montana%20Arizona%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=MNCAAB+Montana+vs+Arizona+St"
+      }
+    },
+    "grarf-LALIGA-027ee5515feb4ab7aa98606c4acd9a43": {
+      gameId: "grarf-LALIGA-027ee5515feb4ab7aa98606c4acd9a43",
+      league: "LALIGA",
+      espnEventId: "401882792",
+      status: "scheduled",
+      awayTeam: "Getafe",
+      homeTeam: "Espanyol",
+      awayTeamAbbrev: "GET",
+      homeTeamAbbrev: "ESP",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-3-7",
+      homeRecord: "4-3-6",
       statusDetail: "Scheduled",
-      startTimeMs: 17948412e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fro.png",
-      editorialHeadline: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) 1, [Moldova](https://www.google.com/search?q=Moldova) 0",
-      editorialBody: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) defeated [Moldova](https://www.google.com/search?q=Moldova) 1-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861180",
-        headline: "[Faroe Islands](https://www.google.com/search?q=Faroe%20Islands) 1, [Moldova](https://www.google.com/search?q=Moldova) 0"
-      },
+      startTimeMs: 17960688e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      editorialHeadline: "Espanyol's clean-sheet run meets a Getafe side desperate to end its scoring drought",
+      editorialBody: "Espanyol have steadied their season since Eder Sarabia took charge, going unbeaten in three league matches and keeping a clean sheet in each. Their latest result was a 1\u20130 win away to Athletic Club, with Roberto Fern\xE1ndez scoring his seventh league goal of the campaign. Getafe arrive in far worse shape: they have lost four consecutive matches in all competitions, sit 18th with 12 points, and have failed to score in each of their last four defeats. Their away league record is especially troubling, with six losses from six and no goals scored. Espanyol are not without pressure of their own, having struggled to win at the RCDE Stadium since the opening day, and they will be without suspended defender Clemens Riedel. Getafe are also missing captain Djen\xE9 through suspension. The matchup pits Espanyol's improving defensive organization against a Getafe attack that badly needs a breakthrough.",
       gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861180"
+        url: "https://www.laliga.com/en-CA/match/temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-getafe-cf-14"
       },
       social: {
-        url: "https://x.com/search?q=Faroe%20Islands%20Moldova&src=typed_query"
+        url: "https://x.com/search?q=Espanyol%20Getafe&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Moldova%20vs%20Faroe%20Islands%20recap"
+        url: "https://www.google.com/search?q=LALIGA+Espanyol+vs+Getafe"
       }
     },
-    "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13": {
-      gameId: "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13",
-      league: "NATIONS",
-      espnEventId: "401861181",
-      status: "scheduled",
-      awayTeam: "Slovakia",
-      homeTeam: "Kazakhstan",
-      awayTeamAbbrev: "SVK",
-      homeTeamAbbrev: "KAZ",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-2-0",
-      homeRecord: "0-2-3",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948412e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/svk.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
-      editorialHeadline: "[Kazakhstan](https://www.google.com/search?q=Kazakhstan) 2, [Slovakia](https://www.google.com/search?q=Slovakia) 2",
-      editorialBody: "[Slovakia](https://www.google.com/search?q=Slovakia) and [Kazakhstan](https://www.google.com/search?q=Kazakhstan) drew 2-2 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861181",
-        headline: "[Kazakhstan](https://www.google.com/search?q=Kazakhstan) 2, [Slovakia](https://www.google.com/search?q=Slovakia) 2"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861181"
-      },
-      social: {
-        url: "https://x.com/search?q=Kazakhstan%20Slovakia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Slovakia%20vs%20Kazakhstan%20recap"
-      }
-    },
-    "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc": {
-      gameId: "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc",
-      league: "NATIONS",
-      espnEventId: "401861183",
-      status: "scheduled",
-      awayTeam: "Bulgaria",
-      homeTeam: "Estonia",
-      awayTeamAbbrev: "BUL",
-      homeTeamAbbrev: "EST",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-1-3",
-      homeRecord: "2-3-0",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/bul.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/est.png",
-      editorialHeadline: "[Estonia](https://www.google.com/search?q=Estonia) 2, [Bulgaria](https://www.google.com/search?q=Bulgaria) 1",
-      editorialBody: "[Estonia](https://www.google.com/search?q=Estonia) defeated [Bulgaria](https://www.google.com/search?q=Bulgaria) 2-1 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861183",
-        headline: "[Estonia](https://www.google.com/search?q=Estonia) 2, [Bulgaria](https://www.google.com/search?q=Bulgaria) 1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861183"
-      },
-      social: {
-        url: "https://x.com/search?q=Estonia%20Bulgaria&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Bulgaria%20vs%20Estonia%20recap"
-      }
-    },
-    "grarf-NATIONS-f177bbb762d54689a465e548db7809ff": {
-      gameId: "grarf-NATIONS-f177bbb762d54689a465e548db7809ff",
-      league: "NATIONS",
-      espnEventId: "401861182",
-      status: "scheduled",
-      awayTeam: "Luxembourg",
-      homeTeam: "Iceland",
-      awayTeamAbbrev: "LUX",
-      homeTeamAbbrev: "ISL",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-0-4",
-      homeRecord: "3-2-0",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/lux.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
-      editorialHeadline: "[Iceland](https://www.google.com/search?q=Iceland) 3, [Luxembourg](https://www.google.com/search?q=Luxembourg) 0",
-      editorialBody: "[Iceland](https://www.google.com/search?q=Iceland) defeated [Luxembourg](https://www.google.com/search?q=Luxembourg) 3-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861182",
-        headline: "[Iceland](https://www.google.com/search?q=Iceland) 3, [Luxembourg](https://www.google.com/search?q=Luxembourg) 0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861182"
-      },
-      social: {
-        url: "https://x.com/search?q=Iceland%20Luxembourg&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Luxembourg%20vs%20Iceland%20recap"
-      }
-    },
-    "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4": {
-      gameId: "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4",
-      league: "NATIONS",
-      espnEventId: "401861184",
-      status: "scheduled",
-      awayTeam: "Liechtenstein",
-      homeTeam: "Lithuania",
-      awayTeamAbbrev: "LIE",
-      homeTeamAbbrev: "LTU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "0-1-2",
-      homeRecord: "1-1-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948484e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/lie.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ltu.png",
-      editorialHeadline: "[Lithuania](https://www.google.com/search?q=Lithuania) 2, [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 1",
-      editorialBody: "[Lithuania](https://www.google.com/search?q=Lithuania) defeated [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 2-1 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861184",
-        headline: "[Lithuania](https://www.google.com/search?q=Lithuania) 2, [Liechtenstein](https://www.google.com/search?q=Liechtenstein) 1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861184"
-      },
-      social: {
-        url: "https://x.com/search?q=Lithuania%20Liechtenstein&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Liechtenstein%20vs%20Lithuania%20recap"
-      }
-    },
-    "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699": {
-      gameId: "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699",
-      league: "NATIONS",
-      espnEventId: "401861185",
-      status: "scheduled",
-      awayTeam: "Netherlands",
-      homeTeam: "Germany",
-      awayTeamAbbrev: "NED",
-      homeTeamAbbrev: "GER",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-2-0",
-      homeRecord: "2-2-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
-      editorialHeadline: "[Germany](https://www.google.com/search?q=Germany) 5, [Netherlands](https://www.google.com/search?q=Netherlands) 0",
-      editorialBody: "[Germany](https://www.google.com/search?q=Germany) defeated [Netherlands](https://www.google.com/search?q=Netherlands) 5-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861185",
-        headline: "[Germany](https://www.google.com/search?q=Germany) 5, [Netherlands](https://www.google.com/search?q=Netherlands) 0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861185"
-      },
-      social: {
-        url: "https://x.com/search?q=Germany%20Netherlands&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Netherlands%20vs%20Germany%20recap"
-      }
-    },
-    "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67": {
-      gameId: "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67",
-      league: "NATIONS",
-      espnEventId: "401861179",
-      status: "scheduled",
-      awayTeam: "Malta",
-      homeTeam: "Gibraltar",
-      awayTeamAbbrev: "MLT",
-      homeTeamAbbrev: "GIB",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-1-0",
-      homeRecord: "0-2-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mlt.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gib.png",
-      editorialHeadline: "[Gibraltar](https://www.google.com/search?q=Gibraltar) 1, [Malta](https://www.google.com/search?q=Malta) 1",
-      editorialBody: "[Malta](https://www.google.com/search?q=Malta) and [Gibraltar](https://www.google.com/search?q=Gibraltar) drew 1-1 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861179",
-        headline: "[Gibraltar](https://www.google.com/search?q=Gibraltar) 1, [Malta](https://www.google.com/search?q=Malta) 1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861179"
-      },
-      social: {
-        url: "https://x.com/search?q=Gibraltar%20Malta&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Malta%20vs%20Gibraltar%20recap"
-      }
-    },
-    "grarf-NATIONS-2862929e53f24922ac466c49d2035cff": {
-      gameId: "grarf-NATIONS-2862929e53f24922ac466c49d2035cff",
-      league: "NATIONS",
-      espnEventId: "401861188",
-      status: "scheduled",
-      awayTeam: "Serbia",
-      homeTeam: "Greece",
-      awayTeamAbbrev: "SRB",
-      homeTeamAbbrev: "GRE",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "0-0-5",
-      homeRecord: "2-2-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sba.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gre.png",
-      editorialHeadline: "[Greece](https://www.google.com/search?q=Greece) 1, [Serbia](https://www.google.com/search?q=Serbia) 0",
-      editorialBody: "[Greece](https://www.google.com/search?q=Greece) defeated [Serbia](https://www.google.com/search?q=Serbia) 1-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861188",
-        headline: "[Greece](https://www.google.com/search?q=Greece) 1, [Serbia](https://www.google.com/search?q=Serbia) 0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861188"
-      },
-      social: {
-        url: "https://x.com/search?q=Greece%20Serbia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Serbia%20vs%20Greece%20recap"
-      }
-    },
-    "grarf-NATIONS-fb9773551737433ca7135833933541c3": {
-      gameId: "grarf-NATIONS-fb9773551737433ca7135833933541c3",
-      league: "NATIONS",
-      espnEventId: "401861187",
-      status: "scheduled",
-      awayTeam: "Slovenia",
-      homeTeam: "North Macedonia",
-      awayTeamAbbrev: "SVN",
-      homeTeamAbbrev: "MKD",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-2-1",
-      homeRecord: "0-0-5",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/svn.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/mkd.png",
-      editorialHeadline: "[North Macedonia](https://www.google.com/search?q=North%20Macedonia) 0, [Slovenia](https://www.google.com/search?q=Slovenia) 3",
-      editorialBody: "[Slovenia](https://www.google.com/search?q=Slovenia) defeated [North Macedonia](https://www.google.com/search?q=North%20Macedonia) 3-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861187",
-        headline: "[North Macedonia](https://www.google.com/search?q=North%20Macedonia) 0, [Slovenia](https://www.google.com/search?q=Slovenia) 3"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861187"
-      },
-      social: {
-        url: "https://x.com/search?q=North%20Macedonia%20Slovenia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Slovenia%20vs%20North%20Macedonia%20recap"
-      }
-    },
-    "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4": {
-      gameId: "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4",
-      league: "NATIONS",
-      espnEventId: "401861186",
-      status: "scheduled",
-      awayTeam: "Scotland",
-      homeTeam: "Switzerland",
-      awayTeamAbbrev: "SCO",
-      homeTeamAbbrev: "SUI",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-1-2",
-      homeRecord: "4-1-0",
-      statusDetail: "Scheduled",
-      startTimeMs: 17948583e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sco.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
-      editorialHeadline: "[Switzerland](https://www.google.com/search?q=Switzerland) 4, [Scotland](https://www.google.com/search?q=Scotland) 0",
-      editorialBody: "[Switzerland](https://www.google.com/search?q=Switzerland) defeated [Scotland](https://www.google.com/search?q=Scotland) 4-0 in UEFA Nations League play.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401861186",
-        headline: "[Switzerland](https://www.google.com/search?q=Switzerland) 4, [Scotland](https://www.google.com/search?q=Scotland) 0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401861186"
-      },
-      social: {
-        url: "https://x.com/search?q=Switzerland%20Scotland&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=UEFA%20Nations%20League%20Scotland%20vs%20Switzerland%20recap"
-      }
-    },
-    "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525": {
-      gameId: "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525",
-      league: "CONCACAF_NG",
-      espnEventId: "401929707",
-      status: "final",
-      awayTeam: "Grenada",
-      homeTeam: "Cuba",
-      awayTeamAbbrev: "GRN",
-      homeTeamAbbrev: "CUB",
-      awayScore: 0,
-      homeScore: 9,
-      awayRecord: "2-0-4",
-      homeRecord: "4-2-0",
-      statusDetail: "FT",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/grn.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cub.png",
-      editorialHeadline: "[Cuba](https://www.google.com/search?q=Cuba) 9, [Grenada](https://www.google.com/search?q=Grenada) 0",
-      editorialBody: "[Cuba](https://www.google.com/search?q=Cuba) beat [Grenada](https://www.google.com/search?q=Grenada) 9-0 in CONCACAF Nations League action.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929707",
-        headline: "[Cuba](https://www.google.com/search?q=Cuba) 9, [Grenada](https://www.google.com/search?q=Grenada) 0"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401929707"
-      },
-      social: {
-        url: "https://x.com/search?q=Cuba%20Grenada&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF%20Nations%20League%20Grenada%20vs%20Cuba%20recap"
-      }
-    },
-    "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096": {
-      gameId: "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096",
-      league: "CONCACAF_NG",
-      espnEventId: "401929771",
-      status: "final",
-      awayTeam: "Bermuda",
-      homeTeam: "Guadeloupe",
-      awayTeamAbbrev: "BER",
-      homeTeamAbbrev: "GDL",
-      awayScore: 1,
-      homeScore: 4,
-      awayRecord: "0-0-6",
-      homeRecord: "3-1-2",
-      statusDetail: "FT",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ber.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gdl.png",
-      editorialHeadline: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe) 4, [Bermuda](https://www.google.com/search?q=Bermuda) 1",
-      editorialBody: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe) beat [Bermuda](https://www.google.com/search?q=Bermuda) 4-1 in CONCACAF Nations League action.",
-      recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929771",
-        headline: "[Guadeloupe](https://www.google.com/search?q=Guadeloupe) 4, [Bermuda](https://www.google.com/search?q=Bermuda) 1"
-      },
-      gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401929771"
-      },
-      social: {
-        url: "https://x.com/search?q=Guadeloupe%20Bermuda&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CONCACAF%20Nations%20League%20Bermuda%20vs%20Guadeloupe%20recap"
-      }
-    },
-    "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571": {
-      gameId: "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571",
-      league: "CONCACAF_NG",
-      espnEventId: "401929708",
-      status: "final",
-      awayTeam: "Puerto Rico",
-      homeTeam: "Guyana",
-      awayTeamAbbrev: "PUR",
-      homeTeamAbbrev: "GUY",
+    "grarf-SERIEA-0c6a5debb81e4a5cacafd10078b2131e": {
+      gameId: "grarf-SERIEA-0c6a5debb81e4a5cacafd10078b2131e",
+      league: "SERIEA",
+      espnEventId: "401875095",
+      status: "live",
+      awayTeam: "Atalanta",
+      homeTeam: "Lecce",
+      awayTeamAbbrev: "ATA",
+      homeTeamAbbrev: "LEC",
       awayScore: 2,
-      homeScore: 4,
-      awayRecord: "4-0-2",
-      homeRecord: "6-0-0",
-      statusDetail: "FT",
-      startTimeMs: 17948556e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/11766.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/guy.png",
-      editorialHeadline: "[Guyana](https://www.google.com/search?q=Guyana) 4, [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico) 2",
-      editorialBody: "[Guyana](https://www.google.com/search?q=Guyana) beat [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico) 4-2 in CONCACAF Nations League action.",
+      homeScore: 1,
+      awayRecord: "4-3-5",
+      homeRecord: "3-1-8",
+      statusDetail: "36'",
+      startTimeMs: 17960598e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      editorialHeadline: "Atalanta take their comeback spirit to Lecce, who urgently need points at home",
+      editorialBody: "Lecce host Atalanta at the Via del Mare with both sides needing a result for very different reasons. Lecce have collected only one point from their last five league matches, sit on 10 points after 12 games, and have lost their last three home fixtures. Atalanta are five points better off, but their own league form has been inconsistent: they have won only once in their last six matchdays. Their 4\u20134 draw with Inter last time out showed their attacking resilience, as they fought back from deficits of 2\u20130, 3\u20131 and 4\u20132, with Charles De Ketelaere scoring twice. Atalanta also have a strong recent record at this ground, winning their last three Serie A visits without conceding. Nikola Krstovi\u0107, who scored 18 league goals for Lecce before moving to Atalanta, adds a personal storyline to a fixture that could shape both clubs' immediate ambitions.",
       recap: {
-        url: "https://www.espn.com/soccer/match?gameId=401929708",
-        headline: "[Guyana](https://www.google.com/search?q=Guyana) 4, [Puerto Rico](https://www.google.com/search?q=Puerto%20Rico) 2"
+        url: "https://en.legaseriea.it/serie-a/news/atalanta-head-to-lecce-looking-to-continue-their-climb-up-the-table",
+        headline: "Atalanta take their comeback spirit to Lecce, who urgently need points at home"
       },
       gameCenter: {
-        url: "https://www.espn.com/soccer/match/_/gameId/401929708"
+        url: "https://www.fotmob.com/matches/atalanta-vs-lecce/2sxefy#5749765"
       },
       social: {
-        url: "https://x.com/search?q=Guyana%20Puerto%20Rico&src=typed_query"
+        url: "https://x.com/search?q=Lecce%20Atalanta&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=CONCACAF%20Nations%20League%20Puerto%20Rico%20vs%20Guyana%20recap"
+        url: "https://www.google.com/search?q=SERIEA+Lecce+vs+Atalanta"
+      }
+    },
+    "grarf-SERIEA-645eb261b8474584bcf93c74d0664e3d": {
+      gameId: "grarf-SERIEA-645eb261b8474584bcf93c74d0664e3d",
+      league: "SERIEA",
+      espnEventId: "401875019",
+      status: "scheduled",
+      awayTeam: "Milan",
+      homeTeam: "Cagliari",
+      awayTeamAbbrev: "MIL",
+      homeTeamAbbrev: "CAG",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-3-1",
+      homeRecord: "5-1-6",
+      statusDetail: "Scheduled",
+      startTimeMs: 17960679e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      editorialHeadline: "Milan carry a three-game winning streak to Sardinia as Cagliari look to rediscover their early-season form",
+      editorialBody: "Cagliari host Milan in the final fixture of Serie A Matchday 13, with the visitors aiming to extend a run of three consecutive wins and remain close to the top of the table. Milan have responded strongly to their only league defeat of the season, beating Inter, Genoa and Frosinone, and arrive after a midweek European victory over Olympiacos. They have scored at least twice in every league match since Matchday Seven and have remained unbeaten away from home under R\xFAben Amorim. Cagliari began the campaign with 13 points from their first six matches but have since lost five of their next six, with only Venezia scoring fewer league goals. Their 1\u20130 home win over Frosinone last time out offers some encouragement, and former Milan player Daniel Maldini is expected to be a central attacking figure. Milan have avoided defeat in each of their last eight league visits to Cagliari, but squad fatigue and several absences could complicate the trip.",
+      recap: {
+        url: "https://www.acmilan.com/en/news/articles/serie-a/2026-11-30/cagliari-vs-ac-milan-match-preview",
+        headline: "Milan carry a three-game winning streak to Sardinia as Cagliari look to rediscover their early-season form"
+      },
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/cagliari-vs-milan/2ezhcz#5749761"
+      },
+      social: {
+        url: "https://x.com/search?q=Cagliari%20Milan&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Cagliari+vs+Milan"
+      }
+    },
+    "grarf-WNCAAB-ffb25ea422e84e7185a8ab29f0b6662b": {
+      gameId: "grarf-WNCAAB-ffb25ea422e84e7185a8ab29f0b6662b",
+      league: "WNCAAB",
+      espnEventId: "401927071",
+      status: "scheduled",
+      awayTeam: "S Indiana",
+      homeTeam: "Michigan",
+      awayTeamAbbrev: "USI",
+      homeTeamAbbrev: "MICH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-5",
+      homeRecord: "7-0",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+      editorialHeadline: "No. 2 Michigan's unbeaten start faces a test against Southern Indiana",
+      editorialBody: "Michigan enters its final game of November at 7\u20130, ranked No. 2 nationally and playing some of the country's most productive basketball at both ends. The Wolverines lead the Big Ten with 22.1 assists per game, while Dallas Loughridge averages 7.7 assists and Kendall Dudley has emerged as a major scoring contributor after putting up 20 points against Toledo. Michigan is allowing just 50.1 points per game and forcing 23.6 turnovers, a combination that presents a difficult assignment for Southern Indiana. The Screaming Eagles are 4\u20135 overall and come off a 79\u201338 win over Northern Kentucky, their first road victory of the season. Channah Gannon leads Southern Indiana at 11.6 points per game. The programs have never met, and the visitors face one of their toughest nonconference challenges against a Michigan team that has scored at least 100 points four times already.",
+      gameCenter: {
+        url: "https://mgoblue.com/game-center/30905"
+      },
+      social: {
+        url: "https://x.com/search?q=S%20Indiana%20Michigan&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+S+Indiana+vs+Michigan"
+      }
+    },
+    "grarf-WNCAAB-ef71795b17dd42b293ae0d54d46d4b2b": {
+      gameId: "grarf-WNCAAB-ef71795b17dd42b293ae0d54d46d4b2b",
+      league: "WNCAAB",
+      espnEventId: "401907168",
+      status: "scheduled",
+      awayTeam: "Coppin St",
+      homeTeam: "West Virginia",
+      awayTeamAbbrev: "COPP",
+      homeTeamAbbrev: "WVU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-6",
+      homeRecord: "6-1",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
+      editorialHeadline: "West Virginia looks to turn its defensive pressure into a response after its first loss",
+      editorialBody: "West Virginia returns to Morgantown at 6\u20131 after its first defeat of the season, a 78\u201364 loss to Notre Dame at the Battle 4 Atlantis. The Mountaineers forced 20 turnovers per game through their first seven contests and average 11.9 steals, making their defensive pressure a central part of their identity. Gia Cooke leads the offense at 16.4 points and 4.4 assists per game, with Skylar Forbes adding 14.7 points and 18 three-pointers. Coppin State arrives at 2\u20136 on a five-game losing streak, averaging 57.5 points while allowing 76.6. Samari Taylor leads the Eagles with 10.1 points per game. The historical matchup is heavily tilted toward West Virginia: the Mountaineers have won all 12 previous meetings, including an 11\u20130 record at home. Coppin State will need to protect the ball and find more reliable scoring to make this competitive.",
+      gameCenter: {
+        url: "https://wvusports.com/game-center/21737"
+      },
+      social: {
+        url: "https://x.com/search?q=Coppin%20St%20West%20Virginia&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Coppin+St+vs+West+Virginia"
+      }
+    },
+    "grarf-WNCAAB-16014a9da5aa4cbaa1d59b24dd2e9ee6": {
+      gameId: "grarf-WNCAAB-16014a9da5aa4cbaa1d59b24dd2e9ee6",
+      league: "WNCAAB",
+      espnEventId: "401919695",
+      status: "scheduled",
+      awayTeam: "Illinois St",
+      homeTeam: "Northwestern",
+      awayTeamAbbrev: "ILST",
+      homeTeamAbbrev: "NU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-0",
+      homeRecord: "4-5",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2287.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+      editorialHeadline: "Unbeaten Illinois State takes its program-best start into a Big Ten road test",
+      editorialBody: "Illinois State arrives in Evanston at 8\u20130, the best opening record in program history, and faces a Northwestern team looking to finish its homestand with a significant nonconference win. The Redbirds are receiving votes in the national poll and sit fourth in the College Insider mid-major rankings. Nevaeh Thomas has led the way with 18.9 points per game, while Hannah Chicken averages 7.6 rebounds and 13.4 points. Northwestern is 4\u20135, but its recent performances have featured encouraging individual production: Camdyn Nelson scored a career-high 20 points and added eight assists against DePaul, while Lily Carmody has averaged 16.8 points, 8.6 rebounds and 5.4 assists over the Wildcats' last five games. Northwestern has won five of the six meetings between the teams at Welsh-Ryan Arena, although Illinois State claimed the most recent visit in 2024. The matchup tests whether the Redbirds' unbeaten momentum can translate against a Big Ten opponent on its home floor.",
+      gameCenter: {
+        url: "https://nusports.com/news/2026/11/29/northwestern-readies-for-monday-night-clash-with-illinois-state"
+      },
+      social: {
+        url: "https://x.com/search?q=Illinois%20St%20Northwestern&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Illinois+St+vs+Northwestern"
+      }
+    },
+    "grarf-WNCAAB-ab1659c6f7e2479fa5e082ee257c6db7": {
+      gameId: "grarf-WNCAAB-ab1659c6f7e2479fa5e082ee257c6db7",
+      league: "WNCAAB",
+      espnEventId: "401917731",
+      status: "scheduled",
+      awayTeam: "Grand Canyon",
+      homeTeam: "San Francisco",
+      awayTeamAbbrev: "GCU",
+      homeTeamAbbrev: "SF",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-2",
+      homeRecord: "6-1",
+      statusDetail: "11/30 - 7:00 PM EST",
+      startTimeMs: 17960832e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2539.png",
+      editorialHeadline: "San Francisco's best start in more than a decade meets a dangerous Grand Canyon attack",
+      editorialBody: "San Francisco enters at 6\u20131, its best start since the 2014\u201315 season, and has built momentum with four consecutive victories by at least 19 points. The Dons have been particularly strong at home, winning their last three games there, and bring depth that has helped them rank near the top of the West Coast Conference in bench production, rebounds and assists. Candy Edokpaigbe led the way with 17 points in the latest win, while reserve Lucia Yenes has been a major contributor on both ends. Grand Canyon is 5\u20132 and averages 70.3 points per game, led by Nyadieng Yiech's 16.9 points per contest. Jana Sallman adds 7.0 rebounds and 1.0 blocks per game. The Lopes are finishing a five-game road stretch, while San Francisco is playing its fourth straight at home. GCU's scoring punch will test a Dons team that has been defending and sharing the ball effectively during its winning run.",
+      gameCenter: {
+        url: "https://usfdons.com/news/2026/11/29/womens-basketball-usf-looks-for-seventh-win-of-season-against-gcu-on-monday"
+      },
+      social: {
+        url: "https://x.com/search?q=Grand%20Canyon%20San%20Francisco&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Grand+Canyon+vs+San+Francisco"
+      }
+    },
+    "grarf-WNCAAB-d0c08811a8f348f7aec5e6bb2490452a": {
+      gameId: "grarf-WNCAAB-d0c08811a8f348f7aec5e6bb2490452a",
+      league: "WNCAAB",
+      espnEventId: "401923330",
+      status: "scheduled",
+      awayTeam: "CO Christian",
+      homeTeam: "Denver",
+      awayTeamAbbrev: "COCU",
+      homeTeamAbbrev: "DEN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "2-5",
+      statusDetail: "11/30 - 8:00 PM EST",
+      startTimeMs: 17960868e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+      editorialHeadline: "Denver looks to use home court and Brooke Murrell's rebounding to get back on track",
+      editorialBody: "Denver returns to Hamilton Gymnasium at 2\u20135 after a 73\u201349 loss to Northern Colorado, looking to regain momentum before opening December with another home game. Senior forward Brooke Murrell has been a bright spot, averaging 10.7 points and 9.6 rebounds and recording four double-doubles in seven games. Tori Baker leads the Pioneers with 14.0 points per game, while Laia Monclova contributes 11.3 points and 6.0 rebounds. Colorado Christian is 2\u20134 and also comes in after a difficult outing, a 95\u201355 defeat to Northern Colorado. Denver has won five of the six meetings in the programs' modern series, including an 80\u201353 result in their most recent matchup last December. The Pioneers will look to establish their advantage on the glass and get more consistent offensive production, while Colorado Christian needs a stronger defensive showing than it managed in its previous game.",
+      gameCenter: {
+        url: "https://denverpioneers.com/news/2026/11/29/womens-basketball-pioneers-welcome-colorado-christian-to-hamilton-gymnasium-monday"
+      },
+      social: {
+        url: "https://x.com/search?q=CO%20Christian%20Denver&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+CO+Christian+vs+Denver"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png"
+    },
+    "grarf-WNCAAB-911ef85e02cb4035b92fa1e5701a2813": {
+      gameId: "grarf-WNCAAB-911ef85e02cb4035b92fa1e5701a2813",
+      league: "WNCAAB",
+      espnEventId: "401928313",
+      status: "scheduled",
+      awayTeam: "Southern",
+      homeTeam: "Oregon St",
+      awayTeamAbbrev: "SOU",
+      homeTeamAbbrev: "ORST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "1-6",
+      homeRecord: "4-4",
+      statusDetail: "11/30 - 9:00 PM EST",
+      startTimeMs: 17960904e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      editorialHeadline: "Oregon State welcomes reigning SWAC champion Southern for a notable nonconference test",
+      editorialBody: "Oregon State hosts Southern at Gill Coliseum in a matchup that brings a reigning conference tournament champion to Corvallis. The Jaguars went 20\u201314 last season, finished 12\u20136 in SWAC play and won their second consecutive conference tournament title before reaching the NCAA Tournament. They advanced through the First Four with a 65\u201353 win over Samford before falling to South Carolina in the opening round. Southern is one of six teams on Oregon State's nonconference schedule that reached last season's NCAA Tournament, giving the Beavers a meaningful test against an experienced postseason program. Oregon State's home-court history is a potential advantage: the Beavers are 195\u201362 at Gill Coliseum since Scott Rueck took over before the 2010\u201311 season. The available pregame reporting provides more historical context for Southern than current individual statistics, so the central question is whether the Jaguars' tournament experience can translate against Oregon State on its home floor.",
+      gameCenter: {
+        url: "https://osubeavers.com/news/2026/11/28/womens-basketball-beavers-return-home-to-host-southern-monday"
+      },
+      social: {
+        url: "https://x.com/search?q=Southern%20Oregon%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WNCAAB+Southern+vs+Oregon+St"
+      }
+    },
+    "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c": {
+      gameId: "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c",
+      league: "WTA",
+      espnEventId: "187622",
+      status: "scheduled",
+      awayTeam: "D. Villarreal",
+      homeTeam: "A. Rencheli",
+      awayScore: 0,
+      homeScore: 0,
+      statusDetail: "Quito Open \xB7 Qualifying Final \xB7 Quito, Ecuador \xB7 Court 2",
+      startTimeMs: 17960565e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/rencheli-abigail-hMK5cwCi/villarreal-dulce-maria-CKgHh5W1/?mid=CCIDE8gS"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/rencheli-abigail-hMK5cwCi/villarreal-dulce-maria-CKgHh5W1/?mid=CCIDE8gS"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/rencheli-abigail-hMK5cwCi/villarreal-dulce-maria-CKgHh5W1/?mid=CCIDE8gS"
+      }
+    },
+    "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14": {
+      gameId: "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14",
+      league: "WTA",
+      espnEventId: "186896",
+      status: "scheduled",
+      awayTeam: "P. Hercog",
+      homeTeam: "L. Ma",
+      awayScore: 1,
+      homeScore: 0,
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador \xB7 Center Court",
+      startTimeMs: 17960547e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/slo.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/ma-lea-QDN44n8g/hercog-polona-UkeC7r9J/?mid=WztwgzRi"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/ma-lea-QDN44n8g/hercog-polona-UkeC7r9J/?mid=WztwgzRi"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/ma-lea-QDN44n8g/hercog-polona-UkeC7r9J/?mid=WztwgzRi"
+      }
+    },
+    "grarf-WTA-6c27e2eea0ea4496857899deea3b5808": {
+      gameId: "grarf-WTA-6c27e2eea0ea4496857899deea3b5808",
+      league: "WTA",
+      espnEventId: "186904",
+      status: "scheduled",
+      awayTeam: "M. Colmegna",
+      homeTeam: "Z. Kulambayeva",
+      awayScore: 0,
+      homeScore: 1,
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador \xB7 Court 1",
+      startTimeMs: 1796055e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/kulambayeva-zhibek-d2HpmHB6/colmegna-martina-0vWEs58N/?mid=fiOI5DAc"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/kulambayeva-zhibek-d2HpmHB6/colmegna-martina-0vWEs58N/?mid=fiOI5DAc"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/kulambayeva-zhibek-d2HpmHB6/colmegna-martina-0vWEs58N/?mid=fiOI5DAc"
+      }
+    },
+    "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7": {
+      gameId: "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7",
+      league: "WTA",
+      espnEventId: "186899",
+      status: "scheduled",
+      awayTeam: "L. Pigossi",
+      homeTeam: "V. Vargas",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador \xB7 Center Court",
+      startTimeMs: 17960652e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/vargas-valentina-fohmOqQh/pigossi-laura-l2FaZpEP/?mid=0YbDxFtB"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/vargas-valentina-fohmOqQh/pigossi-laura-l2FaZpEP/?mid=0YbDxFtB"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/vargas-valentina-fohmOqQh/pigossi-laura-l2FaZpEP/?mid=0YbDxFtB"
+      }
+    },
+    "grarf-WTA-4454cc362e3840ff9337478d8afe537a": {
+      gameId: "grarf-WTA-4454cc362e3840ff9337478d8afe537a",
+      league: "WTA",
+      espnEventId: "186900",
+      status: "scheduled",
+      awayTeam: "C. Alves",
+      homeTeam: "A. Teixido Garcia",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador \xB7 Court 1",
+      startTimeMs: 17960652e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/teixido-garcia-maria-aran-CMBBiiQi/alves-carolina-vJWWbpH8/?mid=vsgiVWYp"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/teixido-garcia-maria-aran-CMBBiiQi/alves-carolina-vJWWbpH8/?mid=vsgiVWYp"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/teixido-garcia-maria-aran-CMBBiiQi/alves-carolina-vJWWbpH8/?mid=vsgiVWYp"
+      }
+    },
+    "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27": {
+      gameId: "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27",
+      league: "WTA",
+      espnEventId: "186890",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "M. Reasco Gonzalez",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/labrana-fernanda-Ask0jhcB/bernal-rafaella-j558fR1k/?mid=vaK5GUOF"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/labrana-fernanda-Ask0jhcB/bernal-rafaella-j558fR1k/?mid=vaK5GUOF"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/labrana-fernanda-Ask0jhcB/bernal-rafaella-j558fR1k/?mid=vaK5GUOF"
+      }
+    },
+    "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f": {
+      gameId: "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f",
+      league: "WTA",
+      espnEventId: "186906",
+      status: "scheduled",
+      awayTeam: "S. Larraya Guidi",
+      homeTeam: "T. Maria",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/maria-tatjana-OGYNaUZG/larraya-guidi-sol-ailin-0KzClINA/?mid=8b2LzgBN"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/maria-tatjana-OGYNaUZG/larraya-guidi-sol-ailin-0KzClINA/?mid=8b2LzgBN"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/maria-tatjana-OGYNaUZG/larraya-guidi-sol-ailin-0KzClINA/?mid=8b2LzgBN"
+      }
+    },
+    "grarf-WTA-6a0a767299074992af8ae0751d3d20ca": {
+      gameId: "grarf-WTA-6a0a767299074992af8ae0751d3d20ca",
+      league: "WTA",
+      espnEventId: "186903",
+      status: "scheduled",
+      awayTeam: "C. Romero",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png"
+    },
+    "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0": {
+      gameId: "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0",
+      league: "WTA",
+      espnEventId: "186902",
+      status: "scheduled",
+      awayTeam: "L. Samson",
+      homeTeam: "A. Zolotareva",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/zolotareva-anastasia-6RyhIQeJ/samsonova-laura-WQ5OxBkB/?mid=UDWWsAIj"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/zolotareva-anastasia-6RyhIQeJ/samsonova-laura-WQ5OxBkB/?mid=UDWWsAIj"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/zolotareva-anastasia-6RyhIQeJ/samsonova-laura-WQ5OxBkB/?mid=UDWWsAIj"
+      }
+    },
+    "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2": {
+      gameId: "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2",
+      league: "WTA",
+      espnEventId: "186898",
+      status: "scheduled",
+      awayTeam: "B. Fernandez",
+      homeTeam: "I. Oz",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/oz-ipek-Oxue6Cgb/fernandez-bianca-jolie-bNo7O4bb/?mid=IivoiEe4"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/oz-ipek-Oxue6Cgb/fernandez-bianca-jolie-bNo7O4bb/?mid=IivoiEe4"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/oz-ipek-Oxue6Cgb/fernandez-bianca-jolie-bNo7O4bb/?mid=IivoiEe4"
+      }
+    },
+    "grarf-WTA-9195f331d96648dbabcf5f3b98cca329": {
+      gameId: "grarf-WTA-9195f331d96648dbabcf5f3b98cca329",
+      league: "WTA",
+      espnEventId: "186889",
+      status: "scheduled",
+      awayTeam: "J. Gonzalez Daniele",
+      homeTeam: "J. Riera",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/riera-julia-K4Sih0XH/gonzalez-daniele-justina-maria-4hs3jvgb/?mid=bVu1mWfT"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/riera-julia-K4Sih0XH/gonzalez-daniele-justina-maria-4hs3jvgb/?mid=bVu1mWfT"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/riera-julia-K4Sih0XH/gonzalez-daniele-justina-maria-4hs3jvgb/?mid=bVu1mWfT"
+      }
+    },
+    "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd": {
+      gameId: "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd",
+      league: "WTA",
+      espnEventId: "186891",
+      status: "scheduled",
+      awayTeam: "V. Strakhova",
+      homeTeam: "V. Wolff",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/wolff-vivian-vZMGNkBD/strakhova-valeriya-dO8fjQAB/?mid=zVPY1V9M"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/wolff-vivian-vZMGNkBD/strakhova-valeriya-dO8fjQAB/?mid=zVPY1V9M"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/wolff-vivian-vZMGNkBD/strakhova-valeriya-dO8fjQAB/?mid=zVPY1V9M"
+      }
+    },
+    "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e": {
+      gameId: "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e",
+      league: "WTA",
+      espnEventId: "186892",
+      status: "scheduled",
+      awayTeam: "L. Ayala",
+      homeTeam: "TBD",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/arg.png"
+    },
+    "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc": {
+      gameId: "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc",
+      league: "WTA",
+      espnEventId: "186893",
+      status: "scheduled",
+      awayTeam: "D. Semenistaja",
+      homeTeam: "D. Egorova",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/lat.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/egorova-daria-pfPm5Dq9/semenistaja-darja-fLqCAoUb/?mid=QHsgkhQG"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/egorova-daria-pfPm5Dq9/semenistaja-darja-fLqCAoUb/?mid=QHsgkhQG"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/egorova-daria-pfPm5Dq9/semenistaja-darja-fLqCAoUb/?mid=QHsgkhQG"
+      }
+    },
+    "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834": {
+      gameId: "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834",
+      league: "WTA",
+      espnEventId: "186894",
+      status: "scheduled",
+      awayTeam: "D. Cherubini",
+      homeTeam: "A. Akli",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/akli-ayana-lYIXolpg/cherubini-diletta-ltparF2J/?mid=6DG4d9Xq"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/akli-ayana-lYIXolpg/cherubini-diletta-ltparF2J/?mid=6DG4d9Xq"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/akli-ayana-lYIXolpg/cherubini-diletta-ltparF2J/?mid=6DG4d9Xq"
+      }
+    },
+    "grarf-WTA-1940c0359ce54d46b4a107d641fcc834": {
+      gameId: "grarf-WTA-1940c0359ce54d46b4a107d641fcc834",
+      league: "WTA",
+      espnEventId: "186897",
+      status: "scheduled",
+      awayTeam: "D. Papamichail",
+      homeTeam: "M. Tona",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/gre.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/tona-miriana-2wB7CMs9/papamichail-despina-lEp5rDFG/?mid=S4MQ3iuA"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/tona-miriana-2wB7CMs9/papamichail-despina-lEp5rDFG/?mid=S4MQ3iuA"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/tona-miriana-2wB7CMs9/papamichail-despina-lEp5rDFG/?mid=S4MQ3iuA"
+      }
+    },
+    "grarf-WTA-8d1590154ff04e83902db53dd890e6f6": {
+      gameId: "grarf-WTA-8d1590154ff04e83902db53dd890e6f6",
+      league: "WTA",
+      espnEventId: "186895",
+      status: "scheduled",
+      awayTeam: "TBD",
+      homeTeam: "V. Lepchenko",
+      statusDetail: "Quito Open \xB7 Round 1 \xB7 Quito, Ecuador",
+      startTimeMs: 17961012e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png"
+    },
+    "grarf-WTA-2a8f374a1d6847afa5973be034d8e02b": {
+      gameId: "grarf-WTA-2a8f374a1d6847afa5973be034d8e02b",
+      league: "WTA",
+      espnEventId: "187620",
+      status: "final",
+      awayTeam: "T. Varela",
+      homeTeam: "M. Vogt",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "Quito Open \xB7 Qualifying Final \xB7 Marie Vogt (GER) bt Tania Varela (ECU) 6-0 6-1",
+      startTimeMs: 17960511e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/vogt-marie-UFtfbtIc/varela-tatiana-nyYqiQLP/?mid=re9q9nHk"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/vogt-marie-UFtfbtIc/varela-tatiana-nyYqiQLP/?mid=re9q9nHk"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/vogt-marie-UFtfbtIc/varela-tatiana-nyYqiQLP/?mid=re9q9nHk"
+      }
+    },
+    "grarf-WTA-68c3d14f1e254dab967d5f5ce8d7cb68": {
+      gameId: "grarf-WTA-68c3d14f1e254dab967d5f5ce8d7cb68",
+      league: "WTA",
+      espnEventId: "187621",
+      status: "final",
+      awayTeam: "A. Martin Morales",
+      homeTeam: "A. Osborne",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "Quito Open \xB7 Qualifying Final \xB7 Alexandra Osborne (AUS) bt Ana Isabel Martin Morales (ECU) 6-0 6-1",
+      startTimeMs: 17960514e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+      gameCenter: {
+        url: "https://www.flashscoreusa.com/game/tennis/osborne-alexandra-Wt3qaeIl/martin-morales-ana-isabel-vRo3G8O8/?mid=WYGcIjf3"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/osborne-alexandra-Wt3qaeIl/martin-morales-ana-isabel-vRo3G8O8/?mid=WYGcIjf3"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/osborne-alexandra-Wt3qaeIl/martin-morales-ana-isabel-vRo3G8O8/?mid=WYGcIjf3"
       }
     }
   },
   dailySummary: {
-    title: "GRARF Daily \u2014 2026-11-16",
-    sourceLabel: "ChatGPT Daily Summary",
+    title: "Today's Slate \u2014 2026-11-30",
+    sourceLabel: "GRARF Daily Summary",
     structured: {
       leagues: [
         {
           leagueKey: "NFL",
           leagueLabel: "NFL",
-          headline: "[Chargers](https://www.google.com/search?q=Los%20Angeles%20Chargers) edge [Ravens](https://www.google.com/search?q=Baltimore%20Ravens) on the road as [Justin Herbert](https://www.google.com/search?q=Justin%20Herbert) outduels [Lamar Jackson](https://www.google.com/search?q=Lamar%20Jackson) in Monday night\u2019s finish.",
+          headline: "Carolina looks to protect its NFC South lead as Tampa Bay faces a must-win divisional rematch",
           gameIds: [
-            "grarf-NFL-d133a13d38dc4438a347bb4b0191e018"
+            "grarf-NFL-6637b1cc537243c29919b29450e41b72"
           ]
         },
         {
           leagueKey: "NBA",
           leagueLabel: "NBA",
-          headline: "Eight NBA finals closed Monday: [Heat](https://www.google.com/search?q=Miami%20Heat) topped [Rockets](https://www.google.com/search?q=Houston%20Rockets), [Pelicans](https://www.google.com/search?q=New%20Orleans%20Pelicans) routed [Warriors](https://www.google.com/search?q=Golden%20State%20Warriors), and [Cavaliers](https://www.google.com/search?q=Cleveland%20Cavaliers) held off [Bulls](https://www.google.com/search?q=Chicago%20Bulls).",
+          headline: "A new voice in Washington, a surging Dallas team and a major test for the depleted Thunder headline Monday's NBA slate",
           gameIds: [
-            "grarf-NBA-6aa6bd889f2642ffabcef0885412bd72",
-            "grarf-NBA-af3cfe7ba0de4c559da24d6c3dc52e0c",
-            "grarf-NBA-83fdae7838304e05b79e137ff0325c44",
-            "grarf-NBA-05d008c13c2a442e92a782a7ba03f8fb",
-            "grarf-NBA-edb47d1bace94d5fa70a33fa3525e917",
-            "grarf-NBA-5ba3b88ab56b490e9acbc97fdd247ee7",
-            "grarf-NBA-168777f75a9b4629bace6143a518824d",
-            "grarf-NBA-9e39e17ae96a4c64996f1987bd237056"
+            "grarf-NBA-467d4334243748da8ef88bfa7c8987ab",
+            "grarf-NBA-0d04c1f651a544d6962eccc8b176545d",
+            "grarf-NBA-8ec7bcaf8b7b457faaa127ac7f6cfb7a",
+            "grarf-NBA-a4e7bb81eaf34094b8ae1ae5b35a782f",
+            "grarf-NBA-f85097b1519a4858a0043f0acc827de8",
+            "grarf-NBA-670856e94b084b1eb8697a4026fa2a46",
+            "grarf-NBA-702c8565d6604a5ca83868a0182bb28f"
           ]
         },
         {
           leagueKey: "NHL",
           leagueLabel: "NHL",
-          headline: "A two-game NHL Monday: [Rangers](https://www.google.com/search?q=New%20York%20Rangers) past [Canadiens](https://www.google.com/search?q=Montreal%20Canadiens), [Canucks](https://www.google.com/search?q=Vancouver%20Canucks) at [Mammoth](https://www.google.com/search?q=Utah%20Mammoth).",
+          headline: "Carolina's remarkable run, Chicago's resurgence and a European showcase headline a six-game Monday slate",
           gameIds: [
-            "grarf-NHL-a4fead0a9176426d8f7846de0161266a",
-            "grarf-NHL-ce038f5c5eb142cf9ac78404275d4597"
-          ]
+            "grarf-NHL-f723647799ca40a783efdf46c727cec7",
+            "grarf-NHL-adbdcd32903046b6a5226c666b64fe43",
+            "grarf-NHL-0ce0b386549e4ebf8ac2b9e9f104341e",
+            "grarf-NHL-ff46bba3e33845d182492f4a0a999bd4",
+            "grarf-NHL-b1008523432346abadc99df2c8acd83b",
+            "grarf-NHL-097bb4330e7843d896ac2e3a15d8fec0"
+          ],
+          editorialBody: "The NHL's Monday slate has several compelling storylines, led by the league-leading Carolina Hurricanes, who enter New York on an 8-0-1 run over their last nine games. Chicago has found a dramatic change in form, winning five straight for the first time in nearly four years after a difficult start to the season, but faces a Winnipeg team that had won 10 of its previous 12 before Saturday's defeat. The day also features the first Monday Night Hockey broadcast of the season, with Ottawa visiting Nashville in a midday game designed for European primetime and featuring German-born Tim St\xFCtzle and Swedish forward Filip Forsberg. Toronto's Auston Matthews is closing in on another career milestone, while Montreal heads to Utah looking to stop a four-game losing streak. Six games, several teams moving in opposite directions, and meaningful individual storylines make for a varied Monday schedule."
         },
         {
           leagueKey: "MNCAAB",
           leagueLabel: "NCAA Men's Basketball",
-          headline: "[UCLA](https://www.google.com/search?q=UCLA%20Bruins) headlined Monday's qualifying men's final with a 105-66 win over [Long Beach State](https://www.google.com/search?q=Long%20Beach%20State%20Beach).",
+          headline: "Wichita State's Kentucky breakthrough, UConn's bid to reset and two intriguing mid-major tests shape Monday's college slate",
           gameIds: [
-            "grarf-MNCAAB-fadcd873b08243ebbd546e1641052dab"
+            "grarf-MNCAAB-c2e3b6f25fa343a7bbda0eb0a6b294d4",
+            "grarf-MNCAAB-3ef3a610d64b43aba27461cbd112ef36",
+            "grarf-MNCAAB-fa4997b34c2a4c84aebae259d44749c2",
+            "grarf-MNCAAB-38da97ddd8a74e60b0eb056edb9f7072"
+          ]
+        },
+        {
+          leagueKey: "LALIGA",
+          leagueLabel: "LaLiga",
+          headline: "Espanyol look to extend their defensive revival as Getafe arrive in a damaging run of defeats",
+          gameIds: [
+            "grarf-LALIGA-027ee5515feb4ab7aa98606c4acd9a43"
+          ]
+        },
+        {
+          leagueKey: "SERIEA",
+          leagueLabel: "Serie A",
+          headline: "Atalanta chase a European places revival while Milan aim to keep pace near the top",
+          gameIds: [
+            "grarf-SERIEA-0c6a5debb81e4a5cacafd10078b2131e",
+            "grarf-SERIEA-645eb261b8474584bcf93c74d0664e3d"
           ]
         },
         {
           leagueKey: "WNCAAB",
           leagueLabel: "NCAA Women's Basketball",
-          headline: "Ranked teams paced the women's board: [Michigan](https://www.google.com/search?q=Michigan%20Wolverines) and [LSU](https://www.google.com/search?q=LSU%20Tigers) posted dominant home wins.",
+          headline: "Unbeaten Michigan and Illinois State face road tests while West Virginia and San Francisco look to build on strong starts",
           gameIds: [
-            "grarf-WNCAAB-13a73af133e84e35b3953d38fb17947c",
-            "grarf-WNCAAB-38741f349acd45be92dbfca741cbbb0f"
+            "grarf-WNCAAB-ffb25ea422e84e7185a8ab29f0b6662b",
+            "grarf-WNCAAB-ef71795b17dd42b293ae0d54d46d4b2b",
+            "grarf-WNCAAB-16014a9da5aa4cbaa1d59b24dd2e9ee6",
+            "grarf-WNCAAB-ab1659c6f7e2479fa5e082ee257c6db7",
+            "grarf-WNCAAB-d0c08811a8f348f7aec5e6bb2490452a",
+            "grarf-WNCAAB-911ef85e02cb4035b92fa1e5701a2813"
           ]
         },
         {
-          leagueKey: "NATIONS",
-          leagueLabel: "UEFA Nations League",
-          headline: "[Germany](https://www.google.com/search?q=Germany) routed [Netherlands](https://www.google.com/search?q=Netherlands) and [Switzerland](https://www.google.com/search?q=Switzerland) won at [Scotland](https://www.google.com/search?q=Scotland) among 10 UEFA Nations League finals Monday.",
-          gameIds: [
-            "grarf-NATIONS-2d8728d2051d4cd7ba324ceac8c47c94",
-            "grarf-NATIONS-418ed353c1604db2b8a99c2c41db5c13",
-            "grarf-NATIONS-cea879fbd2df4f0388cd7417869ff3dc",
-            "grarf-NATIONS-f177bbb762d54689a465e548db7809ff",
-            "grarf-NATIONS-6622ec9029af4537b6eff5ae340c8ac4",
-            "grarf-NATIONS-fcd7c11491464cc78ee6fd3104d2a699",
-            "grarf-NATIONS-0ac27ecff13b48058b135b7a73efec67",
-            "grarf-NATIONS-2862929e53f24922ac466c49d2035cff",
-            "grarf-NATIONS-fb9773551737433ca7135833933541c3",
-            "grarf-NATIONS-7895947a75c84a2cbbb574fb139d2bd4"
-          ]
-        },
-        {
-          leagueKey: "CONCACAF_NG",
-          leagueLabel: "CONCACAF Nations League",
-          headline: "CONCACAF Nations League group play closed Monday with finals across the Caribbean zone.",
-          gameIds: [
-            "grarf-CONCACAF_NG-6343987d7d0b434b8e90515da85ed525",
-            "grarf-CONCACAF_NG-c06a0f6027314543b4fc86f24b552096",
-            "grarf-CONCACAF_NG-28173e943ca14c8fb9cc99e9332cb571"
+          leagueKey: "WTA",
+          leagueLabel: "WTA Tour > Quito Open",
+          headline: "Quito closes the South American clay swing as Tatjana Maria leads the field\n\nThe WTA 125 Quito Open brings the South American clay-court season to a close, with a 32-player singles draw competing at the Quito Tenis & Golf Club from November 30 through December 6. Germany's Tatjana Maria is the top seed, with Czech teenager Laura Samson, Argentina's Julia Riera and Latvia's Darja Semenistaja among the other leading contenders. Defending champion Polona Hercog returns to Quito as the fifth seed after winning the inaugural 2025 edition. The field also features several players from across South America, including Riera, Luisina Giovannini, Nadia Podoroska and Ecuadorian wild cards, giving the home crowd local interest throughout the week. With a $115,000 prize commitment and ranking points at stake, the tournament offers an important opportunity to finish the season strongly on clay.\n\n[Tournament hub](https://www.wtatennis.com/tournaments/1118/quito-125/2026) \xB7 [Draw](https://www.wtatennis.com/tournaments/1118/quito-125/2026/draws/)",
+          gameIds: [],
+          unsummarizedGameIds: [
+            "grarf-WTA-c775a5fcc40247f4b41a95bf3d82920c",
+            "grarf-WTA-f4ca3a6d6e13486087e523a5aa509a14",
+            "grarf-WTA-6c27e2eea0ea4496857899deea3b5808",
+            "grarf-WTA-dfcae256ae0347ad94f081dd4c0ff8c7",
+            "grarf-WTA-4454cc362e3840ff9337478d8afe537a",
+            "grarf-WTA-11bb411d299446aeac2ee29f30dcdd27",
+            "grarf-WTA-ab9508e3c51e4bc18c6d1ade80274b0f",
+            "grarf-WTA-6a0a767299074992af8ae0751d3d20ca",
+            "grarf-WTA-c48bd8fb07c44c49a3a3dbc9810015b0",
+            "grarf-WTA-5a5d94cb1f1b45b5af65dbead29672b2",
+            "grarf-WTA-9195f331d96648dbabcf5f3b98cca329",
+            "grarf-WTA-f148de4f6b0e4b54ab7e065f124a20bd",
+            "grarf-WTA-9d73c01a99dc4015bc1a40f686ba9b2e",
+            "grarf-WTA-8f4ebe903f1a4c6895892bc43512a9bc",
+            "grarf-WTA-ea6c84b5706142c7a6b1412bcfd41834",
+            "grarf-WTA-1940c0359ce54d46b4a107d641fcc834",
+            "grarf-WTA-8d1590154ff04e83902db53dd890e6f6",
+            "grarf-WTA-2a8f374a1d6847afa5973be034d8e02b",
+            "grarf-WTA-68c3d14f1e254dab967d5f5ce8d7cb68"
           ]
         }
       ]
     },
     gameReferences: []
   },
-  contentHash: "cbf185efb8e3639d631d0f28896f4ae59a93db6e370596539bb1574bf0ff8b7b"
+  contentHash: "7765ee22cd5d7402dea5c39279c157923935a548d698c0d7b36a911250dc9f39"
 };
 
 // ../grarf/desktop/src/extensionHost/resolveBundledExtensionTodayDailyEditorialPackage.ts
@@ -212057,9 +217601,15 @@ function resolveYesterdayBriefingPackage(pkg, todayKey, yesterdayKey2) {
   return resolveBundledExtensionYesterdayDailyEditorialPackage(yesterdayKey2);
 }
 function resolveTodayBriefingPackage(pkg, todayKey) {
-  const sportsDay = pkg?.sportsDayKey?.trim();
-  if (pkg?.dailySummary && sportsDay === todayKey) return pkg;
   const bundledToday = resolveBundledExtensionTodayDailyEditorialPackage();
+  const sportsDay = pkg?.sportsDayKey?.trim();
+  if (pkg && sportsDay === todayKey) {
+    if (dailyEditorialPackageHasBriefingContent(pkg)) return pkg;
+    if (bundledToday?.sportsDayKey?.trim() === todayKey) {
+      return graftBundledStructuredDailyBriefingWhenMissing(pkg, bundledToday);
+    }
+    return pkg;
+  }
   if (bundledToday?.sportsDayKey?.trim() === todayKey) return bundledToday;
   return null;
 }
@@ -212068,14 +217618,14 @@ function GrarfExtensionHomeYesterdayTodayLayout({
   todayBriefingMasthead = null
 } = {}) {
   const pkg = useGrarfExtensionRemoteDailyEditorialPackage();
-  const todayKey = (0, import_react339.useMemo)(() => getOperationalSportsDayDateKey(), []);
-  const yesterdayKey2 = (0, import_react339.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
-  const yesterdayPkg = (0, import_react339.useMemo)(
+  const todayKey = (0, import_react340.useMemo)(() => getOperationalSportsDayDateKey(), []);
+  const yesterdayKey2 = (0, import_react340.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
+  const yesterdayPkg = (0, import_react340.useMemo)(
     () => resolveYesterdayBriefingPackage(pkg, todayKey, yesterdayKey2),
     [pkg, todayKey, yesterdayKey2]
   );
-  const todayPkg = (0, import_react339.useMemo)(() => resolveTodayBriefingPackage(pkg, todayKey), [pkg, todayKey]);
-  const [todayExpanded, setTodayExpanded] = (0, import_react339.useState)(false);
+  const todayPkg = (0, import_react340.useMemo)(() => resolveTodayBriefingPackage(pkg, todayKey), [pkg, todayKey]);
+  const [todayExpanded, setTodayExpanded] = (0, import_react340.useState)(false);
   return /* @__PURE__ */ (0, import_jsx_runtime326.jsxs)(
     "div",
     {
@@ -212220,12 +217770,12 @@ function GrarfExtensionAiSearchHomeSection({
   onClearInlineSearchResult,
   onExecuteAction
 }) {
-  const [searchQuery, setSearchQuery] = (0, import_react340.useState)("");
-  const [selectedEntity, setSelectedEntity] = (0, import_react340.useState)(null);
-  const [catchUpDay, setCatchUpDay] = (0, import_react340.useState)("yesterday");
-  const [exploreContentKind, setExploreContentKind] = (0, import_react340.useState)("news");
-  const [exploreScope, setExploreScope] = (0, import_react340.useState)("all-sports");
-  const entitySuggestions = (0, import_react340.useMemo)(
+  const [searchQuery, setSearchQuery] = (0, import_react341.useState)("");
+  const [selectedEntity, setSelectedEntity] = (0, import_react341.useState)(null);
+  const [catchUpDay, setCatchUpDay] = (0, import_react341.useState)("yesterday");
+  const [exploreContentKind, setExploreContentKind] = (0, import_react341.useState)("news");
+  const [exploreScope, setExploreScope] = (0, import_react341.useState)("all-sports");
+  const entitySuggestions = (0, import_react341.useMemo)(
     () => selectedEntity ? [] : searchGrarfExtensionAiSearchEntities({
       query: searchQuery,
       leagues: leagueOptions,
@@ -212236,7 +217786,7 @@ function GrarfExtensionAiSearchHomeSection({
   const activeEntity = selectedEntity ?? focusedGameEntity ?? null;
   const entitySubject = activeEntity ? resolveGrarfExtensionAiSearchEntitySubjectLabel(activeEntity) : null;
   const suggestionScopeEntity = activeEntity;
-  const entitySuggestionAvailability = (0, import_react340.useMemo)(() => {
+  const entitySuggestionAvailability = (0, import_react341.useMemo)(() => {
     if (!suggestionScopeEntity) return null;
     return resolveGrarfExtensionAiSearchEntitySuggestionAvailability(
       suggestionScopeEntity,
@@ -212248,44 +217798,44 @@ function GrarfExtensionAiSearchHomeSection({
   const showPrepare = !suggestionScopeEntity || entitySuggestionAvailability?.showPrepare;
   const showFollow = !suggestionScopeEntity || entitySuggestionAvailability?.showFollow;
   const showExplore = !suggestionScopeEntity || entitySuggestionAvailability?.showExplore;
-  const catchUpDayOptionsForUi = (0, import_react340.useMemo)(() => {
+  const catchUpDayOptionsForUi = (0, import_react341.useMemo)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return CATCH_UP_DAY_OPTIONS;
     return CATCH_UP_DAY_OPTIONS.filter(
       (option) => entitySuggestionAvailability.catchUpDayOptions.includes(option.day)
     );
   }, [entitySuggestionAvailability, suggestionScopeEntity]);
-  const exploreContentOptionsForUi = (0, import_react340.useMemo)(() => {
+  const exploreContentOptionsForUi = (0, import_react341.useMemo)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return EXPLORE_CONTENT_OPTIONS;
     const allowed = new Set(EXPLORE_CONTENT_OPTIONS);
     return entitySuggestionAvailability.exploreContentKinds.filter((kind) => allowed.has(kind));
   }, [entitySuggestionAvailability, suggestionScopeEntity]);
-  (0, import_react340.useEffect)(() => {
+  (0, import_react341.useEffect)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return;
     if (!entitySuggestionAvailability.catchUpDayOptions.includes(catchUpDay)) {
       const nextDay = entitySuggestionAvailability.catchUpDayOptions[0];
       if (nextDay) setCatchUpDay(nextDay);
     }
   }, [catchUpDay, entitySuggestionAvailability, suggestionScopeEntity]);
-  (0, import_react340.useEffect)(() => {
+  (0, import_react341.useEffect)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return;
     if (entitySuggestionAvailability.exploreContentKinds.length > 0 && !entitySuggestionAvailability.exploreContentKinds.includes(exploreContentKind)) {
       setExploreContentKind(entitySuggestionAvailability.exploreContentKinds[0]);
     }
   }, [entitySuggestionAvailability, exploreContentKind, suggestionScopeEntity]);
-  (0, import_react340.useEffect)(() => {
+  (0, import_react341.useEffect)(() => {
     if (!suggestionScopeEntity && isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(exploreContentKind) && exploreScope !== "league") {
       setExploreScope("league");
     }
   }, [exploreContentKind, exploreScope, suggestionScopeEntity]);
   const effectiveExploreScope = resolveGrarfExtensionAiSearchEntityExploreScope(suggestionScopeEntity);
   const displayedExploreScope = suggestionScopeEntity ? effectiveExploreScope : isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(exploreContentKind) ? "league" : exploreScope;
-  const catchUpContentAction = (0, import_react340.useMemo)(() => {
+  const catchUpContentAction = (0, import_react341.useMemo)(() => {
     if (suggestionScopeEntity) {
       return resolveGrarfExtensionAiSearchEntityCatchUpAction(suggestionScopeEntity, catchUpDay);
     }
     return resolveGrarfExtensionAiSearchCatchUpAction(catchUpDay);
   }, [catchUpDay, suggestionScopeEntity]);
-  const exploreContentAction = (0, import_react340.useMemo)(() => {
+  const exploreContentAction = (0, import_react341.useMemo)(() => {
     if (suggestionScopeEntity) {
       return resolveGrarfExtensionAiSearchEntityExploreAction(
         suggestionScopeEntity,
@@ -212306,7 +217856,7 @@ function GrarfExtensionAiSearchHomeSection({
     suggestionScopeEntity,
     selectedLeagueKey
   ]);
-  const focusGameEntity = (0, import_react340.useCallback)(
+  const focusGameEntity = (0, import_react341.useCallback)(
     (entity) => {
       const game = games.find((row) => row.id === entity.gameId);
       onExecuteAction(
@@ -212316,7 +217866,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [games, onExecuteAction, temporalGameContext]
   );
-  const onSearchSubmit = (0, import_react340.useCallback)(
+  const onSearchSubmit = (0, import_react341.useCallback)(
     (event) => {
       event.preventDefault();
       const gameSuggestions = entitySuggestions.filter((row) => row.kind === "game");
@@ -212337,7 +217887,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [entitySuggestions, focusGameEntity, games, leagueLabels, onExecuteAction, searchQuery]
   );
-  const onSearchQueryChange = (0, import_react340.useCallback)(
+  const onSearchQueryChange = (0, import_react341.useCallback)(
     (value) => {
       setSearchQuery(value);
       if (focusedGameEntity && value.trim().length > 0) {
@@ -212350,7 +217900,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [focusedGameEntity, onClearFocusedGameEntity, selectedEntity]
   );
-  const onSelectEntity = (0, import_react340.useCallback)(
+  const onSelectEntity = (0, import_react341.useCallback)(
     (entity) => {
       if (entity.kind === "game") {
         focusGameEntity(entity);
@@ -212364,7 +217914,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [focusGameEntity]
   );
-  const clearEntity = (0, import_react340.useCallback)(() => {
+  const clearEntity = (0, import_react341.useCallback)(() => {
     setSelectedEntity(null);
     setExploreScope("all-sports");
     onClearInlineSearchResult?.();
@@ -212469,7 +218019,7 @@ function GrarfExtensionAiSearchHomeSection({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchInlineLeagueExplorePanel.tsx
 init_define_import_meta_env();
-var import_react341 = __toESM(require_react(), 1);
+var import_react342 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionAiSearchInlineLeagueExplore.ts
 init_define_import_meta_env();
@@ -212504,13 +218054,13 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
   menuApplyHandlers,
   onTeamContentDestinationSelect
 }) {
-  const leagueSlates = (0, import_react341.useMemo)(
+  const leagueSlates = (0, import_react342.useMemo)(
     () => todayCompleteLeagues.filter(
       (slate) => slateKeyMatchesAiSearchFocusLeague(slate.key, focus2.leagueKey)
     ),
     [focus2.leagueKey, todayCompleteLeagues]
   );
-  (0, import_react341.useEffect)(() => {
+  (0, import_react342.useEffect)(() => {
     setGrarfExtensionSidebarExclusiveExpandedLeagueKey(focus2.leagueKey);
   }, [focus2.leagueKey]);
   if (leagueSlates.length === 0) {
@@ -212613,7 +218163,7 @@ function filterTemporalSlatesForAiSearchInlineFocus(slates, focus2) {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionFeedPageCommandCenter.tsx
 init_define_import_meta_env();
-var import_react343 = __toESM(require_react(), 1);
+var import_react344 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionFeedCommandCenterCollapsedStorage.ts
 init_define_import_meta_env();
@@ -212728,7 +218278,7 @@ function GrarfExtensionTimelineFeedFilterControls({
 
 // ../grarf/desktop/src/extensionHost/timeline/grarfExtensionTimelineFeedFilterStorage.ts
 init_define_import_meta_env();
-var import_react342 = __toESM(require_react(), 1);
+var import_react343 = __toESM(require_react(), 1);
 var STORAGE_KEY13 = "grarf-extension-timeline-feed-filter-v1";
 var DEFAULT_STATE = {
   feedFilter: "all",
@@ -212770,9 +218320,9 @@ function subscribeGrarfExtensionTimelineFeedFilterState(listener) {
   };
 }
 function useGrarfExtensionTimelineFeedFilterState() {
-  const [state3, setState] = (0, import_react342.useState)(() => readGrarfExtensionTimelineFeedFilterState());
-  (0, import_react342.useEffect)(() => subscribeGrarfExtensionTimelineFeedFilterState(setState), []);
-  const setFeedFilter = (0, import_react342.useCallback)((feedFilter) => {
+  const [state3, setState] = (0, import_react343.useState)(() => readGrarfExtensionTimelineFeedFilterState());
+  (0, import_react343.useEffect)(() => subscribeGrarfExtensionTimelineFeedFilterState(setState), []);
+  const setFeedFilter = (0, import_react343.useCallback)((feedFilter) => {
     setState((previous) => {
       const next = { ...previous, feedFilter };
       writeGrarfExtensionTimelineFeedFilterState(next);
@@ -212780,7 +218330,7 @@ function useGrarfExtensionTimelineFeedFilterState() {
       return next;
     });
   }, []);
-  const setNewsPresentation = (0, import_react342.useCallback)((newsPresentation) => {
+  const setNewsPresentation = (0, import_react343.useCallback)((newsPresentation) => {
     setState((previous) => {
       const next = { ...previous, newsPresentation };
       writeGrarfExtensionTimelineFeedFilterState(next);
@@ -212794,9 +218344,9 @@ function useGrarfExtensionTimelineFeedFilterState() {
 // ../grarf/desktop/src/extensionHost/GrarfExtensionFeedPageCommandCenter.tsx
 var import_jsx_runtime330 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionFeedPageCommandCenter(props) {
-  const [collapsed, setCollapsed] = (0, import_react343.useState)(() => readGrarfExtensionFeedCommandCenterCollapsed());
+  const [collapsed, setCollapsed] = (0, import_react344.useState)(() => readGrarfExtensionFeedCommandCenterCollapsed());
   const [{ feedFilter, newsPresentation }, { setFeedFilter, setNewsPresentation }] = useGrarfExtensionTimelineFeedFilterState();
-  const onToggleCollapsed = (0, import_react343.useCallback)(() => {
+  const onToggleCollapsed = (0, import_react344.useCallback)(() => {
     setCollapsed((previous) => {
       const next = !previous;
       writeGrarfExtensionFeedCommandCenterCollapsed(next);
@@ -212876,7 +218426,7 @@ function GrarfExtensionFeedPageCommandCenter(props) {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionCommandHomeMockup.tsx
 init_define_import_meta_env();
-var import_react345 = __toESM(require_react(), 1);
+var import_react346 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/homeMvp/resolveGrarfExtensionHomeCommandCenterPreview.ts
 init_define_import_meta_env();
@@ -213955,7 +219505,7 @@ function GrarfExtensionCommandHomeBorderedSection({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionCommandHomeMockupGameList.tsx
 init_define_import_meta_env();
-var import_react344 = __toESM(require_react(), 1);
+var import_react345 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionCommandHomeMockupTransientAlertLayout.ts
 init_define_import_meta_env();
@@ -214098,7 +219648,7 @@ function useGrarfExtensionCommandHomeMockupGameUpdates(viewportGames, sectionGam
   const leagues = useOperationalSlateLeagues();
   const activeAlert = useGamesSpineTransientAlertStore((state3) => state3.active);
   const completeActive = useGamesSpineTransientAlertStore((state3) => state3.completeActive);
-  const onUpdateExited = (0, import_react344.useCallback)(() => {
+  const onUpdateExited = (0, import_react345.useCallback)(() => {
     completeActive();
   }, [completeActive]);
   const { phase, currentAlert, cardVisible } = useGrarfExtensionCommandCenterGameUpdateLifecycle(
@@ -214107,7 +219657,7 @@ function useGrarfExtensionCommandHomeMockupGameUpdates(viewportGames, sectionGam
     GRARF_EXTENSION_COMMAND_CENTER_TRANSIENT_ALERT_ENTRANCE_MS
   );
   const lifecycleAlert = currentAlert && phase !== "hidden" && phase !== "unmounted" ? currentAlert : null;
-  const resolvedAlertGame = (0, import_react344.useMemo)(
+  const resolvedAlertGame = (0, import_react345.useMemo)(
     () => resolveGrarfExtensionCommandCenterAlertGame(
       lifecycleAlert?.gameId ?? null,
       viewportGames,
@@ -214115,7 +219665,7 @@ function useGrarfExtensionCommandHomeMockupGameUpdates(viewportGames, sectionGam
     ),
     [lifecycleAlert?.gameId, viewportGames, leagues]
   );
-  (0, import_react344.useEffect)(() => {
+  (0, import_react345.useEffect)(() => {
     if (!lifecycleAlert || !resolvedAlertGame) return;
     if (!shouldDismissGrarfExtensionCommandCenterLiveTransientAlert(
       lifecycleAlert.type,
@@ -214125,7 +219675,7 @@ function useGrarfExtensionCommandHomeMockupGameUpdates(viewportGames, sectionGam
     }
     completeActive();
   }, [lifecycleAlert, resolvedAlertGame, completeActive]);
-  const alertDisplayGame = (0, import_react344.useMemo)(() => {
+  const alertDisplayGame = (0, import_react345.useMemo)(() => {
     if (!lifecycleAlert || !resolvedAlertGame) return void 0;
     for (const games of sectionGamesById.values()) {
       const fromSection = games.find(
@@ -214135,7 +219685,7 @@ function useGrarfExtensionCommandHomeMockupGameUpdates(viewportGames, sectionGam
     }
     return resolvedAlertGame;
   }, [lifecycleAlert, resolvedAlertGame, sectionGamesById]);
-  const alertHostSection = (0, import_react344.useMemo)(() => {
+  const alertHostSection = (0, import_react345.useMemo)(() => {
     if (!lifecycleAlert || !alertDisplayGame) return null;
     return resolveGrarfExtensionCommandHomeMockupAlertHostSection(
       sectionGamesById,
@@ -214312,7 +219862,7 @@ function GrarfExtensionCommandHomeMockup({
   canShowWatchLive
 }) {
   const editorialBundle = useEditorialStore((state3) => state3.bundle);
-  const model = (0, import_react345.useMemo)(
+  const model = (0, import_react346.useMemo)(
     () => buildGrarfExtensionHomeCommandCenterPreviewModel({
       temporalGameContext,
       editorialBundle,
@@ -214320,18 +219870,18 @@ function GrarfExtensionCommandHomeMockup({
     }),
     [editorialBundle, temporalGameContext]
   );
-  const displaySections = (0, import_react345.useMemo)(
+  const displaySections = (0, import_react346.useMemo)(
     () => orderCommandCenterSectionsForDisplay(model.sections),
     [model.sections]
   );
-  const sectionGamesById = (0, import_react345.useMemo)(() => {
+  const sectionGamesById = (0, import_react346.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const section of displaySections) {
       map.set(section.id, section.games);
     }
     return map;
   }, [displaySections]);
-  const viewportGames = (0, import_react345.useMemo)(
+  const viewportGames = (0, import_react346.useMemo)(
     () => displaySections.flatMap((section) => section.games),
     [displaySections]
   );
@@ -214572,7 +220122,7 @@ function buildGrarfExtensionGamesTodayByTimeSlots(todayCompleteLeagues, nowMs3 =
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeLiveClock.tsx
 init_define_import_meta_env();
-var import_react346 = __toESM(require_react(), 1);
+var import_react347 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeSlotHeader.tsx
 init_define_import_meta_env();
@@ -214600,8 +220150,8 @@ function GrarfExtensionGamesTodayByTimeSlotHeader({
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeLiveClock.tsx
 var import_jsx_runtime336 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionGamesTodayByTimeLiveClock() {
-  const [label, setLabel] = (0, import_react346.useState)(() => formatGrarfExtensionGamesTodayLiveClockLabel());
-  (0, import_react346.useEffect)(() => {
+  const [label, setLabel] = (0, import_react347.useState)(() => formatGrarfExtensionGamesTodayLiveClockLabel());
+  (0, import_react347.useEffect)(() => {
     const tick = () => setLabel(formatGrarfExtensionGamesTodayLiveClockLabel());
     tick();
     const id = window.setInterval(tick, 6e4);
@@ -214652,7 +220202,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueSubheader.tsx
 init_define_import_meta_env();
-var import_react347 = __toESM(require_react(), 1);
+var import_react348 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionLeagueSubheaderQuickLinksCollapsedStorage.ts
 init_define_import_meta_env();
@@ -214720,7 +220270,7 @@ function GrarfExtensionLeagueSubheader({
   leagueKey,
   children
 }) {
-  const quickLinksMinimized = (0, import_react347.useSyncExternalStore)(
+  const quickLinksMinimized = (0, import_react348.useSyncExternalStore)(
     subscribeGrarfExtensionLeagueSubheaderQuickLinksCollapsed,
     () => isGrarfExtensionLeagueSubheaderQuickLinksMinimized(leagueKey),
     () => false
@@ -214961,7 +220511,7 @@ function shouldShowGrarfExtensionNbaLeagueSubheaderRecapPillsForLeague(leagueKey
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionNbaNightlyRecapVideoUrl.ts
 init_define_import_meta_env();
-var import_react348 = __toESM(require_react(), 1);
+var import_react349 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionNbaNightlyRecapVideo.ts
 init_define_import_meta_env();
@@ -215171,12 +220721,12 @@ function ensureGrarfExtensionNbaNightlyRecapVideoLoaded(dateKey = resolveGrarfEx
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionNbaNightlyRecapVideoUrl.ts
 function useGrarfExtensionNbaNightlyRecapVideoUrl() {
   const targetDateKey = resolveGrarfExtensionNbaNightlyRecapTargetDateKey();
-  const entry4 = (0, import_react348.useSyncExternalStore)(
+  const entry4 = (0, import_react349.useSyncExternalStore)(
     subscribeGrarfExtensionNbaNightlyRecapVideo,
     () => getGrarfExtensionNbaNightlyRecapVideoEntry(targetDateKey),
     () => GRARF_EXTENSION_NBA_NIGHTLY_RECAP_VIDEO_IDLE_ENTRY
   );
-  (0, import_react348.useLayoutEffect)(() => {
+  (0, import_react349.useLayoutEffect)(() => {
     ensureGrarfExtensionNbaNightlyRecapVideoLoaded(targetDateKey);
   }, [targetDateKey]);
   if (entry4.status === "ready") {
@@ -216359,7 +221909,7 @@ function SportsBrowserPrototypeCommandCenterDestinationCard({
 
 // ../grarf/desktop/src/hooks/useSportsBrowserPrototypeTodayTemporalSlate.ts
 init_define_import_meta_env();
-var import_react349 = __toESM(require_react(), 1);
+var import_react350 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/home/buildSportsBrowserPrototypeYesterdayTemporalLeagueSlates.ts
 init_define_import_meta_env();
@@ -216658,7 +222208,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
   const manualTourDeFranceRefreshMs = useManualTourDeFranceLiveRefreshMs();
   const operationsFieldsByGameId = useAdminOperationsCardStore((s2) => s2.fieldsByGameId);
   const retainedFinalsById = useRecentFinalizedGamesStore((s2) => s2.byId);
-  const retainedFinalsByLeague = (0, import_react349.useMemo)(() => {
+  const retainedFinalsByLeague = (0, import_react350.useMemo)(() => {
     const byLeague = {};
     for (const entry4 of Object.values(retainedFinalsById)) {
       const league2 = entry4.game.league ?? "MLB";
@@ -216667,27 +222217,27 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
     }
     return byLeague;
   }, [retainedFinalsById]);
-  const mergedLeagues = (0, import_react349.useMemo)(
+  const mergedLeagues = (0, import_react350.useMemo)(
     () => resolveCanonicalOperationalMergedLeagues(liveLeagues),
     [liveLeagues]
   );
-  const spineLeagueOrder = (0, import_react349.useMemo)(
+  const spineLeagueOrder = (0, import_react350.useMemo)(
     () => resolveSportsBrowserPrototypeTodayTemporalSpineLeagueOrder(mergedLeagues),
     [mergedLeagues]
   );
-  const manualSections = (0, import_react349.useMemo)(
+  const manualSections = (0, import_react350.useMemo)(
     () => convertManualGamesSpineDocument(manualDocument, new Date(manualRefreshMs)),
     [manualDocument, manualRefreshMs]
   );
-  const spineSections = (0, import_react349.useMemo)(
+  const spineSections = (0, import_react350.useMemo)(
     () => mergeGamesSpineSectionsByPriority(spineLeagueOrder, mergedLeagues, manualSections),
     [spineLeagueOrder, mergedLeagues, manualSections]
   );
-  const liveLeagueKeys = (0, import_react349.useMemo)(() => {
+  const liveLeagueKeys = (0, import_react350.useMemo)(() => {
     const snapshot2 = resolveCanonicalNowOperationalSnapshot(liveLeagues);
     return new Set(snapshot2.liveLeagueKeys);
   }, [liveLeagues]);
-  const sharedOperationalInput = (0, import_react349.useMemo)(
+  const sharedOperationalInput = (0, import_react350.useMemo)(
     () => ({
       liveLeagues,
       mergedLeagues,
@@ -216713,7 +222263,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       manualTourDeFranceRefreshMs
     ]
   );
-  const nowLeagues = (0, import_react349.useMemo)(
+  const nowLeagues = (0, import_react350.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "now", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -216736,7 +222286,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const upcomingLeagues = (0, import_react349.useMemo)(
+  const upcomingLeagues = (0, import_react350.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "upcoming", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -216764,7 +222314,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const catchUpLeagues = (0, import_react349.useMemo)(
+  const catchUpLeagues = (0, import_react350.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "catchUp", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -216786,7 +222336,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const yesterdayLeagues = (0, import_react349.useMemo)(
+  const yesterdayLeagues = (0, import_react350.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeYesterdayTemporalLeagueSlates({
         spineSections,
@@ -216797,7 +222347,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
     ),
     [spineSections, mergedLeagues, scheduleByDate, retainedFinalsByLeague]
   );
-  (0, import_react349.useEffect)(() => {
+  (0, import_react350.useEffect)(() => {
     traceGrarfLiveTemporalNav({
       liveLeagues,
       mergedLeagues,
@@ -216904,7 +222454,7 @@ function SidebarLeagueNavLogoMark({
   games,
   logoUrl: logoUrlOverride
 }) {
-  const [failed, setFailed] = (0, import_react350.useState)(false);
+  const [failed, setFailed] = (0, import_react351.useState)(false);
   const rawLogoUrl = logoUrlOverride ?? resolveSportsBrowserPrototypeHorseRacingLeagueLogoPath(leagueKey) ?? (leagueKey ? resolveGamesSpineLeagueHeaderLogoUrl(leagueKey, games) : null);
   const logoUrl = rawLogoUrl ? publicAssetUrl(rawLogoUrl) : null;
   if (!logoUrl || failed) return null;
@@ -217677,34 +223227,34 @@ function SidebarTemporalLeagueBlock({
   horseRacingSidebarTemporalView,
   onLeagueSelect
 }) {
-  const teamScopeInput = (0, import_react350.useMemo)(
+  const teamScopeInput = (0, import_react351.useMemo)(
     () => selectedGameId ? resolveSportsBrowserPrototypeLeaguesTabTeamSelectInputFromGameId(selectedGameId) : null,
     [selectedGameId]
   );
-  const scopedGames = (0, import_react350.useMemo)(
+  const scopedGames = (0, import_react351.useMemo)(
     () => teamScopeInput ? filterOperationalGamesForSportsBrowserPrototypeLeaguesTabTeam(slate.games, teamScopeInput) : slate.games,
     [slate.games, teamScopeInput]
   );
-  const temporalLeagueNavLabel = (0, import_react350.useMemo)(
+  const temporalLeagueNavLabel = (0, import_react351.useMemo)(
     () => resolveGamesSpineLeagueSectionHeaderLabel(slate.key, scopedGames),
     [scopedGames, slate.key]
   );
   const hideForTeamScope = teamScopeInput != null && teamScopeInput.leagueKey.trim().toUpperCase() !== slate.key.trim().toUpperCase();
   const usesTennisTournamentGrouping = shouldGroupSportsBrowserSidebarLeagueByTournament(slate.key);
-  const tournamentGroups = (0, import_react350.useMemo)(
+  const tournamentGroups = (0, import_react351.useMemo)(
     () => usesTennisTournamentGrouping ? groupSportsBrowserSidebarTennisGamesByTournament(scopedGames) : [],
     [scopedGames, usesTennisTournamentGrouping]
   );
   const tournamentIndent = Math.min(indent + 1, 3);
-  const [gameExploreExpandedIds, setGameExploreExpandedIds] = (0, import_react350.useState)(
+  const [gameExploreExpandedIds, setGameExploreExpandedIds] = (0, import_react351.useState)(
     () => /* @__PURE__ */ new Set()
   );
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
@@ -217716,38 +223266,38 @@ function SidebarTemporalLeagueBlock({
   const extensionGamesYesterdayDirectLeagueRowCatchUp = extensionGamesYesterdayDirectLeagueRowHighlights || extensionGamesYesterdayDirectLeagueRowRecaps;
   const extensionGamesYesterdayBoxingHighlights = extensionGamesYesterdayHighlightsDirectNavigation && grarfExtensionLeagueUsesGamesYesterdayBoxingHighlights(slate.key);
   const extensionGamesYesterdayHighlightsUnsupported = extensionGamesYesterdayHighlightsDirectNavigation && !grarfExtensionLeagueHasGamesYesterdayHighlightsSupport(slate.key);
-  const extensionYesterdayHighlightsActiveGameId = (0, import_react350.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveGameId = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     getGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     () => null
   );
-  const extensionYesterdayHighlightsActiveLeagueKey = (0, import_react350.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveLeagueKey = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveLeagueKey,
     getGrarfExtensionGamesYesterdayHighlightsActiveLeagueKey,
     () => null
   );
-  const extensionYesterdayHighlightsActiveBoxingPromotionId = (0, import_react350.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveBoxingPromotionId = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveBoxingPromotionId,
     getGrarfExtensionGamesYesterdayHighlightsActiveBoxingPromotionId,
     () => null
   );
-  const extensionLeaguesLensSection = (0, import_react350.useSyncExternalStore)(
+  const extensionLeaguesLensSection = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     () => getGrarfExtensionGamesYesterdayHighlightsNavSnapshot().leaguesLensSection,
     () => null
   );
-  const extensionGamesExplorerTopLevelActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesExplorerTopLevelActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     () => getGrarfExtensionGamesYesterdayHighlightsNavSnapshot().temporaryNavTopLevel.trim().toUpperCase() === "GAMES",
     () => false
   );
   const extensionSidebarExclusiveLeagueHeaderActive = isGrarfExtensionRenderer();
   const isLeagueSelected = extensionGamesYesterdayDirectLeagueRowCatchUp ? extensionYesterdayHighlightsActiveLeagueKey === slate.key.trim().toUpperCase() : extensionSidebarExclusiveLeagueHeaderActive ? expanded : extensionGamesYesterdayBoxingHighlights ? expanded || extensionYesterdayHighlightsActiveBoxingPromotionId != null : selectedLeagueKey === slate.key || expanded || selectedGameId != null && slate.games.some((game) => game.id === selectedGameId);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!extensionGamesYesterdayHighlightsDirectNavigation) return;
     setGameExploreExpandedIds(/* @__PURE__ */ new Set());
   }, [extensionGamesYesterdayHighlightsDirectNavigation]);
-  const toggleGameExplore = (0, import_react350.useCallback)((game) => {
+  const toggleGameExplore = (0, import_react351.useCallback)((game) => {
     setGameExploreExpandedIds((previous) => {
       const next = new Set(previous);
       if (next.has(game.id)) next.delete(game.id);
@@ -217755,13 +223305,13 @@ function SidebarTemporalLeagueBlock({
       return next;
     });
   }, []);
-  const openGameTeamExplore = (0, import_react350.useCallback)((game, side) => {
+  const openGameTeamExplore = (0, import_react351.useCallback)((game, side) => {
     setGameExploreExpandedIds(
       () => syncGrarfExtensionGameCardTeamExploreExpandedGameIds(game.id)
     );
     scheduleGrarfExtensionSidebarActiveSelectionVisible();
   }, []);
-  const handleGameExploreToggle = (0, import_react350.useCallback)(
+  const handleGameExploreToggle = (0, import_react351.useCallback)(
     (game) => {
       if (isGrarfExtensionRenderer() && isGrarfExtensionGamesTodayTemporalFinalSidebarRecapCardContext() && (game.status === "final" || isSpineFinalizedGame(game))) {
         void navigateGrarfExtensionGameYesterdayRecap(game);
@@ -217791,7 +223341,7 @@ function SidebarTemporalLeagueBlock({
     },
     [extensionGamesYesterdayHighlightsNavigation, toggleGameExplore]
   );
-  const followLiveActive = (0, import_react350.useCallback)(
+  const followLiveActive = (0, import_react351.useCallback)(
     (game) => selectedGameId === game.id && Boolean(onCommandCenterFollowLiveToggle || onGameSelect),
     [selectedGameId, onCommandCenterFollowLiveToggle, onGameSelect]
   );
@@ -217872,7 +223422,7 @@ function SidebarTemporalLeagueBlock({
     if (finalGames.length > 0) {
       sections.push({ id: "final", label: `FINAL (${finalGames.length})`, games: finalGames });
     }
-    return sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+    return sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
         "div",
         {
@@ -217953,7 +223503,7 @@ function SidebarTemporalLeagueBlock({
               group.key
             );
             const tournamentExpanded = leagueOpen[tournamentExpansionKey] ?? false;
-            return /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+            return /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
                 NavRow,
                 {
@@ -218009,29 +223559,29 @@ function SidebarGroupedTemporalLeagueEntries({
   leagueExpansionScopeId,
   horseRacingSidebarTemporalView
 }) {
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayScoresNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayScoresNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayScoresNavSnapshotActive,
     () => false
   );
-  const resolveLeagueExpansionKey = (0, import_react350.useCallback)(
+  const resolveLeagueExpansionKey = (0, import_react351.useCallback)(
     (leagueKey) => leagueExpansionScopeId ? resolveGrarfExtensionGamesTodayByTimeLeagueExpansionKey(
       leagueExpansionScopeId,
       leagueKey
     ) : leagueKey,
     [leagueExpansionScopeId]
   );
-  const toggleExpansionKey = (0, import_react350.useCallback)(
+  const toggleExpansionKey = (0, import_react351.useCallback)(
     (expansionKey) => {
       if (expansionKey.includes("::")) {
         if (onTennisTournamentExpansionToggle) {
@@ -218052,7 +223602,7 @@ function SidebarGroupedTemporalLeagueEntries({
   const extensionGamesCatchUpRecapsSoccerPlainLabel = isGrarfExtensionRenderer() && extensionGamesYesterdayRecapsNavActive && (sectionPrefix === "yesterday" || sectionPrefix === "catch-up");
   const extensionGamesTodayTemporalSoccerSectionLabel = isGrarfExtensionRenderer() && (sectionPrefix === "today" || sectionPrefix === "now" || sectionPrefix === "upcoming");
   const extensionSoccerArchPlainSectionLabel = extensionGamesTodayTemporalSoccerSectionLabel || extensionGamesYesterdayHighlightsSoccerSectionLabel || extensionGamesCatchUpRecapsSoccerPlainLabel;
-  const toggleSoccerArchLeague = (0, import_react350.useCallback)(
+  const toggleSoccerArchLeague = (0, import_react351.useCallback)(
     (children) => {
       const childKeys = children.map((slate) => slate.key);
       const soccerGamesOpen = areSoccerSidebarChildLeaguesExpanded(children, leagueOpen);
@@ -218077,7 +223627,7 @@ function SidebarGroupedTemporalLeagueEntries({
   return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(import_jsx_runtime346.Fragment, { children: entries.map((entry4) => {
     if (entry4.kind === "soccer") {
       const soccerGamesOpen = areSoccerSidebarChildLeaguesExpanded(entry4.children, leagueOpen);
-      return /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
         !suppressSoccerArchSectionLabel ? extensionSoccerArchPlainSectionLabel ? extensionGamesTodayTemporalSoccerSectionLabel ? /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
           "div",
           {
@@ -218200,16 +223750,16 @@ function SidebarTemporalSectionLeagues({
   leagueExpansionScopeId,
   horseRacingSidebarTemporalView
 }) {
-  const groupedEntries = (0, import_react350.useMemo)(
+  const groupedEntries = (0, import_react351.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(slates),
     [slates]
   );
-  const leafSlates = (0, import_react350.useMemo)(
+  const leafSlates = (0, import_react351.useMemo)(
     () => flattenSportsBrowserPrototypeSidebarLeagueEntries(groupedEntries),
     [groupedEntries]
   );
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const resolveLeagueExpansionKey = (0, import_react350.useCallback)(
+  const resolveLeagueExpansionKey = (0, import_react351.useCallback)(
     (leagueKey) => leagueExpansionScopeId ? resolveGrarfExtensionGamesTodayByTimeLeagueExpansionKey(
       leagueExpansionScopeId,
       leagueKey
@@ -218219,7 +223769,7 @@ function SidebarTemporalSectionLeagues({
   const allOpen = leafSlates.length > 0 && leafSlates.every(
     (slate) => leagueExpansionScopeId && extensionSidebarExclusiveLeagueExpansion ? isGrarfExtensionSidebarExclusiveLeagueExpanded(resolveLeagueExpansionKey(slate.key)) : leagueOpen[slate.key] ?? false
   );
-  const toggleAll = (0, import_react350.useCallback)(() => {
+  const toggleAll = (0, import_react351.useCallback)(() => {
     if (extensionSidebarExclusiveLeagueExpansion) {
       if (allOpen) {
         setGrarfExtensionSidebarExclusiveExpandedLeagueKey(null);
@@ -218248,7 +223798,7 @@ function SidebarTemporalSectionLeagues({
     onSelectGlobalWebsites,
     resolveLeagueExpansionKey
   ]);
-  const toggleLeague = (0, import_react350.useCallback)(
+  const toggleLeague = (0, import_react351.useCallback)(
     (leagueKey) => {
       if (extensionSidebarExclusiveLeagueExpansion) {
         toggleGrarfExtensionSidebarExclusiveExpandedLeagueKey(
@@ -218263,7 +223813,7 @@ function SidebarTemporalSectionLeagues({
     },
     [extensionSidebarExclusiveLeagueExpansion, onLeagueOpenChange, resolveLeagueExpansionKey]
   );
-  const onTemporalSectionLeagueSelect = (0, import_react350.useCallback)(
+  const onTemporalSectionLeagueSelect = (0, import_react351.useCallback)(
     (leagueKey, context2) => {
       onLeagueSelect?.(leagueKey, {
         ...context2,
@@ -218272,7 +223822,7 @@ function SidebarTemporalSectionLeagues({
     },
     [onLeagueSelect, sectionId]
   );
-  const todayLeagueActivityByKey = (0, import_react350.useMemo)(() => {
+  const todayLeagueActivityByKey = (0, import_react351.useMemo)(() => {
     if (sectionId !== "today") return null;
     const mergedLeagues = {};
     for (const slate of slates) {
@@ -218280,7 +223830,7 @@ function SidebarTemporalSectionLeagues({
     }
     return resolveLeagueNavActivityStatusesByLeague(mergedLeagues);
   }, [sectionId, slates]);
-  const nowLeagueLiveCountByKey = (0, import_react350.useMemo)(() => {
+  const nowLeagueLiveCountByKey = (0, import_react351.useMemo)(() => {
     if (sectionId !== "now") return null;
     const out = /* @__PURE__ */ new Map();
     for (const slate of slates) {
@@ -218342,17 +223892,17 @@ function SidebarYesterdaySectionLeagues({
   extensionGamesYesterdayHighlightsNavigation = null,
   onTennisTournamentExpansionToggle
 }) {
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const onYesterdayTemporalLeagueSelect = (0, import_react350.useCallback)(
+  const onYesterdayTemporalLeagueSelect = (0, import_react351.useCallback)(
     (leagueKey, context2) => {
       onLeagueSelect?.(leagueKey, {
         ...context2,
@@ -218363,7 +223913,7 @@ function SidebarYesterdaySectionLeagues({
   );
   const extensionGamesYesterdayCatchUpMinimizedNavActive = extensionGamesYesterdayHighlightsNavActive || extensionGamesYesterdayRecapsNavActive;
   const extensionGamesYesterdayHighlightsAccordionLeagues = isGrarfExtensionRenderer() && extensionGamesYesterdayCatchUpMinimizedNavActive;
-  const displaySlates = (0, import_react350.useMemo)(() => {
+  const displaySlates = (0, import_react351.useMemo)(() => {
     if (!extensionGamesYesterdayHighlightsAccordionLeagues) {
       return slates;
     }
@@ -218380,7 +223930,7 @@ function SidebarYesterdaySectionLeagues({
     extensionGamesYesterdayRecapsNavActive,
     slates
   ]);
-  const groupedEntries = (0, import_react350.useMemo)(() => {
+  const groupedEntries = (0, import_react351.useMemo)(() => {
     if (extensionGamesYesterdayHighlightsAccordionLeagues) {
       if (extensionGamesYesterdayRecapsNavActive) {
         return groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(displaySlates);
@@ -218393,11 +223943,11 @@ function SidebarYesterdaySectionLeagues({
     extensionGamesYesterdayHighlightsAccordionLeagues,
     extensionGamesYesterdayRecapsNavActive
   ]);
-  const leafSlates = (0, import_react350.useMemo)(
+  const leafSlates = (0, import_react351.useMemo)(
     () => flattenSportsBrowserPrototypeSidebarLeagueEntries(groupedEntries),
     [groupedEntries]
   );
-  const expandableSlates = (0, import_react350.useMemo)(() => {
+  const expandableSlates = (0, import_react351.useMemo)(() => {
     if (!extensionGamesYesterdayHighlightsAccordionLeagues) {
       return leafSlates;
     }
@@ -218416,7 +223966,7 @@ function SidebarYesterdaySectionLeagues({
   ]);
   const allOpen = expandableSlates.length > 0 && expandableSlates.every((slate) => leagueOpen[slate.key] ?? false);
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const toggleAll = (0, import_react350.useCallback)(() => {
+  const toggleAll = (0, import_react351.useCallback)(() => {
     if (allOpen) {
       if (extensionSidebarExclusiveLeagueExpansion) {
         setGrarfExtensionSidebarExclusiveExpandedLeagueKey(null);
@@ -218442,7 +223992,7 @@ function SidebarYesterdaySectionLeagues({
     extensionSidebarExclusiveLeagueExpansion,
     onLeagueOpenChange
   ]);
-  const toggleLeague = (0, import_react350.useCallback)(
+  const toggleLeague = (0, import_react351.useCallback)(
     (leagueKey) => {
       if (isGrarfExtensionGamesCatchUpDirectLeagueRowRecapsLeague(leagueKey)) {
         navigateGrarfExtensionGamesYesterdayDirectLeagueRowRecaps(leagueKey);
@@ -218548,31 +224098,31 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
   onSelectGlobalWebsites,
   resolveSidebarGameVariant: resolveSidebarGameVariant2
 }) {
-  const filteredCatchUpLeagues = (0, import_react350.useMemo)(
+  const filteredCatchUpLeagues = (0, import_react351.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(catchUpLeagues, focus2),
     [catchUpLeagues, focus2]
   );
-  const filteredYesterdayLeagues = (0, import_react350.useMemo)(
+  const filteredYesterdayLeagues = (0, import_react351.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(yesterdayLeagues, focus2),
     [focus2, yesterdayLeagues]
   );
-  const filteredTodayLeagues = (0, import_react350.useMemo)(
+  const filteredTodayLeagues = (0, import_react351.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(todayCompleteLeagues, focus2),
     [focus2, todayCompleteLeagues]
   );
-  const filteredNowLeagues = (0, import_react350.useMemo)(
+  const filteredNowLeagues = (0, import_react351.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(nowLeagues, focus2),
     [focus2, nowLeagues]
   );
-  const filteredUpcomingLeagues = (0, import_react350.useMemo)(
+  const filteredUpcomingLeagues = (0, import_react351.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(upcomingLeagues, focus2),
     [focus2, upcomingLeagues]
   );
-  const groupedCatchUpLeagues = (0, import_react350.useMemo)(
+  const groupedCatchUpLeagues = (0, import_react351.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(filteredCatchUpLeagues),
     [filteredCatchUpLeagues]
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     const leagueKey = focus2.focusLeagueKey?.trim();
     if (!leagueKey) return;
     setGrarfExtensionSidebarExclusiveExpandedLeagueKey(leagueKey);
@@ -218773,7 +224323,7 @@ function SidebarLeaguesTabProTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react350.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react351.useState)(false);
   const rawLogoUrl = buildLeaguesTabProTeamLogoUrl(league2, teamAbbrev3);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
   return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
@@ -218807,7 +224357,7 @@ function SidebarLeaguesTabMlsTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react350.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react351.useState)(false);
   const rawLogoUrl = buildLeaguesTabMlsTeamLogoUrl(teamEspnId);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
   return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
@@ -218840,7 +224390,7 @@ function SidebarLeaguesTabMlbTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react350.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react351.useState)(false);
   const rawLogoUrl = buildMlbEspnScoreboardLogoUrl(teamAbbrev3);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
   return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
@@ -218891,7 +224441,7 @@ function SidebarLeaguesTabTeamListPanel({
   const renderTeamListRow = (teamKey, workspaceInput, renderRow) => {
     const onTeamSelectForWorkspace = onLeaguesTabTeamSelect ? () => openTeamWorkspace(workspaceInput) : void 0;
     if (!inlineExpansion) {
-      return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(import_react350.Fragment, { children: renderRow(onTeamSelectForWorkspace) }, teamKey);
+      return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(import_react351.Fragment, { children: renderRow(onTeamSelectForWorkspace) }, teamKey);
     }
     return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
       SidebarLeaguesTabTeamListPanelInlineTeamEntry,
@@ -218912,7 +224462,7 @@ function SidebarLeaguesTabTeamListPanel({
       "data-sports-browser-prototype-sidebar-leagues-team-list": "",
       "data-sports-browser-prototype-sidebar-leagues-team-list-league": leagueKey,
       children: [
-        leagueKey === "MLB" ? MLB_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "MLB" ? MLB_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -218942,7 +224492,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NCAAF" ? NCAAF_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "NCAAF" ? NCAAF_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -218970,7 +224520,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "MNCAAB" ? MNCAAB_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "MNCAAB" ? MNCAAB_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -218998,7 +224548,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "NFL" ? NFL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "NFL" ? NFL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -219029,7 +224579,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NBA" ? NBA_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "NBA" ? NBA_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -219060,7 +224610,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NHL" ? NHL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "NHL" ? NHL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -219091,7 +224641,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "WNBA" ? WNBA_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "WNBA" ? WNBA_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -219122,7 +224672,7 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "MLS" ? MLS_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+        leagueKey === "MLS" ? MLS_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
             "div",
             {
@@ -219310,23 +224860,23 @@ function SportsBrowserPrototypeLeftNav({
   void onCommandCenterDestinationSelect;
   void SportsBrowserPrototypeCommandCenterDestinationCard;
   const { catchUpLeagues, yesterdayLeagues, nowLeagues, upcomingLeagues } = useSportsBrowserPrototypeTodayTemporalSlate();
-  const [yesterdayOpen, setYesterdayOpen] = (0, import_react350.useState)(false);
-  const [catchUpTodayActive, setCatchUpTodayActive] = (0, import_react350.useState)(false);
-  const [todayTab, setTodayTab] = (0, import_react350.useState)("today");
-  const [sectionLeagueOpen, setSectionLeagueOpen] = (0, import_react350.useState)({});
-  const [catchUpLeagueOpen, setCatchUpLeagueOpen] = (0, import_react350.useState)({});
-  const [yesterdayLeagueOpen, setYesterdayLeagueOpen] = (0, import_react350.useState)({});
+  const [yesterdayOpen, setYesterdayOpen] = (0, import_react351.useState)(false);
+  const [catchUpTodayActive, setCatchUpTodayActive] = (0, import_react351.useState)(false);
+  const [todayTab, setTodayTab] = (0, import_react351.useState)("today");
+  const [sectionLeagueOpen, setSectionLeagueOpen] = (0, import_react351.useState)({});
+  const [catchUpLeagueOpen, setCatchUpLeagueOpen] = (0, import_react351.useState)({});
+  const [yesterdayLeagueOpen, setYesterdayLeagueOpen] = (0, import_react351.useState)({});
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const exclusiveExpandedLeagueKey2 = (0, import_react350.useSyncExternalStore)(
+  const exclusiveExpandedLeagueKey2 = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionSidebarExclusiveExpandedLeagueKey,
     getGrarfExtensionSidebarExclusiveExpandedLeagueKey,
     () => null
   );
-  const extensionExclusiveLeagueOpen = (0, import_react350.useMemo)(
+  const extensionExclusiveLeagueOpen = (0, import_react351.useMemo)(
     () => buildGrarfExtensionSidebarExclusiveLeagueOpenRecord(exclusiveExpandedLeagueKey2),
     [exclusiveExpandedLeagueKey2]
   );
-  const onExtensionExclusiveLeagueOpenChange = (0, import_react350.useCallback)(
+  const onExtensionExclusiveLeagueOpenChange = (0, import_react351.useCallback)(
     (action) => {
       dispatchGrarfExtensionSidebarExclusiveLeagueOpenChange(action);
     },
@@ -219335,13 +224885,13 @@ function SportsBrowserPrototypeLeftNav({
   const resolvedSectionLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : sectionLeagueOpen;
   const resolvedCatchUpLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : catchUpLeagueOpen;
   const resolvedYesterdayLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : yesterdayLeagueOpen;
-  const [sidebarTennisTournamentOpen, setSidebarTennisTournamentOpen] = (0, import_react350.useState)({});
-  (0, import_react350.useEffect)(() => {
+  const [sidebarTennisTournamentOpen, setSidebarTennisTournamentOpen] = (0, import_react351.useState)({});
+  (0, import_react351.useEffect)(() => {
     if (!extensionSidebarExclusiveLeagueExpansion) {
       setSidebarTennisTournamentOpen({});
     }
   }, [extensionSidebarExclusiveLeagueExpansion]);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!extensionSidebarExclusiveLeagueExpansion) return;
     const parent = exclusiveExpandedLeagueKey2;
     if (!parent) {
@@ -219358,46 +224908,46 @@ function SportsBrowserPrototypeLeftNav({
       return next;
     });
   }, [exclusiveExpandedLeagueKey2, extensionSidebarExclusiveLeagueExpansion]);
-  const toggleSidebarTennisTournamentExpansion = (0, import_react350.useCallback)((expansionKey) => {
+  const toggleSidebarTennisTournamentExpansion = (0, import_react351.useCallback)((expansionKey) => {
     setSidebarTennisTournamentOpen((prev) => ({
       ...prev,
       [expansionKey]: !(prev[expansionKey] ?? false)
     }));
   }, []);
-  const mergeSidebarTennisTournamentOpen = (0, import_react350.useCallback)(
+  const mergeSidebarTennisTournamentOpen = (0, import_react351.useCallback)(
     (base) => extensionSidebarExclusiveLeagueExpansion ? { ...base, ...sidebarTennisTournamentOpen } : base,
     [extensionSidebarExclusiveLeagueExpansion, sidebarTennisTournamentOpen]
   );
-  const temporalSectionLeagueOpen = (0, import_react350.useMemo)(
+  const temporalSectionLeagueOpen = (0, import_react351.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedSectionLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedSectionLeagueOpen]
   );
-  const temporalCatchUpLeagueOpen = (0, import_react350.useMemo)(
+  const temporalCatchUpLeagueOpen = (0, import_react351.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedCatchUpLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedCatchUpLeagueOpen]
   );
-  const temporalYesterdayLeagueOpen = (0, import_react350.useMemo)(
+  const temporalYesterdayLeagueOpen = (0, import_react351.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedYesterdayLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedYesterdayLeagueOpen]
   );
   const onSidebarTennisTournamentExpansionToggle = extensionSidebarExclusiveLeagueExpansion ? toggleSidebarTennisTournamentExpansion : void 0;
-  const onCatchUpTemporalLeagueSelect = (0, import_react350.useCallback)(
+  const onCatchUpTemporalLeagueSelect = (0, import_react351.useCallback)(
     (leagueKey) => {
       onLeagueSelect?.(leagueKey, { temporalView: "final" });
     },
     [onLeagueSelect]
   );
-  const hasUserSelectedTemporalView = (0, import_react350.useRef)(false);
-  const hasAppliedInitialTemporalDefault = (0, import_react350.useRef)(false);
+  const hasUserSelectedTemporalView = (0, import_react351.useRef)(false);
+  const hasAppliedInitialTemporalDefault = (0, import_react351.useRef)(false);
   const liveGamesUpdatedAt = useOperationalSlateUpdatedAt();
-  const yesterdayLabel = (0, import_react350.useMemo)(() => formatCompactPreviousCalendarDate(), []);
-  const todayCompleteLeagues = (0, import_react350.useMemo)(
+  const yesterdayLabel = (0, import_react351.useMemo)(() => formatCompactPreviousCalendarDate(), []);
+  const todayCompleteLeagues = (0, import_react351.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayCompleteLeagueSlates(nowLeagues, upcomingLeagues, catchUpLeagues)
     ),
     [nowLeagues, upcomingLeagues, catchUpLeagues]
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!isGrarfExtensionRenderer()) return;
     setGrarfExtensionLeagueCatchUpSectionNavModeGameCountsByLeagueKey(
       buildGrarfExtensionLeagueCatchUpSectionNavGameCountsByLeagueKey(
@@ -219409,11 +224959,11 @@ function SportsBrowserPrototypeLeftNav({
       setGrarfExtensionLeagueCatchUpSectionNavModeGameCountsByLeagueKey(/* @__PURE__ */ new Map());
     };
   }, [todayCompleteLeagues, yesterdayLeagues]);
-  const groupedCatchUpLeagues = (0, import_react350.useMemo)(
+  const groupedCatchUpLeagues = (0, import_react351.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(catchUpLeagues),
     [catchUpLeagues]
   );
-  const navigableGames = (0, import_react350.useMemo)(
+  const navigableGames = (0, import_react351.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarNavigableGames({
       view: {
         catchUpTodayActive,
@@ -219443,7 +224993,7 @@ function SportsBrowserPrototypeLeftNav({
       yesterdayOpen
     ]
   );
-  const navigableLeagueKeys = (0, import_react350.useMemo)(
+  const navigableLeagueKeys = (0, import_react351.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarNavigableLeagueKeys({
       view: {
         catchUpTodayActive,
@@ -219473,16 +225023,16 @@ function SportsBrowserPrototypeLeftNav({
       yesterdayOpen
     ]
   );
-  const [sidebarTopLevelMode, setSidebarTopLevelMode] = (0, import_react350.useState)("games");
-  const [leaguesSortMode, setLeaguesSortMode] = (0, import_react350.useState)("on-today");
-  const [leaguesLensSection, setLeaguesLensSection] = (0, import_react350.useState)(null);
-  const [temporaryNavContentSection, setTemporaryNavContentSection] = (0, import_react350.useState)(null);
-  const [temporaryNavContentScope, setTemporaryNavContentScope] = (0, import_react350.useState)(null);
-  const scrollExtensionBrowseTemporalListToTop = (0, import_react350.useCallback)(() => {
+  const [sidebarTopLevelMode, setSidebarTopLevelMode] = (0, import_react351.useState)("games");
+  const [leaguesSortMode, setLeaguesSortMode] = (0, import_react351.useState)("on-today");
+  const [leaguesLensSection, setLeaguesLensSection] = (0, import_react351.useState)(null);
+  const [temporaryNavContentSection, setTemporaryNavContentSection] = (0, import_react351.useState)(null);
+  const [temporaryNavContentScope, setTemporaryNavContentScope] = (0, import_react351.useState)(null);
+  const scrollExtensionBrowseTemporalListToTop = (0, import_react351.useCallback)(() => {
     if (!isGrarfExtensionRenderer()) return;
     scrollGrarfExtensionSidebarTemporalListToTop();
   }, []);
-  const handleTemporaryNavContentNavChange = (0, import_react350.useCallback)(
+  const handleTemporaryNavContentNavChange = (0, import_react351.useCallback)(
     (section, scope) => {
       setTemporaryNavContentSection(section);
       setTemporaryNavContentScope(scope);
@@ -219494,31 +225044,31 @@ function SportsBrowserPrototypeLeftNav({
     },
     [onTemporaryNavContentNavChange, scrollExtensionBrowseTemporalListToTop]
   );
-  const onSidebarTopLevelModeSelect = (0, import_react350.useCallback)((id) => {
+  const onSidebarTopLevelModeSelect = (0, import_react351.useCallback)((id) => {
     setSidebarTopLevelMode(id);
   }, []);
-  const [temporaryNavTopLevel, setTemporaryNavTopLevel] = (0, import_react350.useState)("GAMES");
-  const [temporaryNavLeaguesSearchQuery, setTemporaryNavLeaguesSearchQuery] = (0, import_react350.useState)("");
-  const [aiSearchFocusedGameId, setAiSearchFocusedGameId] = (0, import_react350.useState)(null);
-  const [aiSearchFocusedGameEntity, setAiSearchFocusedGameEntity] = (0, import_react350.useState)(null);
-  const clearAiSearchFocusedGame = (0, import_react350.useCallback)(() => {
+  const [temporaryNavTopLevel, setTemporaryNavTopLevel] = (0, import_react351.useState)("GAMES");
+  const [temporaryNavLeaguesSearchQuery, setTemporaryNavLeaguesSearchQuery] = (0, import_react351.useState)("");
+  const [aiSearchFocusedGameId, setAiSearchFocusedGameId] = (0, import_react351.useState)(null);
+  const [aiSearchFocusedGameEntity, setAiSearchFocusedGameEntity] = (0, import_react351.useState)(null);
+  const clearAiSearchFocusedGame = (0, import_react351.useCallback)(() => {
     setAiSearchFocusedGameId(null);
     setAiSearchFocusedGameEntity(null);
   }, []);
-  const [aiSearchInlineLeagueExploreFocus, setAiSearchInlineLeagueExploreFocus] = (0, import_react350.useState)(null);
-  const clearAiSearchInlineLeagueExplore = (0, import_react350.useCallback)(() => {
+  const [aiSearchInlineLeagueExploreFocus, setAiSearchInlineLeagueExploreFocus] = (0, import_react351.useState)(null);
+  const clearAiSearchInlineLeagueExplore = (0, import_react351.useCallback)(() => {
     setAiSearchInlineLeagueExploreFocus(null);
   }, []);
-  const [aiSearchInlineTemporalFocus, setAiSearchInlineTemporalFocus] = (0, import_react350.useState)(null);
-  const clearAiSearchInlineTemporal = (0, import_react350.useCallback)(() => {
+  const [aiSearchInlineTemporalFocus, setAiSearchInlineTemporalFocus] = (0, import_react351.useState)(null);
+  const clearAiSearchInlineTemporal = (0, import_react351.useCallback)(() => {
     setAiSearchInlineTemporalFocus(null);
   }, []);
-  const clearAiSearchInlineSearchResult = (0, import_react350.useCallback)(() => {
+  const clearAiSearchInlineSearchResult = (0, import_react351.useCallback)(() => {
     clearAiSearchInlineLeagueExplore();
     clearAiSearchInlineTemporal();
   }, [clearAiSearchInlineLeagueExplore, clearAiSearchInlineTemporal]);
   const aiSearchInlineSearchResultActive = aiSearchInlineLeagueExploreFocus != null || aiSearchInlineTemporalFocus != null;
-  const filterExtensionTemporalLeagueSlates = (0, import_react350.useCallback)(
+  const filterExtensionTemporalLeagueSlates = (0, import_react351.useCallback)(
     (slates) => {
       if (!isGrarfExtensionRenderer()) return slates;
       const focusedGameId = aiSearchFocusedGameId?.trim();
@@ -219539,12 +225089,12 @@ function SportsBrowserPrototypeLeftNav({
     },
     [aiSearchFocusedGameId, temporaryNavLeaguesSearchQuery]
   );
-  const extensionCatchUpRecapsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionCatchUpRecapsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesCatchUpRecapsNavSnapshotActive,
     () => false
   );
-  const extensionGroupedCatchUpLeagues = (0, import_react350.useMemo)(() => {
+  const extensionGroupedCatchUpLeagues = (0, import_react351.useMemo)(() => {
     const filtered = filterExtensionTemporalLeagueSlates(catchUpLeagues);
     if (isGrarfExtensionRenderer() && extensionCatchUpRecapsNavActive) {
       const recapsSlates = applyGrarfExtensionGamesYesterdayDirectLeagueRowRecapsSlates(filtered);
@@ -219552,8 +225102,8 @@ function SportsBrowserPrototypeLeftNav({
     }
     return groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(filtered);
   }, [catchUpLeagues, extensionCatchUpRecapsNavActive, filterExtensionTemporalLeagueSlates]);
-  const [extensionGamesYesterdayHighlightsNavigation, setExtensionGamesYesterdayHighlightsNavigation] = (0, import_react350.useState)(null);
-  const handleTemporaryNavTopLevelChange = (0, import_react350.useCallback)(
+  const [extensionGamesYesterdayHighlightsNavigation, setExtensionGamesYesterdayHighlightsNavigation] = (0, import_react351.useState)(null);
+  const handleTemporaryNavTopLevelChange = (0, import_react351.useCallback)(
     (topLevel) => {
       setTemporaryNavTopLevel(topLevel);
       if (topLevel === "GAMES" || topLevel === "RECAPS") {
@@ -219574,14 +225124,14 @@ function SportsBrowserPrototypeLeftNav({
     },
     [scrollExtensionBrowseTemporalListToTop]
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     onSidebarTopLevelModeChange?.(sidebarTopLevelMode);
   }, [onSidebarTopLevelModeChange, sidebarTopLevelMode]);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     onNavigableGamesChange?.(navigableGames);
     traceGrarfLiveSidebarNavigableGames(navigableGames);
   }, [navigableGames, onNavigableGamesChange]);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     onNavigableLeagueKeysChange?.(
       sidebarTopLevelMode === "leagues" ? todayCompleteLeagues.map((slate) => slate.key) : navigableLeagueKeys
     );
@@ -219591,7 +225141,7 @@ function SportsBrowserPrototypeLeftNav({
     sidebarTopLevelMode,
     todayCompleteLeagues
   ]);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (hasUserSelectedTemporalView.current) return;
     if (hasAppliedInitialTemporalDefault.current) return;
     if (!liveGamesUpdatedAt) return;
@@ -219601,7 +225151,7 @@ function SportsBrowserPrototypeLeftNav({
     setCatchUpTodayActive(false);
     setTodayTab("now");
   }, [liveGamesUpdatedAt, nowLeagues]);
-  const compactTemporalView = (0, import_react350.useMemo)(() => {
+  const compactTemporalView = (0, import_react351.useMemo)(() => {
     if (yesterdayOpen) return "yesterday";
     if (catchUpTodayActive) return "final";
     if (todayTab === "byTime") return "byTime";
@@ -219609,17 +225159,17 @@ function SportsBrowserPrototypeLeftNav({
     if (todayTab === "upcoming") return "next";
     return "today";
   }, [catchUpTodayActive, todayTab, yesterdayOpen]);
-  const [extensionGamesTodayByTimeNowMs, setExtensionGamesTodayByTimeNowMs] = (0, import_react350.useState)(
+  const [extensionGamesTodayByTimeNowMs, setExtensionGamesTodayByTimeNowMs] = (0, import_react351.useState)(
     () => Date.now()
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!isGrarfExtensionRenderer() || compactTemporalView !== "byTime") return;
     const tick = () => setExtensionGamesTodayByTimeNowMs(Date.now());
     tick();
     const id = window.setInterval(tick, 6e4);
     return () => window.clearInterval(id);
   }, [compactTemporalView]);
-  const extensionGamesTodayByTimeSlots = (0, import_react350.useMemo)(() => {
+  const extensionGamesTodayByTimeSlots = (0, import_react351.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return [];
     return buildGrarfExtensionGamesTodayByTimeSlots(
       filterExtensionTemporalLeagueSlates(todayCompleteLeagues),
@@ -219630,35 +225180,35 @@ function SportsBrowserPrototypeLeftNav({
     filterExtensionTemporalLeagueSlates,
     todayCompleteLeagues
   ]);
-  const extensionNavSnapshot = (0, import_react350.useSyncExternalStore)(
+  const extensionNavSnapshot = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot
   );
-  const extensionGamesSequentialNavScopeId = (0, import_react350.useMemo)(() => {
+  const extensionGamesSequentialNavScopeId = (0, import_react351.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return null;
     if (sidebarTopLevelMode !== "games" || temporaryNavTopLevel !== "GAMES" && temporaryNavTopLevel !== "RECAPS") {
       return null;
     }
     return resolveGrarfExtensionSidebarSequentialNavScopeId(extensionNavSnapshot);
   }, [extensionNavSnapshot, sidebarTopLevelMode, temporaryNavTopLevel]);
-  const extensionYesterdayHighlightsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionYesterdayHighlightsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionYesterdayRecapsNavActive = (0, import_react350.useSyncExternalStore)(
+  const extensionYesterdayRecapsNavActive = (0, import_react351.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const onTemporalLeagueSelect = (0, import_react350.useCallback)(
+  const onTemporalLeagueSelect = (0, import_react351.useCallback)(
     (leagueKey) => {
       onLeagueSelect?.(leagueKey, { temporalView: compactTemporalView });
     },
     [compactTemporalView, onLeagueSelect]
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!extensionGamesSequentialNavScopeId) {
       return;
     }
@@ -219727,7 +225277,7 @@ function SportsBrowserPrototypeLeftNav({
     selectedLeagueKey,
     yesterdayLeagues
   ]);
-  const toggleCatchUpLeague = (0, import_react350.useCallback)(
+  const toggleCatchUpLeague = (0, import_react351.useCallback)(
     (leagueKey) => {
       if (isGrarfExtensionGamesCatchUpDirectLeagueRowRecapsLeague(leagueKey)) {
         navigateGrarfExtensionGamesYesterdayDirectLeagueRowRecaps(leagueKey);
@@ -219751,14 +225301,14 @@ function SportsBrowserPrototypeLeftNav({
     },
     [extensionSidebarExclusiveLeagueExpansion, onTemporalLeagueSelect]
   );
-  const onExtensionLeaguesNavDestinationSelect = (0, import_react350.useCallback)(
+  const onExtensionLeaguesNavDestinationSelect = (0, import_react351.useCallback)(
     (...args) => {
       onLeaguesNavDestinationSelect?.(...args);
       scheduleGrarfExtensionSidebarActiveSelectionVisible();
     },
     [onLeaguesNavDestinationSelect]
   );
-  const onExtensionLeagueCardLeaguesLensSectionChange = (0, import_react350.useCallback)(
+  const onExtensionLeagueCardLeaguesLensSectionChange = (0, import_react351.useCallback)(
     (section) => {
       setLeaguesLensSection(section);
       const contentTopLevel = resolveTemporaryNavContentTopLevelFromSection(section);
@@ -219774,14 +225324,14 @@ function SportsBrowserPrototypeLeftNav({
       temporaryNavTopLevel
     ]
   );
-  const onExtensionTemporaryNavContentGameDestinationSelect = (0, import_react350.useCallback)(
+  const onExtensionTemporaryNavContentGameDestinationSelect = (0, import_react351.useCallback)(
     (...args) => {
       onTemporaryNavContentGameDestinationSelect?.(...args);
       scheduleGrarfExtensionSidebarActiveSelectionVisible();
     },
     [onTemporaryNavContentGameDestinationSelect]
   );
-  const onCompactTemporalSelect = (0, import_react350.useCallback)((view) => {
+  const onCompactTemporalSelect = (0, import_react351.useCallback)((view) => {
     hasUserSelectedTemporalView.current = true;
     switch (view) {
       case "yesterday":
@@ -219817,7 +225367,7 @@ function SportsBrowserPrototypeLeftNav({
       scrollExtensionBrowseTemporalListToTop();
     }
   }, [scrollExtensionBrowseTemporalListToTop]);
-  const extensionLeagueCardMenuApplyHandlers = (0, import_react350.useMemo)(
+  const extensionLeagueCardMenuApplyHandlers = (0, import_react351.useMemo)(
     () => ({
       onLeagueSection: onExtensionLeagueCardLeaguesLensSectionChange,
       onGamesDestination: (destination, leagueKey) => {
@@ -219839,10 +225389,10 @@ function SportsBrowserPrototypeLeftNav({
       onTemporalLeagueSelect
     ]
   );
-  const [aiSearchTemporaryNavRequest, setAiSearchTemporaryNavRequest] = (0, import_react350.useState)(null);
-  const sidebarScrollContainerRef = (0, import_react350.useRef)(null);
-  const extensionHomeScrollRef = (0, import_react350.useRef)(null);
-  (0, import_react350.useEffect)(() => {
+  const [aiSearchTemporaryNavRequest, setAiSearchTemporaryNavRequest] = (0, import_react351.useState)(null);
+  const sidebarScrollContainerRef = (0, import_react351.useRef)(null);
+  const extensionHomeScrollRef = (0, import_react351.useRef)(null);
+  (0, import_react351.useEffect)(() => {
     if (!isGrarfExtensionRenderer() || !aiSearchInlineSearchResultActive) return;
     const homePage = extensionHomeScrollRef.current;
     if (!homePage) return;
@@ -219852,14 +225402,14 @@ function SportsBrowserPrototypeLeftNav({
     aiSearchInlineSearchResultActive,
     aiSearchInlineTemporalFocus
   ]);
-  const extensionBrowseScrollRef = (0, import_react350.useRef)(null);
-  const extensionTimelinePageRef = (0, import_react350.useRef)(null);
+  const extensionBrowseScrollRef = (0, import_react351.useRef)(null);
+  const extensionTimelinePageRef = (0, import_react351.useRef)(null);
   const extensionSidePanelPageNavigation = isGrarfExtensionSidePanelPageNavigation();
   const extensionSidePanelActiveSection = useGrarfExtensionSidePanelSectionStore(
     (state3) => state3.activeSection
   );
   const extensionCommandCenterDeferredReady = useDeferredMount(0, isGrarfExtensionRenderer());
-  const scrollExtensionSidebarToTemporalNav = (0, import_react350.useCallback)(() => {
+  const scrollExtensionSidebarToTemporalNav = (0, import_react351.useCallback)(() => {
     if (!isGrarfExtensionRenderer()) return;
     if (extensionSidePanelPageNavigation) {
       useGrarfExtensionSidePanelSectionStore.getState().navigateToSection("browse");
@@ -219875,7 +225425,7 @@ function SportsBrowserPrototypeLeftNav({
       requestAnimationFrame(scrollToTemporalNav);
     });
   }, [extensionSidePanelPageNavigation]);
-  const requestTemporaryNavTopLevel = (0, import_react350.useCallback)(
+  const requestTemporaryNavTopLevel = (0, import_react351.useCallback)(
     (topLevel, content) => {
       setAiSearchTemporaryNavRequest({
         topLevel: content?.temporaryNavTopLevel ?? topLevel,
@@ -219890,7 +225440,7 @@ function SportsBrowserPrototypeLeftNav({
     },
     []
   );
-  (0, import_react350.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (!isGrarfExtensionRenderer()) return;
     registerGrarfExtensionLeagueCatchUpSectionNavExplorerSync((payload) => {
       onCompactTemporalSelect(payload.view);
@@ -219904,7 +225454,7 @@ function SportsBrowserPrototypeLeftNav({
     });
     return () => registerGrarfExtensionLeagueCatchUpSectionNavExplorerSync(null);
   }, [handleTemporaryNavTopLevelChange, onCompactTemporalSelect, requestTemporaryNavTopLevel]);
-  const aiSearchGamesCorpus = (0, import_react350.useMemo)(
+  const aiSearchGamesCorpus = (0, import_react351.useMemo)(
     () => buildGrarfExtensionAiSearchEligibleGames({
       nowLeagues,
       upcomingLeagues,
@@ -219913,7 +225463,7 @@ function SportsBrowserPrototypeLeftNav({
     }),
     [catchUpLeagues, nowLeagues, upcomingLeagues, yesterdayLeagues]
   );
-  const aiSearchTemporalGameContext = (0, import_react350.useMemo)(
+  const aiSearchTemporalGameContext = (0, import_react351.useMemo)(
     () => buildGrarfExtensionAiSearchTemporalGameContext({
       nowLeagues,
       upcomingLeagues,
@@ -219922,17 +225472,17 @@ function SportsBrowserPrototypeLeftNav({
     }),
     [catchUpLeagues, nowLeagues, upcomingLeagues, yesterdayLeagues]
   );
-  const aiSearchLeagueLabels = (0, import_react350.useMemo)(() => buildGrarfExtensionAiSearchLeagueLabels(), []);
-  const aiSearchLeagueOptions = (0, import_react350.useMemo)(() => buildGrarfExtensionAiSearchLeagueOptions(), []);
-  const aiSearchHasUpcomingGames = (0, import_react350.useMemo)(
+  const aiSearchLeagueLabels = (0, import_react351.useMemo)(() => buildGrarfExtensionAiSearchLeagueLabels(), []);
+  const aiSearchLeagueOptions = (0, import_react351.useMemo)(() => buildGrarfExtensionAiSearchLeagueOptions(), []);
+  const aiSearchHasUpcomingGames = (0, import_react351.useMemo)(
     () => upcomingLeagues.some((slate) => slate.games.length > 0),
     [upcomingLeagues]
   );
-  const resolveAiSearchGameById = (0, import_react350.useCallback)(
+  const resolveAiSearchGameById = (0, import_react351.useCallback)(
     (gameId) => aiSearchGamesCorpus.find((candidate) => candidate.id === gameId),
     [aiSearchGamesCorpus]
   );
-  const scrollExtensionSidebarToExploreLeagueAfterAiSearch = (0, import_react350.useCallback)(
+  const scrollExtensionSidebarToExploreLeagueAfterAiSearch = (0, import_react351.useCallback)(
     (action) => {
       if (!isGrarfExtensionRenderer()) return;
       if (action?.kind === "temporal" && (action.temporaryNavTopLevel === GRARF_EXTENSION_TEMPORAL_NAV_STANDINGS_TOP_LEVEL || action.temporaryNavTopLevel === GRARF_EXTENSION_TEMPORAL_NAV_STATS_TOP_LEVEL)) {
@@ -219944,7 +225494,7 @@ function SportsBrowserPrototypeLeftNav({
     },
     [resolveAiSearchGameById]
   );
-  const executeGrarfExtensionAiSearchAction = (0, import_react350.useCallback)(
+  const executeGrarfExtensionAiSearchAction = (0, import_react351.useCallback)(
     (action) => {
       const applyEntityScope = () => {
         applyGrarfExtensionAiSearchNavigationScope({
@@ -220143,9 +225693,9 @@ function SportsBrowserPrototypeLeftNav({
   );
   useGrarfExtensionSidebarLeagueExpandScrollHold();
   const sidebarMinimizeSupported = !isGrarfExtensionRenderer();
-  const [sidebarMinimized, setSidebarMinimized] = (0, import_react350.useState)(false);
+  const [sidebarMinimized, setSidebarMinimized] = (0, import_react351.useState)(false);
   const sidebarCollapsed = sidebarMinimizeSupported && sidebarMinimized;
-  (0, import_react350.useLayoutEffect)(() => {
+  (0, import_react351.useLayoutEffect)(() => {
     const trimmedId = selectedGameId?.trim();
     if (!trimmedId) return;
     const scrollContainer = sidebarScrollContainerRef.current;
@@ -220155,11 +225705,11 @@ function SportsBrowserPrototypeLeftNav({
     });
     return () => cancelAnimationFrame(frame);
   }, [selectedGameId]);
-  const temporaryNavDestinationSelection = (0, import_react350.useMemo)(
+  const temporaryNavDestinationSelection = (0, import_react351.useMemo)(
     () => resolveSportsBrowserPrototypeTemporaryNavDestinationSelection(sidebarSelectionPane),
     [sidebarSelectionPane]
   );
-  const extensionTemporalLeagueSubheaderActions = (0, import_react350.useMemo)(() => {
+  const extensionTemporalLeagueSubheaderActions = (0, import_react351.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return null;
     return {
       menuApplyHandlers: extensionLeagueCardMenuApplyHandlers,
@@ -220550,7 +226100,7 @@ function SportsBrowserPrototypeLeftNav({
                                       onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                     }
                                   ),
-                                  extensionGamesTodayByTimeSlots.map((slot) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react350.Fragment, { children: [
+                                  extensionGamesTodayByTimeSlots.map((slot) => /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(import_react351.Fragment, { children: [
                                     /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
                                       GrarfExtensionGamesTodayByTimeSlotHeader,
                                       {
@@ -221007,12 +226557,12 @@ function SportsBrowserPrototypeExtensionSidebarGameNavStrip({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeExtensionSidebarTimelineSection.tsx
 init_define_import_meta_env();
-var import_react351 = __toESM(require_react(), 1);
+var import_react352 = __toESM(require_react(), 1);
 var import_jsx_runtime348 = __toESM(require_jsx_runtime(), 1);
 function SportsBrowserPrototypeExtensionSidebarTimelineSection({ onClipOpen }) {
   const extensionFeedPageLayout = isGrarfExtensionSidePanelPageNavigation();
   const [{ feedFilter, newsPresentation }, { setFeedFilter, setNewsPresentation }] = useGrarfExtensionTimelineFeedFilterState();
-  (0, import_react351.useEffect)(() => {
+  (0, import_react352.useEffect)(() => {
     setGrarfExtensionSidebarSequentialUpDownHandlerForScope(
       GRARF_EXTENSION_TIMELINE_FEED_SEQUENTIAL_NAV_SCOPE,
       {
@@ -221664,7 +227214,7 @@ function SportsBrowserPrototypeUpDownNavControl({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeTerminalFeed.tsx
 init_define_import_meta_env();
-var import_react352 = __toESM(require_react(), 1);
+var import_react353 = __toESM(require_react(), 1);
 var import_jsx_runtime352 = __toESM(require_jsx_runtime(), 1);
 function formatTerminalFeedClock(iso) {
   return formatLiveTrackTerminalClock(iso).slice(0, 5);
@@ -221741,7 +227291,7 @@ function TerminalFeedRow({
 }
 function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }) {
   const timelineItems = useCenterPaneTimelineItems();
-  const feedItems = (0, import_react352.useMemo)(
+  const feedItems = (0, import_react353.useMemo)(
     () => timelineItems.map((item) => {
       const itemUrl = resolveTimelineItemUrl(item);
       if (!itemUrl) return null;
@@ -221779,7 +227329,7 @@ function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }
 
 // ../grarf/desktop/src/hooks/useCommandCenterLayout.ts
 init_define_import_meta_env();
-var import_react353 = __toESM(require_react(), 1);
+var import_react354 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandCenter/buildCommandCenterBestGameRankingInput.ts
 init_define_import_meta_env();
@@ -222086,10 +227636,10 @@ function useCommandCenterLayout() {
   const manualGamesSpineRefreshMs = useManualGamesSpineLiveRefreshMs();
   const adminFeaturedPriorities = useAdminFeaturedPriorityStore((s2) => s2.priorities);
   const operationsFieldsByGameId = useAdminOperationsCardStore((s2) => s2.fieldsByGameId);
-  const [selectedPrimaryId, setSelectedPrimaryId] = (0, import_react353.useState)(
+  const [selectedPrimaryId, setSelectedPrimaryId] = (0, import_react354.useState)(
     null
   );
-  const rankingInput = (0, import_react353.useMemo)(
+  const rankingInput = (0, import_react354.useMemo)(
     () => buildCommandCenterBestGameRankingInput(
       leagues,
       manualDocument,
@@ -222107,20 +227657,20 @@ function useCommandCenterLayout() {
       operationsFieldsByGameId
     ]
   );
-  const candidates = (0, import_react353.useMemo)(
+  const candidates = (0, import_react354.useMemo)(
     () => resolveCommandCenterCandidates(rankingInput),
     [rankingInput]
   );
-  (0, import_react353.useEffect)(() => {
+  (0, import_react354.useEffect)(() => {
     if (!selectedPrimaryId) return;
     if (candidates.some((candidate) => candidate.id === selectedPrimaryId)) return;
     setSelectedPrimaryId(null);
   }, [candidates, selectedPrimaryId]);
-  const layout = (0, import_react353.useMemo)(
+  const layout = (0, import_react354.useMemo)(
     () => resolveCommandCenterLayoutFromCandidates(candidates, selectedPrimaryId),
     [candidates, selectedPrimaryId]
   );
-  const promoteDestination = (0, import_react353.useCallback)((destinationId) => {
+  const promoteDestination = (0, import_react354.useCallback)((destinationId) => {
     setSelectedPrimaryId(destinationId);
   }, []);
   return {
@@ -222585,44 +228135,44 @@ function HomePage() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { homeShellMode } = useAppShell();
-  const [clipsRailMode, setClipsRailMode] = (0, import_react354.useState)(
+  const [clipsRailMode, setClipsRailMode] = (0, import_react355.useState)(
     () => isGrarfWebRenderer2() ? "compact" : "minimized"
   );
-  const [socialRailTvPanelHeightPx, setSocialRailTvPanelHeightPx] = (0, import_react354.useState)(null);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react354.useState)(null);
-  const [gameDeepLinkNotFoundId, setGameDeepLinkNotFoundId] = (0, import_react354.useState)(null);
-  const initialSportsBrowserTabs = (0, import_react354.useMemo)(
+  const [socialRailTvPanelHeightPx, setSocialRailTvPanelHeightPx] = (0, import_react355.useState)(null);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react355.useState)(null);
+  const [gameDeepLinkNotFoundId, setGameDeepLinkNotFoundId] = (0, import_react355.useState)(null);
+  const initialSportsBrowserTabs = (0, import_react355.useMemo)(
     () => createInitialSportsBrowserPrototypeBrowserTabs(),
     []
   );
   const initialSportsBrowserWorkspaceTab = initialSportsBrowserTabs[0];
-  const [sportsBrowserTabs, setSportsBrowserTabs] = (0, import_react354.useState)(() => initialSportsBrowserTabs);
-  const sportsBrowserTabsRef = (0, import_react354.useRef)(initialSportsBrowserTabs);
-  (0, import_react354.useEffect)(() => {
+  const [sportsBrowserTabs, setSportsBrowserTabs] = (0, import_react355.useState)(() => initialSportsBrowserTabs);
+  const sportsBrowserTabsRef = (0, import_react355.useRef)(initialSportsBrowserTabs);
+  (0, import_react355.useEffect)(() => {
     sportsBrowserTabsRef.current = sportsBrowserTabs;
   }, [sportsBrowserTabs]);
-  const [activeSportsBrowserTabId, setActiveSportsBrowserTabId] = (0, import_react354.useState)(
+  const [activeSportsBrowserTabId, setActiveSportsBrowserTabId] = (0, import_react355.useState)(
     initialSportsBrowserWorkspaceTab.id
   );
-  const activeSportsBrowserTabIdRef = (0, import_react354.useRef)(initialSportsBrowserWorkspaceTab.id);
-  const sportsBrowserActivePaneIndexRef = (0, import_react354.useRef)(0);
+  const activeSportsBrowserTabIdRef = (0, import_react355.useRef)(initialSportsBrowserWorkspaceTab.id);
+  const sportsBrowserActivePaneIndexRef = (0, import_react355.useRef)(0);
   const centerPaneNowPresentationMode = useCenterPaneNowPresentationModeStore((s2) => s2.mode);
-  const centerPaneNowPresentationModeRef = (0, import_react354.useRef)(centerPaneNowPresentationMode);
-  (0, import_react354.useEffect)(() => {
+  const centerPaneNowPresentationModeRef = (0, import_react355.useRef)(centerPaneNowPresentationMode);
+  (0, import_react355.useEffect)(() => {
     centerPaneNowPresentationModeRef.current = centerPaneNowPresentationMode;
   }, [centerPaneNowPresentationMode]);
-  const [sportsBrowserNavState, setSportsBrowserNavState] = (0, import_react354.useState)({
+  const [sportsBrowserNavState, setSportsBrowserNavState] = (0, import_react355.useState)({
     canGoBack: false,
     canGoForward: false
   });
-  const sportsBrowserNavigationRef = (0, import_react354.useRef)({
+  const sportsBrowserNavigationRef = (0, import_react355.useRef)({
     goBack: () => {
     },
     goForward: () => {
     }
   });
   const centerPaneTimelineItems = useCenterPaneTimelineItems();
-  const preserveTimelineStoryContextInSidePane = (0, import_react354.useCallback)(
+  const preserveTimelineStoryContextInSidePane = (0, import_react355.useCallback)(
     (url) => {
       const trimmedUrl = url?.trim();
       if (!trimmedUrl) return;
@@ -222652,16 +228202,16 @@ function HomePage() {
     setSportsBrowserTabs,
     setSportsBrowserNavState
   });
-  const onSportsBrowserNavigationReady = (0, import_react354.useCallback)(
+  const onSportsBrowserNavigationReady = (0, import_react355.useCallback)(
     (navigation2) => {
       sportsBrowserNavigationRef.current = navigation2;
     },
     []
   );
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     syncNavState();
   }, [centerPaneNowPresentationMode, syncNavState]);
-  const updateActiveSportsBrowserTab = (0, import_react354.useCallback)(
+  const updateActiveSportsBrowserTab = (0, import_react355.useCallback)(
     (update) => {
       setSportsBrowserTabs(
         (tabs) => tabs.map((tab) => {
@@ -222672,7 +228222,7 @@ function HomePage() {
     },
     []
   );
-  const updateSportsBrowserTabForSidebarSelection = (0, import_react354.useCallback)(
+  const updateSportsBrowserTabForSidebarSelection = (0, import_react355.useCallback)(
     (update) => {
       const priorActiveTabId = activeSportsBrowserTabIdRef.current;
       let nextActiveTabId = priorActiveTabId;
@@ -222753,7 +228303,7 @@ function HomePage() {
     },
     [commitPaneHistoryBeforeChange, syncNavState]
   );
-  const onSportsBrowserActivePaneIndexChange = (0, import_react354.useCallback)(
+  const onSportsBrowserActivePaneIndexChange = (0, import_react355.useCallback)(
     (index2) => {
       sportsBrowserActivePaneIndexRef.current = index2;
       updateActiveSportsBrowserTab((tab) => ({ ...tab, activePaneIndex: index2 }));
@@ -222761,7 +228311,7 @@ function HomePage() {
     },
     [updateActiveSportsBrowserTab, syncNavState]
   );
-  const onSelectSportsBrowserTab = (0, import_react354.useCallback)(
+  const onSelectSportsBrowserTab = (0, import_react355.useCallback)(
     (tabId) => {
       const resolvedTabId = tabId === COMMAND_CENTER_SPORTS_BROWSER_TAB_ID ? COMMAND_CENTER_SPORTS_BROWSER_TAB_ID : tabId;
       setSportsBrowserTabs((tabs) => {
@@ -222778,14 +228328,14 @@ function HomePage() {
     },
     [syncNavState]
   );
-  const onAddSportsBrowserTab = (0, import_react354.useCallback)(() => {
+  const onAddSportsBrowserTab = (0, import_react355.useCallback)(() => {
     const newTab = createFreshSportsBrowserPrototypeBrowserTabState();
     activeSportsBrowserTabIdRef.current = newTab.id;
     sportsBrowserActivePaneIndexRef.current = newTab.activePaneIndex;
     setSportsBrowserTabs((tabs) => [...tabs, newTab]);
     setActiveSportsBrowserTabId(newTab.id);
   }, []);
-  const onCloseSportsBrowserTab = (0, import_react354.useCallback)(
+  const onCloseSportsBrowserTab = (0, import_react355.useCallback)(
     (tabId) => {
       removePaneHistoryForTab(tabId);
       const priorActiveTabId = activeSportsBrowserTabIdRef.current;
@@ -222812,15 +228362,15 @@ function HomePage() {
     },
     [removePaneHistoryForTab, syncNavState]
   );
-  const [sportsBrowserTerminalFeedOpen, setSportsBrowserTerminalFeedOpen] = (0, import_react354.useState)(false);
-  const [gameWatchActive, setGameWatchActive] = (0, import_react354.useState)(false);
-  const [gcProviderId, setGcProviderId] = (0, import_react354.useState)(
+  const [sportsBrowserTerminalFeedOpen, setSportsBrowserTerminalFeedOpen] = (0, import_react355.useState)(false);
+  const [gameWatchActive, setGameWatchActive] = (0, import_react355.useState)(false);
+  const [gcProviderId, setGcProviderId] = (0, import_react355.useState)(
     void 0
   );
-  const [gameUtilityTab, setGameUtilityTab] = (0, import_react354.useState)("signals");
-  const homeStartupResetDone = (0, import_react354.useRef)(false);
-  const focusSessionKeysRef = (0, import_react354.useRef)(/* @__PURE__ */ new Set());
-  const skipStartupResetForBootstrap = (0, import_react354.useMemo)(() => {
+  const [gameUtilityTab, setGameUtilityTab] = (0, import_react355.useState)("signals");
+  const homeStartupResetDone = (0, import_react355.useRef)(false);
+  const focusSessionKeysRef = (0, import_react355.useRef)(/* @__PURE__ */ new Set());
+  const skipStartupResetForBootstrap = (0, import_react355.useMemo)(() => {
     const intent = resolveInitialUrlBootstrapIntent(peekInitialBrowserPathname()).intent;
     return intent.kind === "league-hub" || intent.kind === "game" || intent.kind === "intel";
   }, []);
@@ -222836,44 +228386,44 @@ function HomePage() {
   const isAdminMode = useAdminModeStore((s2) => s2.isAdminMode);
   useHomeOperationalPrioritization();
   useCanonicalHeadlinesLeagueWorkspaceNavigation();
-  const [overlay, dispatchOverlay] = (0, import_react354.useReducer)(
+  const [overlay, dispatchOverlay] = (0, import_react355.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const [wsState, dispatch] = (0, import_react354.useReducer)(
+  const [wsState, dispatch] = (0, import_react355.useReducer)(
     workspaceTabReducer,
     void 0,
     () => workspaceStateForShellMode("home")
   );
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) {
       dispatch({ type: "reset", state: workspaceStateForShellMode(homeShellMode) });
     }
   }, [homeShellMode, isHomeOps]);
-  const contentOverlayTabs = (0, import_react354.useMemo)(
+  const contentOverlayTabs = (0, import_react355.useMemo)(
     () => overlay.tabs.filter((tab) => !isCenterPaneApplicationModeTab(tab)),
     [overlay.tabs]
   );
-  const activeContentOverlayId = (0, import_react354.useMemo)(() => {
+  const activeContentOverlayId = (0, import_react355.useMemo)(() => {
     if (!overlay.activeId) return null;
     const tab = overlay.tabs.find((t2) => t2.id === overlay.activeId);
     if (!tab || isCenterPaneApplicationModeTab(tab)) return null;
     return overlay.activeId;
   }, [overlay.activeId, overlay.tabs]);
   useSyncGuidedAttentionWorkspaceFocus(isHomeOps, activeContentOverlayId);
-  const activeContentOverlayWorkspace = (0, import_react354.useMemo)(() => {
+  const activeContentOverlayWorkspace = (0, import_react355.useMemo)(() => {
     if (!activeContentOverlayId) return null;
     return contentOverlayTabs.find((t2) => t2.id === activeContentOverlayId) ?? null;
   }, [contentOverlayTabs, activeContentOverlayId]);
-  const socialRailActiveGameId = (0, import_react354.useMemo)(() => {
+  const socialRailActiveGameId = (0, import_react355.useMemo)(() => {
     if (!isHomeOps || !activeContentOverlayId) return null;
     const gameId = overlayActiveGameId(overlay);
     if (!gameId) return null;
     const game = findLiveGameById(gameId);
     return resolveSocialRailActiveGame(game) ? gameId : null;
   }, [isHomeOps, activeContentOverlayId, overlay]);
-  const socialRailActiveGameWorkspace = (0, import_react354.useMemo)(() => {
+  const socialRailActiveGameWorkspace = (0, import_react355.useMemo)(() => {
     if (!isHomeOps || !activeContentOverlayId) return null;
     return activeContentOverlayWorkspace;
   }, [isHomeOps, activeContentOverlayId, activeContentOverlayWorkspace]);
@@ -222889,7 +228439,7 @@ function HomePage() {
   const showBrowserSubmenus = !activeContentOverlayId && centerPaneMode === "browser" && !isSportsBrowserPrototype && (isGrarfElectronRenderer() || centerPaneNowPresentationMode === "terminal");
   const showHomeBrowserSourceCardsCenter = showBrowserSubmenus && (liveSubmenuId === "livetrack" || liveSubmenuId === "fantasy" || liveSubmenuId === "betting");
   const activeGamePayload = activeContentOverlayWorkspace?.type === "game" ? activeContentOverlayWorkspace.gamePayload : null;
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     return registerHomeLeagueHubOverlayBridge({
       openTab: (tab) => {
@@ -222904,7 +228454,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     return registerMlbTeamHubOverlayBridge({
       openTab: (tab) => {
@@ -222917,7 +228467,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     return registerTeamHubOverlayBridge({
       openTab: (tab) => {
@@ -222927,7 +228477,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     return registerBrowserFantasyCenterPaneBridge({
       prepareCenterPane: () => {
@@ -222937,7 +228487,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     const hubId = isHomeLeagueHubWorkspaceTab(activeContentOverlayWorkspace) ? activeContentOverlayWorkspace.leagueHubId : null;
     if (!hubId) return;
@@ -222946,7 +228496,7 @@ function HomePage() {
       useHomeLeagueWorkspaceStore.getState().setActiveId(hubId);
     }
   }, [isHomeOps, activeContentOverlayWorkspace]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!activeGamePayload) {
       setGameWatchActive(false);
       setGcProviderId(void 0);
@@ -222955,10 +228505,10 @@ function HomePage() {
     setGcProviderId(activeGamePayload.defaultGamecenterProvider);
     setGameWatchActive(!!activeGamePayload.startInWatchMode);
   }, [activeGamePayload?.gameId, activeGamePayload?.startInWatchMode]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     setGameUtilityTab("signals");
   }, [activeGamePayload?.gameId]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps || centerPaneMode === "whiparound") return;
     const activeTab = overlay.tabs.find((tab) => tab.id === overlay.activeId);
     if (activeTab?.type === "game" && activeTab.gamePayload?.startInWatchMode && activeTab.closable) {
@@ -222966,7 +228516,7 @@ function HomePage() {
       dispatchOverlay({ type: "select", id: null });
     }
   }, [centerPaneMode, isHomeOps, overlay.activeId, overlay.tabs]);
-  const gameWatchCoordination = (0, import_react354.useMemo)(() => {
+  const gameWatchCoordination = (0, import_react355.useMemo)(() => {
     if (activeContentOverlayWorkspace?.type !== "game" || !activeGamePayload) return void 0;
     return {
       watchActive: gameWatchActive,
@@ -222975,7 +228525,7 @@ function HomePage() {
       onGamecenterProviderChange: setGcProviderId
     };
   }, [activeContentOverlayWorkspace?.type, activeGamePayload, gameWatchActive, gcProviderId]);
-  const onReturnToLeagueFromSocialRail = (0, import_react354.useCallback)(() => {
+  const onReturnToLeagueFromSocialRail = (0, import_react355.useCallback)(() => {
     if (activeContentOverlayWorkspace?.type !== "game") return;
     setGameWatchActive(false);
     clearCenterEmbedForSpineGameSelect();
@@ -222984,7 +228534,7 @@ function HomePage() {
     dispatchOverlay({ type: "select", id: null });
     setLastClickedGameId(null);
   }, [activeContentOverlayWorkspace]);
-  const activeHomeWorkspace = (0, import_react354.useMemo)(() => {
+  const activeHomeWorkspace = (0, import_react355.useMemo)(() => {
     if (isHomeOps) return activeContentOverlayWorkspace;
     if (wsState.tabs.length === 0) return null;
     return wsState.tabs.find((t2) => t2.id === wsState.activeId) ?? wsState.tabs[0] ?? null;
@@ -222999,11 +228549,11 @@ function HomePage() {
     liveSubmenuId: isHomeOps && !activeContentOverlayId ? liveSubmenuId : void 0,
     leagueHubCategoryId
   });
-  const homeStatusLabel = (0, import_react354.useMemo)(() => {
+  const homeStatusLabel = (0, import_react355.useMemo)(() => {
     if (activeContentOverlayWorkspace?.title) return activeContentOverlayWorkspace.title;
     return "Select a game from the spine";
   }, [activeContentOverlayWorkspace]);
-  const spineSelectedId = (0, import_react354.useMemo)(() => {
+  const spineSelectedId = (0, import_react355.useMemo)(() => {
     if (isHomeOps) {
       const fromTab = overlayActiveGameId(overlay);
       if (fromTab) return fromTab;
@@ -223011,7 +228561,7 @@ function HomePage() {
     }
     return lastClickedGameId;
   }, [isHomeOps, overlay, lastClickedGameId]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     const current = new Set(
       overlay.tabs.map((tab) => resolveHomeSourceFocusSessionKey(tab)).filter((key2) => key2 != null)
@@ -223029,7 +228579,7 @@ function HomePage() {
     }
     focusSessionKeysRef.current = current;
   }, [isHomeOps, overlay.tabs]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     if (!activeContentOverlayId) {
       setPerformanceContext({ detail: "home-idle" });
@@ -223046,31 +228596,31 @@ function HomePage() {
   const showLeagueMediaStrip = !isSportsBrowserPrototype && (isGrarfWebRenderer2() || shouldShowLeagueAmbientMediaStrip(activeHomeWorkspace));
   const clipsDeferredReady = useDeferredMount(1500, showLeagueMediaStrip && !isGrarfWebRenderer2());
   const clipsReady = isGrarfWebRenderer2() ? showLeagueMediaStrip : clipsDeferredReady;
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!showLeagueMediaStrip) setClipsRailMode("minimized");
   }, [showLeagueMediaStrip]);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isGrarfWebRenderer2()) return;
     if (activeHomeWorkspace?.type !== "game") return;
     setClipsRailMode("minimized");
   }, [activeHomeWorkspace?.id, activeHomeWorkspace?.type]);
-  const onMlbSportscapeInlineWorkspaceOpen = (0, import_react354.useCallback)(() => {
+  const onMlbSportscapeInlineWorkspaceOpen = (0, import_react355.useCallback)(() => {
     setClipsRailMode("minimized");
   }, []);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps) return;
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, [isHomeOps]);
-  const watchDispatch = (0, import_react354.useCallback)((action) => {
+  const watchDispatch = (0, import_react355.useCallback)((action) => {
     dispatchOverlay(action);
   }, []);
-  const onSelectGame = (0, import_react354.useCallback)(
+  const onSelectGame = (0, import_react355.useCallback)(
     (gameId, enrichedGame) => {
       setGameDeepLinkNotFoundId(null);
       setLastClickedGameId(gameId);
@@ -223087,7 +228637,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const operationalAlertActions = (0, import_react354.useMemo)(
+  const operationalAlertActions = (0, import_react355.useMemo)(
     () => ({
       openGame: (gameId) => {
         if (isHomeOps) {
@@ -223108,7 +228658,7 @@ function HomePage() {
     [isHomeOps, onSelectGame, dispatch]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const orchestrationExecutionDriver = (0, import_react354.useMemo)(
+  const orchestrationExecutionDriver = (0, import_react355.useMemo)(
     () => isHomeOps ? {
       hostId: "home",
       getCurrentPrimaryGameId: () => {
@@ -223129,10 +228679,10 @@ function HomePage() {
     [isHomeOps, activeContentOverlayWorkspace, overlay, lastClickedGameId, onSelectGame]
   );
   useOrchestrationExecutionRegistration(orchestrationExecutionDriver);
-  const onSocialRailTvPanelHeightChange = (0, import_react354.useCallback)((heightPx) => {
+  const onSocialRailTvPanelHeightChange = (0, import_react355.useCallback)((heightPx) => {
     setSocialRailTvPanelHeightPx(heightPx > 0 ? heightPx : null);
   }, []);
-  const onOpenIntelligence = (0, import_react354.useCallback)(
+  const onOpenIntelligence = (0, import_react355.useCallback)(
     (briefingId, title) => {
       const tab = buildIntelligenceWorkspaceTab(briefingId, title);
       if (isHomeOps) dispatchOverlay({ type: "open", tab });
@@ -223140,10 +228690,10 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onGameDeepLinkNotFound = (0, import_react354.useCallback)((gameId) => {
+  const onGameDeepLinkNotFound = (0, import_react355.useCallback)((gameId) => {
     setGameDeepLinkNotFoundId(gameId);
   }, []);
-  const onGameDeepLinkRouteCleared = (0, import_react354.useCallback)(() => {
+  const onGameDeepLinkRouteCleared = (0, import_react355.useCallback)(() => {
     setGameDeepLinkNotFoundId(null);
   }, []);
   useInitialUrlBootstrap({
@@ -223166,7 +228716,7 @@ function HomePage() {
     onGameNotFound: onGameDeepLinkNotFound,
     onGameRouteCleared: onGameDeepLinkRouteCleared
   });
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     if (!isHomeOps || homeStartupResetDone.current) return;
     homeStartupResetDone.current = true;
     if (skipStartupResetForBootstrap) return;
@@ -223175,7 +228725,7 @@ function HomePage() {
     dispatchOverlay({ type: "dismissWorkspaceTabs" });
     dispatchOverlay({ type: "select", id: null });
   }, [isHomeOps, skipStartupResetForBootstrap]);
-  const onOpenYoutubeWorkspace = (0, import_react354.useCallback)(
+  const onOpenYoutubeWorkspace = (0, import_react355.useCallback)(
     (title, videoId) => {
       void clearWorkspaceEmbedsForYoutubeLaunch();
       const tab = buildYoutubeWorkspaceTab(title, videoId, { idPrefix: "home-yt" });
@@ -223185,7 +228735,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onTimelineClipOpen = (0, import_react354.useCallback)(
+  const onTimelineClipOpen = (0, import_react355.useCallback)(
     (clip) => {
       const videoId = youtubeVideoIdFromUrl(clip.videoUrl);
       if (!videoId) return;
@@ -223193,7 +228743,7 @@ function HomePage() {
     },
     [onOpenYoutubeWorkspace]
   );
-  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react354.useCallback)(
+  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react355.useCallback)(
     (title, videoId) => {
       void clearWorkspaceEmbedsForYoutubeLaunch();
       const tab = buildYoutubeWorkspaceTab(title, videoId, {
@@ -223207,7 +228757,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const openUrlWorkspaceTab = (0, import_react354.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react355.useCallback)(
     (tab) => {
       if (isHomeOps) dispatchOverlay({ type: "open", tab });
       else dispatch({ type: "open", tab });
@@ -223215,13 +228765,13 @@ function HomePage() {
     [isHomeOps]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  (0, import_react354.useEffect)(() => {
+  (0, import_react355.useEffect)(() => {
     return registerNavigationWorkspaceDispatch((action) => {
       if (action.type !== "open") return;
       openUrlWorkspaceTab(action.tab);
     });
   }, [openUrlWorkspaceTab]);
-  const onOpenLiveShow = (0, import_react354.useCallback)(
+  const onOpenLiveShow = (0, import_react355.useCallback)(
     (req) => {
       if (isDemoDanLeBatardShowWatchRequest(req.channelId)) {
         const tab2 = buildDemoDanLeBatardUrlWorkspaceTab(req.title);
@@ -223242,7 +228792,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onTickerNavigate = (0, import_react354.useCallback)(
+  const onTickerNavigate = (0, import_react355.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -223269,7 +228819,7 @@ function HomePage() {
     },
     [isHomeOps, onSelectGame, navigate]
   );
-  const onHomeSourceArticleNavigate = (0, import_react354.useCallback)(
+  const onHomeSourceArticleNavigate = (0, import_react355.useCallback)(
     (sectionId, source, articleUrl) => {
       const sessionKey = `${sectionId}-${source.id}`;
       useHomeSourceFocusStore.getState().setSelectedArticle(sessionKey, articleUrl);
@@ -223278,7 +228828,7 @@ function HomePage() {
     },
     []
   );
-  const onHomeSourceFullscreen = (0, import_react354.useCallback)((sectionId, source) => {
+  const onHomeSourceFullscreen = (0, import_react355.useCallback)((sectionId, source) => {
     const sessionKey = `${sectionId}-${source.id}`;
     useHomeSourceFocusStore.getState().clearSelectedArticle(sessionKey);
     if (isCanonicalWebBrowserRenderer()) {
@@ -223289,17 +228839,17 @@ function HomePage() {
     clearCenterEmbedForSpineGameSelect();
     dispatchOverlay({ type: "open", tab: buildHomeSourceFocusTab(sectionId, source, entryUrl) });
   }, []);
-  const onSelectCenterPaneWorkspace = (0, import_react354.useCallback)(() => {
+  const onSelectCenterPaneWorkspace = (0, import_react355.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
     dispatchOverlay({ type: "dismissWorkspaceTabs" });
   }, []);
-  const onOverlayTabSelect = (0, import_react354.useCallback)((id) => {
+  const onOverlayTabSelect = (0, import_react355.useCallback)((id) => {
     dispatchOverlay({ type: "select", id });
   }, []);
-  const onOverlayTabClose = (0, import_react354.useCallback)((id) => {
+  const onOverlayTabClose = (0, import_react355.useCallback)((id) => {
     dispatchOverlay({ type: "close", id });
   }, []);
-  const onSportsBrowserLeagueSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserLeagueSelect = (0, import_react355.useCallback)(
     (leagueKey, context2) => {
       const horseRacingTemporalView = normalizeSportsBrowserPrototypeSidebarHorseRacingTemporalView(
         context2?.temporalView
@@ -223348,7 +228898,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserLeaguesNavDestinationSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserLeaguesNavDestinationSelect = (0, import_react355.useCallback)(
     (leagueKey, section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -223368,7 +228918,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGlobalNavDestinationSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserGlobalNavDestinationSelect = (0, import_react355.useCallback)(
     (section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -223388,7 +228938,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentNavChange = (0, import_react354.useCallback)(
+  const onSportsBrowserTemporaryNavContentNavChange = (0, import_react355.useCallback)(
     (section, scope) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -223407,7 +228957,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavTeamContentDestinationSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserTemporaryNavTeamContentDestinationSelect = (0, import_react355.useCallback)(
     (input, teamContentSectionIndex, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -223426,7 +228976,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentTeamDestinationSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserTemporaryNavContentTeamDestinationSelect = (0, import_react355.useCallback)(
     (input, section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -223445,7 +228995,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavGameInlineNavigate = (0, import_react354.useCallback)(
+  const onSportsBrowserTemporaryNavGameInlineNavigate = (0, import_react355.useCallback)(
     (game, action) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -223464,7 +229014,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentGameDestinationSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserTemporaryNavContentGameDestinationSelect = (0, import_react355.useCallback)(
     (game, section) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -223483,7 +229033,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserGameSelect = (0, import_react355.useCallback)(
     (game) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -223493,7 +229043,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameTeamSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserGameTeamSelect = (0, import_react355.useCallback)(
     (game, side) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -223506,7 +229056,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserLeaguesTabTeamSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserLeaguesTabTeamSelect = (0, import_react355.useCallback)(
     (input) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -223518,7 +229068,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameContextSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserGameContextSectionSelect = (0, import_react355.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223548,7 +229098,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserGameTeamContextSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserGameTeamContextSectionSelect = (0, import_react355.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223575,7 +229125,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbUpcomingParentTabSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserMlbUpcomingParentTabSelect = (0, import_react355.useCallback)(
     (paneIndex, parent) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223601,7 +229151,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbUpcomingChildSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserMlbUpcomingChildSectionSelect = (0, import_react355.useCallback)(
     (paneIndex, section) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223627,7 +229177,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbLiveParentTabSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserMlbLiveParentTabSelect = (0, import_react355.useCallback)(
     (paneIndex, parent) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223648,7 +229198,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbLiveChildSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserMlbLiveChildSectionSelect = (0, import_react355.useCallback)(
     (paneIndex, section) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223669,7 +229219,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserLeagueContextSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserLeagueContextSectionSelect = (0, import_react355.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223683,7 +229233,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserSelectGlobalWebsites = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserSelectGlobalWebsites = (0, import_react355.useCallback)(() => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -223696,7 +229246,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const onSportsBrowserSelectSoccerArchWebsites = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserSelectSoccerArchWebsites = (0, import_react355.useCallback)(() => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -223709,7 +229259,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const onSportsBrowserWebsiteTabSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserWebsiteTabSelect = (0, import_react355.useCallback)(
     (paneIndex, tabIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -223744,7 +229294,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOpenUrl = (0, import_react354.useCallback)((url) => {
+  const onSportsBrowserOpenUrl = (0, import_react355.useCallback)((url) => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -223753,7 +229303,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const sportsBrowserWatchDispatch = (0, import_react354.useCallback)(
+  const sportsBrowserWatchDispatch = (0, import_react355.useCallback)(
     (action) => {
       if (action.type !== "open") return;
       const url = resolveWatchOverlayTabStreamUrl(action.tab);
@@ -223771,7 +229321,7 @@ function HomePage() {
   } = useHomeSpineGameInteractions({
     watchDispatch: sportsBrowserWatchDispatch
   });
-  const onSportsBrowserWatchLive = (0, import_react354.useCallback)(
+  const onSportsBrowserWatchLive = (0, import_react355.useCallback)(
     (gameId) => {
       const game = findGamesSpineGameForWatchLive(gameId);
       if (!game || !gameHasHomeSpineWatchLive(game)) {
@@ -223805,7 +229355,7 @@ function HomePage() {
     },
     [spineOnSportsBrowserWatchLive, updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserSocialLive = (0, import_react354.useCallback)(
+  const onSportsBrowserSocialLive = (0, import_react355.useCallback)(
     (gameId) => {
       const game = findGamesSpineGameById(gameId);
       if (!game || !isMlbLiveGameWorkspace(game)) return;
@@ -223826,7 +229376,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserNewsTickerNavigate = (0, import_react354.useCallback)(
+  const onSportsBrowserNewsTickerNavigate = (0, import_react355.useCallback)(
     (url, title) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -223845,7 +229395,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserNewsTimelineViewChange = (0, import_react354.useCallback)(
+  const onSportsBrowserNewsTimelineViewChange = (0, import_react355.useCallback)(
     (paneIndex, viewState, url) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -223870,7 +229420,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOpenTimelineInMainBrowserContent = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserOpenTimelineInMainBrowserContent = (0, import_react355.useCallback)(() => {
     if (isGrarfExtensionRenderer()) return;
     if (centerPaneNowPresentationMode === "timeline") {
       selectCenterPaneTerminalPresentation();
@@ -223888,7 +229438,7 @@ function HomePage() {
     recordPresentationHistoryBeforeTimeline,
     updateActiveTabWithPaneHistory
   ]);
-  const onSportsBrowserOpenTimelineInSidePane = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserOpenTimelineInSidePane = (0, import_react355.useCallback)(() => {
     if (isGrarfExtensionRenderer()) return;
     if (centerPaneNowPresentationMode === "timeline") {
       selectCenterPaneTerminalPresentation();
@@ -223925,10 +229475,10 @@ function HomePage() {
     preserveTimelineStoryContextInSidePane,
     updateActiveTabWithPaneHistory
   ]);
-  const onOpenPreNewsElectronHome = (0, import_react354.useCallback)(() => {
+  const onOpenPreNewsElectronHome = (0, import_react355.useCallback)(() => {
     applyDesktopPrimaryNavTab("now", navigate, pathname);
   }, [navigate, pathname]);
-  const onSportsBrowserOpenTerminalPost = (0, import_react354.useCallback)(
+  const onSportsBrowserOpenTerminalPost = (0, import_react355.useCallback)(
     (url) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -223944,7 +229494,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOmniboxNavigate = (0, import_react354.useCallback)(
+  const onSportsBrowserOmniboxNavigate = (0, import_react355.useCallback)(
     (input) => {
       const url = resolveOmniboxNavigationUrl(input);
       if (!url) return;
@@ -223960,7 +229510,7 @@ function HomePage() {
     },
     []
   );
-  const onSportsBrowserAddSplitPane = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserAddSplitPane = (0, import_react355.useCallback)(() => {
     updateActiveTabWithPaneHistory((tab) => ({
       ...tab,
       splitPaneCount: tab.splitPaneCount + 1,
@@ -223968,7 +229518,7 @@ function HomePage() {
       splitPaneLeftWidthRatio: void 0
     }));
   }, [updateActiveTabWithPaneHistory]);
-  const onSportsBrowserRemoveSplitPane = (0, import_react354.useCallback)(() => {
+  const onSportsBrowserRemoveSplitPane = (0, import_react355.useCallback)(() => {
     updateActiveTabWithPaneHistory((tab) => ({
       ...tab,
       splitPaneCount: Math.max(1, tab.splitPaneCount - 1),
@@ -223990,31 +229540,31 @@ function HomePage() {
   const sportsBrowserActivePaneIndex = activeSportsBrowserTab?.activePaneIndex ?? 0;
   const sportsBrowserSplitPaneLeftWidthRatio = activeSportsBrowserTab?.splitPaneLeftWidthRatio;
   const sportsBrowserActivePaneUrl = sportsBrowserPaneStates[sportsBrowserActivePaneIndex]?.url ?? null;
-  const sportsBrowserSidebarSelection = (0, import_react354.useMemo)(
+  const sportsBrowserSidebarSelection = (0, import_react355.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarSelectionFromActiveTab(activeSportsBrowserTab),
     [activeSportsBrowserTab]
   );
   const sportsBrowserSelectedGameId = sportsBrowserSidebarSelection.selectedGameId;
   const sportsBrowserSelectedLeagueKey = sportsBrowserSidebarSelection.selectedLeagueKey;
   const sportsBrowserSelectedSidebarArchLeagueKey = sportsBrowserSidebarSelection.selectedSidebarArchLeagueKey;
-  const [sportsBrowserSidebarNavigableGames, setSportsBrowserSidebarNavigableGames] = (0, import_react354.useState)([]);
-  const [sportsBrowserSidebarNavigableLeagueKeys, setSportsBrowserSidebarNavigableLeagueKeys] = (0, import_react354.useState)([]);
-  const [sportsBrowserUpDownNavMode, setSportsBrowserUpDownNavMode] = (0, import_react354.useState)("games");
-  const [sportsBrowserSidebarTopLevelMode, setSportsBrowserSidebarTopLevelMode] = (0, import_react354.useState)("games");
-  const onSportsBrowserSidebarTopLevelModeChange = (0, import_react354.useCallback)((mode) => {
+  const [sportsBrowserSidebarNavigableGames, setSportsBrowserSidebarNavigableGames] = (0, import_react355.useState)([]);
+  const [sportsBrowserSidebarNavigableLeagueKeys, setSportsBrowserSidebarNavigableLeagueKeys] = (0, import_react355.useState)([]);
+  const [sportsBrowserUpDownNavMode, setSportsBrowserUpDownNavMode] = (0, import_react355.useState)("games");
+  const [sportsBrowserSidebarTopLevelMode, setSportsBrowserSidebarTopLevelMode] = (0, import_react355.useState)("games");
+  const onSportsBrowserSidebarTopLevelModeChange = (0, import_react355.useCallback)((mode) => {
     setSportsBrowserSidebarTopLevelMode(mode);
   }, []);
   const sportsBrowserUpDownNavEffectiveMode = sportsBrowserSidebarTopLevelMode === "leagues" ? "leagues" : sportsBrowserUpDownNavMode;
-  const onSportsBrowserSidebarNavigableGamesChange = (0, import_react354.useCallback)((games) => {
+  const onSportsBrowserSidebarNavigableGamesChange = (0, import_react355.useCallback)((games) => {
     setSportsBrowserSidebarNavigableGames(games);
   }, []);
-  const onSportsBrowserSidebarNavigableLeagueKeysChange = (0, import_react354.useCallback)(
+  const onSportsBrowserSidebarNavigableLeagueKeysChange = (0, import_react355.useCallback)(
     (leagueKeys) => {
       setSportsBrowserSidebarNavigableLeagueKeys(leagueKeys);
     },
     []
   );
-  const sportsBrowserUpDownNavCurrentLeagueKey = (0, import_react354.useMemo)(
+  const sportsBrowserUpDownNavCurrentLeagueKey = (0, import_react355.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarUpDownNavCurrentLeagueKey({
       navigableLeagueKeys: sportsBrowserSidebarNavigableLeagueKeys,
       currentGameId: sportsBrowserSelectedGameId,
@@ -224028,25 +229578,25 @@ function HomePage() {
       sportsBrowserSidebarNavigableLeagueKeys
     ]
   );
-  const onSportsBrowserSidebarLeagueNavigate = (0, import_react354.useCallback)(
+  const onSportsBrowserSidebarLeagueNavigate = (0, import_react355.useCallback)(
     (leagueKey) => {
       onSportsBrowserLeagueSelect(leagueKey);
     },
     [onSportsBrowserLeagueSelect]
   );
-  const extensionGamesYesterdayHighlightsActiveGameId = (0, import_react354.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsActiveGameId = (0, import_react355.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     getGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     () => null
   );
-  const extensionTemporalNavSnapshot = (0, import_react354.useSyncExternalStore)(
+  const extensionTemporalNavSnapshot = (0, import_react355.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot
   );
   const extensionNewsOutletsSequentialNavActive = isGrarfExtensionRenderer() && resolveGrarfExtensionSidebarSequentialNavScopeId(extensionTemporalNavSnapshot) === "news-outlets";
   const extensionSidebarSequentialUpDownNavigation = isGrarfExtensionRenderer() && (isGrarfExtensionSidebarSequentialUpDownNavigationActive() || extensionNewsOutletsSequentialNavActive);
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react354.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react355.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
@@ -224077,7 +229627,7 @@ function HomePage() {
   );
   const [extensionTimelineFeedFilter] = useGrarfExtensionTimelineFeedFilterState();
   const extensionFeedNewsBySourceSequentialNavActive = isGrarfExtensionRenderer() && extensionSidePanelActiveSection === "timeline" && extensionTimelineFeedFilter.feedFilter === "news" && extensionTimelineFeedFilter.newsPresentation === "by_source";
-  const navigateSportsBrowserSidebarGameUpForUi = (0, import_react354.useCallback)(() => {
+  const navigateSportsBrowserSidebarGameUpForUi = (0, import_react355.useCallback)(() => {
     if (extensionNewsOutletsSequentialNavActive) {
       stepGrarfExtensionNewsOutletsSequentialNav("news", "up");
       return;
@@ -224088,7 +229638,7 @@ function HomePage() {
     }
     navigateSportsBrowserSidebarGameUp();
   }, [extensionNewsOutletsSequentialNavActive, navigateSportsBrowserSidebarGameUp]);
-  const navigateSportsBrowserSidebarGameDownForUi = (0, import_react354.useCallback)(() => {
+  const navigateSportsBrowserSidebarGameDownForUi = (0, import_react355.useCallback)(() => {
     if (extensionNewsOutletsSequentialNavActive) {
       stepGrarfExtensionNewsOutletsSequentialNav("news", "down");
       return;
@@ -224105,7 +229655,7 @@ function HomePage() {
   const sportsBrowserSidebarNextPreviewGame = hookNextPreviewGame;
   const sportsBrowserSidebarPreviousPreviewLeagueKey = hookPreviousPreviewLeagueKey;
   const sportsBrowserSidebarNextPreviewLeagueKey = hookNextPreviewLeagueKey;
-  const sportsBrowserUpDownNavPreviewLeagueWidths = (0, import_react354.useMemo)(
+  const sportsBrowserUpDownNavPreviewLeagueWidths = (0, import_react355.useMemo)(
     () => {
       return resolveSportsBrowserUpDownNavMinimizedGameCardLeagueWidths(
         sportsBrowserSidebarNavigableGames,
@@ -224126,7 +229676,7 @@ function HomePage() {
     candidates: commandCenterCandidates,
     promoteDestination: promoteCommandCenterDestination
   } = useCommandCenterLayout();
-  const onCommandCenterDestinationSelect = (0, import_react354.useCallback)(
+  const onCommandCenterDestinationSelect = (0, import_react355.useCallback)(
     (destinationId) => {
       const destination = commandCenterCandidates.find(
         (candidate) => candidate.id === destinationId
@@ -224144,16 +229694,16 @@ function HomePage() {
       updateSportsBrowserTabForSidebarSelection
     ]
   );
-  const sportsBrowserSidebarSelectionPane = (0, import_react354.useMemo)(() => {
+  const sportsBrowserSidebarSelectionPane = (0, import_react355.useMemo)(() => {
     if (!activeSportsBrowserTab) return null;
     const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(activeSportsBrowserTab);
     return activeSportsBrowserTab.paneStates[paneIndex] ?? null;
   }, [activeSportsBrowserTab]);
-  const sportsBrowserCommandCenterSelectionPaneIndex = (0, import_react354.useMemo)(
+  const sportsBrowserCommandCenterSelectionPaneIndex = (0, import_react355.useMemo)(
     () => activeSportsBrowserTab ? resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(activeSportsBrowserTab) : 0,
     [activeSportsBrowserTab]
   );
-  const sportsBrowserCommandCenterGameContextPane = (0, import_react354.useMemo)(() => {
+  const sportsBrowserCommandCenterGameContextPane = (0, import_react355.useMemo)(() => {
     if (!activeSportsBrowserTab) return null;
     const pane = activeSportsBrowserTab.paneStates[sportsBrowserCommandCenterSelectionPaneIndex] ?? null;
     if (!pane || !isSportsBrowserPrototypeGameContextPane(pane)) return null;
@@ -224164,7 +229714,7 @@ function HomePage() {
     sportsBrowserCommandCenterSelectionPaneIndex,
     sportsBrowserSelectedGameId
   ]);
-  const onSportsBrowserCommandCenterFollowLiveToggle = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterFollowLiveToggle = (0, import_react355.useCallback)(
     (game) => {
       if (sportsBrowserSelectedGameId === game.id) {
         updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -224185,7 +229735,7 @@ function HomePage() {
       onSportsBrowserGameSelect
     ]
   );
-  const onSportsBrowserCommandCenterGameContextSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterGameContextSectionSelect = (0, import_react355.useCallback)(
     (sectionIndex) => {
       onSportsBrowserGameContextSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -224194,7 +229744,7 @@ function HomePage() {
     },
     [onSportsBrowserGameContextSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterGameTeamContextSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterGameTeamContextSectionSelect = (0, import_react355.useCallback)(
     (sectionIndex) => {
       onSportsBrowserGameTeamContextSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -224203,13 +229753,13 @@ function HomePage() {
     },
     [onSportsBrowserGameTeamContextSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterGameContextWebsiteTabSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterGameContextWebsiteTabSelect = (0, import_react355.useCallback)(
     (tabIndex) => {
       onSportsBrowserWebsiteTabSelect(sportsBrowserCommandCenterSelectionPaneIndex, tabIndex);
     },
     [onSportsBrowserWebsiteTabSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterMlbLiveChildSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterMlbLiveChildSectionSelect = (0, import_react355.useCallback)(
     (section) => {
       onSportsBrowserMlbLiveChildSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -224218,7 +229768,7 @@ function HomePage() {
     },
     [onSportsBrowserMlbLiveChildSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterMlbUpcomingChildSectionSelect = (0, import_react354.useCallback)(
+  const onSportsBrowserCommandCenterMlbUpcomingChildSectionSelect = (0, import_react355.useCallback)(
     (section) => {
       onSportsBrowserMlbUpcomingChildSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -224758,10 +230308,10 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/navigation/LeagueWorkspaceWebRouteGate.tsx
 init_define_import_meta_env();
-var import_react355 = __toESM(require_react(), 1);
+var import_react356 = __toESM(require_react(), 1);
 var import_jsx_runtime354 = __toESM(require_jsx_runtime(), 1);
 function LeagueWorkspaceWebRouteGate({ hubId }) {
-  (0, import_react355.useEffect)(() => {
+  (0, import_react356.useEffect)(() => {
     openCanonicalLeagueWorkspaceFromMainMenu(hubId);
   }, [hubId]);
   return /* @__PURE__ */ (0, import_jsx_runtime354.jsx)(Navigate, { to: "/", replace: true });
@@ -224772,11 +230322,11 @@ init_isGrarfWebRenderer();
 
 // ../grarf/desktop/src/pages/DirectoryLeaguePage.tsx
 init_define_import_meta_env();
-var import_react357 = __toESM(require_react(), 1);
+var import_react358 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeaguePageHeader.tsx
 init_define_import_meta_env();
-var import_react356 = __toESM(require_react(), 1);
+var import_react357 = __toESM(require_react(), 1);
 var import_jsx_runtime355 = __toESM(require_jsx_runtime(), 1);
 var PRIMARY_NAV = [
   { id: "home", label: "HOME" },
@@ -224823,9 +230373,9 @@ function LeaguePageHeader({
   onSubNavSelect
 }) {
   const layout = useWorkspaceLayoutStore(selectPaneLayout(layoutId));
-  const [internalTab, setInternalTab] = (0, import_react356.useState)("home");
-  const [internalSubTab, setInternalSubTab] = (0, import_react356.useState)(null);
-  const [logoFailed, setLogoFailed] = (0, import_react356.useState)(false);
+  const [internalTab, setInternalTab] = (0, import_react357.useState)("home");
+  const [internalSubTab, setInternalSubTab] = (0, import_react357.useState)(null);
+  const [logoFailed, setLogoFailed] = (0, import_react357.useState)(false);
   const controlled = onPrimarySelect !== void 0;
   const activeTab = controlled ? activePrimaryId ?? "home" : internalTab;
   const activeSubTab = controlled ? activeSubNavId ?? null : internalSubTab;
@@ -225057,31 +230607,31 @@ function isDirectoryLeagueCategoryId(id) {
 var import_jsx_runtime356 = __toESM(require_jsx_runtime(), 1);
 function DirectoryLeaguePage({ item }) {
   const navigate = useNavigate();
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react357.useState)("home");
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react358.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react357.useState)(() => defaultDirectoryLeagueNavState(item.id));
-  const [overlay, dispatchOverlay] = (0, import_react357.useReducer)(
+  const [nav, setNav] = (0, import_react358.useState)(() => defaultDirectoryLeagueNavState(item.id));
+  const [overlay, dispatchOverlay] = (0, import_react358.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const openUrlWorkspaceTab = (0, import_react357.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react358.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  (0, import_react357.useEffect)(() => {
+  (0, import_react358.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const activeWorkspace = (0, import_react357.useMemo)(
+  const activeWorkspace = (0, import_react358.useMemo)(
     () => directoryLeagueBuiltinWorkspace(item.id, nav),
     [item.id, nav]
   );
-  const statusLabel = (0, import_react357.useMemo)(
+  const statusLabel = (0, import_react358.useMemo)(
     () => directoryLeagueWorkspaceStatusLabel(
       item.id,
       nav,
@@ -225089,14 +230639,14 @@ function DirectoryLeaguePage({ item }) {
     ),
     [item.id, nav, overlay.activeId, overlay.tabs]
   );
-  const subnavItems = (0, import_react357.useMemo)(
+  const subnavItems = (0, import_react358.useMemo)(
     () => directoryLeagueSubnavForCategory(item.id, nav.categoryId),
     [item.id, nav.categoryId]
   );
-  const clearOverlayToBuiltin = (0, import_react357.useCallback)(() => {
+  const clearOverlayToBuiltin = (0, import_react358.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react357.useCallback)(
+  const onCategorySelect = (0, import_react358.useCallback)(
     (id) => {
       if (!isDirectoryLeagueCategoryId(id)) return;
       setNav((prev) => ({
@@ -225107,14 +230657,14 @@ function DirectoryLeaguePage({ item }) {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react357.useCallback)(
+  const onSubnavSelect = (0, import_react358.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
     },
     [clearOverlayToBuiltin]
   );
-  const headerActivePrimaryId = (0, import_react357.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react358.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -225125,7 +230675,7 @@ function DirectoryLeaguePage({ item }) {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react357.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react358.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -225146,14 +230696,14 @@ function DirectoryLeaguePage({ item }) {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react357.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react358.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onTickerNavigate = (0, import_react357.useCallback)(
+  const onTickerNavigate = (0, import_react358.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -225232,14 +230782,14 @@ function DirectoryLeaguePage({ item }) {
 
 // ../grarf/desktop/src/pages/LeagueBoardPage.tsx
 init_define_import_meta_env();
-var import_react364 = __toESM(require_react(), 1);
+var import_react365 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeagueGamesContextColumn.tsx
 init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingModule.tsx
 init_define_import_meta_env();
-var import_react361 = __toESM(require_react(), 1);
+var import_react362 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandBriefing/buildCommandBriefingGamePool.ts
 init_define_import_meta_env();
@@ -225352,14 +230902,14 @@ function selectBriefingGames(games, bundle, dateKey, _fallbacks = {}, leagueScop
 
 // ../grarf/desktop/src/hooks/useScheduleCacheForSelectedDate.ts
 init_define_import_meta_env();
-var import_react358 = __toESM(require_react(), 1);
+var import_react359 = __toESM(require_react(), 1);
 function useScheduleCacheForSelectedDate(selectedDate) {
   const byDate = useScheduleCacheStore((s2) => s2.byDate);
   const loadingByDate = useScheduleCacheStore((s2) => s2.loadingByDate);
   const setScheduleSlate = useScheduleCacheStore((s2) => s2.setScheduleSlate);
   const setLoading = useScheduleCacheStore((s2) => s2.setLoading);
   const setError = useScheduleCacheStore((s2) => s2.setError);
-  (0, import_react358.useEffect)(() => {
+  (0, import_react359.useEffect)(() => {
     const api = window.grarf?.gamesFetchScheduleSlate;
     if (!api) return;
     let cancelled = false;
@@ -225530,7 +231080,7 @@ function CommandBriefingCompactItemRow({ game, onSelectGame }) {
 
 // ../grarf/desktop/src/components/commandBriefing/DemoHomeCommandBriefingPanel.tsx
 init_define_import_meta_env();
-var import_react359 = __toESM(require_react(), 1);
+var import_react360 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/data/demoHomeCommandBriefing.ts
 init_define_import_meta_env();
@@ -225679,7 +231229,7 @@ function formatDemoHomeCommandBriefingCompactLine(card) {
 var import_jsx_runtime360 = __toESM(require_jsx_runtime(), 1);
 function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
   const items = DEMO_HOME_COMMAND_BRIEFING_CARDS;
-  const [compactExpanded, setCompactExpanded] = (0, import_react359.useState)(false);
+  const [compactExpanded, setCompactExpanded] = (0, import_react360.useState)(false);
   const isCompactMode = briefingDisplayMode === "compact";
   const showCompactList = isCompactMode && compactExpanded;
   const briefingCount = items.length;
@@ -225732,7 +231282,7 @@ function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingItemRow.tsx
 init_define_import_meta_env();
-var import_react360 = __toESM(require_react(), 1);
+var import_react361 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandBriefing/commandBriefingLayout.ts
 init_define_import_meta_env();
@@ -225774,7 +231324,7 @@ function CommandBriefingItemRow({
     }
     navigate(`/game/${encodeURIComponent(gameId)}`);
   };
-  (0, import_react360.useEffect)(() => {
+  (0, import_react361.useEffect)(() => {
     logCommandBriefingLeagueLabel(leagueLabel);
     logCommandBriefingMetadataStyling();
     logCommandBriefingLayoutAligned();
@@ -225841,7 +231391,7 @@ function CommandBriefingExpandedList({
   bestGameRightNow,
   selectedId
 }) {
-  const briefingGameIds = (0, import_react361.useMemo)(() => ranked.map(({ game }) => game.id), [ranked]);
+  const briefingGameIds = (0, import_react362.useMemo)(() => ranked.map(({ game }) => game.id), [ranked]);
   const featuredBestGame = resolveBestGameRightNowFeaturedInBriefing(
     bestGameRightNow,
     briefingGameIds
@@ -225887,10 +231437,10 @@ function CommandBriefingModuleProduction({
   const liveLeagues = useLiveGamesStore((s2) => s2.leagues);
   const scheduleByDate = useScheduleCacheStore((s2) => s2.byDate);
   const persistedSnapshots = useBriefingPersistenceFallbackStore((s2) => s2.snapshots);
-  const [fallbacks, setFallbacks] = (0, import_react361.useState)({});
+  const [fallbacks, setFallbacks] = (0, import_react362.useState)({});
   useScheduleCacheForSelectedDate(selectedDate);
-  const dateOptions = (0, import_react361.useMemo)(() => getBriefingDateOptions(), []);
-  (0, import_react361.useEffect)(() => {
+  const dateOptions = (0, import_react362.useMemo)(() => getBriefingDateOptions(), []);
+  (0, import_react362.useEffect)(() => {
     const api = window.grarf?.commandBriefingGetPersistence;
     if (!api) {
       setFallbacks(persistedSnapshots);
@@ -225904,7 +231454,7 @@ function CommandBriefingModuleProduction({
       setFallbacks(persistedSnapshots);
     });
   }, [persistedSnapshots]);
-  const poolInput = (0, import_react361.useMemo)(
+  const poolInput = (0, import_react362.useMemo)(
     () => ({
       liveLeagues,
       scheduleByDate,
@@ -225914,11 +231464,11 @@ function CommandBriefingModuleProduction({
     }),
     [liveLeagues, scheduleByDate, selectedDate, league2]
   );
-  const briefingGamePool = (0, import_react361.useMemo)(
+  const briefingGamePool = (0, import_react362.useMemo)(
     () => buildCommandBriefingGamePool(poolInput),
     [poolInput]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react362.useEffect)(() => {
     const updates = {};
     for (const game of briefingGamePool) {
       const priority = resolveBriefingPriority(game, bundle, selectedDate);
@@ -225938,17 +231488,17 @@ function CommandBriefingModuleProduction({
       return changed ? next : prev;
     });
   }, [briefingGamePool, bundle, selectedDate]);
-  const mergedFallbacks = (0, import_react361.useMemo)(
+  const mergedFallbacks = (0, import_react362.useMemo)(
     () => ({ ...persistedSnapshots, ...fallbacks }),
     [persistedSnapshots, fallbacks]
   );
-  const scopedFallbacks = (0, import_react361.useMemo)(() => {
+  const scopedFallbacks = (0, import_react362.useMemo)(() => {
     if (!league2) return mergedFallbacks;
     return Object.fromEntries(
       Object.entries(mergedFallbacks).filter(([, snap]) => snap.league === league2)
     );
   }, [mergedFallbacks, league2]);
-  const ranked = (0, import_react361.useMemo)(
+  const ranked = (0, import_react362.useMemo)(
     () => selectBriefingGames(
       briefingGamePool,
       bundle,
@@ -225958,11 +231508,11 @@ function CommandBriefingModuleProduction({
     ),
     [briefingGamePool, bundle, selectedDate, scopedFallbacks, league2]
   );
-  const displayRanked = (0, import_react361.useMemo)(
+  const displayRanked = (0, import_react362.useMemo)(
     () => resolveCommandBriefingDisplayRankedGames(ranked, bestGameRightNow),
     [ranked, bestGameRightNow]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react362.useEffect)(() => {
     if (!onBestGameRightNowBriefingOverlapChange) return;
     if (!bestGameRightNow) {
       onBestGameRightNowBriefingOverlapChange(false);
@@ -225973,15 +231523,15 @@ function CommandBriefingModuleProduction({
     );
   }, [bestGameRightNow, ranked, onBestGameRightNowBriefingOverlapChange]);
   const selectedLabel = dateOptions.find((o2) => o2.key === selectedDate)?.label ?? "TODAY";
-  const [watchPicker, setWatchPicker] = (0, import_react361.useState)(
+  const [watchPicker, setWatchPicker] = (0, import_react362.useState)(
     null
   );
-  const [compactExpanded, setCompactExpanded] = (0, import_react361.useState)(false);
+  const [compactExpanded, setCompactExpanded] = (0, import_react362.useState)(false);
   const isCompactMode = briefingDisplayMode === "compact";
   const showCompactList = isCompactMode && compactExpanded;
   const briefingCount = ranked.length;
   const firstRankedGame = displayRanked[0]?.game;
-  const onWatchLive = (0, import_react361.useCallback)((gameId) => {
+  const onWatchLive = (0, import_react362.useCallback)((gameId) => {
     const game = findGamesSpineGameForWatchLive(gameId);
     if (!game || !gameHasHomeSpineWatchLive(game)) return;
     logWatchLiveLaunch(game);
@@ -225997,7 +231547,7 @@ function CommandBriefingModuleProduction({
       setWatchPicker({ game: result.game, options: result.options });
     }
   }, []);
-  const onWatchOptionChosen = (0, import_react361.useCallback)(
+  const onWatchOptionChosen = (0, import_react362.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, watchDispatch ?? (() => {
@@ -226006,7 +231556,7 @@ function CommandBriefingModuleProduction({
     },
     [watchPicker, watchDispatch]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react362.useEffect)(() => {
     const tick = () => {
       const resolved = resolveActiveBriefingDateKey(selectedDate);
       if (resolved !== selectedDate) setSelectedDate(resolved);
@@ -226216,11 +231766,11 @@ function LeagueGamesContextColumn({
 
 // ../grarf/desktop/src/hooks/useGamesCatchUpAutoSelect.ts
 init_define_import_meta_env();
-var import_react362 = __toESM(require_react(), 1);
+var import_react363 = __toESM(require_react(), 1);
 var GAMES_CATCH_UP_ENTRY_KEY = "games:CATCH_UP";
 function useGamesCatchUpAutoSelect(isGamesCatchUp, leadingGameId, onSelectGame) {
-  const entryKeyRef = (0, import_react362.useRef)(null);
-  (0, import_react362.useEffect)(() => {
+  const entryKeyRef = (0, import_react363.useRef)(null);
+  (0, import_react363.useEffect)(() => {
     if (!isGamesCatchUp) {
       entryKeyRef.current = null;
       return;
@@ -226234,12 +231784,12 @@ function useGamesCatchUpAutoSelect(isGamesCatchUp, leadingGameId, onSelectGame) 
 
 // ../grarf/desktop/src/hooks/useLeadingOperationalSpineGameId.ts
 init_define_import_meta_env();
-var import_react363 = __toESM(require_react(), 1);
+var import_react364 = __toESM(require_react(), 1);
 function useLeadingOperationalSpineGameId(league2) {
   const games = useLiveGamesStore((s2) => s2.leagues[league2]);
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
   const retainedById = useRecentFinalizedGamesStore((s2) => s2.byId);
-  return (0, import_react363.useMemo)(() => {
+  return (0, import_react364.useMemo)(() => {
     const supplementalFinals = mergeCatchUpSupplementalFinals(
       useRecentFinalizedGamesStore.getState().getRetainedForLeague(league2)
     );
@@ -226270,46 +231820,46 @@ function LeagueBoardPage({ league: league2 }) {
   const navigate = useNavigate();
   const slug = SLUG_BY_LEAGUE[league2];
   const games = useLiveGamesStore((s2) => s2.leagues[league2]);
-  const liveCount = (0, import_react364.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react364.useState)(null);
-  const [watchPicker, setWatchPicker] = (0, import_react364.useState)(null);
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react364.useState)("home");
+  const liveCount = (0, import_react365.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react365.useState)(null);
+  const [watchPicker, setWatchPicker] = (0, import_react365.useState)(null);
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react365.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react364.useState)(() => defaultLeagueWebNavState(slug));
-  const [overlay, dispatchOverlay] = (0, import_react364.useReducer)(
+  const [nav, setNav] = (0, import_react365.useState)(() => defaultLeagueWebNavState(slug));
+  const [overlay, dispatchOverlay] = (0, import_react365.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const openUrlWorkspaceTab = (0, import_react364.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react365.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  const selectedId = (0, import_react364.useMemo)(() => {
+  const selectedId = (0, import_react365.useMemo)(() => {
     const fromTab = overlayActiveGameId(overlay);
     if (fromTab && games.some((g2) => g2.id === fromTab)) return fromTab;
     if (lastClickedGameId && games.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return null;
   }, [games, lastClickedGameId, overlay]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react365.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const activeWorkspace = (0, import_react364.useMemo)(() => resolveLeagueWebActiveWorkspace(slug, nav, overlay), [slug, nav, overlay]);
+  const activeWorkspace = (0, import_react365.useMemo)(() => resolveLeagueWebActiveWorkspace(slug, nav, overlay), [slug, nav, overlay]);
   useSyncBrowserUrlWithActiveWorkspace({
     activeWorkspace,
     fallbackLeagueKey: league2
   });
-  const statusLabel = (0, import_react364.useMemo)(() => leagueWebWorkspaceStatusLabel(slug, nav, overlay), [slug, nav, overlay]);
-  const subnavItems = (0, import_react364.useMemo)(() => leagueWebSubnavForCategory(slug, nav.categoryId), [slug, nav.categoryId]);
-  const clearOverlayToBuiltin = (0, import_react364.useCallback)(() => {
+  const statusLabel = (0, import_react365.useMemo)(() => leagueWebWorkspaceStatusLabel(slug, nav, overlay), [slug, nav, overlay]);
+  const subnavItems = (0, import_react365.useMemo)(() => leagueWebSubnavForCategory(slug, nav.categoryId), [slug, nav.categoryId]);
+  const clearOverlayToBuiltin = (0, import_react365.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react364.useCallback)(
+  const onCategorySelect = (0, import_react365.useCallback)(
     (id) => {
       if (!isLeagueWebCategoryId(id)) return;
       setNav((prev) => ({
@@ -226320,7 +231870,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react364.useCallback)(
+  const onSubnavSelect = (0, import_react365.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
@@ -226328,7 +231878,7 @@ function LeagueBoardPage({ league: league2 }) {
     [clearOverlayToBuiltin]
   );
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
-  const headerActivePrimaryId = (0, import_react364.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react365.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -226339,7 +231889,7 @@ function LeagueBoardPage({ league: league2 }) {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react364.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react365.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -226360,14 +231910,14 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react364.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react365.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onSelectGame = (0, import_react364.useCallback)(
+  const onSelectGame = (0, import_react365.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       if (isDemoWnbaWhipAroundGameId(gameId)) return;
@@ -226389,7 +231939,7 @@ function LeagueBoardPage({ league: league2 }) {
   const leadingSpineGameId = useLeadingOperationalSpineGameId(league2);
   const isGamesCatchUp = headerPrimaryTab === "games" && operationalMode === "CATCH_UP";
   useGamesCatchUpAutoSelect(isGamesCatchUp, leadingSpineGameId, onSelectGame);
-  const onWatchLive = (0, import_react364.useCallback)(
+  const onWatchLive = (0, import_react365.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       if (isDemoNhlVegasCarolinaGameId(gameId)) {
@@ -226417,7 +231967,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [games, league2, slug, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react364.useMemo)(
+  const operationalAlertActions = (0, import_react365.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -226425,7 +231975,7 @@ function LeagueBoardPage({ league: league2 }) {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react364.useCallback)(
+  const onWatchOptionChosen = (0, import_react365.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -226433,7 +231983,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [watchPicker, dispatchOverlay]
   );
-  const onTickerNavigate = (0, import_react364.useCallback)(
+  const onTickerNavigate = (0, import_react365.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -226530,15 +232080,15 @@ function LeagueBoardPage({ league: league2 }) {
 
 // ../grarf/desktop/src/pages/MLBPage.tsx
 init_define_import_meta_env();
-var import_react374 = __toESM(require_react(), 1);
+var import_react375 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/mlb/MlbCatchUpHomeSurface.tsx
 init_define_import_meta_env();
-var import_react371 = __toESM(require_react(), 1);
+var import_react372 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeagueHomeWebPane.tsx
 init_define_import_meta_env();
-var import_react365 = __toESM(require_react(), 1);
+var import_react366 = __toESM(require_react(), 1);
 var import_jsx_runtime366 = __toESM(require_jsx_runtime(), 1);
 var LOCK_CSS = `::-webkit-scrollbar{display:none!important}*{scrollbar-width:none!important}`;
 function anchorFindExpr(anchor) {
@@ -226592,19 +232142,19 @@ function LeagueHomeWebPane({
   viewportAnchor,
   className
 }) {
-  const wvRef = (0, import_react365.useRef)(null);
-  const partition = (0, import_react365.useMemo)(() => {
+  const wvRef = (0, import_react366.useRef)(null);
+  const partition = (0, import_react366.useMemo)(() => {
     try {
       return `persist:grarf-home-${new URL(url).hostname.replace(/\./g, "-")}`;
     } catch {
       return "persist:grarf-home-generic";
     }
   }, [url]);
-  (0, import_react365.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, []);
-  (0, import_react365.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     const wv = wvRef.current;
     if (!wv) return;
     const onLoad = () => {
@@ -226653,7 +232203,7 @@ function LeagueHomeWebPane({
 
 // ../grarf/desktop/src/components/mlb/MlbCatchUpStandingsPane.tsx
 init_define_import_meta_env();
-var import_react366 = __toESM(require_react(), 1);
+var import_react367 = __toESM(require_react(), 1);
 var import_jsx_runtime367 = __toESM(require_jsx_runtime(), 1);
 var LOG53 = "[MlbCatchUpStandings]";
 var MLB_CATCH_UP_PRIMARY_STANDINGS_URL = "https://mlb.theohtani.com/standings/2026";
@@ -226666,12 +232216,12 @@ var CONTENT_PROBE_JS = `(function(){
   return { err: err, blank: blank };
 })();`;
 function MlbCatchUpStandingsPane({ paneId, className }) {
-  const wvRef = (0, import_react366.useRef)(null);
-  const fallbackUsedRef = (0, import_react366.useRef)(false);
-  const activeSrcRef = (0, import_react366.useRef)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
-  const [activeSrc, setActiveSrc] = (0, import_react366.useState)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
+  const wvRef = (0, import_react367.useRef)(null);
+  const fallbackUsedRef = (0, import_react367.useRef)(false);
+  const activeSrcRef = (0, import_react367.useRef)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
+  const [activeSrc, setActiveSrc] = (0, import_react367.useState)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
   activeSrcRef.current = activeSrc;
-  const partition = (0, import_react366.useMemo)(() => {
+  const partition = (0, import_react367.useMemo)(() => {
     try {
       return `persist:grarf-home-${new URL(activeSrc).hostname.replace(/\./g, "-")}`;
     } catch {
@@ -226680,11 +232230,11 @@ function MlbCatchUpStandingsPane({ paneId, className }) {
   }, [activeSrc]);
   const isPrimarySrc = (src) => src === MLB_CATCH_UP_PRIMARY_STANDINGS_URL;
   const isFallbackSrc = (src) => src === MLB_CATCH_UP_FALLBACK_STANDINGS_URL;
-  (0, import_react366.useEffect)(() => {
+  (0, import_react367.useEffect)(() => {
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, []);
-  (0, import_react366.useEffect)(() => {
+  (0, import_react367.useEffect)(() => {
     const wv = wvRef.current;
     if (!wv) return;
     let loadTimeout = null;
@@ -226797,7 +232347,7 @@ function MlbCatchUpStandingsPane({ paneId, className }) {
 
 // ../grarf/desktop/src/components/mlb/MlbHeadlinesFeedPane.tsx
 init_define_import_meta_env();
-var import_react367 = __toESM(require_react(), 1);
+var import_react368 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/gamesSpine/sortOperationalSpineGames.ts
 init_define_import_meta_env();
@@ -227045,14 +232595,14 @@ function MlbHeadlinesFeedPane({
   const isGameSummaries = contentSource === "game-summaries";
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
   const bundle = useEditorialStore((s2) => s2.bundle);
-  const gameSummaryItems = (0, import_react367.useMemo)(
+  const gameSummaryItems = (0, import_react368.useMemo)(
     () => isGameSummaries ? buildGameSummaryWireItems(mlbGames, bundle, summaryKind) : [],
     [isGameSummaries, mlbGames, bundle, summaryKind]
   );
-  const [rssItems, setRssItems] = (0, import_react367.useState)([]);
-  const [rssLoading, setRssLoading] = (0, import_react367.useState)(true);
-  const [rssError, setRssError] = (0, import_react367.useState)(null);
-  (0, import_react367.useEffect)(() => {
+  const [rssItems, setRssItems] = (0, import_react368.useState)([]);
+  const [rssLoading, setRssLoading] = (0, import_react368.useState)(true);
+  const [rssError, setRssError] = (0, import_react368.useState)(null);
+  (0, import_react368.useEffect)(() => {
     if (isGameSummaries) return;
     let cancelled = false;
     async function loadWire() {
@@ -227249,7 +232799,7 @@ function LeagueOverviewStatLeadersSection({
 
 // ../grarf/desktop/src/components/leagueOverview/LeagueOverviewSnapshotContent.tsx
 init_define_import_meta_env();
-var import_react369 = __toESM(require_react(), 1);
+var import_react370 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/leagueOverview/lookupMlbTeamPulseMark.ts
 init_define_import_meta_env();
@@ -227284,11 +232834,11 @@ function lookupMlbTeamPulseMark(games, teamName) {
 
 // ../grarf/desktop/src/components/leagueOverview/LeaguePulseTeamMark.tsx
 init_define_import_meta_env();
-var import_react368 = __toESM(require_react(), 1);
+var import_react369 = __toESM(require_react(), 1);
 var import_jsx_runtime370 = __toESM(require_jsx_runtime(), 1);
 function LeaguePulseTeamMark({ teamName }) {
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const mark = (0, import_react368.useMemo)(
+  const mark = (0, import_react369.useMemo)(
     () => lookupMlbTeamPulseMark(mlbGames, teamName),
     [mlbGames, teamName]
   );
@@ -227341,7 +232891,7 @@ function ClosestRaceBlock({
   ] }) : /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(PulseMuted, { children: "\u2014" }) });
 }
 function LeaguePulsePlayerHeadshot({ src, alt }) {
-  const [failed, setFailed] = (0, import_react369.useState)(false);
+  const [failed, setFailed] = (0, import_react370.useState)(false);
   if (!src || failed) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
     "img",
@@ -227359,7 +232909,7 @@ function StatLeaderBlock({
   leader
 }) {
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const teamAbbrev3 = (0, import_react369.useMemo)(() => {
+  const teamAbbrev3 = (0, import_react370.useMemo)(() => {
     if (!leader?.teamName) return null;
     return lookupMlbTeamPulseMark(mlbGames, leader.teamName).label;
   }, [mlbGames, leader?.teamName]);
@@ -227408,14 +232958,14 @@ function buildLeaguePulseSlides(snapshot2) {
   ];
 }
 function LeagueOverviewSnapshotContent({ snapshot: snapshot2 }) {
-  const slides = (0, import_react369.useMemo)(() => buildLeaguePulseSlides(snapshot2), [snapshot2]);
-  const [activeIndex, setActiveIndex] = (0, import_react369.useState)(0);
-  const [fadeIn, setFadeIn] = (0, import_react369.useState)(true);
-  (0, import_react369.useEffect)(() => {
+  const slides = (0, import_react370.useMemo)(() => buildLeaguePulseSlides(snapshot2), [snapshot2]);
+  const [activeIndex, setActiveIndex] = (0, import_react370.useState)(0);
+  const [fadeIn, setFadeIn] = (0, import_react370.useState)(true);
+  (0, import_react370.useEffect)(() => {
     setActiveIndex(0);
     setFadeIn(true);
   }, [snapshot2]);
-  (0, import_react369.useEffect)(() => {
+  (0, import_react370.useEffect)(() => {
     if (slides.length <= 1) return;
     const intervalId = window.setInterval(() => {
       setFadeIn(false);
@@ -227494,7 +233044,7 @@ function LeagueOverviewCard({ model, className }) {
 
 // ../grarf/desktop/src/hooks/useMlbLeagueOverviewCard.ts
 init_define_import_meta_env();
-var import_react370 = __toESM(require_react(), 1);
+var import_react371 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/services/mlbOverview/fetchMlbStatsApiStandings.ts
 init_define_import_meta_env();
@@ -227658,10 +233208,10 @@ function mapMlbStandingsToLeagueOverviewCard(standings, leaders) {
 // ../grarf/desktop/src/hooks/useMlbLeagueOverviewCard.ts
 var REFRESH_MS4 = 10 * 60 * 1e3;
 function useMlbLeagueOverviewCard(enabled = true) {
-  const [model, setModel] = (0, import_react370.useState)(null);
-  const [loading, setLoading] = (0, import_react370.useState)(enabled);
-  const abortRef = (0, import_react370.useRef)(null);
-  const load = (0, import_react370.useCallback)(async () => {
+  const [model, setModel] = (0, import_react371.useState)(null);
+  const [loading, setLoading] = (0, import_react371.useState)(enabled);
+  const abortRef = (0, import_react371.useRef)(null);
+  const load = (0, import_react371.useCallback)(async () => {
     abortRef.current?.abort();
     const controller2 = new AbortController();
     abortRef.current = controller2;
@@ -227678,7 +233228,7 @@ function useMlbLeagueOverviewCard(enabled = true) {
       if (!controller2.signal.aborted) setLoading(false);
     }
   }, []);
-  (0, import_react370.useEffect)(() => {
+  (0, import_react371.useEffect)(() => {
     if (!enabled) {
       setLoading(false);
       return;
@@ -227718,14 +233268,14 @@ function MlbCatchUpHomeSurface({
   gameWatchCoordination,
   onIntelligenceSelectGame
 }) {
-  const scrollRequestIdRef = (0, import_react371.useRef)(0);
-  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react371.useState)(0);
-  const prevSelectedGameIdRef = (0, import_react371.useRef)(null);
-  const requestGameWorkspaceScroll = (0, import_react371.useCallback)(() => {
+  const scrollRequestIdRef = (0, import_react372.useRef)(0);
+  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react372.useState)(0);
+  const prevSelectedGameIdRef = (0, import_react372.useRef)(null);
+  const requestGameWorkspaceScroll = (0, import_react372.useCallback)(() => {
     scrollRequestIdRef.current += 1;
     setScrollToPaneRequestId(scrollRequestIdRef.current);
   }, []);
-  const onGameSummaryHeadlineSelect = (0, import_react371.useCallback)(
+  const onGameSummaryHeadlineSelect = (0, import_react372.useCallback)(
     (gameId) => {
       prevSelectedGameIdRef.current = gameId;
       onSelectGame(gameId);
@@ -227735,7 +233285,7 @@ function MlbCatchUpHomeSurface({
   );
   const showGameWorkspace = activeWorkspace?.type === "game";
   const { model: leagueOverviewModel } = useMlbLeagueOverviewCard();
-  (0, import_react371.useEffect)(() => {
+  (0, import_react372.useEffect)(() => {
     if (!showGameWorkspace || !selectedGameId) return;
     if (prevSelectedGameIdRef.current === selectedGameId) return;
     prevSelectedGameIdRef.current = selectedGameId;
@@ -227846,7 +233396,7 @@ function MlbCatchUpHomeSurface({
 
 // ../grarf/desktop/src/components/mlb/MlbPreviewHomeSurface.tsx
 init_define_import_meta_env();
-var import_react372 = __toESM(require_react(), 1);
+var import_react373 = __toESM(require_react(), 1);
 var import_jsx_runtime374 = __toESM(require_jsx_runtime(), 1);
 var EMPTY_WORKSPACE_NAV2 = [];
 var MLB_GAME_WORKSPACE_PANE_ID2 = "mlb-game-workspace";
@@ -227909,14 +233459,14 @@ function MlbPreviewHomeSurface({
   gameWatchCoordination,
   onIntelligenceSelectGame
 }) {
-  const scrollRequestIdRef = (0, import_react372.useRef)(0);
-  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react372.useState)(0);
-  const prevSelectedGameIdRef = (0, import_react372.useRef)(null);
-  const requestGameWorkspaceScroll = (0, import_react372.useCallback)(() => {
+  const scrollRequestIdRef = (0, import_react373.useRef)(0);
+  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react373.useState)(0);
+  const prevSelectedGameIdRef = (0, import_react373.useRef)(null);
+  const requestGameWorkspaceScroll = (0, import_react373.useCallback)(() => {
     scrollRequestIdRef.current += 1;
     setScrollToPaneRequestId(scrollRequestIdRef.current);
   }, []);
-  const onGameSummaryHeadlineSelect = (0, import_react372.useCallback)(
+  const onGameSummaryHeadlineSelect = (0, import_react373.useCallback)(
     (gameId) => {
       prevSelectedGameIdRef.current = gameId;
       onSelectGame(gameId);
@@ -227926,7 +233476,7 @@ function MlbPreviewHomeSurface({
   );
   const showGameWorkspace = activeWorkspace?.type === "game";
   const { model: leagueOverviewModel } = useMlbLeagueOverviewCard();
-  (0, import_react372.useEffect)(() => {
+  (0, import_react373.useEffect)(() => {
     if (!showGameWorkspace || !selectedGameId) return;
     if (prevSelectedGameIdRef.current === selectedGameId) return;
     prevSelectedGameIdRef.current = selectedGameId;
@@ -228401,7 +233951,7 @@ function MlbAllGamesHighlightsBlock({
 
 // ../grarf/desktop/src/hooks/useMlbLineLabsPreview.ts
 init_define_import_meta_env();
-var import_react373 = __toESM(require_react(), 1);
+var import_react374 = __toESM(require_react(), 1);
 var REFRESH_MS5 = 6 * 60 * 60 * 1e3;
 var STORAGE_KEY15 = "grarf.mlbLineLabsPreview.v1";
 function isValidLineLabsPreview(item) {
@@ -228448,23 +233998,23 @@ function writeCachedPreview(item) {
   }
 }
 function useMlbLineLabsPreview(enabled = true) {
-  const [authoritativePreview, setAuthoritativePreview] = (0, import_react373.useState)(
+  const [authoritativePreview, setAuthoritativePreview] = (0, import_react374.useState)(
     () => readCachedPreview()
   );
-  const [preview, setPreview] = (0, import_react373.useState)(() => readCachedPreview());
-  const [initialLoading, setInitialLoading] = (0, import_react373.useState)(() => readCachedPreview() == null);
-  const authRef = (0, import_react373.useRef)(authoritativePreview);
+  const [preview, setPreview] = (0, import_react374.useState)(() => readCachedPreview());
+  const [initialLoading, setInitialLoading] = (0, import_react374.useState)(() => readCachedPreview() == null);
+  const authRef = (0, import_react374.useRef)(authoritativePreview);
   authRef.current = authoritativePreview;
-  const loadPreview = (0, import_react373.useCallback)(async () => {
+  const loadPreview = (0, import_react374.useCallback)(async () => {
     const hadAuthoritative = authRef.current != null;
-    if (!hadAuthoritative) (0, import_react373.startTransition)(() => setInitialLoading(true));
+    if (!hadAuthoritative) (0, import_react374.startTransition)(() => setInitialLoading(true));
     try {
       const r3 = await fetchMlbLineLabsPreview();
       if (r3.ok) {
         const next = allGamesHighlightToCardItem(r3.video);
         if (isValidLineLabsPreview(next)) {
           writeCachedPreview(next);
-          (0, import_react373.startTransition)(() => {
+          (0, import_react374.startTransition)(() => {
             setAuthoritativePreview(next);
             setPreview(next);
             setInitialLoading(false);
@@ -228472,7 +234022,7 @@ function useMlbLineLabsPreview(enabled = true) {
           return;
         }
         if (authRef.current) {
-          (0, import_react373.startTransition)(() => {
+          (0, import_react374.startTransition)(() => {
             setPreview(authRef.current);
             setInitialLoading(false);
           });
@@ -228480,31 +234030,31 @@ function useMlbLineLabsPreview(enabled = true) {
         }
       }
       if (authRef.current) {
-        (0, import_react373.startTransition)(() => {
+        (0, import_react374.startTransition)(() => {
           setPreview(authRef.current);
           setInitialLoading(false);
         });
         return;
       }
-      (0, import_react373.startTransition)(() => {
+      (0, import_react374.startTransition)(() => {
         setPreview(null);
         setInitialLoading(false);
       });
     } catch {
       if (authRef.current) {
-        (0, import_react373.startTransition)(() => {
+        (0, import_react374.startTransition)(() => {
           setPreview(authRef.current);
           setInitialLoading(false);
         });
         return;
       }
-      (0, import_react373.startTransition)(() => {
+      (0, import_react374.startTransition)(() => {
         setPreview(null);
         setInitialLoading(false);
       });
     }
   }, []);
-  (0, import_react373.useEffect)(() => {
+  (0, import_react374.useEffect)(() => {
     if (!enabled) return;
     void loadPreview();
     const id = window.setInterval(() => {
@@ -228759,23 +234309,23 @@ var EMPTY_WORKSPACE_NAV3 = [];
 function MLBPage() {
   const navigate = useNavigate();
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const liveCount = (0, import_react374.useMemo)(() => mlbGames.filter((g2) => g2.status === "live").length, [mlbGames]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react374.useState)(null);
-  const [focusedCatchUpGameId, setFocusedCatchUpGameId] = (0, import_react374.useState)(null);
-  const [clipsRailMode, setClipsRailMode] = (0, import_react374.useState)("compact");
-  const [gameWatchActive, setGameWatchActive] = (0, import_react374.useState)(false);
-  const [gcProviderId, setGcProviderId] = (0, import_react374.useState)(void 0);
-  const [gameUtilityTab, setGameUtilityTab] = (0, import_react374.useState)("signals");
-  const [watchPicker, setWatchPicker] = (0, import_react374.useState)(null);
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react374.useState)("home");
+  const liveCount = (0, import_react375.useMemo)(() => mlbGames.filter((g2) => g2.status === "live").length, [mlbGames]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react375.useState)(null);
+  const [focusedCatchUpGameId, setFocusedCatchUpGameId] = (0, import_react375.useState)(null);
+  const [clipsRailMode, setClipsRailMode] = (0, import_react375.useState)("compact");
+  const [gameWatchActive, setGameWatchActive] = (0, import_react375.useState)(false);
+  const [gcProviderId, setGcProviderId] = (0, import_react375.useState)(void 0);
+  const [gameUtilityTab, setGameUtilityTab] = (0, import_react375.useState)("signals");
+  const [watchPicker, setWatchPicker] = (0, import_react375.useState)(null);
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react375.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react374.useState)(() => defaultMlbNavState());
-  const [overlay, dispatchOverlay] = (0, import_react374.useReducer)(
+  const [nav, setNav] = (0, import_react375.useState)(() => defaultMlbNavState());
+  const [overlay, dispatchOverlay] = (0, import_react375.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const selectedId = (0, import_react374.useMemo)(() => {
+  const selectedId = (0, import_react375.useMemo)(() => {
     if (focusedCatchUpGameId && mlbGames.some((g2) => g2.id === focusedCatchUpGameId)) {
       return focusedCatchUpGameId;
     }
@@ -228784,34 +234334,34 @@ function MLBPage() {
     if (lastClickedGameId && mlbGames.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return null;
   }, [mlbGames, focusedCatchUpGameId, lastClickedGameId, overlay]);
-  const openUrlWorkspaceTab = (0, import_react374.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react375.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  const activeWorkspace = (0, import_react374.useMemo)(() => resolveMlbActiveWorkspace(nav, overlay), [nav, overlay]);
+  const activeWorkspace = (0, import_react375.useMemo)(() => resolveMlbActiveWorkspace(nav, overlay), [nav, overlay]);
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
   const showMlbCatchUpHome = showHomeSurface && operationalMode === "CATCH_UP";
   const showMlbPreviewHome = showHomeSurface && operationalMode === "PREPARE";
   const showMlbLeagueHomeSurface = showMlbCatchUpHome || showMlbPreviewHome;
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     if (!showMlbLeagueHomeSurface) return;
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, [showMlbLeagueHomeSurface]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     if (showMlbLeagueHomeSurface) return;
     setFocusedCatchUpGameId(null);
   }, [showMlbLeagueHomeSurface]);
-  const catchUpFocusedWorkspace = (0, import_react374.useMemo)(() => {
+  const catchUpFocusedWorkspace = (0, import_react375.useMemo)(() => {
     if (!focusedCatchUpGameId) return null;
     const game = resolveMlbGameRow(focusedCatchUpGameId, mlbGames);
     if (!game) return null;
     return buildMlbGameWorkspaceTab(game, { startInWatchMode: false });
   }, [focusedCatchUpGameId, mlbGames]);
-  const catchUpActiveWorkspace = (0, import_react374.useMemo)(() => {
+  const catchUpActiveWorkspace = (0, import_react375.useMemo)(() => {
     if (!showMlbLeagueHomeSurface) return null;
     if (overlay.activeId && activeWorkspace) return activeWorkspace;
     return catchUpFocusedWorkspace;
@@ -228821,17 +234371,17 @@ function MLBPage() {
     activeWorkspace: centerActiveWorkspace,
     fallbackLeagueKey: "MLB"
   });
-  const statusLabel = (0, import_react374.useMemo)(() => mlbWorkspaceStatusLabel(nav, overlay), [nav, overlay]);
-  const catchUpStatusLabel = (0, import_react374.useMemo)(() => {
+  const statusLabel = (0, import_react375.useMemo)(() => mlbWorkspaceStatusLabel(nav, overlay), [nav, overlay]);
+  const catchUpStatusLabel = (0, import_react375.useMemo)(() => {
     if (catchUpActiveWorkspace?.title) return catchUpActiveWorkspace.title;
     return "Select a game from the spine";
   }, [catchUpActiveWorkspace?.title]);
-  const mlbCatchUpFullOverlayWorkspace = (0, import_react374.useMemo)(() => {
+  const mlbCatchUpFullOverlayWorkspace = (0, import_react375.useMemo)(() => {
     if (!showMlbCatchUpHome || !overlay.activeId || !activeWorkspace) return null;
     if (activeWorkspace.type === "game") return null;
     return activeWorkspace;
   }, [showMlbCatchUpHome, overlay.activeId, activeWorkspace]);
-  const mlbCatchUpRailWorkspace = (0, import_react374.useMemo)(() => {
+  const mlbCatchUpRailWorkspace = (0, import_react375.useMemo)(() => {
     if (!showMlbCatchUpHome) return null;
     if (mlbCatchUpFullOverlayWorkspace) return catchUpFocusedWorkspace;
     return catchUpActiveWorkspace;
@@ -228841,7 +234391,7 @@ function MLBPage() {
     catchUpFocusedWorkspace,
     catchUpActiveWorkspace
   ]);
-  const mlbCatchUpOverlayStatusLabel = (0, import_react374.useMemo)(() => {
+  const mlbCatchUpOverlayStatusLabel = (0, import_react375.useMemo)(() => {
     if (mlbCatchUpFullOverlayWorkspace?.title) return mlbCatchUpFullOverlayWorkspace.title;
     return catchUpStatusLabel;
   }, [mlbCatchUpFullOverlayWorkspace, catchUpStatusLabel]);
@@ -228852,18 +234402,18 @@ function MLBPage() {
     "mlb_utility_rail"
   );
   const utilityLiveStateLabel = (canonicalActiveGame && buildCanonicalLiveStateLabel(canonicalActiveGame)) ?? activeGamePayload?.liveStateLabel;
-  const utilityRailActiveGame = (0, import_react374.useMemo)(
+  const utilityRailActiveGame = (0, import_react375.useMemo)(
     () => activeGamePayload?.gameId ? mlbGames.find((game) => game.id === activeGamePayload.gameId) ?? null : null,
     [activeGamePayload?.gameId, mlbGames]
   );
-  const webGameTeamLabels = (0, import_react374.useMemo)(() => {
+  const webGameTeamLabels = (0, import_react375.useMemo)(() => {
     if (!isGrarfWebRenderer2() || !utilityRailActiveGame) return void 0;
     return {
       away: utilityRailActiveGame.awayTeam.trim().toUpperCase() || "AWAY",
       home: utilityRailActiveGame.homeTeam.trim().toUpperCase() || "HOME"
     };
   }, [utilityRailActiveGame]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     if (!activeGamePayload) {
       setGameWatchActive(false);
       setGcProviderId(void 0);
@@ -228872,7 +234422,7 @@ function MLBPage() {
     setGcProviderId(activeGamePayload.defaultGamecenterProvider);
     setGameWatchActive(!!activeGamePayload.startInWatchMode);
   }, [activeGamePayload?.gameId, activeGamePayload?.startInWatchMode]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     if (centerActiveWorkspace?.type !== "game" || !activeGamePayload) return;
     const gc = activeGamePayload.gamecenterProviders.find(
       (p2) => p2.id === (gcProviderId ?? activeGamePayload.defaultGamecenterProvider)
@@ -228914,14 +234464,14 @@ function MLBPage() {
     selectedGamecenterProviderId: gcProviderId,
     onGamecenterProviderChange: setGcProviderId
   } : void 0;
-  const subnavItems = (0, import_react374.useMemo)(() => mlbSubnavForCategory(nav.categoryId), [nav.categoryId]);
-  const signalSuggestedScope = (0, import_react374.useMemo)(() => {
+  const subnavItems = (0, import_react375.useMemo)(() => mlbSubnavForCategory(nav.categoryId), [nav.categoryId]);
+  const signalSuggestedScope = (0, import_react375.useMemo)(() => {
     return centerActiveWorkspace?.type === "game" ? "game" : "league";
   }, [centerActiveWorkspace?.type]);
-  const gameSignalContextLabel = (0, import_react374.useMemo)(() => {
+  const gameSignalContextLabel = (0, import_react375.useMemo)(() => {
     return centerActiveWorkspace?.type === "game" ? centerActiveWorkspace.title : void 0;
   }, [centerActiveWorkspace]);
-  const gameStoryAction = (0, import_react374.useMemo)(() => {
+  const gameStoryAction = (0, import_react375.useMemo)(() => {
     const g2 = resolveMlbGameRow(selectedId ?? "", mlbGames);
     const story = g2?.content?.stories?.[0];
     if (!g2?.externalIds?.mlb || !story?.storyUrl) return null;
@@ -228946,21 +234496,21 @@ function MLBPage() {
       }
     };
   }, [mlbGames, selectedId]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     setGameUtilityTab("signals");
   }, [activeGamePayload?.gameId]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     if (!showLeagueMediaStrip) setClipsRailExpanded(false);
   }, [showLeagueMediaStrip]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const clearOverlayToBuiltin = (0, import_react374.useCallback)(() => {
+  const clearOverlayToBuiltin = (0, import_react375.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react374.useCallback)(
+  const onCategorySelect = (0, import_react375.useCallback)(
     (id) => {
       if (!isMlbCategoryId(id)) return;
       setNav((prev) => ({
@@ -228971,14 +234521,14 @@ function MLBPage() {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react374.useCallback)(
+  const onSubnavSelect = (0, import_react375.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
     },
     [clearOverlayToBuiltin]
   );
-  const headerActivePrimaryId = (0, import_react374.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react375.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -228989,7 +234539,7 @@ function MLBPage() {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react374.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react375.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -229010,14 +234560,14 @@ function MLBPage() {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react374.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react375.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onSelectGame = (0, import_react374.useCallback)(
+  const onSelectGame = (0, import_react375.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = resolveMlbGameRow(gameId, mlbGames);
@@ -229063,13 +234613,13 @@ function MLBPage() {
   const leadingSpineGameId = useLeadingOperationalSpineGameId("MLB");
   const isMlbGamesCatchUp = headerPrimaryTab === "games" && operationalMode === "CATCH_UP";
   useGamesCatchUpAutoSelect(isMlbGamesCatchUp, leadingSpineGameId, onSelectGame);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react375.useEffect)(() => {
     const gameId = consumeLiveTrackMlbCatchUpGameIntent();
     if (!gameId) return;
     setHeaderPrimaryTab("home");
     onSelectGame(gameId);
   }, [onSelectGame]);
-  const onWatchLive = (0, import_react374.useCallback)(
+  const onWatchLive = (0, import_react375.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = resolveMlbGameRow(gameId, mlbGames);
@@ -229082,7 +234632,7 @@ function MLBPage() {
     },
     [mlbGames, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react374.useMemo)(
+  const operationalAlertActions = (0, import_react375.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -229090,7 +234640,7 @@ function MLBPage() {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react374.useCallback)(
+  const onWatchOptionChosen = (0, import_react375.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -229098,7 +234648,7 @@ function MLBPage() {
     },
     [watchPicker, dispatchOverlay]
   );
-  const onTickerNavigate = (0, import_react374.useCallback)(
+  const onTickerNavigate = (0, import_react375.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -229129,7 +234679,7 @@ function MLBPage() {
     },
     [mlbGames, navigate, dispatchOverlay]
   );
-  const onOpenLiveShow = (0, import_react374.useCallback)((req) => {
+  const onOpenLiveShow = (0, import_react375.useCallback)((req) => {
     if (isDemoDanLeBatardShowWatchRequest(req.channelId)) {
       const tab = buildDemoDanLeBatardUrlWorkspaceTab(req.title);
       if (tab) openUrlWorkspaceTab(tab);
@@ -229148,7 +234698,7 @@ function MLBPage() {
       }
     });
   }, []);
-  const onOpenIntelligence = (0, import_react374.useCallback)((briefingId, title) => {
+  const onOpenIntelligence = (0, import_react375.useCallback)((briefingId, title) => {
     dispatchOverlay({
       type: "open",
       tab: buildIntelligenceWorkspaceTab(briefingId, title)
@@ -229159,13 +234709,13 @@ function MLBPage() {
     openGame: onSelectGame,
     openIntelBriefing: onOpenIntelligence
   });
-  const onOpenYoutubeWorkspace = (0, import_react374.useCallback)((title, videoId) => {
+  const onOpenYoutubeWorkspace = (0, import_react375.useCallback)((title, videoId) => {
     void clearWorkspaceEmbedsForYoutubeLaunch();
     const tab = buildYoutubeWorkspaceTab(title, videoId, { idPrefix: "mlb-yt" });
     if (!tab) return;
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react374.useCallback)((title, videoId) => {
+  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react375.useCallback)((title, videoId) => {
     void clearWorkspaceEmbedsForYoutubeLaunch();
     const tab = buildYoutubeWorkspaceTab(title, videoId, {
       idPrefix: "mlb-yt",
@@ -229175,7 +234725,7 @@ function MLBPage() {
     if (!tab) return;
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onIntelligenceSelectGame = (0, import_react374.useCallback)(
+  const onIntelligenceSelectGame = (0, import_react375.useCallback)(
     (gameId) => {
       const game = resolveMlbGameRow(gameId, mlbGames);
       if (!game) return;
@@ -229185,7 +234735,7 @@ function MLBPage() {
     },
     [mlbGames]
   );
-  const onOpenSpotifyWorkspace = (0, import_react374.useCallback)((payload) => {
+  const onOpenSpotifyWorkspace = (0, import_react375.useCallback)((payload) => {
     const tab = {
       id: `mlb-spotify-${Date.now()}`,
       type: "spotify",
@@ -229195,7 +234745,7 @@ function MLBPage() {
     };
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onReturnToLeagueFromSocialRail = (0, import_react374.useCallback)(() => {
+  const onReturnToLeagueFromSocialRail = (0, import_react375.useCallback)(() => {
     if (centerActiveWorkspace?.type !== "game") return;
     setGameWatchActive(false);
     clearCenterEmbedForSpineGameSelect();
@@ -229217,7 +234767,7 @@ function MLBPage() {
     overlay.activeId,
     overlay.tabs
   ]);
-  const socialRailHierarchyHeader = (0, import_react374.useMemo)(
+  const socialRailHierarchyHeader = (0, import_react375.useMemo)(
     () => /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
       SocialRailHierarchyHeader,
       {
@@ -229464,26 +235014,26 @@ function WNBAPage() {
 
 // ../grarf/desktop/src/pages/F1Page.tsx
 init_define_import_meta_env();
-var import_react375 = __toESM(require_react(), 1);
+var import_react376 = __toESM(require_react(), 1);
 var import_jsx_runtime389 = __toESM(require_jsx_runtime(), 1);
 var F1_CHANNEL_URL = "https://tv.apple.com/us/channel/formula-1/tvs.sbd.241000";
 var APPLE_TV_PARTITION = STREAMING_PROVIDERS.appletv.partition;
 function F1Page() {
   const games = useLiveGamesStore((s2) => s2.leagues.F1 ?? []);
-  const liveCount = (0, import_react375.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react375.useState)(null);
-  const [watchPicker, setWatchPicker] = (0, import_react375.useState)(null);
-  const [, dispatchOverlay] = (0, import_react375.useReducer)(
+  const liveCount = (0, import_react376.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react376.useState)(null);
+  const [watchPicker, setWatchPicker] = (0, import_react376.useState)(null);
+  const [, dispatchOverlay] = (0, import_react376.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const selectedId = (0, import_react375.useMemo)(() => {
+  const selectedId = (0, import_react376.useMemo)(() => {
     if (games.length === 0) return null;
     if (lastClickedGameId && games.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return games[0].id;
   }, [games, lastClickedGameId]);
-  const selectedGame = (0, import_react375.useMemo)(
+  const selectedGame = (0, import_react376.useMemo)(
     () => games.find((g2) => g2.id === selectedId) ?? null,
     [games, selectedId]
   );
@@ -229492,12 +235042,12 @@ function F1Page() {
     activeWorkspace: null,
     fallbackLeagueKey: "F1"
   });
-  (0, import_react375.useEffect)(() => {
+  (0, import_react376.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const onSelectGame = (0, import_react375.useCallback)((gameId) => {
+  const onSelectGame = (0, import_react376.useCallback)((gameId) => {
     setLastClickedGameId(gameId);
   }, []);
   useBrowserHistoryNavigation({
@@ -229506,7 +235056,7 @@ function F1Page() {
     openIntelBriefing: (_briefingId, _title) => {
     }
   });
-  const onWatchLive = (0, import_react375.useCallback)(
+  const onWatchLive = (0, import_react376.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = games.find((g2) => g2.id === gameId);
@@ -229519,7 +235069,7 @@ function F1Page() {
     },
     [games, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react375.useMemo)(
+  const operationalAlertActions = (0, import_react376.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -229527,7 +235077,7 @@ function F1Page() {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react375.useCallback)(
+  const onWatchOptionChosen = (0, import_react376.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -229643,11 +235193,11 @@ function LeagueDirectoryRoutePage() {
 
 // ../grarf/desktop/src/pages/SportscapeEditorialAdminPage.tsx
 init_define_import_meta_env();
-var import_react384 = __toESM(require_react(), 1);
+var import_react385 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/GamesSpineAdminPanel.tsx
 init_define_import_meta_env();
-var import_react377 = __toESM(require_react(), 1);
+var import_react378 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/gamesSpine/manual/gamesSpineManualAdminPersistence.ts
 init_define_import_meta_env();
@@ -230189,7 +235739,7 @@ async function importPersistedManualGamesSpineLeague(input) {
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/SavedLeaguesBrowser.tsx
 init_define_import_meta_env();
-var import_react376 = __toESM(require_react(), 1);
+var import_react377 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/GamesSpineLeagueVisualEditor.tsx
 init_define_import_meta_env();
@@ -230519,7 +236069,7 @@ function SavedLeaguesBrowser({
   onDraftChange,
   onDelete
 }) {
-  const leagues = (0, import_react376.useMemo)(() => {
+  const leagues = (0, import_react377.useMemo)(() => {
     const rows = listManualGamesSpineLeagues(document2);
     const sortedKeys = sortGrarfLeagueKeysByImportance(
       rows.map((row) => row.league)
@@ -230527,12 +236077,12 @@ function SavedLeaguesBrowser({
     const byKey = new Map(rows.map((row) => [row.league, row]));
     return sortedKeys.map((key2) => byKey.get(key2)).filter((row) => row != null);
   }, [document2]);
-  const [expandedByLeague, setExpandedByLeague] = (0, import_react376.useState)({});
-  (0, import_react376.useEffect)(() => {
+  const [expandedByLeague, setExpandedByLeague] = (0, import_react377.useState)({});
+  (0, import_react377.useEffect)(() => {
     if (!editingLeagueKey) return;
     setExpandedByLeague((prev) => ({ ...prev, [editingLeagueKey]: true }));
   }, [editingLeagueKey]);
-  const toggleExpanded = (0, import_react376.useCallback)(
+  const toggleExpanded = (0, import_react377.useCallback)(
     (leagueName) => {
       if (editingLeagueKey === leagueName) return;
       setExpandedByLeague((prev) => ({
@@ -230736,47 +236286,47 @@ var import_jsx_runtime393 = __toESM(require_jsx_runtime(), 1);
 function GamesSpineAdminPanel() {
   const storedDocument = useGamesSpineManualStore((state3) => state3.document);
   const setDocument = useGamesSpineManualStore((state3) => state3.setDocument);
-  const importRef = (0, import_react377.useRef)(null);
-  const [savedDocument, setSavedDocument] = (0, import_react377.useState)(
+  const importRef = (0, import_react378.useRef)(null);
+  const [savedDocument, setSavedDocument] = (0, import_react378.useState)(
     storedDocument ?? { leagues: [] }
   );
-  const [importJsonText, setImportJsonText] = (0, import_react377.useState)("");
-  const [editingLeagueKey, setEditingLeagueKey] = (0, import_react377.useState)(null);
-  const [draftLeague, setDraftLeague] = (0, import_react377.useState)(null);
-  const [deletingLeague, setDeletingLeague] = (0, import_react377.useState)(null);
-  const [savingVisualLeague, setSavingVisualLeague] = (0, import_react377.useState)(false);
-  const [validationMessage, setValidationMessage] = (0, import_react377.useState)(null);
-  const [actionError, setActionError] = (0, import_react377.useState)(null);
-  const [busy, setBusy] = (0, import_react377.useState)(null);
-  const [savedAt, setSavedAt] = (0, import_react377.useState)(null);
-  const [pendingImport, setPendingImport] = (0, import_react377.useState)(null);
-  const parsedImportPreview = (0, import_react377.useMemo)(
+  const [importJsonText, setImportJsonText] = (0, import_react378.useState)("");
+  const [editingLeagueKey, setEditingLeagueKey] = (0, import_react378.useState)(null);
+  const [draftLeague, setDraftLeague] = (0, import_react378.useState)(null);
+  const [deletingLeague, setDeletingLeague] = (0, import_react378.useState)(null);
+  const [savingVisualLeague, setSavingVisualLeague] = (0, import_react378.useState)(false);
+  const [validationMessage, setValidationMessage] = (0, import_react378.useState)(null);
+  const [actionError, setActionError] = (0, import_react378.useState)(null);
+  const [busy, setBusy] = (0, import_react378.useState)(null);
+  const [savedAt, setSavedAt] = (0, import_react378.useState)(null);
+  const [pendingImport, setPendingImport] = (0, import_react378.useState)(null);
+  const parsedImportPreview = (0, import_react378.useMemo)(
     () => parseGamesSpineManualLeagueEditorJson(importJsonText),
     [importJsonText]
   );
-  const syncPersistedDocument = (0, import_react377.useCallback)(
+  const syncPersistedDocument = (0, import_react378.useCallback)(
     (document2) => {
       setSavedDocument(document2);
       setDocument(document2);
     },
     [setDocument]
   );
-  const refreshPersistedDocument = (0, import_react377.useCallback)(async () => {
+  const refreshPersistedDocument = (0, import_react378.useCallback)(async () => {
     const document2 = await loadManualGamesSpineDocument();
     syncPersistedDocument(document2);
     return document2;
   }, [syncPersistedDocument]);
-  (0, import_react377.useEffect)(() => {
+  (0, import_react378.useEffect)(() => {
     void refreshPersistedDocument().catch(() => {
     });
   }, [refreshPersistedDocument]);
-  const cancelVisualEdit = (0, import_react377.useCallback)(() => {
+  const cancelVisualEdit = (0, import_react378.useCallback)(() => {
     setEditingLeagueKey(null);
     setDraftLeague(null);
     setValidationMessage("Edit cancelled \u2014 no changes saved");
     setActionError(null);
   }, []);
-  const onValidateImport = (0, import_react377.useCallback)(() => {
+  const onValidateImport = (0, import_react378.useCallback)(() => {
     setBusy("validate");
     setActionError(null);
     setPendingImport(null);
@@ -230791,7 +236341,7 @@ function GamesSpineAdminPanel() {
     }
     setBusy(null);
   }, [importJsonText]);
-  const executeImport = (0, import_react377.useCallback)(
+  const executeImport = (0, import_react378.useCallback)(
     async (league2, mode) => {
       setBusy("save");
       setActionError(null);
@@ -230825,7 +236375,7 @@ function GamesSpineAdminPanel() {
     },
     [syncPersistedDocument]
   );
-  const onImportLeague = (0, import_react377.useCallback)(async () => {
+  const onImportLeague = (0, import_react378.useCallback)(async () => {
     setBusy("save");
     setActionError(null);
     setPendingImport(null);
@@ -230851,7 +236401,7 @@ function GamesSpineAdminPanel() {
     }
     await executeImport(result.league, "create");
   }, [importJsonText, savedDocument, executeImport]);
-  const onLoadCurrent = (0, import_react377.useCallback)(async () => {
+  const onLoadCurrent = (0, import_react378.useCallback)(async () => {
     if (editingLeagueKey) {
       setActionError("Cancel the current visual edit before reloading from storage");
       return;
@@ -230870,14 +236420,14 @@ function GamesSpineAdminPanel() {
       setBusy(null);
     }
   }, [refreshPersistedDocument, editingLeagueKey]);
-  const onClearImport = (0, import_react377.useCallback)(() => {
+  const onClearImport = (0, import_react378.useCallback)(() => {
     setImportJsonText("");
     setPendingImport(null);
     setValidationMessage("Import form cleared");
     setActionError(null);
     setSavedAt(null);
   }, []);
-  const onStartEdit = (0, import_react377.useCallback)(
+  const onStartEdit = (0, import_react378.useCallback)(
     (leagueName) => {
       const league2 = findManualGamesSpineLeague(savedDocument, leagueName);
       if (!league2) return;
@@ -230888,7 +236438,7 @@ function GamesSpineAdminPanel() {
     },
     [savedDocument]
   );
-  const onSaveVisualLeague = (0, import_react377.useCallback)(async () => {
+  const onSaveVisualLeague = (0, import_react378.useCallback)(async () => {
     if (!draftLeague || !editingLeagueKey) return;
     setSavingVisualLeague(true);
     setActionError(null);
@@ -230916,7 +236466,7 @@ function GamesSpineAdminPanel() {
       setSavingVisualLeague(false);
     }
   }, [draftLeague, editingLeagueKey, syncPersistedDocument]);
-  const onDeleteLeague = (0, import_react377.useCallback)(
+  const onDeleteLeague = (0, import_react378.useCallback)(
     async (leagueName) => {
       const existing = findManualGamesSpineLeague(savedDocument, leagueName);
       if (!existing) {
@@ -231092,7 +236642,7 @@ function GamesSpineAdminPanel() {
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialManualAiBriefEntry.tsx
 init_define_import_meta_env();
-var import_react378 = __toESM(require_react(), 1);
+var import_react379 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/sportscape/editorial/generateManualEditorialEventId.ts
 init_define_import_meta_env();
@@ -231132,18 +236682,18 @@ function SportscapeEditorialManualAiBriefEntry({
   onEntrySaved,
   onAiBriefSelectionChange
 }) {
-  const [leagueName, setLeagueName] = (0, import_react378.useState)("");
-  const [quickPick, setQuickPick] = (0, import_react378.useState)("");
-  const [headline, setHeadline] = (0, import_react378.useState)("");
-  const [articleUrl, setArticleUrl] = (0, import_react378.useState)("");
-  const [highlightUrl, setHighlightUrl] = (0, import_react378.useState)("");
-  const [highlightsVideoThumbnailUrl, setHighlightsVideoThumbnailUrl] = (0, import_react378.useState)("");
-  const [rank, setRank] = (0, import_react378.useState)(String(suggestedRank));
-  const [busy, setBusy] = (0, import_react378.useState)(false);
-  const [error, setError] = (0, import_react378.useState)(null);
-  const [lastEventId, setLastEventId] = (0, import_react378.useState)(null);
-  const [lastPublishMode, setLastPublishMode] = (0, import_react378.useState)(null);
-  const leagueSuggestions = (0, import_react378.useMemo)(() => {
+  const [leagueName, setLeagueName] = (0, import_react379.useState)("");
+  const [quickPick, setQuickPick] = (0, import_react379.useState)("");
+  const [headline, setHeadline] = (0, import_react379.useState)("");
+  const [articleUrl, setArticleUrl] = (0, import_react379.useState)("");
+  const [highlightUrl, setHighlightUrl] = (0, import_react379.useState)("");
+  const [highlightsVideoThumbnailUrl, setHighlightsVideoThumbnailUrl] = (0, import_react379.useState)("");
+  const [rank, setRank] = (0, import_react379.useState)(String(suggestedRank));
+  const [busy, setBusy] = (0, import_react379.useState)(false);
+  const [error, setError] = (0, import_react379.useState)(null);
+  const [lastEventId, setLastEventId] = (0, import_react379.useState)(null);
+  const [lastPublishMode, setLastPublishMode] = (0, import_react379.useState)(null);
+  const leagueSuggestions = (0, import_react379.useMemo)(() => {
     const seen = /* @__PURE__ */ new Set();
     const next = [];
     for (const label of SPORTSCAPE_EDITORIAL_MANUAL_LEAGUE_QUICK_PICKS) {
@@ -231158,7 +236708,7 @@ function SportscapeEditorialManualAiBriefEntry({
       return a2.localeCompare(b2);
     });
   }, []);
-  const quickPickOptions = (0, import_react378.useMemo)(() => {
+  const quickPickOptions = (0, import_react379.useMemo)(() => {
     const keys = Object.keys(
       SPORTSCAPE_EDITORIAL_SOURCE_LEAGUES
     );
@@ -231423,7 +236973,7 @@ function SportscapeEditorialManualAiBriefEntry({
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialAiBriefSummary.tsx
 init_define_import_meta_env();
-var import_react379 = __toESM(require_react(), 1);
+var import_react380 = __toESM(require_react(), 1);
 var import_jsx_runtime395 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialAiBriefSummary({
   lines,
@@ -231433,7 +236983,7 @@ function SportscapeEditorialAiBriefSummary({
   clearBusy,
   error
 }) {
-  const [confirmClear, setConfirmClear] = (0, import_react379.useState)(false);
+  const [confirmClear, setConfirmClear] = (0, import_react380.useState)(false);
   const controlsDisabled = clearBusy || removingLineId !== null;
   const handleClearClick = () => {
     if (lines.length === 0) return;
@@ -231497,7 +237047,7 @@ function SportscapeEditorialAiBriefSummary({
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialLeagueSection.tsx
 init_define_import_meta_env();
-var import_react381 = __toESM(require_react(), 1);
+var import_react382 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/sportscape/editorial/collectSportscapeAdminEventsFromWebSportscape.ts
 init_define_import_meta_env();
@@ -231701,7 +237251,7 @@ function getSportscapeEditorialHighlightSource(league2) {
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialEventRow.tsx
 init_define_import_meta_env();
-var import_react380 = __toESM(require_react(), 1);
+var import_react381 = __toESM(require_react(), 1);
 var import_jsx_runtime396 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialEventRow({
   event,
@@ -231712,23 +237262,23 @@ function SportscapeEditorialEventRow({
   onAiBriefSelectionChange
 }) {
   const defaults = event.sportscapeDefaults;
-  const [headline, setHeadline] = (0, import_react380.useState)(
+  const [headline, setHeadline] = (0, import_react381.useState)(
     existing?.headline ?? defaults?.headline ?? ""
   );
-  const [articleUrl, setArticleUrl] = (0, import_react380.useState)(
+  const [articleUrl, setArticleUrl] = (0, import_react381.useState)(
     existing?.articleUrl ?? defaults?.articleUrl ?? ""
   );
-  const [highlightUrl, setHighlightUrl] = (0, import_react380.useState)(
+  const [highlightUrl, setHighlightUrl] = (0, import_react381.useState)(
     existing?.highlightUrl ?? defaults?.highlightUrl ?? ""
   );
-  const [includeInAiBrief, setIncludeInAiBrief] = (0, import_react380.useState)(Boolean(aiBriefSelection));
-  const [rank, setRank] = (0, import_react380.useState)(String(aiBriefSelection?.rank ?? suggestedRank));
-  const [busy, setBusy] = (0, import_react380.useState)(false);
-  const [aiBriefBusy, setAiBriefBusy] = (0, import_react380.useState)(false);
-  const [error, setError] = (0, import_react380.useState)(null);
-  const [aiBriefError, setAiBriefError] = (0, import_react380.useState)(null);
-  const [savedAt, setSavedAt] = (0, import_react380.useState)(existing?.updatedAt ?? null);
-  (0, import_react380.useEffect)(() => {
+  const [includeInAiBrief, setIncludeInAiBrief] = (0, import_react381.useState)(Boolean(aiBriefSelection));
+  const [rank, setRank] = (0, import_react381.useState)(String(aiBriefSelection?.rank ?? suggestedRank));
+  const [busy, setBusy] = (0, import_react381.useState)(false);
+  const [aiBriefBusy, setAiBriefBusy] = (0, import_react381.useState)(false);
+  const [error, setError] = (0, import_react381.useState)(null);
+  const [aiBriefError, setAiBriefError] = (0, import_react381.useState)(null);
+  const [savedAt, setSavedAt] = (0, import_react381.useState)(existing?.updatedAt ?? null);
+  (0, import_react381.useEffect)(() => {
     setHeadline(existing?.headline ?? defaults?.headline ?? "");
     setArticleUrl(existing?.articleUrl ?? defaults?.articleUrl ?? "");
     setHighlightUrl(existing?.highlightUrl ?? defaults?.highlightUrl ?? "");
@@ -231743,11 +237293,11 @@ function SportscapeEditorialEventRow({
     defaults?.articleUrl,
     defaults?.highlightUrl
   ]);
-  (0, import_react380.useEffect)(() => {
+  (0, import_react381.useEffect)(() => {
     setIncludeInAiBrief(Boolean(aiBriefSelection));
     setRank(String(aiBriefSelection?.rank ?? suggestedRank));
   }, [aiBriefSelection?.id, aiBriefSelection?.rank, suggestedRank]);
-  const dirty = (0, import_react380.useMemo)(
+  const dirty = (0, import_react381.useMemo)(
     () => headline !== (existing?.headline ?? defaults?.headline ?? "") || articleUrl !== (existing?.articleUrl ?? defaults?.articleUrl ?? "") || highlightUrl !== (existing?.highlightUrl ?? defaults?.highlightUrl ?? ""),
     [headline, articleUrl, highlightUrl, existing, defaults]
   );
@@ -231944,13 +237494,13 @@ function SportscapeEditorialLeagueSection({
   onEntrySaved,
   onAiBriefSelectionChange
 }) {
-  const [expanded, setExpanded] = (0, import_react381.useState)(() => {
+  const [expanded, setExpanded] = (0, import_react382.useState)(() => {
     if (!isSportscapeEditorialLeagueKey(league2)) return true;
     return !SPORTSCAPE_EDITORIAL_LEAGUES_COLLAPSED_BY_DEFAULT.has(league2);
   });
   const highlightSource = isSportscapeEditorialLeagueKey(league2) ? getSportscapeEditorialHighlightSource(league2) : null;
   const label = resolveSportscapeEditorialLeagueDisplayLabel(league2);
-  const highlightLabel = (0, import_react381.useMemo)(() => {
+  const highlightLabel = (0, import_react382.useMemo)(() => {
     if (!highlightSource) return null;
     try {
       const host = new URL(highlightSource.highlightsUrl).hostname.replace(/^www\./, "");
@@ -232023,17 +237573,17 @@ function SportscapeEditorialLeagueSection({
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialPasswordGate.tsx
 init_define_import_meta_env();
-var import_react382 = __toESM(require_react(), 1);
+var import_react383 = __toESM(require_react(), 1);
 var import_jsx_runtime398 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialPasswordGate({ children }) {
-  const [authed, setAuthed] = (0, import_react382.useState)(() => isSportscapeAdminAuthed());
+  const [authed, setAuthed] = (0, import_react383.useState)(() => isSportscapeAdminAuthed());
   if (authed) return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(import_jsx_runtime398.Fragment, { children });
   return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(SportscapeEditorialPasswordForm, { onSuccess: () => setAuthed(true) }) }) });
 }
 
 // ../grarf/desktop/src/hooks/useSportscapeAdminEvents.ts
 init_define_import_meta_env();
-var import_react383 = __toESM(require_react(), 1);
+var import_react384 = __toESM(require_react(), 1);
 function countAutomatedArticles(mergedByLeague) {
   let total = 0;
   for (const league2 of AUTOMATED_SPORTSCAPE_EDITORIAL_LEAGUES) {
@@ -232052,13 +237602,13 @@ function useSportscapeAdminEvents(options) {
   const worldCupGameScoresByEventId = useWorldCupSportscapeGameScores(liveLeagues);
   const mcwsSportscapeArticles = useMcwsSportscapeArticles();
   const mcwsGameScoresByEventId = useMcwsSportscapeGameScores();
-  const [feedsSettled, setFeedsSettled] = (0, import_react383.useState)(false);
-  (0, import_react383.useEffect)(() => {
+  const [feedsSettled, setFeedsSettled] = (0, import_react384.useState)(false);
+  (0, import_react384.useEffect)(() => {
     const timer = window.setTimeout(() => setFeedsSettled(true), 5e3);
     return () => window.clearTimeout(timer);
   }, []);
-  const gamesByEventId = (0, import_react383.useMemo)(() => buildEventIdGameIndex(liveLeagues), [liveLeagues]);
-  const mergedArticlesByLeague = (0, import_react383.useMemo)(() => {
+  const gamesByEventId = (0, import_react384.useMemo)(() => buildEventIdGameIndex(liveLeagues), [liveLeagues]);
+  const mergedArticlesByLeague = (0, import_react384.useMemo)(() => {
     return {
       MLB: mergeSportscapeArticlesWithEditorial({
         automatic: mlbSportscapeArticles,
@@ -232104,7 +237654,7 @@ function useSportscapeAdminEvents(options) {
     worldCupGameScoresByEventId,
     mcwsGameScoresByEventId
   ]);
-  const events2 = (0, import_react383.useMemo)(
+  const events2 = (0, import_react384.useMemo)(
     () => collectSportscapeAdminEventsFromWebSportscape({
       mergedArticlesByLeague,
       editorialEntries,
@@ -232112,7 +237662,7 @@ function useSportscapeAdminEvents(options) {
     }),
     [mergedArticlesByLeague, editorialEntries, gamesByEventId]
   );
-  const automatedArticleCount = (0, import_react383.useMemo)(
+  const automatedArticleCount = (0, import_react384.useMemo)(
     () => countAutomatedArticles(mergedArticlesByLeague),
     [mergedArticlesByLeague]
   );
@@ -232175,15 +237725,15 @@ function buildAiBriefSelectionsByEventId(selections) {
 }
 function SportscapeEditorialAdminContent() {
   const updatedAt = useLiveGamesStore((state3) => state3.updatedAt);
-  const [entriesByEventId, setEntriesByEventId] = (0, import_react384.useState)(
+  const [entriesByEventId, setEntriesByEventId] = (0, import_react385.useState)(
     /* @__PURE__ */ new Map()
   );
-  const [aiBriefSelectionsByEventId, setAiBriefSelectionsByEventId] = (0, import_react384.useState)(/* @__PURE__ */ new Map());
-  const [loadError, setLoadError] = (0, import_react384.useState)(null);
-  const [aiBriefActionError, setAiBriefActionError] = (0, import_react384.useState)(null);
-  const [removingLineId, setRemovingLineId] = (0, import_react384.useState)(null);
-  const [clearBusy, setClearBusy] = (0, import_react384.useState)(false);
-  const editorialEntries = (0, import_react384.useMemo)(
+  const [aiBriefSelectionsByEventId, setAiBriefSelectionsByEventId] = (0, import_react385.useState)(/* @__PURE__ */ new Map());
+  const [loadError, setLoadError] = (0, import_react385.useState)(null);
+  const [aiBriefActionError, setAiBriefActionError] = (0, import_react385.useState)(null);
+  const [removingLineId, setRemovingLineId] = (0, import_react385.useState)(null);
+  const [clearBusy, setClearBusy] = (0, import_react385.useState)(false);
+  const editorialEntries = (0, import_react385.useMemo)(
     () => [...entriesByEventId.values()],
     [entriesByEventId]
   );
@@ -232194,7 +237744,7 @@ function SportscapeEditorialAdminContent() {
     operationalDateKey,
     automatedArticleCount
   } = useSportscapeAdminEvents({ editorialEntries });
-  (0, import_react384.useEffect)(() => {
+  (0, import_react385.useEffect)(() => {
     void fetchSportscapeEditorialDocument().then((document2) => {
       const nextEntries = /* @__PURE__ */ new Map();
       for (const entry4 of document2.entries) {
@@ -232206,20 +237756,20 @@ function SportscapeEditorialAdminContent() {
       setLoadError(err instanceof Error ? err.message : "Unable to load editorial data");
     });
   }, []);
-  const sortedEvents = (0, import_react384.useMemo)(() => sortSportscapeEditorialAdminEvents(events2), [events2]);
-  const grouped = (0, import_react384.useMemo)(
+  const sortedEvents = (0, import_react385.useMemo)(() => sortSportscapeEditorialAdminEvents(events2), [events2]);
+  const grouped = (0, import_react385.useMemo)(
     () => groupSportscapeEditorialEventsByLeague(sortedEvents),
     [sortedEvents]
   );
-  const leagueSections = (0, import_react384.useMemo)(
+  const leagueSections = (0, import_react385.useMemo)(
     () => listSportscapeEditorialAdminLeagueSections(grouped),
     [grouped]
   );
-  const suggestedRank = (0, import_react384.useMemo)(
+  const suggestedRank = (0, import_react385.useMemo)(
     () => suggestNextAiBriefRank(aiBriefSelectionsByEventId.values()),
     [aiBriefSelectionsByEventId]
   );
-  const headlineByEventId = (0, import_react384.useMemo)(() => {
+  const headlineByEventId = (0, import_react385.useMemo)(() => {
     const next = /* @__PURE__ */ new Map();
     for (const event of events2) {
       const existing = resolveEditorialEntryForAdminEvent(event, entriesByEventId);
@@ -232234,11 +237784,11 @@ function SportscapeEditorialAdminContent() {
     }
     return next;
   }, [events2, entriesByEventId]);
-  const existingEditorialEventIds = (0, import_react384.useMemo)(
+  const existingEditorialEventIds = (0, import_react385.useMemo)(
     () => [...entriesByEventId.keys()],
     [entriesByEventId]
   );
-  const aiBriefSummaryLines = (0, import_react384.useMemo)(
+  const aiBriefSummaryLines = (0, import_react385.useMemo)(
     () => buildAiBriefSummaryLines({
       selections: [...aiBriefSelectionsByEventId.values()],
       headlineByEventId
@@ -232349,15 +237899,15 @@ function SportscapeEditorialAdminContent() {
   ] });
 }
 function SportscapeEditorialAdminPage() {
-  const [activeTab, setActiveTab] = (0, import_react384.useState)("sportscape");
-  (0, import_react384.useEffect)(() => {
+  const [activeTab, setActiveTab] = (0, import_react385.useState)("sportscape");
+  (0, import_react385.useEffect)(() => {
     const previousTitle = document.title;
     document.title = "Admin GRARF";
     return () => {
       document.title = previousTitle;
     };
   }, []);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react385.useEffect)(() => {
     const root = document.getElementById("grarf-web-root");
     if (!root) return;
     const previousClassName = root.className;
@@ -232375,29 +237925,29 @@ function SportscapeEditorialAdminPage() {
 
 // ../grarf/desktop/src/components/adminMode/AdminModeOverlay.tsx
 init_define_import_meta_env();
-var import_react385 = __toESM(require_react(), 1);
+var import_react386 = __toESM(require_react(), 1);
 init_isGrarfWebRenderer();
 var import_jsx_runtime400 = __toESM(require_jsx_runtime(), 1);
 function AdminModeOverlay() {
   const { isAdminMode, enterAdminMode, exitAdminMode } = useAdminModeStore();
-  const [passwordPromptOpen, setPasswordPromptOpen] = (0, import_react385.useState)(false);
-  const [isAuthed, setIsAuthed] = (0, import_react385.useState)(isGrarfAdmin);
-  const refreshAuthState = (0, import_react385.useCallback)(() => {
+  const [passwordPromptOpen, setPasswordPromptOpen] = (0, import_react386.useState)(false);
+  const [isAuthed, setIsAuthed] = (0, import_react386.useState)(isGrarfAdmin);
+  const refreshAuthState = (0, import_react386.useCallback)(() => {
     setIsAuthed(isGrarfAdmin());
   }, []);
-  const requestEnterAdminMode = (0, import_react385.useCallback)(() => {
+  const requestEnterAdminMode = (0, import_react386.useCallback)(() => {
     if (isGrarfAdmin()) {
       enterAdminMode();
       return;
     }
     setPasswordPromptOpen(true);
   }, [enterAdminMode]);
-  const onAdminAuthed = (0, import_react385.useCallback)(() => {
+  const onAdminAuthed = (0, import_react386.useCallback)(() => {
     setPasswordPromptOpen(false);
     refreshAuthState();
     enterAdminMode();
   }, [enterAdminMode, refreshAuthState]);
-  (0, import_react385.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     function onKeyDown(e2) {
       if ((e2.metaKey || e2.ctrlKey) && e2.shiftKey && e2.key === "A") {
         e2.preventDefault();
@@ -232411,7 +237961,7 @@ function AdminModeOverlay() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [exitAdminMode, isAdminMode, requestEnterAdminMode]);
-  (0, import_react385.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     refreshAuthState();
   }, [isAdminMode, passwordPromptOpen, refreshAuthState]);
   if (!isGrarfWebRenderer2()) return null;
@@ -232531,7 +238081,7 @@ function activateAdminEntry() {
   }
 }
 function AdminEntryPasswordGate({ children }) {
-  const [authed, setAuthed] = (0, import_react386.useState)(() => !isAdminHtmlEntry2() || isSportscapeAdminAuthed());
+  const [authed, setAuthed] = (0, import_react387.useState)(() => !isAdminHtmlEntry2() || isSportscapeAdminAuthed());
   if (!authed) {
     return /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
       SportscapeEditorialPasswordForm,
@@ -232550,7 +238100,7 @@ function AdminEntryPasswordGate({ children }) {
   return /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(import_jsx_runtime401.Fragment, { children });
 }
 function IntelligenceSyncBridge() {
-  (0, import_react386.useEffect)(() => bindIntelligenceStoreUpdates(), []);
+  (0, import_react387.useEffect)(() => bindIntelligenceStoreUpdates(), []);
   return null;
 }
 var appShellRouteElements = /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)(import_jsx_runtime401.Fragment, { children: [
@@ -232593,7 +238143,7 @@ function mountWebHome(container) {
     reactRoot = (0, import_client.createRoot)(container);
   }
   reactRoot.render(
-    /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(import_react386.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(AdminEntryPasswordGate, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(WebHomeApp, {}) }) }) })
+    /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(import_react387.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(AdminEntryPasswordGate, { children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(WebHomeApp, {}) }) }) })
   );
 }
 async function bootDesktopWebClient(container) {
