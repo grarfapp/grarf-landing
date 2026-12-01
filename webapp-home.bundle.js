@@ -21262,7 +21262,9 @@ var LEAGUE_PRIORITY_SEED_ORDER = [
   "INDYCAR",
   "NASCAR",
   "CARABAO_CUP",
+  "DFB_POKAL",
   "COPPAITALIA",
+  "CONCACAF_WCHAMP",
   "NWSL",
   "US_OPEN_CUP",
   "DP_WORLD",
@@ -21465,7 +21467,9 @@ var GAMES_COLUMN_LEAGUE_LABEL = {
   BUNDESLIGA: "Bundesliga",
   GER_SUPER_CUP: "German Supercup",
   CHAMPIONSHIP: "Championship",
+  DFB_POKAL: "DFB-Pokal",
   COPPAITALIA: "Coppa Italia",
+  CONCACAF_WCHAMP: "CONCACAF Women's",
   UCL: "Champions League",
   WOMENS_UCL: "Women's UCL",
   UCLQ: "UCL Qualifying",
@@ -23386,6 +23390,13 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES = [
     "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.concacaf/scoreboard"
   },
   {
+    "key": "CONCACAF_WCHAMP",
+    "sport": "soccer",
+    "label": "CONCACAF Women's",
+    "slug": "concacaf.womens.championship",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.womens.championship/scoreboard"
+  },
+  {
     "key": "COPA",
     "sport": "soccer",
     "label": "Copa America",
@@ -23419,6 +23430,13 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES = [
     "label": "ICC Cricket",
     "slug": "24597",
     "endpoint": "https://site.api.espn.com/apis/site/v2/sports/cricket/24597/scoreboard"
+  },
+  {
+    "key": "DFB_POKAL",
+    "sport": "soccer",
+    "label": "DFB-Pokal",
+    "slug": "ger.dfb_pokal",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard"
   },
   {
     "key": "DP_WORLD",
@@ -25829,7 +25847,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/electron/espn/espnOperationalLeagueConstants.generated.js
 init_define_import_meta_env();
-var SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "COPA", "COPA_BRASIL", "COPPAITALIA", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
+var SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
 var NATIONAL_TEAM_SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["CONCACAF_NG", "CONCACAF_WC", "COPA", "EURO", "GOLDCUP", "INTFRIENDLY", "NATIONS", "UWCQ", "WORLDCUP", "WWC"]);
 
 // ../grarf/desktop/electron/espn/espnPlusStream.js
@@ -34957,7 +34975,7 @@ init_define_import_meta_env();
 
 // ../grarf/grarf-operational-service/src/config/espnOperationalLeagueConstants.generated.ts
 init_define_import_meta_env();
-var SOCCER_LEAGUE_KEYS2 = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "COPA", "COPA_BRASIL", "COPPAITALIA", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
+var SOCCER_LEAGUE_KEYS2 = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
 
 // ../grarf/grarf-operational-service/src/watch/fotmob/enrichSoccerGamesWithFotmobUrls.ts
 init_define_import_meta_env();
@@ -35134,6 +35152,14 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES2 = [
     "active": true
   },
   {
+    "key": "CONCACAF_WCHAMP",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.womens.championship/scoreboard",
+    "label": "CONCACAF Women's",
+    "sport": "soccer",
+    "slug": "concacaf.womens.championship",
+    "active": true
+  },
+  {
     "key": "COPA",
     "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.america/scoreboard",
     "label": "Copa America",
@@ -35171,6 +35197,14 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES2 = [
     "label": "ICC Cricket",
     "sport": "cricket",
     "slug": "24597",
+    "active": true
+  },
+  {
+    "key": "DFB_POKAL",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard",
+    "label": "DFB-Pokal",
+    "sport": "soccer",
+    "slug": "ger.dfb_pokal",
     "active": true
   },
   {
@@ -63917,8 +63951,10 @@ var GRARF_LEAGUE_KEY_NAV_ITEM_ID = {
   CARABAO_CUP: "carabao-cup",
   SCOTTISH_LEAGUE_CUP: "scottish-league-cup",
   CHAMPIONSHIP: "efl-championship",
+  DFB_POKAL: "dfb-pokal",
   SUPERLIG: "super-lig",
   COPPAITALIA: "coppa-italia",
+  CONCACAF_WCHAMP: "concacaf-womens-championship",
   GER_SUPER_CUP: "german-supercup",
   LEAGUES_CUP: "leagues-cup",
   BEL1: "belgian-pro-league",
@@ -65471,7 +65507,9 @@ var GAMES_SPINE_LEAGUE_LOGO_URL = {
   CARABAO_CUP: "/league-logos/carabao-cup.png",
   SCOTTISH_LEAGUE_CUP: SCOTTISH_LEAGUE_CUP_LEAGUE_LOGO_URL,
   CHAMPIONSHIP: "/league-logos/efl-championship.png",
+  DFB_POKAL: "/league-logos/dfb-pokal.png",
   COPPAITALIA: "/league-logos/coppa-italia.png",
+  CONCACAF_WCHAMP: "/league-logos/concacaf-womens-championship.png",
   GER_SUPER_CUP: "/league-logos/german-supercup.png",
   LEAGUES_CUP: "/league-logos/leagues-cup.png",
   USATF: TRACK_AND_FIELD_LEAGUE_LOGO_URL
@@ -87848,11 +87886,13 @@ var ESPN_OPERATIONAL_LEAGUES = {
   CONCACAF_CL: { sport: "soccer", league: "concacaf.champions", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.champions/scoreboard", pollIntervalMs: 6e4, label: "CONCACAF Champions Cup" },
   CONCACAF_NG: { sport: "soccer", league: "concacaf.nations.league", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.nations.league/scoreboard", pollIntervalMs: 6e4, label: "CONCACAF Nations League" },
   CONCACAF_WC: { sport: "soccer", league: "fifa.worldq.concacaf", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.concacaf/scoreboard", pollIntervalMs: 6e4, label: "CONCACAF World Cup Qual" },
+  CONCACAF_WCHAMP: { sport: "soccer", league: "concacaf.womens.championship", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/concacaf.womens.championship/scoreboard", pollIntervalMs: 6e4, label: "CONCACAF Women's" },
   COPA: { sport: "soccer", league: "conmebol.america", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.america/scoreboard", pollIntervalMs: 6e4, label: "Copa America" },
   COPA_BRASIL: { sport: "soccer", league: "bra.copa_do_brazil", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.copa_do_brazil/scoreboard", pollIntervalMs: 6e4, label: "Copa do Brasil" },
   COPPAITALIA: { sport: "soccer", league: "ita.coppa_italia", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard", pollIntervalMs: 6e4, label: "Coppa Italia" },
   CRICKET_BBL: { sport: "cricket", league: "24136", endpoint: "https://site.api.espn.com/apis/site/v2/sports/cricket/24136/scoreboard", pollIntervalMs: 6e4, label: "Big Bash League" },
   CRICKET_ICC: { sport: "cricket", league: "24597", endpoint: "https://site.api.espn.com/apis/site/v2/sports/cricket/24597/scoreboard", pollIntervalMs: 6e4, label: "ICC Cricket" },
+  DFB_POKAL: { sport: "soccer", league: "ger.dfb_pokal", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard", pollIntervalMs: 6e4, label: "DFB-Pokal" },
   DP_WORLD: { sport: "golf", league: "eur", endpoint: "https://site.api.espn.com/apis/site/v2/sports/golf/eur/scoreboard", pollIntervalMs: 6e4, label: "DP World Tour" },
   EPL: { sport: "soccer", league: "eng.1", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard", pollIntervalMs: 6e4, label: "Premier League" },
   EREDIVISIE: { sport: "soccer", league: "ned.1", endpoint: "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard", pollIntervalMs: 6e4, label: "Eredivisie" },
@@ -131216,7 +131256,9 @@ var ESPN_SOCCER_OPERATIONAL_LEAGUE_KEYS2 = /* @__PURE__ */ new Set([
   "CONCACAF_WC",
   "COPA",
   "COPA_BRASIL",
+  "DFB_POKAL",
   "COPPAITALIA",
+  "CONCACAF_WCHAMP",
   "EPL",
   "EREDIVISIE",
   "EURO",
@@ -213392,6 +213434,7 @@ var SOCCER_FANTASY_EXPLORE_LEAGUES = new Set(
     "FA_CUP",
     "EFL_CUP",
     "COPPAITALIA",
+    "CONCACAF_WCHAMP",
     "DFB_POKAL",
     "COUPE_DE_FRANCE",
     "LIGUE1"
