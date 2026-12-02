@@ -209437,7 +209437,8 @@ function GrarfExtensionAiSearchHomeInlineSelector({
 function GrarfExtensionAiSearchHomeSuggestionCard({
   children,
   onActivate,
-  presentational = false
+  presentational = false,
+  navigateExpanded = false
 }) {
   const canNavigate = Boolean(onActivate) && !presentational;
   return /* @__PURE__ */ (0, import_jsx_runtime308.jsxs)("div", { className: "grarf-extension-ai-search-home__suggestion-card", children: [
@@ -209448,12 +209449,14 @@ function GrarfExtensionAiSearchHomeSuggestionCard({
         type: "button",
         className: cn2(
           "grarf-extension-ai-search-home__suggestion-chevron",
+          navigateExpanded && "grarf-extension-ai-search-home__suggestion-chevron--expanded",
           !canNavigate && "grarf-extension-ai-search-home__suggestion-chevron--disabled"
         ),
-        "aria-label": canNavigate ? "Go to suggested destination" : void 0,
+        "aria-label": canNavigate ? navigateExpanded ? "Minimize browse" : "Expand browse" : void 0,
+        "aria-expanded": navigateExpanded ? true : void 0,
         disabled: !canNavigate,
         onClick: canNavigate ? onActivate : void 0,
-        children: /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(ChevronRight, { className: "h-4 w-4", strokeWidth: 1.75, "aria-hidden": true })
+        children: navigateExpanded ? /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(ChevronDown, { className: "h-4 w-4 rotate-180", strokeWidth: 1.75, "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(ChevronRight, { className: "h-4 w-4", strokeWidth: 1.75, "aria-hidden": true })
       }
     )
   ] });
@@ -209462,33 +209465,42 @@ function GrarfExtensionAiSearchHomeCompactSuggestionRow({
   icon: Icon2,
   children,
   onActivate,
-  presentational = false
+  presentational = false,
+  navigateExpanded = false
 }) {
   return /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(
     "li",
     {
       className: "grarf-extension-ai-search-home__suggestion-section grarf-extension-ai-search-home__suggestion-section--compact",
       "data-grarf-extension-ai-search-suggestion": presentational ? "disabled" : "active",
-      children: /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(GrarfExtensionAiSearchHomeSuggestionCard, { onActivate, presentational, children: /* @__PURE__ */ (0, import_jsx_runtime308.jsxs)(
-        "div",
+      children: /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(
+        GrarfExtensionAiSearchHomeSuggestionCard,
         {
-          className: cn2(
-            "grarf-extension-ai-search-home__suggestion-card-body",
-            "grarf-extension-ai-search-home__suggestion-card-body--compact"
-          ),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(
-              Icon2,
-              {
-                className: "grarf-extension-ai-search-home__suggestion-heading-icon grarf-extension-ai-search-home__suggestion-heading-icon--compact",
-                strokeWidth: 1.5,
-                "aria-hidden": true
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime308.jsx)("span", { className: "grarf-extension-ai-search-home__suggestion-inline-content", children })
-          ]
+          onActivate,
+          presentational,
+          navigateExpanded,
+          children: /* @__PURE__ */ (0, import_jsx_runtime308.jsxs)(
+            "div",
+            {
+              className: cn2(
+                "grarf-extension-ai-search-home__suggestion-card-body",
+                "grarf-extension-ai-search-home__suggestion-card-body--compact"
+              ),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime308.jsx)(
+                  Icon2,
+                  {
+                    className: "grarf-extension-ai-search-home__suggestion-heading-icon grarf-extension-ai-search-home__suggestion-heading-icon--compact",
+                    strokeWidth: 1.5,
+                    "aria-hidden": true
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime308.jsx)("span", { className: "grarf-extension-ai-search-home__suggestion-inline-content", children })
+              ]
+            }
+          )
         }
-      ) })
+      )
     }
   );
 }
@@ -209521,7 +209533,8 @@ function GrarfExtensionAiSearchHomeFollowExploreSuggestions({
   onExploreScopeChange,
   onFollowActivate,
   onExploreActivate,
-  onExploreScopeActivate
+  onExploreScopeActivate,
+  exploreNavigateExpanded = false
 }) {
   const [localExploreContentKind, setLocalExploreContentKind] = (0, import_react326.useState)("news");
   const [localExploreScope, setLocalExploreScope] = (0, import_react326.useState)("all-sports");
@@ -209563,6 +209576,7 @@ function GrarfExtensionAiSearchHomeFollowExploreSuggestions({
         icon: Compass,
         onActivate: onExploreActivate,
         presentational,
+        navigateExpanded: exploreNavigateExpanded,
         children: /* @__PURE__ */ (0, import_jsx_runtime309.jsxs)(import_jsx_runtime309.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime309.jsx)(GrarfExtensionAiSearchHomeSuggestionKeyword, { children: "BROWSE" }),
           " ",
@@ -213326,6 +213340,10 @@ function shouldUseGrarfExtensionAiSearchInlineLeagueExplore(action) {
   if (action.scope !== "leagues") return false;
   return true;
 }
+function grarfExtensionHomeInlineLeagueExploreFocusMatchesNavigateAction(focus3, action) {
+  const built = buildGrarfExtensionAiSearchInlineLeagueExploreFocus(action);
+  return focus3.leagueKey === built.leagueKey && focus3.section === built.section && focus3.websiteIndex === built.websiteIndex;
+}
 function buildGrarfExtensionAiSearchInlineLeagueExploreFocus(action) {
   const leagueKey = action.expandNewsAllSports ? GRARF_EXTENSION_NEWS_LEAGUES_ALL_SPORTS_LEAGUE_KEY : action.focusLeagueKey?.trim() || null;
   return {
@@ -213916,16 +213934,35 @@ function GrarfExtensionAiSearchHomeSection({
       suggestionScopeEntity
     ]
   );
+  const homeInlineLeagueExploreFocus = useGrarfExtensionHomeInlineLeagueExploreFocus();
+  const homeBrowseExploreExpanded = (0, import_react349.useMemo)(() => {
+    if (!homeInlineLeagueExploreFocus || exploreContentAction.kind !== "content") return false;
+    const contentAction = exploreContentAction;
+    if (!shouldUseGrarfExtensionAiSearchInlineLeagueExplore(contentAction)) return false;
+    return grarfExtensionHomeInlineLeagueExploreFocusMatchesNavigateAction(
+      homeInlineLeagueExploreFocus,
+      contentAction
+    );
+  }, [exploreContentAction, homeInlineLeagueExploreFocus]);
   const activateExploreContent = (0, import_react349.useCallback)(
     (overrides) => {
       const kind = overrides?.contentKind ?? exploreContentKind;
       const scope = overrides?.scope ?? (suggestionScopeEntity ? effectiveExploreScope : isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(kind) ? "league" : exploreScope);
-      onExecuteAction(resolveHomeExploreContentAction(kind, scope));
+      const action = resolveHomeExploreContentAction(kind, scope);
+      if (homeInlineLeagueExploreFocus && action.kind === "content" && shouldUseGrarfExtensionAiSearchInlineLeagueExplore(action) && grarfExtensionHomeInlineLeagueExploreFocusMatchesNavigateAction(
+        homeInlineLeagueExploreFocus,
+        action
+      )) {
+        setGrarfExtensionHomeInlineLeagueExploreFocus(null);
+        return;
+      }
+      onExecuteAction(action);
     },
     [
       effectiveExploreScope,
       exploreContentKind,
       exploreScope,
+      homeInlineLeagueExploreFocus,
       onExecuteAction,
       resolveHomeExploreContentAction,
       suggestionScopeEntity
@@ -214005,7 +214042,8 @@ function GrarfExtensionAiSearchHomeSection({
       exploreScope: displayedExploreScope,
       onExploreScopeChange: setExploreScope,
       onExploreActivate: () => activateExploreContent(),
-      onExploreScopeActivate: (scope) => activateExploreContent({ scope })
+      onExploreScopeActivate: (scope) => activateExploreContent({ scope }),
+      exploreNavigateExpanded: homeBrowseExploreExpanded
     }
   ) : null;
   void (showWatch, showCatchUp, showPrepare, showFollow, catchUpContentAction, hasUpcomingGames);
