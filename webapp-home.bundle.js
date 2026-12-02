@@ -213404,7 +213404,8 @@ function GrarfExtensionDailySummaryHomeBrowseNest({
 var import_jsx_runtime329 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryStructuredHome({
   pkg,
-  masthead = null
+  masthead = null,
+  showHomeBrowseAndLiveNow = false
 }) {
   const structured = pkg.dailySummary?.structured;
   const leagues = structured?.leagues ?? [];
@@ -213417,8 +213418,8 @@ function GrarfExtensionDailySummaryStructuredHome({
       "data-grarf-extension-daily-summary": "",
       "aria-label": title,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }),
-        /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}),
+        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }) : null,
+        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}) : null,
         leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
           "div",
           {
@@ -213464,28 +213465,38 @@ var import_jsx_runtime330 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryBriefing({
   pkg: pkgOverride = null,
   variant = "standalone",
-  masthead = null
+  masthead = null,
+  includeHomeBrowseAndLiveNow = false
 } = {}) {
   const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
   const pkg = pkgOverride ?? remotePkg;
   if (!isGrarfExtensionRenderer()) return null;
-  const structuredLeagueCount = pkg?.dailySummary?.structured?.leagues?.length ?? 0;
-  const homeTodayShell = variant === "embedded" && masthead != null && isGrarfExtensionRenderer();
-  if (structuredLeagueCount > 0 || homeTodayShell) {
-    const shellPkg = pkg ?? buildGrarfExtensionHomeTodayDailySummaryShell(getOperationalSportsDayDateKey());
-    return /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(GrarfExtensionDailySummaryLeagueExpansionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(
-      "div",
-      {
-        className: cn2(
-          "grarf-extension-daily-summary__comparison-stack",
-          variant === "embedded" && "grarf-extension-daily-summary__comparison-stack--embedded"
-        ),
-        "data-grarf-extension-daily-summary-comparison": "",
-        children: /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(GrarfExtensionDailySummaryStructuredHome, { pkg: shellPkg, masthead })
-      }
-    ) });
-  }
   const summary = pkg?.dailySummary;
+  const structuredLeagueCount = pkg?.dailySummary?.structured?.leagues?.length ?? 0;
+  const useStructuredHome = structuredLeagueCount > 0 || variant === "embedded" && includeHomeBrowseAndLiveNow;
+  if (useStructuredHome) {
+    const shellPkg = pkg ?? (includeHomeBrowseAndLiveNow ? buildGrarfExtensionHomeTodayDailySummaryShell(getOperationalSportsDayDateKey()) : null);
+    if (shellPkg) {
+      return /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(GrarfExtensionDailySummaryLeagueExpansionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(
+        "div",
+        {
+          className: cn2(
+            "grarf-extension-daily-summary__comparison-stack",
+            variant === "embedded" && "grarf-extension-daily-summary__comparison-stack--embedded"
+          ),
+          "data-grarf-extension-daily-summary-comparison": "",
+          children: /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(
+            GrarfExtensionDailySummaryStructuredHome,
+            {
+              pkg: shellPkg,
+              masthead,
+              showHomeBrowseAndLiveNow: includeHomeBrowseAndLiveNow
+            }
+          )
+        }
+      ) });
+    }
+  }
   if (!summary?.bodyMarkdown?.trim()) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime330.jsx)(
     GrarfExtensionDailySummaryPanel,
@@ -213543,7 +213554,6 @@ function resolveTodayBriefingPackage(pkg, todayKey) {
   return null;
 }
 function GrarfExtensionHomeYesterdayTodayLayout({
-  yesterdayBriefingMasthead = null,
   todayBriefingMasthead = null
 } = {}) {
   const pkg = useGrarfExtensionRemoteDailyEditorialPackage();
@@ -213617,14 +213627,7 @@ function GrarfExtensionHomeYesterdayTodayLayout({
                     {
                       className: "grarf-extension-home-day-panel__scroll",
                       "data-grarf-extension-home-yesterday-scroll": "",
-                      children: yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
-                        GrarfExtensionDailySummaryBriefing,
-                        {
-                          pkg: yesterdayPkg,
-                          variant: "embedded",
-                          masthead: yesterdayBriefingMasthead
-                        }
-                      ) : /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("p", { className: "grarf-extension-home-yesterday-today__empty", children: [
+                      children: yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(GrarfExtensionDailySummaryBriefing, { pkg: yesterdayPkg, variant: "embedded" }) : /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("p", { className: "grarf-extension-home-yesterday-today__empty", children: [
                         "No GRARF Daily briefing for ",
                         yesterdayKey2,
                         " yet."
@@ -213680,7 +213683,8 @@ function GrarfExtensionHomeYesterdayTodayLayout({
                     {
                       pkg: todayPkg,
                       variant: "embedded",
-                      masthead: todayBriefingMasthead
+                      masthead: todayBriefingMasthead,
+                      includeHomeBrowseAndLiveNow: true
                     }
                   ) })
                 }
@@ -213892,7 +213896,7 @@ function GrarfExtensionAiSearchHomeSection({
     setExploreScope("all-sports");
     onClearInlineSearchResult?.();
   }, [onClearInlineSearchResult]);
-  const yesterdayBrowseSuggestion = !suggestionScopeEntity && showExplore && exploreContentOptionsForUi.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+  const todayBrowseSuggestion = !suggestionScopeEntity && showExplore && exploreContentOptionsForUi.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
     GrarfExtensionAiSearchHomeFollowExploreSuggestions,
     {
       showFollow: false,
@@ -213980,8 +213984,7 @@ function GrarfExtensionAiSearchHomeSection({
             children: /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
               GrarfExtensionHomeYesterdayTodayLayout,
               {
-                yesterdayBriefingMasthead: yesterdayBrowseSuggestion,
-                todayBriefingMasthead: yesterdayBrowseSuggestion
+                todayBriefingMasthead: todayBrowseSuggestion
               }
             )
           }
