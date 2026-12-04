@@ -20105,6 +20105,9 @@ function isWatchStreamUrl(url) {
     if (host === "watch.fanatiz.com") return true;
     if (host === "watch.beinsports-apps.com") return true;
     if (host === "fubo.tv" || host.endsWith(".fubo.tv")) return true;
+    if (host === "athome.fandango.com") {
+      return /\/content\/browse\/details\/[^/]+\/\d+/i.test(trimmed);
+    }
   } catch {
     return false;
   }
@@ -22319,9 +22322,15 @@ function hasAuthoritativeOperationalGameEnded(game, nowMs3 = Date.now()) {
 function isGameCompetitionPaused(game) {
   return isEspnOperationalCompetitionPaused(game);
 }
+function isGolfRoundPlayCompleteNotActivelyInProgress(game) {
+  return isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine);
+}
 function classifyOperationalGameTemporalBucket(game, nowMs3 = Date.now()) {
   if (hasAuthoritativeOperationalGameEnded(game, nowMs3)) return "completed";
-  if (isEspnNormalizedOperationalLive(game)) return "now";
+  if (isEspnNormalizedOperationalLive(game)) {
+    if (isGolfRoundPlayCompleteNotActivelyInProgress(game)) return "other";
+    return "now";
+  }
   if (isEspnNormalizedOperationalScheduled(game)) return "upcoming";
   return "other";
 }
@@ -65500,6 +65509,7 @@ var GAMES_SPINE_LEAGUE_LOGO_URL = {
   NCAAVB: "/league-logos/nav/volleyball-ncaaw.png",
   NCAAVB_M: "/league-logos/nav/volleyball-ncaam.png",
   NCAAFH: "/league-logos/nav/ncaa-field-hockey.png",
+  NCAAWP: "/league-logos/nav/ncaa-water-polo.png",
   F1: "https://a.espncdn.com/i/teamlogos/leagues/500/f1.png",
   F2: "/league-logos/formula-2.png",
   F3: "/league-logos/formula-3.png",
@@ -176765,7 +176775,8 @@ init_define_import_meta_env();
 // ../grarf/shared/domain/watch/fubo/fuboWatchLeagueConfig.ts
 init_define_import_meta_env();
 var FUBO_WATCH_LEAGUE_CONFIGS = [
-  { leagueKey: "NCAAMSOC", fuboLeagueId: "191265" }
+  { leagueKey: "NCAAMSOC", fuboLeagueId: "191265" },
+  { leagueKey: "BUNDESLIGA", fuboLeagueId: "3589962" }
 ];
 var FUBO_WATCH_LEAGUE_KEYS = new Set(FUBO_WATCH_LEAGUE_CONFIGS.map((config) => config.leagueKey));
 function isFuboWatchLeagueKey(leagueKey) {
@@ -177261,6 +177272,186 @@ async function resolveGrarfExtensionFuboWatchUrlForGame(game) {
   return matched?.watchUrl?.trim() || null;
 }
 
+// ../grarf/desktop/src/extensionHost/grarfExtensionFandangoBundesligaWatchResolver.ts
+init_define_import_meta_env();
+init_operationalWorkerUrl();
+
+// ../grarf/shared/domain/soccer/fandango/fandangoBundesligaWatchLeagueConfig.ts
+init_define_import_meta_env();
+var FANDANGO_BUNDESLIGA_UX_PAGE_SOURCE_URL = "https://athome.fandango.com/content/browse/uxpage/Bundesliga/405";
+var FANDANGO_BUNDESLIGA_WATCH_LEAGUE_CONFIG = {
+  leagueKey: "BUNDESLIGA",
+  providerLabel: "Fandango",
+  sourceUrl: FANDANGO_BUNDESLIGA_UX_PAGE_SOURCE_URL,
+  uxPageId: "405",
+  zToken: "ztokenMA"
+};
+function isFandangoBundesligaWatchLeagueKey(leagueKey) {
+  return leagueKey?.trim().toUpperCase() === FANDANGO_BUNDESLIGA_WATCH_LEAGUE_CONFIG.leagueKey;
+}
+
+// ../grarf/shared/domain/soccer/fandango/fandangoBundesligaWatchUrl.ts
+init_define_import_meta_env();
+var FANDANGO_AT_HOME_ORIGIN = "https://athome.fandango.com";
+var FANDANGO_BUNDESLIGA_DETAILS_PATH = "/content/browse/details";
+var FANDANGO_EVENT_DETAILS_URL_RE = /^https:\/\/athome\.fandango\.com\/content\/browse\/details\/[^/]+\/\d+$/i;
+var FANDANGO_UX_PAGE_URL_RE = /^https:\/\/athome\.fandango\.com\/content\/browse\/uxpage\//i;
+function slugifyFandangoContentTitle(title) {
+  const withoutApostrophes = title.split(/['‘’]/).join("");
+  const slug = withoutApostrophes.replace(/[.]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug;
+}
+function buildFandangoBundesligaEventDetailsUrl(params) {
+  const contentId = params.contentId.trim();
+  const slug = slugifyFandangoContentTitle(params.title.trim());
+  if (!contentId || !slug) return "";
+  return `${FANDANGO_AT_HOME_ORIGIN}${FANDANGO_BUNDESLIGA_DETAILS_PATH}/${slug}/${contentId}`;
+}
+function isFandangoBundesligaEventWatchUrl(url) {
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (FANDANGO_UX_PAGE_URL_RE.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (host !== "athome.fandango.com") return false;
+    return FANDANGO_EVENT_DETAILS_URL_RE.test(trimmed.split("?")[0]?.split("#")[0] ?? trimmed);
+  } catch {
+    return false;
+  }
+}
+function normalizeFandangoTeamToken(name) {
+  return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\b(fc|sc|ac|ca|cd|cf|sv|tsg|rb|bayer|sport-club)\b/g, " ").replace(/[^a-z0-9]/g, "").trim();
+}
+function bundesligaTeamTokenAliases(token) {
+  const aliases = [token];
+  if (token === "koln" || token === "cologne") {
+    aliases.push("koln", "cologne");
+  }
+  if (token === "hamburg" || token === "hamburgersv" || token === "hsv") {
+    aliases.push("hamburg", "hamburgersv", "hsv");
+  }
+  if (token === "mnchengladbach" || token === "gladbach" || token === "borussiamgladbach") {
+    aliases.push("mnchengladbach", "gladbach", "borussiamgladbach");
+  }
+  return [...new Set(aliases)];
+}
+function teamTokensMatch(a2, b2) {
+  if (!a2 || !b2) return false;
+  if (a2 === b2) return true;
+  const aSet = bundesligaTeamTokenAliases(a2);
+  const bSet = bundesligaTeamTokenAliases(b2);
+  return aSet.some((left) => bSet.some((right) => left === right));
+}
+function teamTokenOverlapScore(providerName, gameName) {
+  const a2 = normalizeFandangoTeamToken(providerName);
+  const b2 = normalizeFandangoTeamToken(gameName);
+  if (!a2 || !b2) return 0;
+  if (teamTokensMatch(a2, b2)) return 1;
+  if (a2.includes(b2) || b2.includes(a2)) return 0.9;
+  if (a2.length >= 4 && b2.length >= 4 && a2.slice(0, 4) === b2.slice(0, 4)) return 0.65;
+  if (a2.length >= 5 && b2.includes(a2.slice(0, 5))) return 0.55;
+  if (b2.length >= 5 && a2.includes(b2.slice(0, 5))) return 0.55;
+  return 0;
+}
+function gameCompetitorLabel3(game, side) {
+  const official = side === "away" ? game.metadata?.officialAwayName : game.metadata?.officialHomeName;
+  if (typeof official === "string" && official.trim()) return official.trim();
+  if (side === "away") {
+    return [game.awayCity, game.awayTeam].find((v2) => typeof v2 === "string" && v2.trim())?.trim() ?? "";
+  }
+  return [game.homeCity, game.homeTeam].find((v2) => typeof v2 === "string" && v2.trim())?.trim() ?? "";
+}
+var FANDANGO_MATCH_TIME_WINDOW_MS = 3 * 60 * 60 * 1e3;
+var FANDANGO_MIN_MATCH_SCORE = 1.5;
+var FANDANGO_AMBIGUOUS_SCORE_DELTA = 0.08;
+function scoreFandangoBundesligaWatchEntryForGame(game, entry4) {
+  const gameHome = gameCompetitorLabel3(game, "home");
+  const gameAway = gameCompetitorLabel3(game, "away");
+  const direct = teamTokenOverlapScore(entry4.homeName, gameHome) + teamTokenOverlapScore(entry4.awayName, gameAway);
+  const swapped = teamTokenOverlapScore(entry4.homeName, gameAway) + teamTokenOverlapScore(entry4.awayName, gameHome);
+  let score2 = Math.max(direct, swapped);
+  if (score2 < FANDANGO_MIN_MATCH_SCORE) return 0;
+  if (game.startTimeMs && entry4.startMs) {
+    const delta = Math.abs(game.startTimeMs - entry4.startMs);
+    if (delta > FANDANGO_MATCH_TIME_WINDOW_MS) return 0;
+    score2 += 0.2;
+  }
+  return score2;
+}
+function matchFandangoBundesligaWatchEntryForGame(game, entries) {
+  if (!isFandangoBundesligaWatchLeagueKey(game.league)) return null;
+  const scored = entries.map((entry4) => ({ entry: entry4, score: scoreFandangoBundesligaWatchEntryForGame(game, entry4) })).filter((row) => row.score >= FANDANGO_MIN_MATCH_SCORE).sort((a2, b2) => b2.score - a2.score);
+  if (!scored.length) return null;
+  if (scored.length > 1 && scored[0].score - scored[1].score < FANDANGO_AMBIGUOUS_SCORE_DELTA) {
+    return null;
+  }
+  return scored[0]?.entry ?? null;
+}
+function resolveFandangoBundesligaWatchUrlFromGame(game) {
+  if (!isFandangoBundesligaWatchLeagueKey(game.league)) return null;
+  const metadataUrl = game.metadata?.fandangoWatchUrl?.trim();
+  if (metadataUrl && isFandangoBundesligaEventWatchUrl(metadataUrl)) return metadataUrl;
+  const streamUrl = game.streamUrl?.trim();
+  if (streamUrl && isFandangoBundesligaEventWatchUrl(streamUrl)) return streamUrl;
+  const contentId = game.metadata?.fandangoContentId?.trim();
+  const title = typeof game.metadata?.fandangoEventLabel === "string" && game.metadata.fandangoEventLabel.trim() || "";
+  if (contentId && title) {
+    const built = buildFandangoBundesligaEventDetailsUrl({ contentId, title });
+    if (built && isFandangoBundesligaEventWatchUrl(built)) return built;
+  }
+  return null;
+}
+
+// ../grarf/desktop/src/extensionHost/grarfExtensionFandangoBundesligaWatchResolver.ts
+var LISTINGS_CACHE_TTL_MS4 = 5 * 60 * 1e3;
+var fandangoBundesligaWatchCache = null;
+function grarfExtensionLeagueUsesFandangoBundesligaWatchResolver(leagueKey) {
+  return isFandangoBundesligaWatchLeagueKey(leagueKey);
+}
+async function fetchGrarfExtensionFandangoBundesligaWatchEntries() {
+  const now = Date.now();
+  if (fandangoBundesligaWatchCache && now - fandangoBundesligaWatchCache.at < LISTINGS_CACHE_TTL_MS4) {
+    return fandangoBundesligaWatchCache.items;
+  }
+  if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
+    return fandangoBundesligaWatchCache?.items ?? [];
+  }
+  let url;
+  try {
+    url = buildOperationalWorkerUrl("/watch/fandango-bundesliga-events");
+  } catch {
+    return fandangoBundesligaWatchCache?.items ?? [];
+  }
+  try {
+    const res = await fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: "no-store"
+    });
+    if (!res.ok) {
+      return fandangoBundesligaWatchCache?.items ?? [];
+    }
+    const data2 = await res.json();
+    const items = Array.isArray(data2.items) ? data2.items : [];
+    fandangoBundesligaWatchCache = { at: now, items };
+    return items;
+  } catch {
+    return fandangoBundesligaWatchCache?.items ?? [];
+  }
+}
+async function resolveGrarfExtensionFandangoBundesligaWatchUrlForGame(game) {
+  const leagueKey = game.league?.trim().toUpperCase() ?? "";
+  if (!grarfExtensionLeagueUsesFandangoBundesligaWatchResolver(leagueKey)) {
+    return null;
+  }
+  const fromRow = resolveFandangoBundesligaWatchUrlFromGame(game)?.trim();
+  if (fromRow) return fromRow;
+  const entries = await fetchGrarfExtensionFandangoBundesligaWatchEntries();
+  if (!entries.length) return null;
+  const matched = matchFandangoBundesligaWatchEntryForGame(game, entries);
+  return matched?.watchUrl?.trim() || null;
+}
+
 // ../grarf/desktop/src/extensionHost/grarfExtensionNcaaCollegeMediaOnlyScorecardRail.ts
 init_define_import_meta_env();
 var NCAA_COLLEGE_MEDIA_ONLY_RAIL_LEAGUE_LABELS = {
@@ -177401,7 +177592,7 @@ function tokenOverlapScore4(a2, b2) {
   if (ta2.length >= 4 && tb.length >= 4 && ta2.slice(0, 4) === tb.slice(0, 4)) return 0.6;
   return 0;
 }
-function gameCompetitorLabel3(game, side) {
+function gameCompetitorLabel4(game, side) {
   const official = side === "away" ? game.metadata?.officialAwayName : game.metadata?.officialHomeName;
   if (typeof official === "string" && official.trim()) return official.trim();
   if (side === "away") return game.awayCity || game.awayTeam;
@@ -177415,8 +177606,8 @@ function listingCompetitorLabels(listing) {
   return { homeName: listing.homeName, awayName: listing.awayName };
 }
 function scoreListingMatch2(listing, game) {
-  const gameHome = gameCompetitorLabel3(game, "home");
-  const gameAway = gameCompetitorLabel3(game, "away");
+  const gameHome = gameCompetitorLabel4(game, "home");
+  const gameAway = gameCompetitorLabel4(game, "away");
   const { homeName: listingHome, awayName: listingAway } = listingCompetitorLabels(listing);
   const direct = tokenOverlapScore4(listingHome, gameHome) + tokenOverlapScore4(listingAway, gameAway);
   const swap = tokenOverlapScore4(listingHome, gameAway) + tokenOverlapScore4(listingAway, gameHome);
@@ -177457,7 +177648,7 @@ function matchGameToCbsListing(game, listings) {
 }
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionParamountPlusWatchResolver.ts
-var LISTINGS_CACHE_TTL_MS4 = 6e4;
+var LISTINGS_CACHE_TTL_MS5 = 6e4;
 var listingsCacheByLeague = /* @__PURE__ */ new Map();
 function grarfExtensionLeagueUsesParamountPlusWatchResolver(leagueKey) {
   return isParamountOperationalLeagueKey(leagueKey);
@@ -177469,7 +177660,7 @@ async function fetchGrarfExtensionParamountPlusWatchListingsForLeague(leagueKey)
   }
   const now = Date.now();
   const cached = listingsCacheByLeague.get(normalizedLeague);
-  if (cached && now - cached.at < LISTINGS_CACHE_TTL_MS4) {
+  if (cached && now - cached.at < LISTINGS_CACHE_TTL_MS5) {
     return cached.items;
   }
   if (isGrarfExtensionPresentationWorkerSportsFetchBlocked()) {
@@ -182387,6 +182578,8 @@ async function resolveGrarfExtensionCommandCenterScorecardWatchUrlAsync(game) {
   if (beinSuperligUrl) return beinSuperligUrl;
   const fanatizUrl = await resolveGrarfExtensionFanatizWatchUrlForGame(game);
   if (fanatizUrl) return fanatizUrl;
+  const fandangoBundesligaUrl = await resolveGrarfExtensionFandangoBundesligaWatchUrlForGame(game);
+  if (fandangoBundesligaUrl) return fandangoBundesligaUrl;
   const listings = await fetchGrarfExtensionEspnWatchHomeListings();
   const espnWatchHomeUrl = resolveEspnWatchLiveDestinationUrlWithWatchHomeCatalog(game, listings);
   if (espnWatchHomeUrl) return espnWatchHomeUrl;
@@ -182560,6 +182753,9 @@ function resolveGrarfExtensionCommandCenterScorecardMediaActionEnabled(game, med
     return true;
   }
   if (mediaAction.kind === "watch" && grarfExtensionLeagueUsesFuboWatchResolver(game.league ?? "")) {
+    return true;
+  }
+  if (mediaAction.kind === "watch" && grarfExtensionLeagueUsesFandangoBundesligaWatchResolver(game.league ?? "")) {
     return true;
   }
   if (mediaAction.kind === "watch" && (game.league?.trim().toUpperCase() === "NCAAMSOC" || game.league?.trim().toUpperCase() === "NCAAWSOC") && parseEspnEventIdFromGame2(game)) {
@@ -212108,7 +212304,11 @@ var import_react345 = __toESM(require_react(), 1);
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
 init_define_import_meta_env();
 var import_react344 = __toESM(require_react(), 1);
+init_golfTournamentDate();
 function isPublishedLiveGameForToday(game, todayKey) {
+  if (isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine)) {
+    return false;
+  }
   if (game.status !== "live" && !isGameActivelyLive(game)) return false;
   return isGameOnGamesSpineOperationalDate(game, todayKey);
 }

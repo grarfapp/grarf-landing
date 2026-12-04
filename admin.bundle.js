@@ -17641,9 +17641,15 @@ function hasAuthoritativeOperationalGameEnded(game, nowMs = Date.now()) {
   if (endedAtMs != null && endedAtMs <= nowMs) return true;
   return false;
 }
+function isGolfRoundPlayCompleteNotActivelyInProgress(game) {
+  return isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine);
+}
 function classifyOperationalGameTemporalBucket(game, nowMs = Date.now()) {
   if (hasAuthoritativeOperationalGameEnded(game, nowMs)) return "completed";
-  if (isEspnNormalizedOperationalLive(game)) return "now";
+  if (isEspnNormalizedOperationalLive(game)) {
+    if (isGolfRoundPlayCompleteNotActivelyInProgress(game)) return "other";
+    return "now";
+  }
   if (isEspnNormalizedOperationalScheduled(game)) return "upcoming";
   return "other";
 }
@@ -20412,6 +20418,9 @@ function isWatchStreamUrl(url) {
     if (host === "watch.fanatiz.com") return true;
     if (host === "watch.beinsports-apps.com") return true;
     if (host === "fubo.tv" || host.endsWith(".fubo.tv")) return true;
+    if (host === "athome.fandango.com") {
+      return /\/content\/browse\/details\/[^/]+\/\d+/i.test(trimmed);
+    }
   } catch {
     return false;
   }
