@@ -211502,15 +211502,18 @@ function scheduleGrarfExtensionDailySummaryLeagueChromeScrollRestore(section) {
 }
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore.ts
-function useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore(sectionRef, bodyExpanded) {
-  const wasExpandedRef = (0, import_react341.useRef)(bodyExpanded);
+function useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore(sectionRef, bodyExpanded, gamesExpanded = false) {
+  const wasBodyExpandedRef = (0, import_react341.useRef)(bodyExpanded);
+  const wasGamesExpandedRef = (0, import_react341.useRef)(gamesExpanded);
   (0, import_react341.useEffect)(() => {
-    const wasExpanded = wasExpandedRef.current;
-    if (wasExpanded && !bodyExpanded) {
+    const bodyCollapsed = wasBodyExpandedRef.current && !bodyExpanded;
+    const gamesCollapsed = wasGamesExpandedRef.current && !gamesExpanded;
+    if (bodyCollapsed || gamesCollapsed) {
       scheduleGrarfExtensionDailySummaryLeagueChromeScrollRestore(sectionRef.current);
     }
-    wasExpandedRef.current = bodyExpanded;
-  }, [bodyExpanded, sectionRef]);
+    wasBodyExpandedRef.current = bodyExpanded;
+    wasGamesExpandedRef.current = gamesExpanded;
+  }, [bodyExpanded, gamesExpanded, sectionRef]);
 }
 
 // ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryGameScorePresentation.ts
@@ -211914,7 +211917,11 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
     stickyChromeRef,
     leagueChromeScrollable
   );
-  useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore(sectionRef, bodyExpanded);
+  useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore(
+    sectionRef,
+    bodyExpanded,
+    gamesExpanded
+  );
   const onCardShellClick = (event) => {
     handleGrarfExtensionDailySummaryInactiveLeagueCardActivate(event, {
       leagueKey,
@@ -211938,20 +211945,32 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
           className: "grarf-extension-daily-summary-league__card-shell",
           onClick: onCardShellClick,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(
               "div",
               {
                 ref: stickyChromeRef,
                 className: "grarf-extension-daily-summary-league__sticky-chrome",
                 "data-grarf-extension-daily-summary-league-sticky": "",
-                children: /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
-                  GrarfExtensionDailySummaryLeagueHeader,
-                  {
-                    leagueKey,
-                    leagueLabel: league2.leagueLabel,
-                    logoContextGame: displayGames[0] ?? moreDisplayGames[0]
-                  }
-                )
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
+                    GrarfExtensionDailySummaryLeagueHeader,
+                    {
+                      leagueKey,
+                      leagueLabel: league2.leagueLabel,
+                      logoContextGame: displayGames[0] ?? moreDisplayGames[0]
+                    }
+                  ),
+                  gamesExpanded && showGamesControl ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
+                    GrarfExtensionDailySummaryLeagueGamesToggle,
+                    {
+                      gamesExpanded,
+                      onToggleGames: () => {
+                        if (!gamesExpanded && bodyExpanded) toggleBodyExpanded();
+                        toggleGamesExpanded();
+                      }
+                    }
+                  ) : null
+                ]
               }
             ),
             !gamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
@@ -211978,7 +211997,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
                 "data-grarf-daily-summary-league-games": "",
                 "data-grarf-daily-summary-league-games-expanded": gamesExpanded ? "" : void 0,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
+                  !gamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
                     GrarfExtensionDailySummaryLeagueGamesToggle,
                     {
                       gamesExpanded,
@@ -211987,7 +212006,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
                         toggleGamesExpanded();
                       }
                     }
-                  ),
+                  ) : null,
                   gamesExpanded ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("div", { className: "grarf-extension-daily-summary-league__expanded", children: /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(
                     "div",
                     {
