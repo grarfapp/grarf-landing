@@ -211484,6 +211484,19 @@ function GrarfExtensionDailySummaryTeamNameLink({
   return /* @__PURE__ */ (0, import_jsx_runtime321.jsx)("span", { className, children: label });
 }
 
+// ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryLeagueDisplayLabel.ts
+init_define_import_meta_env();
+var DAILY_SUMMARY_LEAGUE_TITLE_LABEL = {
+  MNCAAB: "NCAAM",
+  WNCAAB: "NCAAW"
+};
+function resolveGrarfExtensionDailySummaryLeagueDisplayLabel(leagueKey, options) {
+  const titleOverride = DAILY_SUMMARY_LEAGUE_TITLE_LABEL[leagueKey];
+  if (titleOverride) return titleOverride;
+  if (options?.fallbackLabel?.trim()) return options.fallbackLabel.trim();
+  return resolveGamesSpineLeagueSectionHeaderLabel(leagueKey, options?.games);
+}
+
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueHeaderDestinations.ts
 init_define_import_meta_env();
 var GRARF_EXTENSION_DAILY_SUMMARY_LEAGUE_HEADER_DESTINATIONS = {
@@ -212019,6 +212032,10 @@ function GrarfExtensionDailySummaryLeagueHeader({
   const yourSportsDay = isDailyEditorialYourSportsDayLeagueKey(leagueKey);
   const leagueLogoUrl = yourSportsDay ? null : resolveGamesSpineLeagueLogoUrl(leagueKey, { game: logoContextGame });
   const headerDestinations = yourSportsDay ? null : resolveGrarfExtensionDailySummaryLeagueHeaderDestinations(leagueKey);
+  const displayLeagueLabel = resolveGrarfExtensionDailySummaryLeagueDisplayLabel(leagueKey, {
+    fallbackLabel: leagueLabel,
+    games: logoContextGame ? [logoContextGame] : void 0
+  });
   return /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)("header", { className: "grarf-extension-daily-summary-league__header", children: [
     /* @__PURE__ */ (0, import_jsx_runtime323.jsxs)("div", { className: "grarf-extension-daily-summary-league__title-row", children: [
       yourSportsDay ? /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
@@ -212041,7 +212058,7 @@ function GrarfExtensionDailySummaryLeagueHeader({
           decoding: "async"
         }
       ) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime323.jsx)("span", { className: "grarf-extension-daily-summary-league__title", children: leagueLabel })
+      /* @__PURE__ */ (0, import_jsx_runtime323.jsx)("span", { className: "grarf-extension-daily-summary-league__title", children: displayLeagueLabel })
     ] }),
     headerDestinations ? /* @__PURE__ */ (0, import_jsx_runtime323.jsx)(
       GrarfExtensionDailySummaryLeagueHeaderIconStrip,
@@ -212325,7 +212342,9 @@ function useGrarfExtensionDailySummaryLiveNowSlates() {
       const sample = liveGames[0];
       draft.push({
         key: key2,
-        label: resolveGamesSpineLeagueSectionHeaderLabel(key2, liveGames),
+        label: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
+          games: liveGames
+        }),
         logoUrl: resolveGamesSpineLeagueLogoUrl(key2, { game: sample }),
         games: liveGames
       });
