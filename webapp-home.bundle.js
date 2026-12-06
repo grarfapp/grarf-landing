@@ -212322,6 +212322,62 @@ var import_react345 = __toESM(require_react(), 1);
 init_define_import_meta_env();
 var import_react344 = __toESM(require_react(), 1);
 init_golfTournamentDate();
+
+// ../grarf/desktop/src/extensionHost/orderGrarfExtensionDailySummaryLiveNowGames.ts
+init_define_import_meta_env();
+function buildEditorialGameOrderIndex(orderedGameIds) {
+  const index2 = /* @__PURE__ */ new Map();
+  orderedGameIds.forEach((rawId, position) => {
+    const trimmed = rawId.trim();
+    if (!trimmed) return;
+    const keys = /* @__PURE__ */ new Set([trimmed, normalizeEditorialLookupKey(trimmed)]);
+    for (const key2 of keys) {
+      if (!index2.has(key2)) index2.set(key2, position);
+    }
+  });
+  return index2;
+}
+function resolveEditorialGameOrderPosition(game, orderIndex) {
+  const candidates = [
+    String(game.id ?? "").trim(),
+    editorialGameKey(game),
+    normalizeEditorialLookupKey(String(game.id ?? ""))
+  ];
+  for (const key2 of candidates) {
+    if (!key2) continue;
+    const position = orderIndex.get(key2);
+    if (position != null) return position;
+  }
+  return null;
+}
+function orderGrarfExtensionDailySummaryLiveNowGames(liveGames, orderedGameIds) {
+  if (!orderedGameIds?.length) return [...liveGames];
+  const orderIndex = buildEditorialGameOrderIndex(orderedGameIds);
+  const ranked = liveGames.map((game, snapshotIndex) => ({
+    game,
+    snapshotIndex,
+    editorialPosition: resolveEditorialGameOrderPosition(game, orderIndex)
+  }));
+  ranked.sort((left, right) => {
+    const leftRank = left.editorialPosition ?? Number.MAX_SAFE_INTEGER;
+    const rightRank = right.editorialPosition ?? Number.MAX_SAFE_INTEGER;
+    if (leftRank !== rightRank) return leftRank - rightRank;
+    return left.snapshotIndex - right.snapshotIndex;
+  });
+  return ranked.map((row) => row.game);
+}
+function buildGrarfExtensionDailySummaryLeagueGameOrderByKey(pkg, sportsDayKey) {
+  const byLeague = /* @__PURE__ */ new Map();
+  if (!pkg?.sportsDayKey || pkg.sportsDayKey !== sportsDayKey) return byLeague;
+  for (const league2 of pkg.dailySummary?.structured?.leagues ?? []) {
+    const leagueKey = league2.leagueKey.trim().toUpperCase();
+    if (!leagueKey || !league2.gameIds?.length) continue;
+    byLeague.set(leagueKey, league2.gameIds);
+  }
+  return byLeague;
+}
+
+// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
 function isPublishedLiveGameForToday(game, todayKey) {
   if (isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine)) {
     return false;
@@ -212329,30 +212385,48 @@ function isPublishedLiveGameForToday(game, todayKey) {
   if (game.status !== "live" && !isGameActivelyLive(game)) return false;
   return isGameOnGamesSpineOperationalDate(game, todayKey);
 }
+function buildGrarfExtensionDailySummaryLiveNowSlates(input) {
+  const draft = [];
+  for (const [leagueKey, games] of Object.entries(input.liveLeagues ?? {})) {
+    if (!Array.isArray(games) || games.length === 0) continue;
+    const liveGames = games.filter(
+      (game) => isPublishedLiveGameForToday(game, input.todayKey)
+    );
+    if (liveGames.length === 0) continue;
+    const key2 = leagueKey.trim();
+    const orderedLiveGames = orderGrarfExtensionDailySummaryLiveNowGames(
+      liveGames,
+      input.leagueGameOrderByKey.get(key2.toUpperCase())
+    );
+    const sample = orderedLiveGames[0];
+    draft.push({
+      key: key2,
+      label: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
+        games: orderedLiveGames
+      }),
+      logoUrl: resolveGamesSpineLeagueLogoUrl(key2, { game: sample }),
+      games: orderedLiveGames
+    });
+  }
+  const leagues = orderSportsBrowserPrototypeNewsSidebarLeagueSlates(draft);
+  const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
+  return { leagues, gameCount };
+}
 function useGrarfExtensionDailySummaryLiveNowSlates() {
   const liveLeagues = useOperationalSlateLeagues();
+  const editorialPkg = useGrarfExtensionRemoteDailyEditorialPackage();
   const todayKey = (0, import_react344.useMemo)(() => getOperationalSportsDayDateKey(), []);
   return (0, import_react344.useMemo)(() => {
-    const draft = [];
-    for (const [leagueKey, games] of Object.entries(liveLeagues ?? {})) {
-      if (!Array.isArray(games) || games.length === 0) continue;
-      const liveGames = games.filter((game) => isPublishedLiveGameForToday(game, todayKey));
-      if (liveGames.length === 0) continue;
-      const key2 = leagueKey.trim();
-      const sample = liveGames[0];
-      draft.push({
-        key: key2,
-        label: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
-          games: liveGames
-        }),
-        logoUrl: resolveGamesSpineLeagueLogoUrl(key2, { game: sample }),
-        games: liveGames
-      });
-    }
-    const leagues = orderSportsBrowserPrototypeNewsSidebarLeagueSlates(draft);
-    const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
-    return { leagues, gameCount };
-  }, [liveLeagues, todayKey]);
+    const leagueGameOrderByKey = buildGrarfExtensionDailySummaryLeagueGameOrderByKey(
+      editorialPkg,
+      todayKey
+    );
+    return buildGrarfExtensionDailySummaryLiveNowSlates({
+      liveLeagues,
+      todayKey,
+      leagueGameOrderByKey
+    });
+  }, [editorialPkg, liveLeagues, todayKey]);
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
@@ -212463,12 +212537,14 @@ function LiveNowLeagueBlock({
                 }
               ) : null,
               /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("span", { className: "grarf-extension-daily-summary-live-now__league-name", children: slate.label }),
-              /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("span", { className: "grarf-extension-daily-summary-live-now__live-badge", children: "LIVE" }),
-              /* @__PURE__ */ (0, import_jsx_runtime325.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__league-count", children: [
-                gameCount,
-                " ",
-                gameCount === 1 ? "game" : "games"
-              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+                "span",
+                {
+                  className: "grarf-extension-daily-summary-live-now__live-badge tabular-nums",
+                  "aria-label": `${gameCount} live ${gameCount === 1 ? "game" : "games"}`,
+                  children: gameCount
+                }
+              ),
               leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
             ]
           }
