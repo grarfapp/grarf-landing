@@ -212366,19 +212366,26 @@ function LiveNowGameCompactRow({
             {
               className: "grarf-extension-daily-summary-live-now__team-row",
               children: [
-                logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
-                  "img",
+                /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+                  "span",
                   {
-                    src: logoUrl,
-                    alt: "",
-                    className: cn2(
-                      "grarf-extension-daily-summary-live-now__team-logo",
-                      resolveGamesSpineLeagueLogoImgClassName(game.league, logoUrl)
-                    ),
-                    loading: "lazy",
-                    decoding: "async"
+                    className: "grarf-extension-daily-summary-live-now__team-logo-slot",
+                    "aria-hidden": true,
+                    children: logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+                      "img",
+                      {
+                        src: logoUrl,
+                        alt: "",
+                        className: cn2(
+                          "grarf-extension-daily-summary-live-now__team-logo",
+                          resolveGamesSpineLeagueLogoImgClassName(game.league, logoUrl)
+                        ),
+                        loading: "lazy",
+                        decoding: "async"
+                      }
+                    ) : null
                   }
-                ) : null,
+                ),
                 /* @__PURE__ */ (0, import_jsx_runtime325.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__team-name", children: [
                   presentation.pollRank != null ? /* @__PURE__ */ (0, import_jsx_runtime325.jsxs)(import_jsx_runtime325.Fragment, { children: [
                     /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("span", { className: "tabular-nums text-muted-foreground", children: presentation.pollRank }),
