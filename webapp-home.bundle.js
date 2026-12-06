@@ -212514,39 +212514,47 @@ function LiveNowLeagueBlock({
       className: "grarf-extension-daily-summary-live-now__league",
       "data-grarf-daily-summary-live-now-league": "",
       "data-league-key": slate.key,
+      "data-expanded": leagueExpanded ? "" : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime325.jsxs)(
-          "button",
+        /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+          "div",
           {
-            type: "button",
-            className: "grarf-extension-daily-summary-live-now__league-row",
-            "aria-expanded": leagueExpanded,
-            onClick: onLeagueToggle,
-            children: [
-              slate.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
-                "img",
-                {
-                  src: slate.logoUrl,
-                  alt: "",
-                  className: cn2(
-                    "grarf-extension-daily-summary-live-now__league-logo",
-                    resolveGamesSpineLeagueLogoImgClassName(slate.key, slate.logoUrl)
+            className: "grarf-extension-daily-summary-live-now__league-sticky-chrome",
+            "data-grarf-daily-summary-live-now-league-sticky": "",
+            children: /* @__PURE__ */ (0, import_jsx_runtime325.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "grarf-extension-daily-summary-live-now__league-row",
+                "aria-expanded": leagueExpanded,
+                onClick: onLeagueToggle,
+                children: [
+                  slate.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+                    "img",
+                    {
+                      src: slate.logoUrl,
+                      alt: "",
+                      className: cn2(
+                        "grarf-extension-daily-summary-live-now__league-logo",
+                        resolveGamesSpineLeagueLogoImgClassName(slate.key, slate.logoUrl)
+                      ),
+                      loading: "lazy",
+                      decoding: "async"
+                    }
+                  ) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("span", { className: "grarf-extension-daily-summary-live-now__league-name", children: slate.label }),
+                  /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
+                    "span",
+                    {
+                      className: "grarf-extension-daily-summary-live-now__live-badge tabular-nums",
+                      "aria-label": `${gameCount} live ${gameCount === 1 ? "game" : "games"}`,
+                      children: gameCount
+                    }
                   ),
-                  loading: "lazy",
-                  decoding: "async"
-                }
-              ) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("span", { className: "grarf-extension-daily-summary-live-now__league-name", children: slate.label }),
-              /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(
-                "span",
-                {
-                  className: "grarf-extension-daily-summary-live-now__live-badge tabular-nums",
-                  "aria-label": `${gameCount} live ${gameCount === 1 ? "game" : "games"}`,
-                  children: gameCount
-                }
-              ),
-              leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
-            ]
+                  leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime325.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
+                ]
+              }
+            )
           }
         ),
         leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime325.jsx)("div", { className: "grarf-extension-daily-summary-live-now__games", children: slate.games.map((game) => {
