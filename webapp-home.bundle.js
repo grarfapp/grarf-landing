@@ -210420,26 +210420,6 @@ function GrarfExtensionAiSearchEntityLogoMark({
 init_define_import_meta_env();
 var import_react353 = __toESM(require_react(), 1);
 
-// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
-init_define_import_meta_env();
-var import_react329 = __toESM(require_react(), 1);
-
-// ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryLeagueDisplayLabel.ts
-init_define_import_meta_env();
-var DAILY_SUMMARY_LEAGUE_TITLE_LABEL = {
-  MNCAAB: "NCAAM",
-  WNCAAB: "NCAAW"
-};
-function resolveGrarfExtensionDailySummaryLeagueDisplayLabel(leagueKey, options) {
-  const titleOverride = DAILY_SUMMARY_LEAGUE_TITLE_LABEL[leagueKey];
-  if (titleOverride) return titleOverride;
-  if (options?.fallbackLabel?.trim()) return options.fallbackLabel.trim();
-  return resolveGamesSpineLeagueSectionHeaderLabel(leagueKey, options?.games);
-}
-
-// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
-init_golfTournamentDate();
-
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionRemoteDailyEditorialPackage.ts
 init_define_import_meta_env();
 var import_react328 = __toESM(require_react(), 1);
@@ -210475,267 +210455,13 @@ function useGrarfExtensionRemoteDailyEditorialPackage() {
   );
 }
 
-// ../grarf/desktop/src/extensionHost/orderGrarfExtensionDailySummaryLiveNowGames.ts
-init_define_import_meta_env();
-function buildEditorialGameOrderIndex(orderedGameIds) {
-  const index2 = /* @__PURE__ */ new Map();
-  orderedGameIds.forEach((rawId, position) => {
-    const trimmed = rawId.trim();
-    if (!trimmed) return;
-    const keys = /* @__PURE__ */ new Set([trimmed, normalizeEditorialLookupKey(trimmed)]);
-    for (const key2 of keys) {
-      if (!index2.has(key2)) index2.set(key2, position);
-    }
-  });
-  return index2;
-}
-function resolveEditorialGameOrderPosition(game, orderIndex) {
-  const candidates = [
-    String(game.id ?? "").trim(),
-    editorialGameKey(game),
-    normalizeEditorialLookupKey(String(game.id ?? ""))
-  ];
-  for (const key2 of candidates) {
-    if (!key2) continue;
-    const position = orderIndex.get(key2);
-    if (position != null) return position;
-  }
-  return null;
-}
-function orderGrarfExtensionDailySummaryLiveNowGames(liveGames, orderedGameIds) {
-  if (!orderedGameIds?.length) return [...liveGames];
-  const orderIndex = buildEditorialGameOrderIndex(orderedGameIds);
-  const ranked = liveGames.map((game, snapshotIndex) => ({
-    game,
-    snapshotIndex,
-    editorialPosition: resolveEditorialGameOrderPosition(game, orderIndex)
-  }));
-  ranked.sort((left, right) => {
-    const leftRank = left.editorialPosition ?? Number.MAX_SAFE_INTEGER;
-    const rightRank = right.editorialPosition ?? Number.MAX_SAFE_INTEGER;
-    if (leftRank !== rightRank) return leftRank - rightRank;
-    return left.snapshotIndex - right.snapshotIndex;
-  });
-  return ranked.map((row) => row.game);
-}
-function buildGrarfExtensionDailySummaryLeagueGameOrderByKey(pkg, sportsDayKey) {
-  const byLeague = /* @__PURE__ */ new Map();
-  if (!pkg?.sportsDayKey || pkg.sportsDayKey !== sportsDayKey) return byLeague;
-  for (const league2 of pkg.dailySummary?.structured?.leagues ?? []) {
-    const leagueKey = league2.leagueKey.trim().toUpperCase();
-    if (!leagueKey || !league2.gameIds?.length) continue;
-    byLeague.set(leagueKey, league2.gameIds);
-  }
-  return byLeague;
-}
-
-// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
-function isPublishedLiveGameForToday(game, todayKey) {
-  if (isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine)) {
-    return false;
-  }
-  if (game.status !== "live" && !isGameActivelyLive(game)) return false;
-  return isGameOnGamesSpineOperationalDate(game, todayKey);
-}
-function isLeagueExcludedFromDailySummaryDefaultTodayExpand(leagueKey) {
-  const trimmed = leagueKey.trim();
-  if (!trimmed) return false;
-  const upper = trimmed.toUpperCase();
-  if (upper === "ATP" || upper === "WTA") return true;
-  const lower = trimmed.toLowerCase();
-  if (lower === "horse-racing") return true;
-  if (upper === "HORSE RACING") return true;
-  return false;
-}
-function countGrarfExtensionDailySummaryLiveNowGamesForDefaultTodayExpand(input) {
-  let count3 = 0;
-  for (const [leagueKey, games] of Object.entries(input.liveLeagues ?? {})) {
-    if (isLeagueExcludedFromDailySummaryDefaultTodayExpand(leagueKey)) continue;
-    if (!Array.isArray(games) || games.length === 0) continue;
-    for (const game of games) {
-      if (isPublishedLiveGameForToday(game, input.todayKey)) count3 += 1;
-    }
-  }
-  return count3;
-}
-function buildGrarfExtensionDailySummaryLiveNowSlates(input) {
-  const draft = [];
-  for (const [leagueKey, games] of Object.entries(input.liveLeagues ?? {})) {
-    if (!Array.isArray(games) || games.length === 0) continue;
-    const liveGames = games.filter(
-      (game) => isPublishedLiveGameForToday(game, input.todayKey)
-    );
-    if (liveGames.length === 0) continue;
-    const key2 = leagueKey.trim();
-    const orderedLiveGames = orderGrarfExtensionDailySummaryLiveNowGames(
-      liveGames,
-      input.leagueGameOrderByKey.get(key2.toUpperCase())
-    );
-    const sample = orderedLiveGames[0];
-    draft.push({
-      key: key2,
-      label: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
-        games: orderedLiveGames
-      }),
-      logoUrl: resolveGamesSpineLeagueLogoUrl(key2, { game: sample }),
-      games: orderedLiveGames
-    });
-  }
-  const leagues = orderSportsBrowserPrototypeNewsSidebarLeagueSlates(draft);
-  const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
-  return { leagues, gameCount };
-}
-function useGrarfExtensionDailySummaryLiveNowSlates() {
-  const liveLeagues = useOperationalSlateLeagues();
-  const editorialPkg = useGrarfExtensionRemoteDailyEditorialPackage();
-  const todayKey = (0, import_react329.useMemo)(() => getOperationalSportsDayDateKey(), []);
-  return (0, import_react329.useMemo)(() => {
-    const leagueGameOrderByKey = buildGrarfExtensionDailySummaryLeagueGameOrderByKey(
-      editorialPkg,
-      todayKey
-    );
-    return buildGrarfExtensionDailySummaryLiveNowSlates({
-      liveLeagues,
-      todayKey,
-      leagueGameOrderByKey
-    });
-  }, [editorialPkg, liveLeagues, todayKey]);
-}
-function useGrarfExtensionDailySummaryShouldDefaultTodayExpanded() {
-  const liveLeagues = useOperationalSlateLeagues();
-  const todayKey = (0, import_react329.useMemo)(() => getOperationalSportsDayDateKey(), []);
-  return (0, import_react329.useMemo)(
-    () => countGrarfExtensionDailySummaryLiveNowGamesForDefaultTodayExpand({
-      liveLeagues,
-      todayKey
-    }) > 0,
-    [liveLeagues, todayKey]
-  );
-}
-
-// ../grarf/desktop/src/extensionHost/useGrarfExtensionHomeTodayBrowseExpandedMaxHeight.ts
-init_define_import_meta_env();
-var import_react331 = __toESM(require_react(), 1);
-
-// ../grarf/desktop/src/extensionHost/grarfExtensionHomeInlineLeagueExploreStore.ts
-init_define_import_meta_env();
-var import_react330 = __toESM(require_react(), 1);
-var focus2 = null;
-var listeners16 = /* @__PURE__ */ new Set();
-function emit3() {
-  for (const listener of listeners16) {
-    listener();
-  }
-}
-function getGrarfExtensionHomeInlineLeagueExploreFocus() {
-  return focus2;
-}
-var GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT = "grarf-extension-home-expand-today";
-function setGrarfExtensionHomeInlineLeagueExploreFocus(next) {
-  if (focus2 === next) return;
-  focus2 = next;
-  emit3();
-  if (next != null && typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT));
-  }
-}
-function subscribeGrarfExtensionHomeInlineLeagueExploreFocus(listener) {
-  listeners16.add(listener);
-  return () => listeners16.delete(listener);
-}
-function useGrarfExtensionHomeInlineLeagueExploreFocus() {
-  return (0, import_react330.useSyncExternalStore)(
-    subscribeGrarfExtensionHomeInlineLeagueExploreFocus,
-    getGrarfExtensionHomeInlineLeagueExploreFocus,
-    () => null
-  );
-}
-
-// ../grarf/desktop/src/extensionHost/useGrarfExtensionHomeTodayBrowseExpandedMaxHeight.ts
-var GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR = "--grarf-extension-home-today-panel-height";
-var GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR = "--grarf-extension-home-browse-expanded-max-height";
-var GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR = "[data-sports-browser-prototype-left-nav-ticker]";
-var BROWSE_EXPANDED_HEIGHT_RATIO = 0.8;
-function clearBrowseExpandedHeightVars(el) {
-  el.style.removeProperty(GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR);
-  el.style.removeProperty(GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR);
-}
-function applyBrowseExpandedHeightVars(targets, scrollportHeightPx) {
-  const maxBrowsePx = Math.max(96, Math.round(scrollportHeightPx * BROWSE_EXPANDED_HEIGHT_RATIO));
-  for (const el of targets) {
-    el.style.setProperty(GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR, `${scrollportHeightPx}px`);
-    el.style.setProperty(GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR, `${maxBrowsePx}px`);
-  }
-}
-function resolveGrarfExtensionHomeTodayBrowseScrollportHeightPx(todayPanelScroll) {
-  const scrollRect = todayPanelScroll.getBoundingClientRect();
-  const ticker = document.querySelector(GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR);
-  const tickerTop = ticker?.getBoundingClientRect().top;
-  if (typeof tickerTop === "number" && tickerTop > scrollRect.top + 48) {
-    return tickerTop - scrollRect.top;
-  }
-  const homePage = todayPanelScroll.closest(
-    "[data-grarf-extension-ai-search-home-page]"
-  );
-  if (homePage) {
-    const visible = homePage.getBoundingClientRect().bottom - scrollRect.top;
-    if (visible > 48) return visible;
-  }
-  return Math.max(todayPanelScroll.clientHeight, 96);
-}
-function useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(todayPanelBodyRef, todayPanelScrollRef, todayExpanded) {
-  const exploreActive = useGrarfExtensionHomeInlineLeagueExploreFocus() != null;
-  (0, import_react331.useEffect)(() => {
-    const bodyEl = todayPanelBodyRef.current;
-    const scrollEl = todayPanelScrollRef.current;
-    if (!bodyEl || !scrollEl || !todayExpanded) return;
-    if (!exploreActive) {
-      clearBrowseExpandedHeightVars(scrollEl);
-      clearBrowseExpandedHeightVars(bodyEl);
-      return;
-    }
-    const todayPanel = bodyEl.closest(
-      '[data-grarf-extension-home-day-panel="today"]'
-    );
-    const sync = () => {
-      const scrollportHeight = resolveGrarfExtensionHomeTodayBrowseScrollportHeightPx(scrollEl);
-      const targets = [scrollEl, bodyEl, todayPanel].filter(
-        (el) => el instanceof HTMLElement
-      );
-      applyBrowseExpandedHeightVars(targets, scrollportHeight);
-    };
-    sync();
-    const observer = new ResizeObserver(sync);
-    observer.observe(bodyEl);
-    observer.observe(scrollEl);
-    const homePage = bodyEl.closest("[data-grarf-extension-ai-search-home-page]");
-    if (homePage instanceof HTMLElement) {
-      observer.observe(homePage);
-    }
-    const ticker = document.querySelector(GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR);
-    if (ticker) observer.observe(ticker);
-    window.addEventListener("resize", sync);
-    scrollEl.addEventListener("scroll", sync, { passive: true });
-    homePage?.addEventListener("scroll", sync, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", sync);
-      scrollEl.removeEventListener("scroll", sync);
-      homePage?.removeEventListener("scroll", sync);
-      clearBrowseExpandedHeightVars(scrollEl);
-      clearBrowseExpandedHeightVars(bodyEl);
-      if (todayPanel) clearBrowseExpandedHeightVars(todayPanel);
-    };
-  }, [exploreActive, todayExpanded, todayPanelBodyRef, todayPanelScrollRef]);
-}
-
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryBriefing.tsx
 init_define_import_meta_env();
 init_isGrarfWebRenderer();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryPanel.tsx
 init_define_import_meta_env();
-var import_react333 = __toESM(require_react(), 1);
+var import_react330 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/editorial/grarfExtensionDailyEditorialGameEntryLinks.ts
 init_define_import_meta_env();
@@ -211088,7 +210814,7 @@ function buildGrarfExtensionDailyEditorialLeagues(input) {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailyTopEventCard.tsx
 init_define_import_meta_env();
-var import_react332 = __toESM(require_react(), 1);
+var import_react329 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailyEditorialDisplayHeadline.ts
 init_define_import_meta_env();
@@ -211152,7 +210878,7 @@ function GrarfExtensionDailyTopEvents({
   references,
   games
 }) {
-  const [open, setOpen] = (0, import_react332.useState)({});
+  const [open, setOpen] = (0, import_react329.useState)({});
   if (cards.length === 0) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime311.jsx)("section", { className: "grarf-extension-daily-summary__top-events", "data-grarf-extension-daily-top-events": "", children: /* @__PURE__ */ (0, import_jsx_runtime311.jsx)("div", { className: "grarf-extension-daily-summary__top-events-list", children: cards.map((card, index2) => {
     const prominent = index2 === 0;
@@ -211440,7 +211166,7 @@ function DailyEditorialGameCardReady({
 function DailyLeagueSections({
   leagues
 }) {
-  const [closed, setClosed] = (0, import_react333.useState)({});
+  const [closed, setClosed] = (0, import_react330.useState)({});
   if (leagues.length === 0) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime312.jsx)("div", { className: "grarf-extension-daily-summary__leagues", children: leagues.map((league2) => {
     const open = !closed[league2.key];
@@ -211531,13 +211257,13 @@ function GrarfExtensionDailySummaryPanel({
   references,
   games
 }) {
-  const sections = (0, import_react333.useMemo)(
+  const sections = (0, import_react330.useMemo)(
     () => presentGrarfExtensionDailySummary(
       buildGrarfExtensionDailySummaryMarkdownBlocks(bodyMarkdown, references)
     ),
     [bodyMarkdown, references]
   );
-  const editorial = (0, import_react333.useMemo)(
+  const editorial = (0, import_react330.useMemo)(
     () => buildGrarfExtensionDailyEditorialLeagues({ sections, references, games }),
     [games, references, sections]
   );
@@ -211594,11 +211320,11 @@ function GrarfExtensionDailySummaryPanel({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryStructuredHome.tsx
 init_define_import_meta_env();
-var import_react352 = __toESM(require_react(), 1);
+var import_react351 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryPackageLeagueCard.tsx
 init_define_import_meta_env();
-var import_react346 = __toESM(require_react(), 1);
+var import_react343 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryStructuredTakeStories.tsx
 init_define_import_meta_env();
@@ -211608,7 +211334,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/renderGrarfExtensionDailySummaryEditorialMarkdownContent.tsx
 init_define_import_meta_env();
-var import_react334 = __toESM(require_react(), 1);
+var import_react331 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryInlineGameMatchupPill.tsx
 init_define_import_meta_env();
@@ -211804,7 +211530,7 @@ function renderGrarfExtensionDailySummaryEditorialMarkdownLinkSegments(text2) {
   if (!hasLink) return text2;
   return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_jsx_runtime314.Fragment, { children: segments.map((segment, index2) => {
     if (segment.kind === "text") {
-      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react334.Fragment, { children: segment.text }, `t-${index2}`);
+      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react331.Fragment, { children: segment.text }, `t-${index2}`);
     }
     return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(
       "a",
@@ -211832,11 +211558,11 @@ function renderGrarfExtensionDailySummaryEditorialMarkdownContent(text2, inlineG
   }
   return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_jsx_runtime314.Fragment, { children: inlineSegments.map((segment, index2) => {
     if (segment.kind === "text") {
-      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react334.Fragment, { children: renderGrarfExtensionDailySummaryEditorialMarkdownLinkSegments(segment.text) }, `inline-text-${index2}`);
+      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react331.Fragment, { children: renderGrarfExtensionDailySummaryEditorialMarkdownLinkSegments(segment.text) }, `inline-text-${index2}`);
     }
     const entry4 = inlineGamePills.gamesById[segment.gameId];
     if (!entry4) {
-      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react334.Fragment, {}, `inline-miss-${index2}`);
+      return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(import_react331.Fragment, {}, `inline-miss-${index2}`);
     }
     return /* @__PURE__ */ (0, import_jsx_runtime314.jsx)(
       GrarfExtensionDailySummaryInlineGameMatchupPill,
@@ -212099,17 +211825,17 @@ function GrarfExtensionDailySummaryStructuredTakeStories({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLeagueHangingTab.tsx
 init_define_import_meta_env();
-var import_react337 = __toESM(require_react(), 1);
+var import_react334 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueNewsSourceList.tsx
 init_define_import_meta_env();
-var import_react335 = __toESM(require_react(), 1);
+var import_react332 = __toESM(require_react(), 1);
 var import_jsx_runtime318 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionLeagueNewsSourceList({
   leagueKey,
   onLeagueDestinationSelect
 }) {
-  const extensionNewsLeaguesActiveSource = (0, import_react335.useSyncExternalStore)(
+  const extensionNewsLeaguesActiveSource = (0, import_react332.useSyncExternalStore)(
     subscribeGrarfExtensionNewsLeaguesActiveSource,
     getGrarfExtensionNewsLeaguesActiveSource,
     () => null
@@ -212150,7 +211876,7 @@ function GrarfExtensionLeagueNewsSourceList({
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueExpansion.tsx
 init_define_import_meta_env();
-var import_react336 = __toESM(require_react(), 1);
+var import_react333 = __toESM(require_react(), 1);
 var import_jsx_runtime319 = __toESM(require_jsx_runtime(), 1);
 var EMPTY_CHROME = {
   bodyLeagueKey: null,
@@ -212238,31 +211964,31 @@ function resolveNextDailySummaryLeagueChromeOnNewsToggle(previous, leagueKey) {
     key2
   );
 }
-var LeagueExpansionContext = (0, import_react336.createContext)(null);
+var LeagueExpansionContext = (0, import_react333.createContext)(null);
 function GrarfExtensionDailySummaryLeagueExpansionProvider({
   children
 }) {
-  const [chrome2, setChrome] = (0, import_react336.useState)(EMPTY_CHROME);
-  const toggleBodyExpanded = (0, import_react336.useCallback)((leagueKey) => {
+  const [chrome2, setChrome] = (0, import_react333.useState)(EMPTY_CHROME);
+  const toggleBodyExpanded = (0, import_react333.useCallback)((leagueKey) => {
     setChrome((previous) => resolveNextDailySummaryLeagueChromeOnBodyToggle(previous, leagueKey));
   }, []);
-  const toggleCardExpanded = (0, import_react336.useCallback)((leagueKey) => {
+  const toggleCardExpanded = (0, import_react333.useCallback)((leagueKey) => {
     setChrome((previous) => resolveNextDailySummaryLeagueChromeOnCardToggle(previous, leagueKey));
   }, []);
-  const toggleNewsExpanded = (0, import_react336.useCallback)((leagueKey) => {
+  const toggleNewsExpanded = (0, import_react333.useCallback)((leagueKey) => {
     setChrome((previous) => resolveNextDailySummaryLeagueChromeOnNewsToggle(previous, leagueKey));
   }, []);
-  const ensureCardExpanded = (0, import_react336.useCallback)((leagueKey) => {
+  const ensureCardExpanded = (0, import_react333.useCallback)((leagueKey) => {
     setChrome((previous) => {
       const key2 = leagueKey.trim();
       if (!key2 || previous.cardLeagueKey === key2) return previous;
       return resolveNextDailySummaryLeagueChromeOnCardToggle(previous, key2);
     });
   }, []);
-  const activateLeague = (0, import_react336.useCallback)((leagueKey) => {
+  const activateLeague = (0, import_react333.useCallback)((leagueKey) => {
     setChrome(() => resolveNextDailySummaryLeagueChromeOnActivateOnly(leagueKey));
   }, []);
-  const value = (0, import_react336.useMemo)(
+  const value = (0, import_react333.useMemo)(
     () => ({
       chrome: chrome2,
       toggleBodyExpanded,
@@ -212276,7 +212002,7 @@ function GrarfExtensionDailySummaryLeagueExpansionProvider({
   return /* @__PURE__ */ (0, import_jsx_runtime319.jsx)(LeagueExpansionContext.Provider, { value, children });
 }
 function useGrarfExtensionDailySummaryLeagueBodyExpanded(leagueKey) {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   const key2 = leagueKey.trim();
   if (!context2) {
     return { expanded: false, toggleExpanded: () => void 0 };
@@ -212287,7 +212013,7 @@ function useGrarfExtensionDailySummaryLeagueBodyExpanded(leagueKey) {
   };
 }
 function useGrarfExtensionDailySummaryLeagueExpanded(leagueKey) {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   const key2 = leagueKey.trim();
   if (!context2) {
     return { expanded: false, toggleExpanded: () => void 0 };
@@ -212298,7 +212024,7 @@ function useGrarfExtensionDailySummaryLeagueExpanded(leagueKey) {
   };
 }
 function useGrarfExtensionDailySummaryLeagueChrome() {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   return context2?.chrome ?? EMPTY_CHROME;
 }
 function useGrarfExtensionDailySummaryLeagueChromeHasFocus() {
@@ -212312,11 +212038,11 @@ function useGrarfExtensionDailySummaryLeagueIsActive(leagueKey) {
   return resolveDailySummaryLeagueIsActive(chrome2, leagueKey);
 }
 function useGrarfExtensionDailySummaryLeagueActivate() {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   return context2?.activateLeague ?? (() => void 0);
 }
 function useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey) {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   const key2 = leagueKey.trim();
   if (!context2) {
     return { expanded: false, toggleExpanded: () => void 0 };
@@ -212327,7 +212053,7 @@ function useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey) {
   };
 }
 function useGrarfExtensionDailySummaryLeagueEnsureGamesExpanded(leagueKey) {
-  const context2 = (0, import_react336.useContext)(LeagueExpansionContext);
+  const context2 = (0, import_react333.useContext)(LeagueExpansionContext);
   const key2 = leagueKey.trim();
   return () => context2?.ensureCardExpanded(key2);
 }
@@ -212354,7 +212080,7 @@ function GrarfExtensionDailySummaryLeagueHangingTab({
   leagueKey
 }) {
   const { expanded: leagueNewsExpanded, toggleExpanded: toggleLeagueNewsExpanded } = useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey);
-  const leagueNewsDropdownId = (0, import_react337.useId)();
+  const leagueNewsDropdownId = (0, import_react334.useId)();
   if (links.length === 0) return null;
   const hasLeagueNews = links.some((link) => link.key === "league-news");
   return /* @__PURE__ */ (0, import_jsx_runtime320.jsxs)(
@@ -212471,7 +212197,7 @@ function buildGrarfExtensionDailySummaryLeagueHangingTabLinks(leagueKey, options
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLeagueHeadlineRow.tsx
 init_define_import_meta_env();
-var import_react338 = __toESM(require_react(), 1);
+var import_react335 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/stripGrarfExtensionDailySummaryEditorialInlineGameTokens.ts
 init_define_import_meta_env();
@@ -212547,7 +212273,7 @@ function GrarfExtensionDailySummaryLeagueHeadlineRow({
   const split = splitGrarfExtensionDailySummaryLeagueHeadline(headline);
   const title = leagueEditorialBody?.trim() ? headline.trim() : split.title;
   const rawBody = leagueEditorialBody?.trim() || split.body;
-  const body = (0, import_react338.useMemo)(() => {
+  const body = (0, import_react335.useMemo)(() => {
     if (!rawBody) return rawBody;
     return stripInlineGameTokens ? stripGrarfExtensionDailySummaryEditorialInlineGameTokens(rawBody) : rawBody;
   }, [rawBody, stripInlineGameTokens]);
@@ -212598,7 +212324,7 @@ function handleGrarfExtensionDailySummaryInactiveLeagueCardActivate(event, input
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryPackageDisplayGames.ts
 init_define_import_meta_env();
-var import_react340 = __toESM(require_react(), 1);
+var import_react337 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/buildGrarfExtensionDailySummaryDisplayGameFromPackageEntry.ts
 init_define_import_meta_env();
@@ -212742,18 +212468,18 @@ function buildGrarfExtensionDailySummaryDisplayGameFromPackageEntry(entry4) {
 
 // ../grarf/desktop/src/extensionHost/useOperationalSlateLiveRevision.ts
 init_define_import_meta_env();
-var import_react339 = __toESM(require_react(), 1);
+var import_react336 = __toESM(require_react(), 1);
 function useOperationalSlateLiveRevision() {
   const updatedAt = useOperationalSlateUpdatedAt() ?? "";
-  const [leaguesRevision, setLeaguesRevision] = (0, import_react339.useState)(0);
-  (0, import_react339.useEffect)(() => subscribeOperationalSlateLeagues(() => setLeaguesRevision((n2) => n2 + 1)), []);
+  const [leaguesRevision, setLeaguesRevision] = (0, import_react336.useState)(0);
+  (0, import_react336.useEffect)(() => subscribeOperationalSlateLeagues(() => setLeaguesRevision((n2) => n2 + 1)), []);
   return `${updatedAt}:${leaguesRevision}`;
 }
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryPackageDisplayGames.ts
 function useGrarfExtensionDailySummaryPackageDisplayGames(gameEntries) {
   const operationalSlateRevision = useOperationalSlateLiveRevision();
-  return (0, import_react340.useMemo)(
+  return (0, import_react337.useMemo)(
     () => gameEntries.map((entry4) => buildGrarfExtensionDailySummaryDisplayGameFromPackageEntry(entry4)),
     [gameEntries, operationalSlateRevision]
   );
@@ -212761,7 +212487,7 @@ function useGrarfExtensionDailySummaryPackageDisplayGames(gameEntries) {
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueCard.tsx
 init_define_import_meta_env();
-var import_react345 = __toESM(require_react(), 1);
+var import_react342 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryTeamAbbrev.ts
 init_define_import_meta_env();
@@ -212816,7 +212542,7 @@ function resolveGrarfExtensionDailySummaryIngestTeamLogoUrl(game, side) {
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueResolvedGames.ts
 init_define_import_meta_env();
-var import_react341 = __toESM(require_react(), 1);
+var import_react338 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryLeagueGameRecapUrl.ts
 init_define_import_meta_env();
@@ -212890,6 +212616,19 @@ function GrarfExtensionDailySummaryTeamNameLink({
     );
   }
   return /* @__PURE__ */ (0, import_jsx_runtime322.jsx)("span", { className, children: label });
+}
+
+// ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryLeagueDisplayLabel.ts
+init_define_import_meta_env();
+var DAILY_SUMMARY_LEAGUE_TITLE_LABEL = {
+  MNCAAB: "NCAAM",
+  WNCAAB: "NCAAW"
+};
+function resolveGrarfExtensionDailySummaryLeagueDisplayLabel(leagueKey, options) {
+  const titleOverride = DAILY_SUMMARY_LEAGUE_TITLE_LABEL[leagueKey];
+  if (titleOverride) return titleOverride;
+  if (options?.fallbackLabel?.trim()) return options.fallbackLabel.trim();
+  return resolveGamesSpineLeagueSectionHeaderLabel(leagueKey, options?.games);
 }
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueHeaderDestinations.ts
@@ -213039,9 +212778,9 @@ function resolveGrarfExtensionDailySummaryGameScheduleMeta(game) {
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueStickyChromeOffset.ts
 init_define_import_meta_env();
-var import_react342 = __toESM(require_react(), 1);
+var import_react339 = __toESM(require_react(), 1);
 function useGrarfExtensionDailySummaryLeagueStickyChromeOffset(sectionRef, stickyChromeRef, enabled) {
-  (0, import_react342.useEffect)(() => {
+  (0, import_react339.useEffect)(() => {
     const section = sectionRef.current;
     if (!enabled || !section) {
       section?.style.removeProperty("--grarf-daily-summary-league-sticky-offset");
@@ -213067,7 +212806,7 @@ function useGrarfExtensionDailySummaryLeagueStickyChromeOffset(sectionRef, stick
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore.ts
 init_define_import_meta_env();
-var import_react343 = __toESM(require_react(), 1);
+var import_react340 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueChromeScrollRestore.ts
 init_define_import_meta_env();
@@ -213107,9 +212846,9 @@ function scheduleGrarfExtensionDailySummaryLeagueChromeScrollRestore(section) {
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore.ts
 function useGrarfExtensionDailySummaryLeagueBodyCollapseScrollRestore(sectionRef, bodyExpanded, gamesExpanded = false) {
-  const wasBodyExpandedRef = (0, import_react343.useRef)(bodyExpanded);
-  const wasGamesExpandedRef = (0, import_react343.useRef)(gamesExpanded);
-  (0, import_react343.useEffect)(() => {
+  const wasBodyExpandedRef = (0, import_react340.useRef)(bodyExpanded);
+  const wasGamesExpandedRef = (0, import_react340.useRef)(gamesExpanded);
+  (0, import_react340.useEffect)(() => {
     const bodyCollapsed = wasBodyExpandedRef.current && !bodyExpanded;
     const gamesCollapsed = wasGamesExpandedRef.current && !gamesExpanded;
     if (bodyCollapsed || gamesCollapsed) {
@@ -213172,7 +212911,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryGameCardBroadcast.tsx
 init_define_import_meta_env();
-var import_react344 = __toESM(require_react(), 1);
+var import_react341 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/resolveGrarfExtensionDailySummaryGameBroadcastPresentation.ts
 init_define_import_meta_env();
@@ -213217,7 +212956,7 @@ var import_jsx_runtime324 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryGameCardBroadcast({ game }) {
   const presentation = resolveGrarfExtensionDailySummaryGameBroadcastPresentation(game);
   if (!presentation) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__game-scorebug-network", children: presentation.outlets.map((outlet, index2) => /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(import_react344.Fragment, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__game-scorebug-network", children: presentation.outlets.map((outlet, index2) => /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(import_react341.Fragment, { children: [
     index2 > 0 ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__game-scorebug-network-sep", "aria-hidden": true, children: " \xB7 " }) : null,
     outlet.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
       "img",
@@ -213906,8 +213645,8 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
   useCatchUpInlineMatchup = false
 }) {
   const packageIncludesHighlights = packageQuickLinks?.some((link) => link.kind === "highlights") ?? false;
-  const [highlightsUrl, setHighlightsUrl] = (0, import_react345.useState)(null);
-  (0, import_react345.useEffect)(() => {
+  const [highlightsUrl, setHighlightsUrl] = (0, import_react342.useState)(null);
+  (0, import_react342.useEffect)(() => {
     if (packageIncludesHighlights) return;
     let active2 = true;
     void resolveGrarfExtensionCatchUpHighlightsUrlForGame(game).then((url) => {
@@ -213919,7 +213658,7 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
       active2 = false;
     };
   }, [game, packageIncludesHighlights]);
-  const quickLinks = (0, import_react345.useMemo)(() => {
+  const quickLinks = (0, import_react342.useMemo)(() => {
     if (packageQuickLinks?.length) {
       return mergeGrarfExtensionDailySummaryPackageQuickLinksWithResolvedHighlights(
         packageQuickLinks,
@@ -213931,14 +213670,14 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
       highlightsUrl
     });
   }, [game, highlightsUrl, matchCenterUrl, packageQuickLinks]);
-  const winnerSide = (0, import_react345.useMemo)(() => resolveGamesSpineFinalWinnerSide(game), [game]);
-  const [firstSide, secondSide] = (0, import_react345.useMemo)(
+  const winnerSide = (0, import_react342.useMemo)(() => resolveGamesSpineFinalWinnerSide(game), [game]);
+  const [firstSide, secondSide] = (0, import_react342.useMemo)(
     () => [...resolveGamesSpineMatchupSideOrder(game)],
     [game]
   );
-  const [previewExpanded, setPreviewExpanded] = (0, import_react345.useState)(false);
-  const gameRootRef = (0, import_react345.useRef)(null);
-  const editorialCopy = (0, import_react345.useMemo)(() => {
+  const [previewExpanded, setPreviewExpanded] = (0, import_react342.useState)(false);
+  const gameRootRef = (0, import_react342.useRef)(null);
+  const editorialCopy = (0, import_react342.useMemo)(() => {
     if (useLayeredEditorial) {
       return previewExpanded ? editorialBody?.trim() ?? "" : "";
     }
@@ -213946,7 +213685,7 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
   }, [editorial, editorialBody, previewExpanded, useLayeredEditorial]);
   const compactHeadline = editorial?.trim() ?? "";
   const hasExpandableBody = Boolean(useLayeredEditorial && editorialBody?.trim());
-  (0, import_react345.useEffect)(() => {
+  (0, import_react342.useEffect)(() => {
     if (!openPreviewWhenRequested) return;
     if (!hasExpandableBody) {
       onOpenPreviewRequestHandled?.();
@@ -213961,20 +213700,20 @@ function GrarfExtensionDailySummaryLeagueGameBlock({
   }, [openPreviewWhenRequested, hasExpandableBody, onOpenPreviewRequestHandled]);
   const editorialExpandLabel = resolveGrarfExtensionDailySummaryGameEditorialExpandLabel(game);
   const fullPreviewVisible = useLayeredEditorial ? previewExpanded && Boolean(editorialBody?.trim()) : Boolean(editorialBody?.trim());
-  const scheduleMeta = (0, import_react345.useMemo)(
+  const scheduleMeta = (0, import_react342.useMemo)(
     () => resolveGrarfExtensionDailySummaryGameScheduleMeta(game),
     [game]
   );
   const stickyMatchupActive = fullPreviewVisible && Boolean(editorialCopy);
-  const showScoreboardScores = (0, import_react345.useMemo)(
+  const showScoreboardScores = (0, import_react342.useMemo)(
     () => resolveGrarfExtensionDailySummaryGameShowsScoreboardScores(game),
     [game]
   );
-  const showFinalPill = (0, import_react345.useMemo)(() => resolveGrarfExtensionDailySummaryGameShowsFinalPill(game), [game]);
+  const showFinalPill = (0, import_react342.useMemo)(() => resolveGrarfExtensionDailySummaryGameShowsFinalPill(game), [game]);
   const sideScore = (side) => side === "home" ? game.homeScore : game.awayScore;
   const firstTeamName = firstSide === "home" ? game.homeTeam : game.awayTeam;
   const secondTeamName = secondSide === "home" ? game.homeTeam : game.awayTeam;
-  const rowTimingLabel = (0, import_react345.useMemo)(
+  const rowTimingLabel = (0, import_react342.useMemo)(
     () => resolveGrarfExtensionDailySummaryGameRowTimingLabel(game),
     [game]
   );
@@ -214333,14 +214072,14 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
   const { expanded: gamesExpanded, toggleExpanded: toggleGamesExpanded } = useGrarfExtensionDailySummaryLeagueExpanded(leagueKey);
   const { expanded: leagueNewsExpanded } = useGrarfExtensionDailySummaryLeagueNewsExpanded(leagueKey);
   const ensureGamesExpanded = useGrarfExtensionDailySummaryLeagueEnsureGamesExpanded(leagueKey);
-  const [moreGamesExpanded, setMoreGamesExpanded] = (0, import_react346.useState)(false);
+  const [moreGamesExpanded, setMoreGamesExpanded] = (0, import_react343.useState)(false);
   const unsummarizedIds = league2.unsummarizedGameIds ?? [];
   const leagueExpanded = bodyExpanded;
   const leagueChromeScrollable = bodyExpanded || gamesExpanded || leagueNewsExpanded || moreGamesExpanded;
   const leagueFocusMode = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
   const leagueIsActive = useGrarfExtensionDailySummaryLeagueIsActive(leagueKey);
   const activateLeague = useGrarfExtensionDailySummaryLeagueActivate();
-  (0, import_react346.useEffect)(() => {
+  (0, import_react343.useEffect)(() => {
     if (!leagueIsActive) {
       setMoreGamesExpanded(false);
     }
@@ -214350,7 +214089,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
   const moreGameEntries = unsummarizedIds.map((id) => gamesById[id]).filter((entry4) => Boolean(entry4));
   const moreDisplayGames = useGrarfExtensionDailySummaryPackageDisplayGames(moreGameEntries);
   const leagueHeadline = league2.headline ?? league2.leagueLabel;
-  const leagueHasExpandableEditorialChrome = (0, import_react346.useMemo)(
+  const leagueHasExpandableEditorialChrome = (0, import_react343.useMemo)(
     () => resolveGrarfExtensionDailySummaryLeagueHasExpandableEditorialChrome({
       headline: leagueHeadline,
       leagueEditorialBody: league2.editorialBody
@@ -214365,7 +214104,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
     summarizedGameCount: gameEntries.length
   });
   const showLeagueGamesList = showGamesControl && !yourSportsDay && (leagueHasExpandableEditorialChrome ? leagueExpanded : gamesExpanded);
-  const toggleLeagueExpanded = (0, import_react346.useCallback)(() => {
+  const toggleLeagueExpanded = (0, import_react343.useCallback)(() => {
     if (bodyExpanded) {
       toggleBodyExpanded();
       if (gamesExpanded) toggleGamesExpanded();
@@ -214383,14 +214122,14 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
     toggleBodyExpanded,
     toggleGamesExpanded
   ]);
-  const leagueHangingTabLinks = (0, import_react346.useMemo)(
+  const leagueHangingTabLinks = (0, import_react343.useMemo)(
     () => yourSportsDay ? [] : buildGrarfExtensionDailySummaryLeagueHangingTabLinks(leagueKey, {
       newsUrlFallback: resolvePackageLeagueOfficialUrl(leagueKey)
     }),
     [leagueKey, yourSportsDay]
   );
-  const sectionRef = (0, import_react346.useRef)(null);
-  const stickyChromeRef = (0, import_react346.useRef)(null);
+  const sectionRef = (0, import_react343.useRef)(null);
+  const stickyChromeRef = (0, import_react343.useRef)(null);
   useGrarfExtensionDailySummaryLeagueStickyChromeOffset(
     sectionRef,
     stickyChromeRef,
@@ -214618,7 +214357,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryCatchUpSection.tsx
 init_define_import_meta_env();
-var import_react348 = __toESM(require_react(), 1);
+var import_react345 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionHomeDailySummaryDayPackages.ts
 init_define_import_meta_env();
@@ -214667,7 +214406,7 @@ function resolveGrarfExtensionHomeTodayBriefingPackage(pkg, todayKey) {
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryCatchUpLeagues.ts
 init_define_import_meta_env();
-var import_react347 = __toESM(require_react(), 1);
+var import_react344 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/buildGrarfExtensionDailySummaryCatchUpLeagues.ts
 init_define_import_meta_env();
@@ -214929,11 +214668,11 @@ function resolveDailyEditorialPackageForCatchUp(pkg) {
 function useGrarfExtensionDailySummaryCatchUpLeagues() {
   const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
   const operationalSlateRevision = useOperationalSlateLiveRevision();
-  const pkg = (0, import_react347.useMemo)(
+  const pkg = (0, import_react344.useMemo)(
     () => resolveDailyEditorialPackageForCatchUp(remotePkg),
     [remotePkg]
   );
-  return (0, import_react347.useMemo)(
+  return (0, import_react344.useMemo)(
     () => buildGrarfExtensionDailySummaryCatchUpLeagues(pkg),
     [pkg, operationalSlateRevision]
   );
@@ -214965,7 +214704,7 @@ function CatchUpSampleRecapList({ games }) {
 }
 function CatchUpPackageGameCard({ card }) {
   const operationalSlateRevision = useOperationalSlateLiveRevision();
-  const game = (0, import_react348.useMemo)(
+  const game = (0, import_react345.useMemo)(
     () => buildGrarfExtensionDailySummaryDisplayGameFromPackageEntry(card.entry),
     [card.entry, operationalSlateRevision]
   );
@@ -215111,33 +214850,33 @@ function CatchUpDaySelector({
 }
 function GrarfExtensionDailySummaryCatchUpSection() {
   const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
-  const yesterdayKey2 = (0, import_react348.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
-  const yesterdayPkg = (0, import_react348.useMemo)(
+  const yesterdayKey2 = (0, import_react345.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
+  const yesterdayPkg = (0, import_react345.useMemo)(
     () => resolveGrarfExtensionHomeYesterdayBriefingPackage(remotePkg, yesterdayKey2),
     [remotePkg, yesterdayKey2]
   );
   const leagues = useGrarfExtensionDailySummaryCatchUpLeagues();
-  const [catchUpDay, setCatchUpDay] = (0, import_react348.useState)("today");
-  const [selectedLeagueId, setSelectedLeagueId] = (0, import_react348.useState)(DEFAULT_LEAGUE_ID);
-  const [seeAllActive, setSeeAllActive] = (0, import_react348.useState)(false);
-  const [featuredRecapsExpandedByLeague, setFeaturedRecapsExpandedByLeague] = (0, import_react348.useState)({});
-  const [seeAllRecapsExpandedByLeague, setSeeAllRecapsExpandedByLeague] = (0, import_react348.useState)({});
-  const selectedLeague = (0, import_react348.useMemo)(
+  const [catchUpDay, setCatchUpDay] = (0, import_react345.useState)("today");
+  const [selectedLeagueId, setSelectedLeagueId] = (0, import_react345.useState)(DEFAULT_LEAGUE_ID);
+  const [seeAllActive, setSeeAllActive] = (0, import_react345.useState)(false);
+  const [featuredRecapsExpandedByLeague, setFeaturedRecapsExpandedByLeague] = (0, import_react345.useState)({});
+  const [seeAllRecapsExpandedByLeague, setSeeAllRecapsExpandedByLeague] = (0, import_react345.useState)({});
+  const selectedLeague = (0, import_react345.useMemo)(
     () => leagues.find((league2) => league2.leagueId === selectedLeagueId) ?? leagues[0],
     [leagues, selectedLeagueId]
   );
-  const selectLeague = (0, import_react348.useCallback)((leagueId) => {
+  const selectLeague = (0, import_react345.useCallback)((leagueId) => {
     setSeeAllActive(false);
     setSelectedLeagueId(leagueId);
   }, []);
-  const toggleFeaturedRecaps = (0, import_react348.useCallback)(() => {
+  const toggleFeaturedRecaps = (0, import_react345.useCallback)(() => {
     if (!selectedLeague) return;
     setFeaturedRecapsExpandedByLeague((prev) => ({
       ...prev,
       [selectedLeague.leagueId]: !prev[selectedLeague.leagueId]
     }));
   }, [selectedLeague]);
-  const toggleSeeAllRecaps = (0, import_react348.useCallback)((leagueId) => {
+  const toggleSeeAllRecaps = (0, import_react345.useCallback)((leagueId) => {
     setSeeAllRecapsExpandedByLeague((prev) => ({
       ...prev,
       [leagueId]: !prev[leagueId]
@@ -215261,7 +215000,120 @@ function GrarfExtensionDailySummaryCatchUpSection() {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
 init_define_import_meta_env();
-var import_react349 = __toESM(require_react(), 1);
+var import_react347 = __toESM(require_react(), 1);
+
+// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
+init_define_import_meta_env();
+var import_react346 = __toESM(require_react(), 1);
+init_golfTournamentDate();
+
+// ../grarf/desktop/src/extensionHost/orderGrarfExtensionDailySummaryLiveNowGames.ts
+init_define_import_meta_env();
+function buildEditorialGameOrderIndex(orderedGameIds) {
+  const index2 = /* @__PURE__ */ new Map();
+  orderedGameIds.forEach((rawId, position) => {
+    const trimmed = rawId.trim();
+    if (!trimmed) return;
+    const keys = /* @__PURE__ */ new Set([trimmed, normalizeEditorialLookupKey(trimmed)]);
+    for (const key2 of keys) {
+      if (!index2.has(key2)) index2.set(key2, position);
+    }
+  });
+  return index2;
+}
+function resolveEditorialGameOrderPosition(game, orderIndex) {
+  const candidates = [
+    String(game.id ?? "").trim(),
+    editorialGameKey(game),
+    normalizeEditorialLookupKey(String(game.id ?? ""))
+  ];
+  for (const key2 of candidates) {
+    if (!key2) continue;
+    const position = orderIndex.get(key2);
+    if (position != null) return position;
+  }
+  return null;
+}
+function orderGrarfExtensionDailySummaryLiveNowGames(liveGames, orderedGameIds) {
+  if (!orderedGameIds?.length) return [...liveGames];
+  const orderIndex = buildEditorialGameOrderIndex(orderedGameIds);
+  const ranked = liveGames.map((game, snapshotIndex) => ({
+    game,
+    snapshotIndex,
+    editorialPosition: resolveEditorialGameOrderPosition(game, orderIndex)
+  }));
+  ranked.sort((left, right) => {
+    const leftRank = left.editorialPosition ?? Number.MAX_SAFE_INTEGER;
+    const rightRank = right.editorialPosition ?? Number.MAX_SAFE_INTEGER;
+    if (leftRank !== rightRank) return leftRank - rightRank;
+    return left.snapshotIndex - right.snapshotIndex;
+  });
+  return ranked.map((row) => row.game);
+}
+function buildGrarfExtensionDailySummaryLeagueGameOrderByKey(pkg, sportsDayKey) {
+  const byLeague = /* @__PURE__ */ new Map();
+  if (!pkg?.sportsDayKey || pkg.sportsDayKey !== sportsDayKey) return byLeague;
+  for (const league2 of pkg.dailySummary?.structured?.leagues ?? []) {
+    const leagueKey = league2.leagueKey.trim().toUpperCase();
+    if (!leagueKey || !league2.gameIds?.length) continue;
+    byLeague.set(leagueKey, league2.gameIds);
+  }
+  return byLeague;
+}
+
+// ../grarf/desktop/src/extensionHost/useGrarfExtensionDailySummaryLiveNowSlates.ts
+function isPublishedLiveGameForToday(game, todayKey) {
+  if (isGolfTournamentLeagueKey(game.league ?? void 0) && isGolfRoundPlayCompleteStatusLine(game.statusLine)) {
+    return false;
+  }
+  if (game.status !== "live" && !isGameActivelyLive(game)) return false;
+  return isGameOnGamesSpineOperationalDate(game, todayKey);
+}
+function buildGrarfExtensionDailySummaryLiveNowSlates(input) {
+  const draft = [];
+  for (const [leagueKey, games] of Object.entries(input.liveLeagues ?? {})) {
+    if (!Array.isArray(games) || games.length === 0) continue;
+    const liveGames = games.filter(
+      (game) => isPublishedLiveGameForToday(game, input.todayKey)
+    );
+    if (liveGames.length === 0) continue;
+    const key2 = leagueKey.trim();
+    const orderedLiveGames = orderGrarfExtensionDailySummaryLiveNowGames(
+      liveGames,
+      input.leagueGameOrderByKey.get(key2.toUpperCase())
+    );
+    const sample = orderedLiveGames[0];
+    draft.push({
+      key: key2,
+      label: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
+        games: orderedLiveGames
+      }),
+      logoUrl: resolveGamesSpineLeagueLogoUrl(key2, { game: sample }),
+      games: orderedLiveGames
+    });
+  }
+  const leagues = orderSportsBrowserPrototypeNewsSidebarLeagueSlates(draft);
+  const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
+  return { leagues, gameCount };
+}
+function useGrarfExtensionDailySummaryLiveNowSlates() {
+  const liveLeagues = useOperationalSlateLeagues();
+  const editorialPkg = useGrarfExtensionRemoteDailyEditorialPackage();
+  const todayKey = (0, import_react346.useMemo)(() => getOperationalSportsDayDateKey(), []);
+  return (0, import_react346.useMemo)(() => {
+    const leagueGameOrderByKey = buildGrarfExtensionDailySummaryLeagueGameOrderByKey(
+      editorialPkg,
+      todayKey
+    );
+    return buildGrarfExtensionDailySummaryLiveNowSlates({
+      liveLeagues,
+      todayKey,
+      leagueGameOrderByKey
+    });
+  }, [editorialPkg, liveLeagues, todayKey]);
+}
+
+// ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
 var import_jsx_runtime329 = __toESM(require_jsx_runtime(), 1);
 function LiveNowGameCompactRow({
   game,
@@ -215428,10 +215280,10 @@ function LiveNowLeagueBlock({
 }
 function GrarfExtensionDailySummaryLiveNowSection() {
   const { leagues, gameCount } = useGrarfExtensionDailySummaryLiveNowSlates();
-  const [expandedLeagueKeys, setExpandedLeagueKeys] = (0, import_react349.useState)(() => /* @__PURE__ */ new Set());
-  const [expandedGameByLeague, setExpandedGameByLeague] = (0, import_react349.useState)({});
-  const leagueKeys = (0, import_react349.useMemo)(() => leagues.map((slate) => slate.key), [leagues]);
-  (0, import_react349.useEffect)(() => {
+  const [expandedLeagueKeys, setExpandedLeagueKeys] = (0, import_react347.useState)(() => /* @__PURE__ */ new Set());
+  const [expandedGameByLeague, setExpandedGameByLeague] = (0, import_react347.useState)({});
+  const leagueKeys = (0, import_react347.useMemo)(() => leagues.map((slate) => slate.key), [leagues]);
+  (0, import_react347.useEffect)(() => {
     const validLeague = new Set(leagueKeys);
     setExpandedLeagueKeys((prev) => {
       const next = new Set([...prev].filter((key2) => validLeague.has(key2)));
@@ -215453,7 +215305,7 @@ function GrarfExtensionDailySummaryLiveNowSection() {
       return next;
     });
   }, [leagues, leagueKeys]);
-  const toggleLeague = (0, import_react349.useCallback)((key2) => {
+  const toggleLeague = (0, import_react347.useCallback)((key2) => {
     setExpandedLeagueKeys((prev) => {
       const next = new Set(prev);
       if (next.has(key2)) next.delete(key2);
@@ -215461,7 +215313,7 @@ function GrarfExtensionDailySummaryLiveNowSection() {
       return next;
     });
   }, []);
-  const toggleGame = (0, import_react349.useCallback)((leagueKey, gameId) => {
+  const toggleGame = (0, import_react347.useCallback)((leagueKey, gameId) => {
     setExpandedGameByLeague((prev) => {
       if (prev[leagueKey] === gameId) {
         const { [leagueKey]: _removed, ...rest } = prev;
@@ -215529,12 +215381,46 @@ function GrarfExtensionDailySummaryLiveNowSection() {
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryHomeBrowseNest.tsx
 init_define_import_meta_env();
 
+// ../grarf/desktop/src/extensionHost/grarfExtensionHomeInlineLeagueExploreStore.ts
+init_define_import_meta_env();
+var import_react348 = __toESM(require_react(), 1);
+var focus2 = null;
+var listeners16 = /* @__PURE__ */ new Set();
+function emit3() {
+  for (const listener of listeners16) {
+    listener();
+  }
+}
+function getGrarfExtensionHomeInlineLeagueExploreFocus() {
+  return focus2;
+}
+var GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT = "grarf-extension-home-expand-today";
+function setGrarfExtensionHomeInlineLeagueExploreFocus(next) {
+  if (focus2 === next) return;
+  focus2 = next;
+  emit3();
+  if (next != null && typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT));
+  }
+}
+function subscribeGrarfExtensionHomeInlineLeagueExploreFocus(listener) {
+  listeners16.add(listener);
+  return () => listeners16.delete(listener);
+}
+function useGrarfExtensionHomeInlineLeagueExploreFocus() {
+  return (0, import_react348.useSyncExternalStore)(
+    subscribeGrarfExtensionHomeInlineLeagueExploreFocus,
+    getGrarfExtensionHomeInlineLeagueExploreFocus,
+    () => null
+  );
+}
+
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreBrowseSlot.tsx
 init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchInlineLeagueExplorePanel.tsx
 init_define_import_meta_env();
-var import_react350 = __toESM(require_react(), 1);
+var import_react349 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionAiSearchInlineLeagueExplore.ts
 init_define_import_meta_env();
@@ -215676,13 +215562,13 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
   const everyLeague = isGrarfExtensionAiSearchInlineEveryLeagueExploreFocus(focus3);
   const allSportsNews = isGrarfExtensionAiSearchInlineAllSportsNewsExploreFocus(focus3);
   const showLeaguesSortFilter = (everyLeague || allSportsNews) && onLeaguesSortModeChange != null && onLeaguesFilterQueryChange != null;
-  const leagueSlates = (0, import_react350.useMemo)(() => {
+  const leagueSlates = (0, import_react349.useMemo)(() => {
     if (everyLeague || allSportsNews) return todayCompleteLeagues;
     const key2 = focus3.leagueKey?.trim();
     if (!key2) return [];
     return todayCompleteLeagues.filter((slate) => slateKeyMatchesAiSearchFocusLeague(slate.key, key2));
   }, [allSportsNews, everyLeague, focus3.leagueKey, todayCompleteLeagues]);
-  (0, import_react350.useEffect)(() => {
+  (0, import_react349.useEffect)(() => {
     if (focus3.leagueKey) {
       setGrarfExtensionSidebarExclusiveExpandedLeagueKey(focus3.leagueKey);
     }
@@ -215747,9 +215633,9 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreContext.tsx
 init_define_import_meta_env();
-var import_react351 = __toESM(require_react(), 1);
+var import_react350 = __toESM(require_react(), 1);
 var import_jsx_runtime332 = __toESM(require_jsx_runtime(), 1);
-var GrarfExtensionHomeInlineLeagueExploreHostContext = (0, import_react351.createContext)(null);
+var GrarfExtensionHomeInlineLeagueExploreHostContext = (0, import_react350.createContext)(null);
 function GrarfExtensionHomeInlineLeagueExploreHostProvider({
   value,
   children
@@ -215757,7 +215643,7 @@ function GrarfExtensionHomeInlineLeagueExploreHostProvider({
   return /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(GrarfExtensionHomeInlineLeagueExploreHostContext.Provider, { value, children });
 }
 function useGrarfExtensionHomeInlineLeagueExploreHost() {
-  return (0, import_react351.useContext)(GrarfExtensionHomeInlineLeagueExploreHostContext);
+  return (0, import_react350.useContext)(GrarfExtensionHomeInlineLeagueExploreHostContext);
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreBrowseSlot.tsx
@@ -215894,7 +215780,7 @@ function GrarfExtensionDailySummaryStructuredHome({
 }) {
   const structured = pkg.dailySummary?.structured;
   const operationalSlateRevision = useOperationalSlateLiveRevision();
-  const leagues = (0, import_react352.useMemo)(
+  const leagues = (0, import_react351.useMemo)(
     () => filterGrarfExtensionDailySummaryStructuredLeaguesForGamesBoard(
       structured?.leagues ?? [],
       pkg.games
@@ -216012,6 +215898,86 @@ function GrarfExtensionDailySummaryBriefing({
   );
 }
 
+// ../grarf/desktop/src/extensionHost/useGrarfExtensionHomeTodayBrowseExpandedMaxHeight.ts
+init_define_import_meta_env();
+var import_react352 = __toESM(require_react(), 1);
+var GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR = "--grarf-extension-home-today-panel-height";
+var GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR = "--grarf-extension-home-browse-expanded-max-height";
+var GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR = "[data-sports-browser-prototype-left-nav-ticker]";
+var BROWSE_EXPANDED_HEIGHT_RATIO = 0.8;
+function clearBrowseExpandedHeightVars(el) {
+  el.style.removeProperty(GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR);
+  el.style.removeProperty(GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR);
+}
+function applyBrowseExpandedHeightVars(targets, scrollportHeightPx) {
+  const maxBrowsePx = Math.max(96, Math.round(scrollportHeightPx * BROWSE_EXPANDED_HEIGHT_RATIO));
+  for (const el of targets) {
+    el.style.setProperty(GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR, `${scrollportHeightPx}px`);
+    el.style.setProperty(GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR, `${maxBrowsePx}px`);
+  }
+}
+function resolveGrarfExtensionHomeTodayBrowseScrollportHeightPx(todayPanelScroll) {
+  const scrollRect = todayPanelScroll.getBoundingClientRect();
+  const ticker = document.querySelector(GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR);
+  const tickerTop = ticker?.getBoundingClientRect().top;
+  if (typeof tickerTop === "number" && tickerTop > scrollRect.top + 48) {
+    return tickerTop - scrollRect.top;
+  }
+  const homePage = todayPanelScroll.closest(
+    "[data-grarf-extension-ai-search-home-page]"
+  );
+  if (homePage) {
+    const visible = homePage.getBoundingClientRect().bottom - scrollRect.top;
+    if (visible > 48) return visible;
+  }
+  return Math.max(todayPanelScroll.clientHeight, 96);
+}
+function useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(todayPanelBodyRef, todayPanelScrollRef) {
+  const exploreActive = useGrarfExtensionHomeInlineLeagueExploreFocus() != null;
+  (0, import_react352.useEffect)(() => {
+    const bodyEl = todayPanelBodyRef.current;
+    const scrollEl = todayPanelScrollRef.current;
+    if (!bodyEl || !scrollEl) return;
+    if (!exploreActive) {
+      clearBrowseExpandedHeightVars(scrollEl);
+      clearBrowseExpandedHeightVars(bodyEl);
+      return;
+    }
+    const todayPanel = bodyEl.closest(
+      "[data-grarf-extension-home-today-daily-summary]"
+    );
+    const sync = () => {
+      const scrollportHeight = resolveGrarfExtensionHomeTodayBrowseScrollportHeightPx(scrollEl);
+      const targets = [scrollEl, bodyEl, todayPanel].filter(
+        (el) => el instanceof HTMLElement
+      );
+      applyBrowseExpandedHeightVars(targets, scrollportHeight);
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(bodyEl);
+    observer.observe(scrollEl);
+    const homePage = bodyEl.closest("[data-grarf-extension-ai-search-home-page]");
+    if (homePage instanceof HTMLElement) {
+      observer.observe(homePage);
+    }
+    const ticker = document.querySelector(GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR);
+    if (ticker) observer.observe(ticker);
+    window.addEventListener("resize", sync);
+    scrollEl.addEventListener("scroll", sync, { passive: true });
+    homePage?.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+      scrollEl.removeEventListener("scroll", sync);
+      homePage?.removeEventListener("scroll", sync);
+      clearBrowseExpandedHeightVars(scrollEl);
+      clearBrowseExpandedHeightVars(bodyEl);
+      if (todayPanel) clearBrowseExpandedHeightVars(todayPanel);
+    };
+  }, [exploreActive, todayPanelBodyRef, todayPanelScrollRef]);
+}
+
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeYesterdayTodayLayout.tsx
 var import_jsx_runtime338 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionHomeYesterdayTodayLayout({
@@ -216023,111 +215989,48 @@ function GrarfExtensionHomeYesterdayTodayLayout({
     () => resolveGrarfExtensionHomeTodayBriefingPackage(pkg, todayKey),
     [pkg, todayKey]
   );
-  const shouldDefaultTodayExpanded = useGrarfExtensionDailySummaryShouldDefaultTodayExpanded();
-  const userCollapsedTodayWhileLiveRef = (0, import_react353.useRef)(false);
-  const [todayExpanded, setTodayExpanded] = (0, import_react353.useState)(false);
-  const todayPanelBodyRef = (0, import_react353.useRef)(null);
-  const todayPanelScrollRef = (0, import_react353.useRef)(null);
+  const dailySummaryBodyRef = (0, import_react353.useRef)(null);
+  const dailySummaryScrollRef = (0, import_react353.useRef)(null);
   useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(
-    todayPanelBodyRef,
-    todayPanelScrollRef,
-    todayExpanded
+    dailySummaryBodyRef,
+    dailySummaryScrollRef
   );
   (0, import_react353.useEffect)(() => {
-    if (!shouldDefaultTodayExpanded) {
-      userCollapsedTodayWhileLiveRef.current = false;
-      return;
-    }
-    if (!userCollapsedTodayWhileLiveRef.current) {
-      setTodayExpanded(true);
-    }
-  }, [shouldDefaultTodayExpanded]);
-  (0, import_react353.useEffect)(() => {
-    const expandToday = () => {
-      userCollapsedTodayWhileLiveRef.current = false;
-      setTodayExpanded(true);
+    const scrollDailySummaryIntoView = () => {
+      dailySummaryScrollRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
-    window.addEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, expandToday);
-    return () => window.removeEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, expandToday);
+    window.addEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, scrollDailySummaryIntoView);
+    return () => window.removeEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, scrollDailySummaryIntoView);
   }, []);
   return /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
     "div",
     {
-      className: cn2(
-        "grarf-extension-home-yesterday-today",
-        "grarf-extension-home-yesterday-today--single-day",
-        todayExpanded && "grarf-extension-home-yesterday-today--today-expanded"
-      ),
+      className: "grarf-extension-home-today-daily-summary",
+      "data-grarf-extension-home-today-daily-summary": "",
       "data-grarf-extension-home-yesterday-today": "",
-      "data-today-expanded": todayExpanded ? "" : void 0,
-      children: /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)(
-        "section",
+      children: /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        "div",
         {
-          className: cn2(
-            "grarf-extension-home-day-panel",
-            "grarf-extension-home-day-panel--today",
-            todayExpanded && "grarf-extension-home-day-panel--today-expanded"
-          ),
-          "data-grarf-extension-home-today": "",
-          "data-grarf-extension-home-day-panel": "today",
-          "data-expanded": todayExpanded ? "" : void 0,
-          "aria-label": "Today sports day",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: cn2(
-                  "grarf-extension-home-day-panel__chrome",
-                  "grarf-extension-home-day-panel__chrome--today",
-                  "grarf-extension-home-day-panel__chrome--interactive"
-                ),
-                "data-grarf-extension-home-day-panel-chrome": "",
-                "aria-expanded": todayExpanded,
-                onClick: () => {
-                  setTodayExpanded((open) => {
-                    const next = !open;
-                    if (!next && shouldDefaultTodayExpanded) {
-                      userCollapsedTodayWhileLiveRef.current = true;
-                    }
-                    return next;
-                  });
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)("div", { className: "grarf-extension-home-day-panel__chrome-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime338.jsx)("h2", { className: "grarf-extension-home-day-panel__heading", children: "Today" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime338.jsx)("p", { className: "grarf-extension-home-day-panel__date", children: formatGrarfExtensionHomeSportsDayLabel(todayKey) })
-                  ] }),
-                  todayExpanded ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(ChevronDown, { className: "grarf-extension-home-day-panel__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(ChevronUp, { className: "grarf-extension-home-day-panel__chevron", "aria-hidden": true })
-                ]
-              }
-            ),
-            todayExpanded ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
-              "div",
-              {
-                ref: todayPanelBodyRef,
-                className: "grarf-extension-home-day-panel__body grarf-extension-home-day-panel__body--today",
-                "data-grarf-extension-home-day-panel-body": "",
-                children: /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
-                  "div",
-                  {
-                    ref: todayPanelScrollRef,
-                    className: "grarf-extension-home-day-panel__scroll grarf-extension-home-day-panel__scroll--today",
-                    "data-grarf-extension-home-today-panel-scroll": "",
-                    children: /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
-                      GrarfExtensionDailySummaryBriefing,
-                      {
-                        pkg: todayPkg,
-                        variant: "embedded",
-                        masthead: todayBriefingMasthead,
-                        includeHomeBrowseAndLiveNow: true
-                      }
-                    )
-                  }
-                )
-              }
-            ) : null
-          ]
+          ref: dailySummaryBodyRef,
+          className: "grarf-extension-home-today-daily-summary__body",
+          "data-grarf-extension-home-today-daily-summary-body": "",
+          children: /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+            "div",
+            {
+              ref: dailySummaryScrollRef,
+              className: "grarf-extension-home-today-daily-summary__scroll grarf-extension-home-day-panel__scroll--today",
+              "data-grarf-extension-home-today-panel-scroll": "",
+              children: /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+                GrarfExtensionDailySummaryBriefing,
+                {
+                  pkg: todayPkg,
+                  variant: "embedded",
+                  masthead: todayBriefingMasthead,
+                  includeHomeBrowseAndLiveNow: true
+                }
+              )
+            }
+          )
         }
       )
     }
@@ -216435,9 +216338,9 @@ function GrarfExtensionAiSearchHomeSection({
         !inlineSearchResultActive ? /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
           "div",
           {
-            className: "grarf-extension-ai-search-home__yesterday-today-slot",
-            "data-grarf-extension-home-yesterday-today-slot": "",
-            "aria-label": "Today daily summary",
+            className: "grarf-extension-ai-search-home__daily-summary-slot",
+            "data-grarf-extension-home-daily-summary-slot": "",
+            "aria-label": "Daily summary",
             children: /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
               GrarfExtensionHomeYesterdayTodayLayout,
               {
