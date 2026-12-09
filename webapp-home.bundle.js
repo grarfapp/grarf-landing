@@ -215129,6 +215129,11 @@ function useGrarfExtensionDailySummaryLiveNowSlates() {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
 var import_jsx_runtime329 = __toESM(require_jsx_runtime(), 1);
+var GOLAZO_SHOW_LIVE_NOW_STREAM_URL = "https://www.cbs.com/live-tv/stream/golazo/";
+var GOLAZO_SHOW_LIVE_NOW_PILL_TEXT = "Watch The Golazo Show's live whip-around free";
+function isLiveNowUclLeagueSlate(slate) {
+  return slate.key.trim().toUpperCase() === "UCL";
+}
 function LiveNowGameCompactRow({
   game,
   expanded,
@@ -215255,39 +215260,60 @@ function LiveNowLeagueBlock({
             )
           }
         ),
-        leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)("div", { className: "grarf-extension-daily-summary-live-now__games", children: slate.games.map((game) => {
-          const gameExpanded = expandedGameId === game.id;
-          return /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+        leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime329.jsxs)(import_jsx_runtime329.Fragment, { children: [
+          isLiveNowUclLeagueSlate(slate) ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
             "div",
             {
-              className: "grarf-extension-daily-summary-live-now__game-block",
-              "data-grarf-daily-summary-live-now-game-block": "",
-              children: gameExpanded ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
-                "div",
+              className: "grarf-extension-daily-summary-live-now__ucl-golazo-slot",
+              "data-grarf-daily-summary-live-now-ucl-golazo": "",
+              children: /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+                "a",
                 {
-                  className: "grarf-extension-daily-summary-live-now__game-detail",
-                  "data-grarf-daily-summary-live-now-game-detail": "",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
-                    GrarfExtensionSidebarTemporalCollapsedGameCard,
-                    {
-                      game,
-                      exploreExpanded: true,
-                      onExploreToggle: () => onGameToggle(game.id)
-                    }
-                  )
-                }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
-                LiveNowGameCompactRow,
-                {
-                  game,
-                  expanded: false,
-                  onToggle: () => onGameToggle(game.id)
+                  href: GOLAZO_SHOW_LIVE_NOW_STREAM_URL,
+                  className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill",
+                  onClick: (event) => {
+                    event.preventDefault();
+                    navigateGrarfExtensionHostExternalUrl(GOLAZO_SHOW_LIVE_NOW_STREAM_URL);
+                  },
+                  children: GOLAZO_SHOW_LIVE_NOW_PILL_TEXT
                 }
               )
-            },
-            game.id
-          );
-        }) }) : null
+            }
+          ) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime329.jsx)("div", { className: "grarf-extension-daily-summary-live-now__games", children: slate.games.map((game) => {
+            const gameExpanded = expandedGameId === game.id;
+            return /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+              "div",
+              {
+                className: "grarf-extension-daily-summary-live-now__game-block",
+                "data-grarf-daily-summary-live-now-game-block": "",
+                children: gameExpanded ? /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+                  "div",
+                  {
+                    className: "grarf-extension-daily-summary-live-now__game-detail",
+                    "data-grarf-daily-summary-live-now-game-detail": "",
+                    children: /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+                      GrarfExtensionSidebarTemporalCollapsedGameCard,
+                      {
+                        game,
+                        exploreExpanded: true,
+                        onExploreToggle: () => onGameToggle(game.id)
+                      }
+                    )
+                  }
+                ) : /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
+                  LiveNowGameCompactRow,
+                  {
+                    game,
+                    expanded: false,
+                    onToggle: () => onGameToggle(game.id)
+                  }
+                )
+              },
+              game.id
+            );
+          }) })
+        ] }) : null
       ]
     }
   );
