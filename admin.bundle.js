@@ -30975,12 +30975,21 @@ async function writeOperationalEnrichmentProviderCache(cacheKey2, value, ttlMs) 
       })
     );
     if (durableCache && ttlMs > configuredPollIntervalMs) {
-      recordOperationalCacheOperation("kv", "write");
-      await durableCache.put(
-        `operational-enrichment:v1:${cacheKey2}`,
-        JSON.stringify({ expiresAt: Date.now() + ttlMs, value }),
-        { expirationTtl: Math.max(60, ttlSec) }
+      const kvKey = `operational-enrichment:v1:${cacheKey2}`;
+      const kvPayload = JSON.stringify({ expiresAt: Date.now() + ttlMs, value });
+      recordOperationalCacheOperation("kv", "read");
+      const existing = await durableCache.get(
+        kvKey,
+        "json"
       );
+      const remainingMs = existing ? existing.expiresAt - Date.now() : 0;
+      const minRemaining = Math.min(6e4, Math.max(1, Math.floor(ttlMs * 0.2)));
+      if (existing && remainingMs >= minRemaining && JSON.stringify(existing.value) === JSON.stringify(value)) {
+        cycleStats.writes += 1;
+        return;
+      }
+      recordOperationalCacheOperation("kv", "write");
+      await durableCache.put(kvKey, kvPayload, { expirationTtl: Math.max(60, ttlSec) });
     }
     cycleStats.writes += 1;
   } catch {
@@ -31172,7 +31181,12 @@ async function writeStoredRecord(leagueKey, storageIdentity, record) {
   if (!kv) return;
   const key = buildOperationalGameEnrichmentKvKey(leagueKey, storageIdentity);
   try {
-    await kv.put(key, JSON.stringify({ value: record }));
+    const payload = JSON.stringify({ value: record });
+    const existing = await kv.get(key, "json");
+    if (existing && JSON.stringify(existing.value) === JSON.stringify(record)) {
+      return;
+    }
+    await kv.put(key, payload);
   } catch {
   }
 }
