@@ -214848,7 +214848,11 @@ function CatchUpDaySelector({
     }
   );
 }
-function GrarfExtensionDailySummaryCatchUpSection() {
+function GrarfExtensionDailySummaryCatchUpSection({
+  catchUpDay: catchUpDayProp,
+  onCatchUpDayChange,
+  embedYesterdayBriefing = false
+} = {}) {
   const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
   const yesterdayKey2 = (0, import_react345.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
   const yesterdayPkg = (0, import_react345.useMemo)(
@@ -214856,7 +214860,9 @@ function GrarfExtensionDailySummaryCatchUpSection() {
     [remotePkg, yesterdayKey2]
   );
   const leagues = useGrarfExtensionDailySummaryCatchUpLeagues();
-  const [catchUpDay, setCatchUpDay] = (0, import_react345.useState)("today");
+  const [catchUpDayInternal, setCatchUpDayInternal] = (0, import_react345.useState)("today");
+  const catchUpDay = catchUpDayProp ?? catchUpDayInternal;
+  const setCatchUpDay = onCatchUpDayChange ?? setCatchUpDayInternal;
   const [selectedLeagueId, setSelectedLeagueId] = (0, import_react345.useState)(DEFAULT_LEAGUE_ID);
   const [seeAllActive, setSeeAllActive] = (0, import_react345.useState)(false);
   const [featuredRecapsExpandedByLeague, setFeaturedRecapsExpandedByLeague] = (0, import_react345.useState)({});
@@ -214885,10 +214891,14 @@ function GrarfExtensionDailySummaryCatchUpSection() {
   const hasTodayCatchUp = leagues.length > 0;
   if (!hasTodayCatchUp && !yesterdayPkg) return null;
   const headerSummary = catchUpDay === "yesterday" ? `YESTERDAY \xB7 ${formatGrarfExtensionHomeSportsDayLabel(yesterdayKey2)}` : hasTodayCatchUp ? `TODAY \xB7 ${leagues.length} LEAGUES COMPLETE` : "TODAY";
+  const showYesterdayEmbed = catchUpDay === "yesterday" && embedYesterdayBriefing;
   return /* @__PURE__ */ (0, import_jsx_runtime328.jsxs)(
     "section",
     {
-      className: "grarf-extension-daily-summary-catch-up",
+      className: cn2(
+        "grarf-extension-daily-summary-catch-up",
+        catchUpDay === "yesterday" && "grarf-extension-daily-summary-catch-up--yesterday-active"
+      ),
       "data-grarf-daily-summary-catch-up": "",
       "data-grarf-daily-summary-catch-up-day": catchUpDay,
       "aria-label": "Catch Up",
@@ -214898,7 +214908,7 @@ function GrarfExtensionDailySummaryCatchUpSection() {
           /* @__PURE__ */ (0, import_jsx_runtime328.jsx)("p", { className: "grarf-extension-daily-summary-catch-up__summary", children: headerSummary })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime328.jsx)(CatchUpDaySelector, { day: catchUpDay, onDayChange: setCatchUpDay }),
-        catchUpDay === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime328.jsx)(
+        showYesterdayEmbed ? /* @__PURE__ */ (0, import_jsx_runtime328.jsx)(
           "div",
           {
             className: "grarf-extension-daily-summary-catch-up__yesterday-daily-summary",
@@ -214909,7 +214919,11 @@ function GrarfExtensionDailySummaryCatchUpSection() {
               " yet."
             ] })
           }
-        ) : !hasTodayCatchUp ? /* @__PURE__ */ (0, import_jsx_runtime328.jsx)("p", { className: "grarf-extension-daily-summary-catch-up__today-empty", children: "No completed league recaps for today yet." }) : /* @__PURE__ */ (0, import_jsx_runtime328.jsxs)(import_jsx_runtime328.Fragment, { children: [
+        ) : catchUpDay === "yesterday" && !yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime328.jsxs)("p", { className: "grarf-extension-daily-summary-catch-up__yesterday-empty", children: [
+          "No GRARF Daily briefing for ",
+          yesterdayKey2,
+          " yet."
+        ] }) : catchUpDay === "yesterday" ? null : !hasTodayCatchUp ? /* @__PURE__ */ (0, import_jsx_runtime328.jsx)("p", { className: "grarf-extension-daily-summary-catch-up__today-empty", children: "No completed league recaps for today yet." }) : /* @__PURE__ */ (0, import_jsx_runtime328.jsxs)(import_jsx_runtime328.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime328.jsxs)("div", { className: "grarf-extension-daily-summary-catch-up__tab-row", "data-grarf-daily-summary-catch-up-tabs": "", children: [
             /* @__PURE__ */ (0, import_jsx_runtime328.jsx)(
               "div",
@@ -215778,6 +215792,14 @@ function GrarfExtensionDailySummaryStructuredHome({
   masthead = null,
   showHomeBrowseAndLiveNow = false
 }) {
+  const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
+  const yesterdayKey2 = (0, import_react351.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
+  const yesterdayPkg = (0, import_react351.useMemo)(
+    () => resolveGrarfExtensionHomeYesterdayBriefingPackage(remotePkg, yesterdayKey2),
+    [remotePkg, yesterdayKey2]
+  );
+  const [catchUpDay, setCatchUpDay] = (0, import_react351.useState)("today");
+  const showYesterdayCatchUpBriefing = showHomeBrowseAndLiveNow && catchUpDay === "yesterday";
   const structured = pkg.dailySummary?.structured;
   const operationalSlateRevision = useOperationalSlateLiveRevision();
   const leagues = (0, import_react351.useMemo)(
@@ -215787,7 +215809,7 @@ function GrarfExtensionDailySummaryStructuredHome({
     ),
     [structured?.leagues, pkg.games, operationalSlateRevision]
   );
-  const title = pkg.dailySummary?.title?.trim() ?? "GRARF Daily";
+  const title = (showYesterdayCatchUpBriefing ? yesterdayPkg?.dailySummary?.title?.trim() : pkg.dailySummary?.title?.trim()) ?? "GRARF Daily";
   const leagueFocusActive = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
   const standaloneStories = pkg.dailySummary?.standaloneStories;
   return /* @__PURE__ */ (0, import_jsx_runtime336.jsxs)(
@@ -215795,11 +215817,66 @@ function GrarfExtensionDailySummaryStructuredHome({
     {
       className: "grarf-extension-daily-summary grarf-extension-daily-summary--structured",
       "data-grarf-extension-daily-summary": "",
+      "data-grarf-daily-summary-catch-up-day": showHomeBrowseAndLiveNow ? catchUpDay : void 0,
       "aria-label": title,
       children: [
-        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }) : null,
-        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryCatchUpSection, {}) : null,
-        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}) : null,
+        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }) : null,
+        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
+          GrarfExtensionDailySummaryCatchUpSection,
+          {
+            catchUpDay,
+            onCatchUpDayChange: setCatchUpDay
+          }
+        ) : null,
+        showYesterdayCatchUpBriefing && yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing, { pkg: yesterdayPkg }) : null,
+        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}) : null,
+        !showYesterdayCatchUpBriefing && leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
+          "div",
+          {
+            className: "grarf-extension-daily-summary-league__board",
+            "data-grarf-daily-summary-league-board": "",
+            "data-grarf-daily-summary-league-focus": leagueFocusActive ? "" : void 0,
+            children: leagues.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
+              GrarfExtensionDailySummaryPackageLeagueCard,
+              {
+                league: league2,
+                gamesById: pkg.games,
+                supportingStories: isDailyEditorialYourSportsDayLeagueKey(league2.leagueKey) ? standaloneStories : void 0
+              },
+              `${league2.leagueKey}:${league2.gameIds.join(",")}`
+            ))
+          }
+        ) : null,
+        !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
+          GrarfExtensionDailySummaryOtherLeaguesOnToday,
+          {
+            leagues: structured?.otherLeaguesOnToday ?? []
+          }
+        ) : null
+      ]
+    }
+  );
+}
+function GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing({
+  pkg
+}) {
+  const structured = pkg.dailySummary?.structured;
+  const operationalSlateRevision = useOperationalSlateLiveRevision();
+  const leagues = (0, import_react351.useMemo)(
+    () => filterGrarfExtensionDailySummaryStructuredLeaguesForGamesBoard(
+      structured?.leagues ?? [],
+      pkg.games
+    ),
+    [structured?.leagues, pkg.games, operationalSlateRevision]
+  );
+  const leagueFocusActive = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
+  const standaloneStories = pkg.dailySummary?.standaloneStories;
+  return /* @__PURE__ */ (0, import_jsx_runtime336.jsxs)(
+    "div",
+    {
+      className: "grarf-extension-daily-summary__yesterday-catch-up-briefing",
+      "data-grarf-daily-summary-yesterday-catch-up-briefing": "",
+      children: [
         leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
           "div",
           {
