@@ -14114,8 +14114,8 @@ var LEAGUE_PRIORITY_SEED_ORDER = [
   "nav.us-open-golf",
   "nav.pga-championship",
   "US_OPEN_TENNIS",
-  "NHL",
   "NBA",
+  "NHL",
   "UCL",
   "UCLQ",
   "F1",
@@ -14133,6 +14133,7 @@ var LEAGUE_PRIORITY_SEED_ORDER = [
   "UFC",
   "MLS",
   "UEL",
+  "UECL",
   "LIGUE1",
   "PGA",
   "LLBWS",
@@ -14156,7 +14157,6 @@ var LEAGUE_PRIORITY_SEED_ORDER = [
   "LPGA",
   "KORNFERRY",
   "NCAABB",
-  "UECL",
   "NASCAR_XFINITY",
   "NASCAR_TRUCK",
   "NATIONS",
@@ -15324,11 +15324,26 @@ var LEAGUE_PRESENTATION_LABEL_BY_KEY = {
   CONCACAF_CL: "CONCACAF Champions Cup",
   CONCACAF_NG: "CONCACAF Nations League",
   CONCACAF_CAC: "Central American Cup",
-  WOMENS_UCL: "Women's UCL"
+  WOMENS_UCL: "Women's UCL",
+  NCAAWSOC: "NCAA W Soccer",
+  DP_WORLD: "DP World",
+  UECL: "Conference League",
+  UEL: "Europa League",
+  NBA2K: "NBA G League",
+  MNCAAB: "NCAA M Basketball",
+  WNCAAB: "NCAA W Basketball",
+  NCAAM: "NCAA M Basketball",
+  NCAAW: "NCAA W Basketball",
+  SAUDI: "Saudi Pro League",
+  NCAAVB: "NCAA W Volleyball"
 };
-function formatGrarfLeaguePresentationLabel(leagueKey, fallbackLabel) {
+function forcedPresentationLabelForKey(leagueKey) {
   const key = leagueKey.trim();
-  const forced = LEAGUE_PRESENTATION_LABEL_BY_KEY[key];
+  if (!key) return void 0;
+  return LEAGUE_PRESENTATION_LABEL_BY_KEY[key] ?? LEAGUE_PRESENTATION_LABEL_BY_KEY[key.toUpperCase()] ?? LEAGUE_PRESENTATION_LABEL_BY_KEY[key.toLowerCase()];
+}
+function formatGrarfLeaguePresentationLabel(leagueKey, fallbackLabel) {
+  const forced = forcedPresentationLabelForKey(leagueKey);
   if (forced) return forced;
   const fallback = fallbackLabel?.trim();
   if (fallback) {
@@ -15336,20 +15351,21 @@ function formatGrarfLeaguePresentationLabel(leagueKey, fallbackLabel) {
     if (forcedFromFallbackKey) return forcedFromFallbackKey;
     return fallback;
   }
-  return key;
+  return leagueKey.trim();
 }
 
 // ../grarf/desktop/src/lib/gamesSpine/gamesSpineLeagueDisplayLabel.ts
 var GAMES_SPINE_LEAGUE_DISPLAY_LABEL = {
   NCAABB: "MCWS",
   NCAAF: "NCAAF",
-  MNCAAB: "NCAA Men's Basketball",
-  WNCAAB: "NCAA Women's Basketball",
+  MNCAAB: "NCAA M Basketball",
+  WNCAAB: "NCAA W Basketball",
   NASCAR: "NASCAR Cup Series",
   NASCAR_XFINITY: "NASCAR O'Reilly Auto Parts Series",
   NASCAR_TRUCK: "NASCAR Trucks",
   PGA: "PGA Tour",
   SAUDI: "Saudi Pro League",
+  NCAAVB: "NCAA W Volleyball",
   WOMENS_UCL: "Women's UCL",
   WORLDCUP: "World Cup",
   SPFL: "SPFL",
@@ -22311,15 +22327,18 @@ var CHANNEL_LOGO_BY_LABEL = {
   "HBO MAX": "/league-logos/channel-paramount-plus.png"
 };
 function normalizeChannelLogoKey(label) {
-  return label.trim().replace(/\s+/g, " ").toUpperCase();
+  const key = label.trim().replace(/\s+/g, " ").toUpperCase();
+  if (key === "ESPN U" || key === "ESPN-U") return "ESPNU";
+  if (key === "ESPN 2" || key === "ESPN-2") return "ESPN2";
+  return key;
 }
 function isNbaTvBroadcastLabel2(label) {
   return /\bNBA[\s.-]*TV\b/i.test(label);
 }
 function resolveEspnFamilyChannelLogoUrl(key) {
   if (/\bESPN\s*\+|\bESPN\s*PLUS\b/.test(key)) return ESPN_PLUS_CHANNEL_LOGO_URL;
-  if (key === "ESPN2") return ESPN2_CHANNEL_LOGO_URL;
-  if (key === "ESPNU") return ESPNU_CHANNEL_LOGO_URL;
+  if (key === "ESPN2" || /\bESPN2\b/.test(key)) return ESPN2_CHANNEL_LOGO_URL;
+  if (key === "ESPNU" || /\bESPNU\b/.test(key)) return ESPNU_CHANNEL_LOGO_URL;
   if (key === "ESPN DEPORTES" || key === "ESPNDEPORTES") return ESPN_DEPORTES_CHANNEL_LOGO_URL;
   if (key === "ESPN" || /\bESPN\s*UNLIMITED|\bESPN\s*UNLMTD\b/.test(key)) return ESPN_CHANNEL_LOGO_URL;
   return null;
