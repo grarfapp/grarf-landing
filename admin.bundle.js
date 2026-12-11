@@ -22205,6 +22205,25 @@ var manualEvents_default = {
       streamUrl: "https://www.foxsports.com/live/fs1",
       gameCardUrl: "https://www.motorsport.com/motogp/schedule/2026/",
       openBehavior: "New Browser Tab"
+    },
+    {
+      leagueId: "BOXING",
+      eventName: null,
+      team1: {
+        name: "Tyson Fury",
+        logo: null
+      },
+      team2: {
+        name: "Anthony Joshua",
+        logo: null
+      },
+      startTime: "2026-12-11T19:00:00",
+      endTime: "2026-12-12T00:30:00",
+      sourceTimezone: "CT",
+      broadcastName: "Netflix",
+      streamUrl: "https://www.netflix.com/",
+      gameCardUrl: "https://sports.yahoo.com/boxing/live/tyson-fury-vs-anthony-joshua-live-results-round-by-round-updates-ring-walks-for-todays-netflix-fight-140000082.html",
+      openBehavior: "New Browser Tab"
     }
   ]
 };
@@ -22312,6 +22331,7 @@ var CHANNEL_LOGO_BY_LABEL = {
   "TENNIS CHANNEL+": "/league-logos/channel-tennis-channel.png",
   "PRIME VIDEO": "/league-logos/channel-prime-video.png",
   PRIME: "/league-logos/channel-prime-video.png",
+  NETFLIX: "/league-logos/channel-netflix.png",
   "NBA LEAGUE PASS": "/league-logos/channel-nba-league-pass.png",
   "WNBA LEAGUE PASS": "/league-logos/channel-wnba-league-pass.png",
   "GOLF CHANNEL": "/league-logos/channel-golf-channel.png",
@@ -22354,6 +22374,7 @@ function resolveChannelLogoUrl2(channelLabel) {
   if (/\bFS2\b/.test(key)) return CHANNEL_LOGO_BY_LABEL.FS2 ?? null;
   if (/\bFOX\b/.test(key)) return CHANNEL_LOGO_BY_LABEL.FOX ?? null;
   if (/\bPEACOCK\b/.test(key)) return PEACOCK_CHANNEL_LOGO_URL;
+  if (/\bNETFLIX\b/.test(key)) return CHANNEL_LOGO_BY_LABEL.NETFLIX ?? null;
   if (/\bPRIME\s*VIDEO\b/.test(key)) return CHANNEL_LOGO_BY_LABEL["PRIME VIDEO"] ?? null;
   if (key === "PRIME") return CHANNEL_LOGO_BY_LABEL.PRIME ?? null;
   if (/^usa(\s+net(work)?)?$/i.test(key)) return USA_CHANNEL_LOGO_URL;
