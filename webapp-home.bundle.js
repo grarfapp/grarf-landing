@@ -1107,123 +1107,6 @@ var require_zustand = __commonJS({
   }
 });
 
-// ../grarf/desktop/shared/nfl/xGametimeSportsCatalog.mjs
-var xGametimeSportsCatalog_exports = {};
-__export(xGametimeSportsCatalog_exports, {
-  X_NFL_GAMETIME_CATALOG_PROXY_PATH: () => X_NFL_GAMETIME_CATALOG_PROXY_PATH,
-  X_NFL_SCHEDULE_GRAPHQL_OPERATION: () => X_NFL_SCHEDULE_GRAPHQL_OPERATION,
-  X_NFL_SCHEDULE_GRAPHQL_QUERY_ID: () => X_NFL_SCHEDULE_GRAPHQL_QUERY_ID,
-  fetchNflXGametimeSportsCatalog: () => fetchNflXGametimeSportsCatalog,
-  parseNflXGametimeScheduleGraphql: () => parseNflXGametimeScheduleGraphql
-});
-function resolveNflScheduleSeasonYear(now = /* @__PURE__ */ new Date()) {
-  const month = now.getUTCMonth();
-  const year = now.getUTCFullYear();
-  return month < 6 ? year - 1 : year;
-}
-async function bootstrapXGuestSession() {
-  const home = await fetch("https://x.com/", {
-    headers: { "User-Agent": CHROME_UA3 }
-  });
-  const cookies = (home.headers.getSetCookie?.() ?? []).map((c2) => c2.split(";")[0]).join("; ");
-  const gt2 = cookies.match(/gt=(\d+)/)?.[1] ?? "";
-  return { cookies, gt: gt2 };
-}
-function parseXStartTimeMs(raw) {
-  const text2 = String(raw ?? "").trim();
-  if (!text2) return 0;
-  const normalized = text2.replace(" +0000", "Z").replace(" ", "T");
-  const ms2 = Date.parse(normalized);
-  return Number.isFinite(ms2) ? ms2 : 0;
-}
-function readTeamAbbrev(team) {
-  return String(team?.team_information?.abbreviation ?? "").trim().toUpperCase();
-}
-function parseNflXGametimeScheduleGraphql(payload) {
-  const games = payload?.data?.nfl_schedule?.games;
-  if (!Array.isArray(games)) return [];
-  const events2 = [];
-  for (const game of games) {
-    const xGameId = String(game?.rest_id ?? "").trim();
-    const teams = game?.basic_data?.teams;
-    if (!xGameId || !Array.isArray(teams) || teams.length < 2) continue;
-    const homeAbbrev = readTeamAbbrev(teams[0]);
-    const awayAbbrev = readTeamAbbrev(teams[1]);
-    if (!homeAbbrev || !awayAbbrev) continue;
-    const readTeamName = (team) => String(team?.team_information?.short_name ?? team?.team_information?.team_name ?? "").trim();
-    events2.push({
-      xGameId,
-      awayAbbrev,
-      homeAbbrev,
-      awayName: readTeamName(teams[1]),
-      homeName: readTeamName(teams[0]),
-      startTimeMs: parseXStartTimeMs(game?.basic_data?.start_time),
-      seasonWeek: Number(game?.basic_data?.season_week) || void 0
-    });
-  }
-  return events2;
-}
-async function fetchNflXGametimeScheduleGraphql(seasonYear) {
-  const queryId = typeof process !== "undefined" && process.env?.GRARF_X_NFL_SCHEDULE_QUERY_ID?.trim() || X_NFL_SCHEDULE_GRAPHQL_QUERY_ID;
-  const { cookies, gt: gt2 } = await bootstrapXGuestSession();
-  if (!gt2) throw new Error("x_guest_token_unavailable");
-  const params = new URLSearchParams({
-    variables: JSON.stringify({ season: String(seasonYear), seasonType: "REGULAR" }),
-    features: JSON.stringify({})
-  });
-  const url = `https://x.com/i/api/graphql/${queryId}/${X_NFL_SCHEDULE_GRAPHQL_OPERATION}?${params}`;
-  const res = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${BEARER_TOKEN}`,
-      "x-guest-token": gt2,
-      Cookie: cookies,
-      "User-Agent": CHROME_UA3,
-      "x-twitter-active-user": "yes",
-      "x-twitter-client-language": "en",
-      Accept: "application/json"
-    }
-  });
-  if (!res.ok) {
-    throw new Error(`x_nfl_schedule_graphql_${res.status}`);
-  }
-  const json = await res.json();
-  return parseNflXGametimeScheduleGraphql(json);
-}
-async function fetchNflXGametimeSportsCatalog() {
-  const now = Date.now();
-  if (cachedEvents && now - cachedAtMs2 < NFL_SCHEDULE_CACHE_TTL_MS) {
-    return cachedEvents;
-  }
-  if (inFlight) return inFlight;
-  inFlight = (async () => {
-    const seasonYear = resolveNflScheduleSeasonYear();
-    const events2 = await fetchNflXGametimeScheduleGraphql(seasonYear);
-    cachedEvents = events2;
-    cachedAtMs2 = Date.now();
-    return events2;
-  })();
-  try {
-    return await inFlight;
-  } finally {
-    inFlight = null;
-  }
-}
-var BEARER_TOKEN, X_NFL_SCHEDULE_GRAPHQL_QUERY_ID, X_NFL_SCHEDULE_GRAPHQL_OPERATION, X_NFL_GAMETIME_CATALOG_PROXY_PATH, CHROME_UA3, NFL_SCHEDULE_CACHE_TTL_MS, cachedEvents, cachedAtMs2, inFlight;
-var init_xGametimeSportsCatalog = __esm({
-  "../grarf/desktop/shared/nfl/xGametimeSportsCatalog.mjs"() {
-    init_define_import_meta_env();
-    BEARER_TOKEN = "AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
-    X_NFL_SCHEDULE_GRAPHQL_QUERY_ID = "I0s-QbdS2Bq_PRCSTCoz8g";
-    X_NFL_SCHEDULE_GRAPHQL_OPERATION = "NFLSchedule";
-    X_NFL_GAMETIME_CATALOG_PROXY_PATH = "/nfl/x-gametime-catalog";
-    CHROME_UA3 = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-    NFL_SCHEDULE_CACHE_TTL_MS = 10 * 60 * 1e3;
-    cachedEvents = null;
-    cachedAtMs2 = 0;
-    inFlight = null;
-  }
-});
-
 // node_modules/zustand/middleware.js
 var require_middleware = __commonJS({
   "node_modules/zustand/middleware.js"(exports) {
@@ -1718,6 +1601,123 @@ var require_middleware = __commonJS({
     exports.redux = redux;
     exports.subscribeWithSelector = subscribeWithSelector2;
     exports.unstable_ssrSafe = ssrSafe;
+  }
+});
+
+// ../grarf/desktop/shared/nfl/xGametimeSportsCatalog.mjs
+var xGametimeSportsCatalog_exports = {};
+__export(xGametimeSportsCatalog_exports, {
+  X_NFL_GAMETIME_CATALOG_PROXY_PATH: () => X_NFL_GAMETIME_CATALOG_PROXY_PATH,
+  X_NFL_SCHEDULE_GRAPHQL_OPERATION: () => X_NFL_SCHEDULE_GRAPHQL_OPERATION,
+  X_NFL_SCHEDULE_GRAPHQL_QUERY_ID: () => X_NFL_SCHEDULE_GRAPHQL_QUERY_ID,
+  fetchNflXGametimeSportsCatalog: () => fetchNflXGametimeSportsCatalog,
+  parseNflXGametimeScheduleGraphql: () => parseNflXGametimeScheduleGraphql
+});
+function resolveNflScheduleSeasonYear(now = /* @__PURE__ */ new Date()) {
+  const month = now.getUTCMonth();
+  const year = now.getUTCFullYear();
+  return month < 6 ? year - 1 : year;
+}
+async function bootstrapXGuestSession() {
+  const home = await fetch("https://x.com/", {
+    headers: { "User-Agent": CHROME_UA3 }
+  });
+  const cookies = (home.headers.getSetCookie?.() ?? []).map((c2) => c2.split(";")[0]).join("; ");
+  const gt2 = cookies.match(/gt=(\d+)/)?.[1] ?? "";
+  return { cookies, gt: gt2 };
+}
+function parseXStartTimeMs(raw) {
+  const text2 = String(raw ?? "").trim();
+  if (!text2) return 0;
+  const normalized = text2.replace(" +0000", "Z").replace(" ", "T");
+  const ms2 = Date.parse(normalized);
+  return Number.isFinite(ms2) ? ms2 : 0;
+}
+function readTeamAbbrev(team) {
+  return String(team?.team_information?.abbreviation ?? "").trim().toUpperCase();
+}
+function parseNflXGametimeScheduleGraphql(payload) {
+  const games = payload?.data?.nfl_schedule?.games;
+  if (!Array.isArray(games)) return [];
+  const events2 = [];
+  for (const game of games) {
+    const xGameId = String(game?.rest_id ?? "").trim();
+    const teams = game?.basic_data?.teams;
+    if (!xGameId || !Array.isArray(teams) || teams.length < 2) continue;
+    const homeAbbrev = readTeamAbbrev(teams[0]);
+    const awayAbbrev = readTeamAbbrev(teams[1]);
+    if (!homeAbbrev || !awayAbbrev) continue;
+    const readTeamName = (team) => String(team?.team_information?.short_name ?? team?.team_information?.team_name ?? "").trim();
+    events2.push({
+      xGameId,
+      awayAbbrev,
+      homeAbbrev,
+      awayName: readTeamName(teams[1]),
+      homeName: readTeamName(teams[0]),
+      startTimeMs: parseXStartTimeMs(game?.basic_data?.start_time),
+      seasonWeek: Number(game?.basic_data?.season_week) || void 0
+    });
+  }
+  return events2;
+}
+async function fetchNflXGametimeScheduleGraphql(seasonYear) {
+  const queryId = typeof process !== "undefined" && process.env?.GRARF_X_NFL_SCHEDULE_QUERY_ID?.trim() || X_NFL_SCHEDULE_GRAPHQL_QUERY_ID;
+  const { cookies, gt: gt2 } = await bootstrapXGuestSession();
+  if (!gt2) throw new Error("x_guest_token_unavailable");
+  const params = new URLSearchParams({
+    variables: JSON.stringify({ season: String(seasonYear), seasonType: "REGULAR" }),
+    features: JSON.stringify({})
+  });
+  const url = `https://x.com/i/api/graphql/${queryId}/${X_NFL_SCHEDULE_GRAPHQL_OPERATION}?${params}`;
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${BEARER_TOKEN}`,
+      "x-guest-token": gt2,
+      Cookie: cookies,
+      "User-Agent": CHROME_UA3,
+      "x-twitter-active-user": "yes",
+      "x-twitter-client-language": "en",
+      Accept: "application/json"
+    }
+  });
+  if (!res.ok) {
+    throw new Error(`x_nfl_schedule_graphql_${res.status}`);
+  }
+  const json = await res.json();
+  return parseNflXGametimeScheduleGraphql(json);
+}
+async function fetchNflXGametimeSportsCatalog() {
+  const now = Date.now();
+  if (cachedEvents && now - cachedAtMs2 < NFL_SCHEDULE_CACHE_TTL_MS) {
+    return cachedEvents;
+  }
+  if (inFlight) return inFlight;
+  inFlight = (async () => {
+    const seasonYear = resolveNflScheduleSeasonYear();
+    const events2 = await fetchNflXGametimeScheduleGraphql(seasonYear);
+    cachedEvents = events2;
+    cachedAtMs2 = Date.now();
+    return events2;
+  })();
+  try {
+    return await inFlight;
+  } finally {
+    inFlight = null;
+  }
+}
+var BEARER_TOKEN, X_NFL_SCHEDULE_GRAPHQL_QUERY_ID, X_NFL_SCHEDULE_GRAPHQL_OPERATION, X_NFL_GAMETIME_CATALOG_PROXY_PATH, CHROME_UA3, NFL_SCHEDULE_CACHE_TTL_MS, cachedEvents, cachedAtMs2, inFlight;
+var init_xGametimeSportsCatalog = __esm({
+  "../grarf/desktop/shared/nfl/xGametimeSportsCatalog.mjs"() {
+    init_define_import_meta_env();
+    BEARER_TOKEN = "AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
+    X_NFL_SCHEDULE_GRAPHQL_QUERY_ID = "I0s-QbdS2Bq_PRCSTCoz8g";
+    X_NFL_SCHEDULE_GRAPHQL_OPERATION = "NFLSchedule";
+    X_NFL_GAMETIME_CATALOG_PROXY_PATH = "/nfl/x-gametime-catalog";
+    CHROME_UA3 = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+    NFL_SCHEDULE_CACHE_TTL_MS = 10 * 60 * 1e3;
+    cachedEvents = null;
+    cachedAtMs2 = 0;
+    inFlight = null;
   }
 });
 
@@ -28598,16 +28598,104 @@ init_operationalSnapshotRefreshMs();
 // ../grarf/desktop/src/services/operationalIngest/extensionOperationalIngestHealth.ts
 init_define_import_meta_env();
 init_operationalIngestConfig();
+init_grarfExtensionPresentationClient();
+
+// ../grarf/desktop/src/extensionHost/useOperationalSlateView.ts
+init_define_import_meta_env();
 init_isGrarfWebRenderer();
 
-// ../grarf/desktop/src/lib/catchUpDiagnostics/index.ts
+// ../grarf/desktop/src/store/extensionPresentationStore.ts
+init_define_import_meta_env();
+var import_zustand3 = __toESM(require_zustand(), 1);
+var import_middleware = __toESM(require_middleware(), 1);
+var useExtensionPresentationStore = (0, import_zustand3.create)(
+  (0, import_middleware.subscribeWithSelector)((set, get) => ({
+    etag: null,
+    lastFetchStatus: null,
+    operational: null,
+    setPublishedOperational: (transport, options) => {
+      const generatedAt = transport.generatedAt?.trim();
+      if (!generatedAt) return false;
+      const prev = get().operational;
+      if (prev?.generatedAt === generatedAt) {
+        if (options?.etag !== void 0) {
+          set({ etag: options.etag ?? null, lastFetchStatus: options?.httpStatus ?? null });
+        }
+        return false;
+      }
+      const leagues = {};
+      for (const [key2, rows] of Object.entries(transport.leagues ?? {})) {
+        if (!Array.isArray(rows) || rows.length === 0) continue;
+        leagues[key2] = rows;
+      }
+      set({
+        etag: options?.etag ?? get().etag,
+        lastFetchStatus: options?.httpStatus ?? null,
+        operational: {
+          generatedAt,
+          leagues,
+          source: transport.source ?? "grarf_operational_service",
+          providerPoll: transport.providerPoll
+        }
+      });
+      return true;
+    },
+    recordPublishedOperationalNotModified: (options) => {
+      set({
+        etag: options?.etag ?? get().etag,
+        lastFetchStatus: options?.httpStatus ?? 304
+      });
+    }
+  }))
+);
+function getExtensionPresentationOperationalLeagues() {
+  return useExtensionPresentationStore.getState().operational?.leagues ?? {};
+}
+function getExtensionPresentationOperationalUpdatedAt() {
+  return useExtensionPresentationStore.getState().operational?.generatedAt ?? null;
+}
+function findExtensionPresentationGameById(gameId) {
+  const trimmed = gameId.trim();
+  if (!trimmed) return void 0;
+  const leagues = getExtensionPresentationOperationalLeagues();
+  for (const rows of Object.values(leagues)) {
+    if (!Array.isArray(rows)) continue;
+    for (const game of rows) {
+      if (game.id === trimmed || game.grarfGameId === trimmed) return game;
+    }
+  }
+  return void 0;
+}
+
+// ../grarf/desktop/src/extensionHost/useOperationalSlateView.ts
+init_grarfExtensionPresentationClient();
+
+// ../grarf/desktop/src/store/liveGamesStore.ts
+init_define_import_meta_env();
+var import_zustand5 = __toESM(require_zustand(), 1);
+
+// ../grarf/desktop/src/lib/broadcast/broadcastDebug.ts
+init_define_import_meta_env();
+var LOG8 = "[Broadcasts]";
+function broadcastDebug2(message, extra) {
+  if (!define_import_meta_env_default.DEV) return;
+  if (extra && Object.keys(extra).length > 0) {
+    console.log(`${LOG8} ${message}`, extra);
+  } else {
+    console.log(`${LOG8} ${message}`);
+  }
+}
+
+// ../grarf/desktop/src/lib/finalizedGameRetention/applyOperationalIngestRetention.ts
 init_define_import_meta_env();
 
-// ../grarf/desktop/src/lib/catchUpDiagnostics/operationalSlateTrace.ts
+// ../grarf/desktop/src/services/operationalIngest/electronIpcOperationalAuthority.ts
 init_define_import_meta_env();
-init_operationalIngestConfig();
+function isElectronIpcAuthoritativeOperationalIngest(source) {
+  return hasElectronGamesIpc() && (source === "espn_scoreboard_ipc" || source === "espn_local_adapter");
+}
 
-// ../grarf/desktop/src/lib/finalizedGameRetention/buildOperationalSpineSlate.ts
+// ../grarf/desktop/src/lib/gamesSpine/preserveMissingOperationalLeagueSections.ts
 init_define_import_meta_env();
 
 // ../grarf/desktop/src/lib/gamesSpine/gamesSpineOperationalDate.ts
@@ -28822,754 +28910,6 @@ function filterGamesSpineSlateForUpcoming(games, now = /* @__PURE__ */ new Date(
   return filterGamesSpineSlateForTodayUpcoming(games, now);
 }
 
-// ../grarf/desktop/src/lib/finalizedGameRetention/buildOperationalSpineSlate.ts
-function mergeRetainedFinalsIntoSpineSlate(slate, leagueGames, retainedFinals) {
-  const seen = new Set(slate.map((g2) => g2.id));
-  const merged = [...slate];
-  for (const game of leagueGames) {
-    if (game.status !== "final" || seen.has(game.id)) continue;
-    seen.add(game.id);
-    merged.push(game);
-  }
-  for (const game of retainedFinals) {
-    if (game.status !== "final" || seen.has(game.id)) continue;
-    seen.add(game.id);
-    merged.push(game);
-  }
-  if (merged.length === slate.length) return slate;
-  return merged;
-}
-function buildCatchUpFinalSlate(leagueGames, retainedFinals, now) {
-  const byId = /* @__PURE__ */ new Map();
-  const consider = (game) => {
-    if (!isCatchUpSpineFinalGame(game, now)) return;
-    byId.set(game.id, game);
-  };
-  for (const game of leagueGames) consider(game);
-  for (const game of retainedFinals) consider(game);
-  return [...byId.values()];
-}
-function buildGamesSpineOperationalSlate(leagueGames, retainedFinals, operationalMode, now) {
-  const nowDate = now ?? /* @__PURE__ */ new Date();
-  if (operationalMode !== "CATCH_UP") {
-    const slate = filterGamesSpineSlateForOperationalSportsDay(leagueGames, nowDate);
-    if (retainedFinals.length === 0) return slate;
-    const supplemental = retainedFinals.filter(
-      (game) => filterGamesSpineSlateForOperationalSportsDay([game], nowDate).length > 0
-    );
-    return mergeRetainedFinalsIntoSpineSlate(slate, [], supplemental);
-  }
-  return buildCatchUpFinalSlate(leagueGames, retainedFinals, nowDate);
-}
-
-// ../grarf/desktop/src/lib/finalizedGameRetention/mergeCatchUpSupplementalFinals.ts
-init_define_import_meta_env();
-function mergeCatchUpSupplementalFinals(...groups) {
-  const byId = /* @__PURE__ */ new Map();
-  for (const group of groups) {
-    for (const game of group) {
-      if (game.status !== "final") continue;
-      const existing = byId.get(game.id);
-      if (!existing) {
-        byId.set(game.id, game);
-        continue;
-      }
-      byId.set(game.id, preserveOperationalGameEditorialFields(game, existing));
-    }
-  }
-  return [...byId.values()];
-}
-
-// ../grarf/desktop/src/lib/homeGamesColumnFilter.ts
-init_define_import_meta_env();
-
-// ../grarf/desktop/src/lib/gamesSpine/manual/manualGamesSpineUtils.ts
-init_define_import_meta_env();
-var WALL_CLOCK_RE2 = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d{1,3})?(?:Z|[+-]\d{2}:?\d{2})?$/;
-function isValidIanaTimeZone(timeZone) {
-  const trimmed = timeZone.trim();
-  if (!trimmed) return false;
-  try {
-    Intl.DateTimeFormat(void 0, { timeZone: trimmed });
-    return true;
-  } catch {
-    return false;
-  }
-}
-function calendarPartsInTimeZone3(ms2, timeZone) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  }).formatToParts(new Date(ms2));
-  return {
-    year: Number(parts.find((part) => part.type === "year")?.value),
-    month: Number(parts.find((part) => part.type === "month")?.value),
-    day: Number(parts.find((part) => part.type === "day")?.value),
-    hour: Number(parts.find((part) => part.type === "hour")?.value),
-    minute: Number(parts.find((part) => part.type === "minute")?.value),
-    second: Number(parts.find((part) => part.type === "second")?.value)
-  };
-}
-function parseWallClockInTimeZone2(dateTime, timeZone) {
-  const match = dateTime.trim().match(WALL_CLOCK_RE2);
-  if (!match) return null;
-  const target = {
-    year: Number(match[1]),
-    month: Number(match[2]),
-    day: Number(match[3]),
-    hour: Number(match[4]),
-    minute: Number(match[5]),
-    second: Number(match[6] ?? 0)
-  };
-  let ms2 = Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute, target.second);
-  for (let attempt = 0; attempt < 6; attempt += 1) {
-    const parts = calendarPartsInTimeZone3(ms2, timeZone);
-    if (parts.year === target.year && parts.month === target.month && parts.day === target.day && parts.hour === target.hour && parts.minute === target.minute && parts.second === target.second) {
-      return ms2;
-    }
-    const targetMs = Date.UTC(
-      target.year,
-      target.month - 1,
-      target.day,
-      target.hour,
-      target.minute,
-      target.second
-    );
-    const actualMs = Date.UTC(
-      parts.year,
-      parts.month - 1,
-      parts.day,
-      parts.hour,
-      parts.minute,
-      parts.second
-    );
-    ms2 += targetMs - actualMs;
-  }
-  return null;
-}
-function parseManualGamesSpineEventTimeMs2(value, sourceTimeZone) {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const zone = sourceTimeZone?.trim();
-  if (zone) {
-    return parseWallClockInTimeZone2(trimmed, zone);
-  }
-  const ms2 = Date.parse(trimmed);
-  return Number.isFinite(ms2) ? ms2 : null;
-}
-function resolveManualGamesSpineStatus2(nowMs3, startTimeMs, endTimeMs) {
-  if (nowMs3 < startTimeMs) return "scheduled";
-  if (nowMs3 < endTimeMs) return "live";
-  return "final";
-}
-function slugPart2(value) {
-  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-function manualGamesSpineLeagueSlug(leagueLabel) {
-  return slugPart2(leagueLabel) || "manual-league";
-}
-function resolveManualGamesSpineChannelValue(eventValue, leagueValue) {
-  const eventChannel = eventValue?.trim();
-  if (eventChannel) return eventChannel;
-  const leagueChannel = leagueValue?.trim();
-  if (leagueChannel) return leagueChannel;
-  return null;
-}
-var CHANNEL_LABEL_TO_STREAM_PROVIDER2 = {
-  Peacock: "Peacock",
-  "ESPN+": "ESPN+",
-  ESPN: "ESPN+",
-  "Paramount+": "Paramount+",
-  "FOX Sports": "FOX Sports",
-  "Apple TV": "Apple TV",
-  "USA Network": "USA",
-  "Tennis Channel": "Tennis Channel+"
-};
-function resolveStreamProviderFromChannelLabel2(channelLabel) {
-  const trimmed = channelLabel?.trim();
-  if (!trimmed) return null;
-  if (CHANNEL_LABEL_TO_STREAM_PROVIDER2[trimmed]) {
-    return CHANNEL_LABEL_TO_STREAM_PROVIDER2[trimmed];
-  }
-  if (/\bpeacock\b/i.test(trimmed)) return "Peacock";
-  if (/\bespn\+?\b/i.test(trimmed)) return "ESPN+";
-  if (/\bparamount\+?\b/i.test(trimmed)) return "Paramount+";
-  if (/\bfox sports\b/i.test(trimmed)) return "FOX Sports";
-  if (/\bapple tv\b/i.test(trimmed)) return "Apple TV";
-  if (/\busa network\b/i.test(trimmed)) return "USA";
-  if (/\btennis channel\b/i.test(trimmed)) return "Tennis Channel+";
-  return null;
-}
-function resolveManualGamesSpineStreamProvider(channel, channelUrl) {
-  const urlLabel = channelUrl?.trim() ? deriveChannelLabelFromStreamUrl(channelUrl) : null;
-  return resolveStreamProviderFromChannelLabel2(urlLabel) ?? resolveStreamProviderFromChannelLabel2(channel);
-}
-function manualGamesSpineEventId(leagueLabel, eventName, date) {
-  return `manual-gs-${slugPart2(leagueLabel)}-${slugPart2(eventName)}-${date}`;
-}
-function formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs3) {
-  if (status === "live") {
-    const remainingMs = Math.max(0, endTimeMs - nowMs3);
-    const totalMinutes = Math.floor(remainingMs / 6e4);
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
-    return `Live \xB7 ${hours}h ${minutes}m remaining`;
-  }
-  if (status === "final") return "Completed";
-  return void 0;
-}
-function formatManualGamesSpineDisplayTime2(startTimeMs) {
-  return new Date(startTimeMs).toLocaleString("en-US", {
-    weekday: "short",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZoneName: "short"
-  });
-}
-function refreshManualScheduledGameIfNeeded(game, now, startTime, endTime, sourceTimeZone) {
-  const startTimeMs = game.startTimeMs ?? parseManualGamesSpineEventTimeMs2(startTime, sourceTimeZone);
-  const endTimeMs = parseManualGamesSpineEventTimeMs2(endTime, sourceTimeZone);
-  if (!Number.isFinite(startTimeMs) || !Number.isFinite(endTimeMs)) return game;
-  const nowMs3 = now.getTime();
-  const status = resolveManualGamesSpineStatus2(nowMs3, startTimeMs, endTimeMs);
-  const statusLine = formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs3);
-  if (game.status === status && game.statusLine === statusLine) return game;
-  return {
-    ...game,
-    status,
-    statusLine,
-    startTimeMs
-  };
-}
-function isManuallyEnteredGame2(game) {
-  return Boolean(game.metadata?.manualEvent) || Boolean(game.metadata?.manualGamesSpine) || game.id.startsWith("manual-event-") || game.id.startsWith("manual-gs-");
-}
-function resolveManualGameSourceTimeZone(sourceTimeZoneIana, sourceTimeZone) {
-  const iana = sourceTimeZoneIana?.trim();
-  if (iana) return iana;
-  if (sourceTimeZone === "ET" || sourceTimeZone === "CT") {
-    return resolveManualEventSourceTimezoneIana(sourceTimeZone);
-  }
-  return sourceTimeZone?.trim() || void 0;
-}
-function refreshManualGamesSpineGameIfNeeded(game, now) {
-  const manualGamesSpine = game.metadata?.manualGamesSpine;
-  if (manualGamesSpine) {
-    return refreshManualScheduledGameIfNeeded(
-      game,
-      now,
-      manualGamesSpine.startTimeIso,
-      manualGamesSpine.endTimeIso,
-      resolveManualGameSourceTimeZone(void 0, manualGamesSpine.sourceTimeZone)
-    );
-  }
-  const manualEvent = game.metadata?.manualEvent;
-  if (manualEvent) {
-    return refreshManualScheduledGameIfNeeded(
-      game,
-      now,
-      manualEvent.startTime,
-      manualEvent.endTime,
-      resolveManualGameSourceTimeZone(manualEvent.sourceTimezoneIana, manualEvent.sourceTimezone)
-    );
-  }
-  return game;
-}
-function refreshManualGamesSpineGamesInLeagues(leagues, now = /* @__PURE__ */ new Date()) {
-  let changed = false;
-  const next = {};
-  for (const [key2, rows] of Object.entries(leagues)) {
-    const leagueKey = key2;
-    if (!Array.isArray(rows)) {
-      next[leagueKey] = rows;
-      continue;
-    }
-    const refreshedRows = rows.map((game) => refreshManualGamesSpineGameIfNeeded(game, now));
-    if (!changed && refreshedRows.some((game, index2) => game !== rows[index2])) {
-      changed = true;
-    }
-    next[leagueKey] = refreshedRows;
-  }
-  return changed ? next : leagues;
-}
-
-// ../grarf/desktop/src/lib/homeGamesColumnFilter.ts
-var HOME_GAMES_FILTER_STORAGE_KEY = "grarf-home-games-status-filter";
-var FILTERS = ["all", "live", "upcoming", "final"];
-function parseHomeGamesFilter(raw) {
-  if (raw && FILTERS.includes(raw)) {
-    return raw;
-  }
-  return "all";
-}
-function readHomeGamesFilterFromSession() {
-  if (typeof sessionStorage === "undefined") return "all";
-  return parseHomeGamesFilter(sessionStorage.getItem(HOME_GAMES_FILTER_STORAGE_KEY));
-}
-function writeHomeGamesFilterToSession(filter) {
-  try {
-    sessionStorage.setItem(HOME_GAMES_FILTER_STORAGE_KEY, filter);
-  } catch {
-  }
-}
-function matchHomeGamesStatusFilter(game, filter) {
-  if (filter === "all") return true;
-  if (filter === "live") return isOperationalGameNow(game);
-  if (filter === "upcoming") return isOperationalGameUpcoming(game);
-  if (filter === "final") return game.status === "final";
-  return true;
-}
-function matchGamesSpineFinalStatusFilter(game, now = /* @__PURE__ */ new Date()) {
-  if (isManuallyEnteredGame2(game) && game.status === "final") {
-    return isGameOnGamesSpineOperationalDate(game, getOperationalSportsDayDateKey(now), now);
-  }
-  return isGamesSpineYesterdayFinalGame(game, now);
-}
-function matchHomeGamesSpineStatusFilter(game, filter, now = /* @__PURE__ */ new Date()) {
-  if (filter === "final") return matchGamesSpineFinalStatusFilter(game, now);
-  return matchHomeGamesStatusFilter(game, filter);
-}
-function homeGamesFilterEmptyLabel(filter) {
-  switch (filter) {
-    case "live":
-      return "No live games currently";
-    case "upcoming":
-      return "No upcoming games on the board";
-    case "final":
-      return "No final games on the board";
-    default:
-      return "No games on the board";
-  }
-}
-
-// ../grarf/desktop/src/lib/gamesSpine/sortGamesSpineChronologically.ts
-init_define_import_meta_env();
-
-// ../grarf/desktop/src/lib/bestGameRightNow/competitorRankingMatchImportance.ts
-init_define_import_meta_env();
-var UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE = 100;
-function readSideCompetitorRankingValue(game, side) {
-  const canonical = side === "away" ? game.awayPlayerRank : game.homePlayerRank;
-  if (canonical?.rank != null && Number.isFinite(canonical.rank) && canonical.rank > 0) {
-    return canonical.rank;
-  }
-  const tennis = game.metadata?.tennis;
-  if (tennis) {
-    const seed = side === "away" ? tennis.awaySeed : tennis.homeSeed;
-    if (seed != null && seed > 0) return seed;
-    const worldRank = side === "away" ? tennis.awayWorldRank : tennis.homeWorldRank;
-    if (worldRank != null && worldRank > 0) return worldRank;
-  }
-  return UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE;
-}
-function gameUsesCompetitorRankingImportance(game) {
-  if (game.awayPlayerRank || game.homePlayerRank) return true;
-  return game.metadata?.tennis != null;
-}
-function resolveCompetitorRankingImportanceScore(game) {
-  if (!gameUsesCompetitorRankingImportance(game)) return null;
-  return readSideCompetitorRankingValue(game, "away") + readSideCompetitorRankingValue(game, "home");
-}
-function compareGamesByCompetitorRankingImportance(a2, b2) {
-  if (a2.league !== b2.league) return null;
-  if (!gameUsesCompetitorRankingImportance(a2) || !gameUsesCompetitorRankingImportance(b2)) {
-    return null;
-  }
-  const aScore = resolveCompetitorRankingImportanceScore(a2);
-  const bScore = resolveCompetitorRankingImportanceScore(b2);
-  return aScore - bScore;
-}
-function resolveCompetitorRankingImportanceBoostV1(game) {
-  const score2 = resolveCompetitorRankingImportanceScore(game);
-  if (score2 == null) return 0;
-  const maxScore = UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE * 2;
-  return (maxScore - score2) / maxScore / 10;
-}
-
-// ../grarf/desktop/src/lib/gamesSpine/sortGamesSpineChronologically.ts
-function gamesSpineStatusBucketRank(status) {
-  switch (status) {
-    case "live":
-      return 0;
-    case "scheduled":
-      return 1;
-    case "final":
-      return 2;
-    case "postponed":
-      return 3;
-    default:
-      return 1;
-  }
-}
-function readStartTimeMs(game) {
-  const ms2 = game.startTimeMs;
-  if (ms2 != null && Number.isFinite(ms2) && ms2 > 0) return ms2;
-  return Number.POSITIVE_INFINITY;
-}
-function compareGamesSpineChronologically(a2, b2) {
-  const statusDelta = gamesSpineStatusBucketRank(a2.status) - gamesSpineStatusBucketRank(b2.status);
-  if (statusDelta !== 0) return statusDelta;
-  if (a2.status !== "scheduled") {
-    const rankingDelta = compareGamesByCompetitorRankingImportance(a2, b2);
-    if (rankingDelta != null && rankingDelta !== 0) return rankingDelta;
-  }
-  const startDelta = readStartTimeMs(a2) - readStartTimeMs(b2);
-  if (startDelta !== 0) return startDelta;
-  const timeDelta = String(a2.time).localeCompare(String(b2.time));
-  if (timeDelta !== 0) return timeDelta;
-  return String(a2.id).localeCompare(String(b2.id));
-}
-function sortGamesSpineChronologically2(games) {
-  return [...games].sort(compareGamesSpineChronologically);
-}
-function sortGamesSpineUpcomingByOperationalDay(games, now = /* @__PURE__ */ new Date()) {
-  const todayKey = getOperationalSportsDayDateKey(now);
-  return [...games].sort((a2, b2) => {
-    const aKey = resolveGameOperationalDateKey(a2) ?? "";
-    const bKey = resolveGameOperationalDateKey(b2) ?? "";
-    const aToday = aKey === todayKey;
-    const bToday = bKey === todayKey;
-    if (aToday !== bToday) return aToday ? -1 : 1;
-    const dateDelta = aKey.localeCompare(bKey);
-    if (dateDelta !== 0) return dateDelta;
-    return compareGamesSpineChronologically(a2, b2);
-  });
-}
-
-// ../grarf/desktop/src/lib/operationalMode/matchOperationalModeSpineFilter.ts
-init_define_import_meta_env();
-
-// ../grarf/desktop/src/lib/demo/demoNhlVegasCarolinaGame.ts
-init_define_import_meta_env();
-
-// ../grarf/desktop/src/lib/demo/isDemoDataModeEnabled.ts
-init_define_import_meta_env();
-function isDemoDataModeEnabled() {
-  return window.grarf?.demoDataModeEnabled === true;
-}
-
-// ../grarf/desktop/src/lib/demo/demoNhlVegasCarolinaGame.ts
-var DEMO_NHL_VEGAS_CAROLINA_GAME_ID = "espn-NHL-401582001";
-var DEMO_NHL_VEGAS_CAROLINA_WATCH_URL = "https://www.nhl.com/video/topic/game-recaps/mtl-at-car-recap-6397017049112";
-function isDemoNhlVegasCarolinaGameId(gameId) {
-  return isDemoDataModeEnabled() && gameId === DEMO_NHL_VEGAS_CAROLINA_GAME_ID;
-}
-function isDemoNhlVegasCarolinaGame(game) {
-  if (!isDemoDataModeEnabled()) return false;
-  if (game.id === DEMO_NHL_VEGAS_CAROLINA_GAME_ID) return true;
-  const away = game.awayTeam.toLowerCase();
-  const home = game.homeTeam.toLowerCase();
-  return game.league === "NHL" && away.includes("vegas") && home.includes("carolina");
-}
-function applyDemoNhlSpineGames(games, league2) {
-  if (!isDemoDataModeEnabled() || league2 !== "NHL") return games;
-  return games.map(
-    (g2) => isDemoNhlVegasCarolinaGame(g2) ? { ...g2, streamUrl: DEMO_NHL_VEGAS_CAROLINA_WATCH_URL } : g2
-  );
-}
-function buildDemoNhlVegasCarolinaWatchTab() {
-  return {
-    id: `demo-nhl-vegas-carolina-watch-${Date.now()}`,
-    type: "website",
-    title: "Vegas Golden Knights @ Carolina Hurricanes \xB7 Watch Live".slice(0, 88),
-    url: DEMO_NHL_VEGAS_CAROLINA_WATCH_URL,
-    closable: true
-  };
-}
-function launchDemoNhlVegasCarolinaWatch(dispatch) {
-  dispatch({ type: "open", tab: buildDemoNhlVegasCarolinaWatchTab() });
-}
-
-// ../grarf/desktop/src/lib/operationalMode/matchOperationalModeSpineFilter.ts
-function matchOperationalModeSpineFilter(game, mode) {
-  if (isDemoNhlVegasCarolinaGame(game)) return true;
-  if (mode === "LIVE") return isGameActivelyLive(game);
-  if (mode === "CATCH_UP") return game.status === "final";
-  return game.status === "scheduled";
-}
-
-// ../grarf/desktop/src/store/editorialStore.ts
-init_define_import_meta_env();
-var import_zustand3 = __toESM(require_zustand(), 1);
-
-// ../grarf/desktop/src/lib/editorial/buildFeaturedGamesFromConfig.ts
-init_define_import_meta_env();
-
-// ../grarf/shared/operations/lookup/buildFeaturedGamesFromConfig.ts
-init_define_import_meta_env();
-init_operationalSlateDate();
-function buildFeaturedGamesFromConfig(operationalDateKey = getOperationalSportsDayDateKey()) {
-  const { selections } = resolveOperationsDateEntry(operationalDateKey).featuredGames;
-  const out = {};
-  for (const row of selections) {
-    const gameKey = row.gameKey.trim();
-    if (!gameKey) continue;
-    const rank = Math.round(row.rank);
-    if (!Number.isFinite(rank) || rank < 1 || rank > 10) continue;
-    out[gameKey] = { briefingPriority: rank };
-  }
-  return out;
-}
-
-// ../grarf/desktop/src/lib/editorial/buildFeaturedGamesFromConfig.ts
-function buildFeaturedGamesFromConfig2(operationalDateKey = getOperationalSportsDayDateKey()) {
-  return buildFeaturedGamesFromConfig(operationalDateKey);
-}
-
-// ../grarf/desktop/src/store/editorialStore.ts
-var LOG8 = "[Editorial]";
-var EDIT_MODE_KEY = "grarf-editorial-edit-mode-v1";
-var AUTOSAVE_MS = 1e3;
-var emptyBundle = () => ({
-  narratives: {},
-  featuredGames: {},
-  leagueContexts: {},
-  generatedSummaries: {}
-});
-function normalizeEditorialBundle(raw) {
-  const empty = emptyBundle();
-  if (!raw || typeof raw !== "object") return empty;
-  const record = raw;
-  if (record.narratives || record.featuredGames || record.leagueContexts) {
-    return {
-      narratives: { ...empty.narratives, ...record.narratives },
-      featuredGames: {
-        ...empty.featuredGames,
-        ...record.featuredGames
-      },
-      leagueContexts: {
-        ...empty.leagueContexts,
-        ...record.leagueContexts
-      },
-      generatedSummaries: {
-        ...empty.generatedSummaries,
-        ...record.generatedSummaries
-      }
-    };
-  }
-  const narratives = { ...empty.narratives };
-  const featuredGames = { ...empty.featuredGames };
-  const leagueContexts = { ...empty.leagueContexts };
-  const legacyGames = record.games;
-  if (legacyGames && typeof legacyGames === "object") {
-    for (const [gameKey, row] of Object.entries(legacyGames)) {
-      if (typeof row?.manualNarrative === "string" && row.manualNarrative.trim()) {
-        narratives[gameKey] = { manualNarrative: row.manualNarrative.trim() };
-      }
-      const rank = row?.briefingPriority ?? row?.featuredRank;
-      if (typeof rank === "number" && Number.isFinite(rank)) {
-        featuredGames[gameKey] = { briefingPriority: Math.round(rank) };
-      }
-    }
-  }
-  const legacyLeagues = record.leagues;
-  if (legacyLeagues && typeof legacyLeagues === "object") {
-    for (const [leagueKey, row] of Object.entries(legacyLeagues)) {
-      if (typeof row?.leagueContext === "string" && row.leagueContext.trim()) {
-        leagueContexts[leagueKey.toUpperCase()] = { leagueContext: row.leagueContext.trim() };
-      }
-    }
-  }
-  return { narratives, featuredGames, leagueContexts, generatedSummaries: empty.generatedSummaries };
-}
-function withCodeFeaturedGames(bundle) {
-  return {
-    ...bundle,
-    featuredGames: buildFeaturedGamesFromConfig2()
-  };
-}
-function readEditMode() {
-  if (!isGrarfAdmin()) return false;
-  if (typeof sessionStorage === "undefined") return false;
-  try {
-    return sessionStorage.getItem(EDIT_MODE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function writeEditMode(on2) {
-  try {
-    sessionStorage.setItem(EDIT_MODE_KEY, on2 ? "1" : "0");
-  } catch {
-  }
-}
-var pendingTimers = /* @__PURE__ */ new Map();
-function debounced(key2, fn2) {
-  const prev = pendingTimers.get(key2);
-  if (prev) clearTimeout(prev);
-  pendingTimers.set(
-    key2,
-    setTimeout(() => {
-      pendingTimers.delete(key2);
-      fn2();
-    }, AUTOSAVE_MS)
-  );
-}
-var useEditorialStore = (0, import_zustand3.create)((set, get) => ({
-  bundle: emptyBundle(),
-  generationState: {},
-  loaded: false,
-  editMode: readEditMode(),
-  hydrate: (bundle) => {
-    set({
-      bundle: withCodeFeaturedGames(normalizeEditorialBundle(bundle)),
-      loaded: true
-    });
-  },
-  setGenerationState: (generationState) => {
-    set({ generationState });
-  },
-  setEditMode: (on2) => {
-    if (!isGrarfAdmin()) return;
-    writeEditMode(on2);
-    set({ editMode: on2 });
-    console.log(`${LOG8} Edit mode ${on2 ? "enabled" : "disabled"}`);
-  },
-  setManualNarrativeLocal: (gameKey, text2) => {
-    set((s2) => {
-      const narratives = { ...s2.bundle.narratives };
-      const trimmed = text2.trim();
-      if (!trimmed) {
-        if (narratives[gameKey]) {
-          const next = { ...narratives[gameKey] };
-          delete next.manualNarrative;
-          if (Object.keys(next).length === 0) delete narratives[gameKey];
-          else narratives[gameKey] = next;
-        }
-      } else {
-        narratives[gameKey] = { ...narratives[gameKey], manualNarrative: trimmed };
-      }
-      return { bundle: { ...s2.bundle, narratives } };
-    });
-  },
-  setFeaturedRankLocal: (gameKey, rank) => {
-    set((s2) => {
-      const featuredGames = { ...s2.bundle.featuredGames };
-      if (rank == null || !Number.isFinite(rank) || rank < 1 || rank > 10) {
-        delete featuredGames[gameKey];
-      } else {
-        featuredGames[gameKey] = { briefingPriority: Math.round(rank) };
-      }
-      return { bundle: { ...s2.bundle, featuredGames } };
-    });
-  },
-  setLeagueContextLocal: (leagueKey, text2) => {
-    const key2 = leagueKey.toUpperCase();
-    set((s2) => {
-      const leagueContexts = { ...s2.bundle.leagueContexts };
-      const trimmed = text2.trim();
-      if (!trimmed) delete leagueContexts[key2];
-      else leagueContexts[key2] = { leagueContext: trimmed };
-      return { bundle: { ...s2.bundle, leagueContexts } };
-    });
-  },
-  saveManualNarrative: (gameKey, text2) => {
-    const trimmed = text2.trim();
-    if (trimmed) {
-      console.log(`${LOG8} Narrative updated: "${trimmed}"`);
-    }
-    get().setManualNarrativeLocal(gameKey, text2);
-    debounced(`narrative:${gameKey}`, () => {
-      const api = window.grarf?.editorialSaveNarrative;
-      if (!api) return;
-      void api({ gameKey, manualNarrative: trimmed || null }).then((res) => {
-        if (res?.ok && res.bundle) {
-          set({ bundle: withCodeFeaturedGames(normalizeEditorialBundle(res.bundle)) });
-        }
-      });
-    });
-  },
-  /** Session-only preview in edit mode — Featured Games persist via `operations.ts`. */
-  saveFeaturedRank: (gameKey, rank) => {
-    get().setFeaturedRankLocal(gameKey, rank);
-  },
-  saveLeagueContext: (leagueKey, text2) => {
-    get().setLeagueContextLocal(leagueKey, text2);
-    debounced(`league:${leagueKey}`, () => {
-      const api = window.grarf?.editorialSaveLeagueContext;
-      if (!api) return;
-      void api({ leagueKey, leagueContext: text2.trim() || null }).then((res) => {
-        if (res?.ok && res.bundle) {
-          set({ bundle: withCodeFeaturedGames(normalizeEditorialBundle(res.bundle)) });
-        }
-      });
-    });
-  }
-}));
-async function loadEditorialBundleFromMain() {
-  const api = window.grarf?.editorialGetBundle;
-  let bundle = emptyBundle();
-  if (api) {
-    const res = await api();
-    if (res?.ok && res.bundle) {
-      bundle = normalizeEditorialBundle(res.bundle);
-    }
-  }
-  bundle = withCodeFeaturedGames(bundle);
-  const summariesApi = window.grarf?.editorialGenerationGetSummaries;
-  if (summariesApi) {
-    const sumRes = await summariesApi();
-    if (sumRes?.ok && sumRes.summaries) {
-      bundle = { ...bundle, generatedSummaries: sumRes.summaries };
-    }
-  }
-  let generationState = {};
-  const stateApi = window.grarf?.editorialGenerationGetState;
-  if (stateApi) {
-    const stateRes = await stateApi();
-    if (stateRes?.ok && stateRes.generationState) {
-      generationState = stateRes.generationState;
-    }
-  }
-  useEditorialStore.getState().hydrate(bundle);
-  useEditorialStore.getState().setGenerationState(generationState);
-}
-function mergeEditorialGenerationPayload(payload) {
-  if (payload.summaries) mergeGeneratedSummaries(payload.summaries);
-  if (payload.generationState) {
-    useEditorialStore.getState().setGenerationState(payload.generationState);
-  }
-}
-function mergeGeneratedSummaries(summaries) {
-  useEditorialStore.setState((s2) => ({
-    bundle: { ...s2.bundle, generatedSummaries: summaries ?? {} }
-  }));
-}
-
-// ../grarf/desktop/src/store/liveGamesStore.ts
-init_define_import_meta_env();
-var import_zustand5 = __toESM(require_zustand(), 1);
-
-// ../grarf/desktop/src/lib/broadcast/broadcastDebug.ts
-init_define_import_meta_env();
-var LOG9 = "[Broadcasts]";
-function broadcastDebug2(message, extra) {
-  if (!define_import_meta_env_default.DEV) return;
-  if (extra && Object.keys(extra).length > 0) {
-    console.log(`${LOG9} ${message}`, extra);
-  } else {
-    console.log(`${LOG9} ${message}`);
-  }
-}
-
-// ../grarf/desktop/src/lib/finalizedGameRetention/applyOperationalIngestRetention.ts
-init_define_import_meta_env();
-
-// ../grarf/desktop/src/services/operationalIngest/electronIpcOperationalAuthority.ts
-init_define_import_meta_env();
-function isElectronIpcAuthoritativeOperationalIngest(source) {
-  return hasElectronGamesIpc() && (source === "espn_scoreboard_ipc" || source === "espn_local_adapter");
-}
-
-// ../grarf/desktop/src/lib/gamesSpine/preserveMissingOperationalLeagueSections.ts
-init_define_import_meta_env();
-
 // ../grarf/desktop/src/lib/gamesSpine/operationalGameFreshness.ts
 init_define_import_meta_env();
 
@@ -29614,7 +28954,7 @@ function isOperationalSpineContinuityCandidate(game, ingestCycle, liveRecencyByI
 }
 
 // ../grarf/desktop/src/lib/gamesSpine/preserveMissingOperationalLeagueSections.ts
-var LOG10 = "[GamesSpine]";
+var LOG9 = "[GamesSpine]";
 function countLeaguesWithTodaySlate(leagues, now = /* @__PURE__ */ new Date()) {
   let count3 = 0;
   for (const key2 of getGamesColumnLeagueOrder()) {
@@ -29709,7 +29049,7 @@ function rejectInvalidOperationalSlateReplacement(incoming, previousLeagues, now
   const validation = validateOperationalSlateReplacement(incoming, previousLeagues, now);
   if (validation.accepted) return null;
   if (define_import_meta_env_default.DEV) {
-    console.warn(`${LOG10} Rejected invalid operational slate replacement`, {
+    console.warn(`${LOG9} Rejected invalid operational slate replacement`, {
       reason: validation.reason,
       previousLeagues: countLeaguesWithTodaySlate(previousLeagues, now),
       incomingLeagues: countLeaguesWithTodaySlate(incoming.leagues ?? {}, now),
@@ -30882,9 +30222,775 @@ useCanonicalLiveGameStore.subscribe((canonical, previousCanonical) => {
   });
 });
 
-// ../grarf/desktop/src/store/operationalModeStore.ts
+// ../grarf/desktop/src/extensionHost/useOperationalSlateView.ts
+function extensionUsesPresentationOperationalStore() {
+  return isGrarfExtensionRenderer() && isGrarfExtensionPresentationClientEnabled();
+}
+function useOperationalSlateLeagues() {
+  const presentationLeagues = useExtensionPresentationStore(
+    (state3) => state3.operational?.leagues ?? EMPTY_LEAGUES
+  );
+  const liveLeagues = useLiveGamesStore((state3) => state3.leagues);
+  return extensionUsesPresentationOperationalStore() ? presentationLeagues : liveLeagues;
+}
+function useOperationalSlateUpdatedAt() {
+  const presentationUpdatedAt = useExtensionPresentationStore(
+    (state3) => state3.operational?.generatedAt ?? null
+  );
+  const liveUpdatedAt = useLiveGamesStore((state3) => state3.updatedAt);
+  return extensionUsesPresentationOperationalStore() ? presentationUpdatedAt : liveUpdatedAt;
+}
+function getOperationalSlateLeaguesSnapshot() {
+  if (extensionUsesPresentationOperationalStore()) {
+    return getExtensionPresentationOperationalLeagues();
+  }
+  return useLiveGamesStore.getState().leagues;
+}
+function subscribeOperationalSlateLeagues(onStoreChange) {
+  if (extensionUsesPresentationOperationalStore()) {
+    return useExtensionPresentationStore.subscribe(
+      (state3) => state3.operational?.leagues,
+      onStoreChange
+    );
+  }
+  return useLiveGamesStore.subscribe((state3) => state3.leagues, onStoreChange);
+}
+var EMPTY_LEAGUES = {};
+
+// ../grarf/desktop/src/services/operationalIngest/extensionOperationalIngestHealth.ts
+init_isGrarfWebRenderer();
+
+// ../grarf/desktop/src/lib/catchUpDiagnostics/index.ts
+init_define_import_meta_env();
+
+// ../grarf/desktop/src/lib/catchUpDiagnostics/operationalSlateTrace.ts
+init_define_import_meta_env();
+init_operationalIngestConfig();
+
+// ../grarf/desktop/src/lib/finalizedGameRetention/buildOperationalSpineSlate.ts
+init_define_import_meta_env();
+function mergeRetainedFinalsIntoSpineSlate(slate, leagueGames, retainedFinals) {
+  const seen = new Set(slate.map((g2) => g2.id));
+  const merged = [...slate];
+  for (const game of leagueGames) {
+    if (game.status !== "final" || seen.has(game.id)) continue;
+    seen.add(game.id);
+    merged.push(game);
+  }
+  for (const game of retainedFinals) {
+    if (game.status !== "final" || seen.has(game.id)) continue;
+    seen.add(game.id);
+    merged.push(game);
+  }
+  if (merged.length === slate.length) return slate;
+  return merged;
+}
+function buildCatchUpFinalSlate(leagueGames, retainedFinals, now) {
+  const byId = /* @__PURE__ */ new Map();
+  const consider = (game) => {
+    if (!isCatchUpSpineFinalGame(game, now)) return;
+    byId.set(game.id, game);
+  };
+  for (const game of leagueGames) consider(game);
+  for (const game of retainedFinals) consider(game);
+  return [...byId.values()];
+}
+function buildGamesSpineOperationalSlate(leagueGames, retainedFinals, operationalMode, now) {
+  const nowDate = now ?? /* @__PURE__ */ new Date();
+  if (operationalMode !== "CATCH_UP") {
+    const slate = filterGamesSpineSlateForOperationalSportsDay(leagueGames, nowDate);
+    if (retainedFinals.length === 0) return slate;
+    const supplemental = retainedFinals.filter(
+      (game) => filterGamesSpineSlateForOperationalSportsDay([game], nowDate).length > 0
+    );
+    return mergeRetainedFinalsIntoSpineSlate(slate, [], supplemental);
+  }
+  return buildCatchUpFinalSlate(leagueGames, retainedFinals, nowDate);
+}
+
+// ../grarf/desktop/src/lib/finalizedGameRetention/mergeCatchUpSupplementalFinals.ts
+init_define_import_meta_env();
+function mergeCatchUpSupplementalFinals(...groups) {
+  const byId = /* @__PURE__ */ new Map();
+  for (const group of groups) {
+    for (const game of group) {
+      if (game.status !== "final") continue;
+      const existing = byId.get(game.id);
+      if (!existing) {
+        byId.set(game.id, game);
+        continue;
+      }
+      byId.set(game.id, preserveOperationalGameEditorialFields(game, existing));
+    }
+  }
+  return [...byId.values()];
+}
+
+// ../grarf/desktop/src/lib/homeGamesColumnFilter.ts
+init_define_import_meta_env();
+
+// ../grarf/desktop/src/lib/gamesSpine/manual/manualGamesSpineUtils.ts
+init_define_import_meta_env();
+var WALL_CLOCK_RE2 = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d{1,3})?(?:Z|[+-]\d{2}:?\d{2})?$/;
+function isValidIanaTimeZone(timeZone) {
+  const trimmed = timeZone.trim();
+  if (!trimmed) return false;
+  try {
+    Intl.DateTimeFormat(void 0, { timeZone: trimmed });
+    return true;
+  } catch {
+    return false;
+  }
+}
+function calendarPartsInTimeZone3(ms2, timeZone) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date(ms2));
+  return {
+    year: Number(parts.find((part) => part.type === "year")?.value),
+    month: Number(parts.find((part) => part.type === "month")?.value),
+    day: Number(parts.find((part) => part.type === "day")?.value),
+    hour: Number(parts.find((part) => part.type === "hour")?.value),
+    minute: Number(parts.find((part) => part.type === "minute")?.value),
+    second: Number(parts.find((part) => part.type === "second")?.value)
+  };
+}
+function parseWallClockInTimeZone2(dateTime, timeZone) {
+  const match = dateTime.trim().match(WALL_CLOCK_RE2);
+  if (!match) return null;
+  const target = {
+    year: Number(match[1]),
+    month: Number(match[2]),
+    day: Number(match[3]),
+    hour: Number(match[4]),
+    minute: Number(match[5]),
+    second: Number(match[6] ?? 0)
+  };
+  let ms2 = Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute, target.second);
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    const parts = calendarPartsInTimeZone3(ms2, timeZone);
+    if (parts.year === target.year && parts.month === target.month && parts.day === target.day && parts.hour === target.hour && parts.minute === target.minute && parts.second === target.second) {
+      return ms2;
+    }
+    const targetMs = Date.UTC(
+      target.year,
+      target.month - 1,
+      target.day,
+      target.hour,
+      target.minute,
+      target.second
+    );
+    const actualMs = Date.UTC(
+      parts.year,
+      parts.month - 1,
+      parts.day,
+      parts.hour,
+      parts.minute,
+      parts.second
+    );
+    ms2 += targetMs - actualMs;
+  }
+  return null;
+}
+function parseManualGamesSpineEventTimeMs2(value, sourceTimeZone) {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const zone = sourceTimeZone?.trim();
+  if (zone) {
+    return parseWallClockInTimeZone2(trimmed, zone);
+  }
+  const ms2 = Date.parse(trimmed);
+  return Number.isFinite(ms2) ? ms2 : null;
+}
+function resolveManualGamesSpineStatus2(nowMs3, startTimeMs, endTimeMs) {
+  if (nowMs3 < startTimeMs) return "scheduled";
+  if (nowMs3 < endTimeMs) return "live";
+  return "final";
+}
+function slugPart2(value) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function manualGamesSpineLeagueSlug(leagueLabel) {
+  return slugPart2(leagueLabel) || "manual-league";
+}
+function resolveManualGamesSpineChannelValue(eventValue, leagueValue) {
+  const eventChannel = eventValue?.trim();
+  if (eventChannel) return eventChannel;
+  const leagueChannel = leagueValue?.trim();
+  if (leagueChannel) return leagueChannel;
+  return null;
+}
+var CHANNEL_LABEL_TO_STREAM_PROVIDER2 = {
+  Peacock: "Peacock",
+  "ESPN+": "ESPN+",
+  ESPN: "ESPN+",
+  "Paramount+": "Paramount+",
+  "FOX Sports": "FOX Sports",
+  "Apple TV": "Apple TV",
+  "USA Network": "USA",
+  "Tennis Channel": "Tennis Channel+"
+};
+function resolveStreamProviderFromChannelLabel2(channelLabel) {
+  const trimmed = channelLabel?.trim();
+  if (!trimmed) return null;
+  if (CHANNEL_LABEL_TO_STREAM_PROVIDER2[trimmed]) {
+    return CHANNEL_LABEL_TO_STREAM_PROVIDER2[trimmed];
+  }
+  if (/\bpeacock\b/i.test(trimmed)) return "Peacock";
+  if (/\bespn\+?\b/i.test(trimmed)) return "ESPN+";
+  if (/\bparamount\+?\b/i.test(trimmed)) return "Paramount+";
+  if (/\bfox sports\b/i.test(trimmed)) return "FOX Sports";
+  if (/\bapple tv\b/i.test(trimmed)) return "Apple TV";
+  if (/\busa network\b/i.test(trimmed)) return "USA";
+  if (/\btennis channel\b/i.test(trimmed)) return "Tennis Channel+";
+  return null;
+}
+function resolveManualGamesSpineStreamProvider(channel, channelUrl) {
+  const urlLabel = channelUrl?.trim() ? deriveChannelLabelFromStreamUrl(channelUrl) : null;
+  return resolveStreamProviderFromChannelLabel2(urlLabel) ?? resolveStreamProviderFromChannelLabel2(channel);
+}
+function manualGamesSpineEventId(leagueLabel, eventName, date) {
+  return `manual-gs-${slugPart2(leagueLabel)}-${slugPart2(eventName)}-${date}`;
+}
+function formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs3) {
+  if (status === "live") {
+    const remainingMs = Math.max(0, endTimeMs - nowMs3);
+    const totalMinutes = Math.floor(remainingMs / 6e4);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return `Live \xB7 ${hours}h ${minutes}m remaining`;
+  }
+  if (status === "final") return "Completed";
+  return void 0;
+}
+function formatManualGamesSpineDisplayTime2(startTimeMs) {
+  return new Date(startTimeMs).toLocaleString("en-US", {
+    weekday: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short"
+  });
+}
+function refreshManualScheduledGameIfNeeded(game, now, startTime, endTime, sourceTimeZone) {
+  const startTimeMs = game.startTimeMs ?? parseManualGamesSpineEventTimeMs2(startTime, sourceTimeZone);
+  const endTimeMs = parseManualGamesSpineEventTimeMs2(endTime, sourceTimeZone);
+  if (!Number.isFinite(startTimeMs) || !Number.isFinite(endTimeMs)) return game;
+  const nowMs3 = now.getTime();
+  const status = resolveManualGamesSpineStatus2(nowMs3, startTimeMs, endTimeMs);
+  const statusLine = formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs3);
+  if (game.status === status && game.statusLine === statusLine) return game;
+  return {
+    ...game,
+    status,
+    statusLine,
+    startTimeMs
+  };
+}
+function isManuallyEnteredGame2(game) {
+  return Boolean(game.metadata?.manualEvent) || Boolean(game.metadata?.manualGamesSpine) || game.id.startsWith("manual-event-") || game.id.startsWith("manual-gs-");
+}
+function resolveManualGameSourceTimeZone(sourceTimeZoneIana, sourceTimeZone) {
+  const iana = sourceTimeZoneIana?.trim();
+  if (iana) return iana;
+  if (sourceTimeZone === "ET" || sourceTimeZone === "CT") {
+    return resolveManualEventSourceTimezoneIana(sourceTimeZone);
+  }
+  return sourceTimeZone?.trim() || void 0;
+}
+function refreshManualGamesSpineGameIfNeeded(game, now) {
+  const manualGamesSpine = game.metadata?.manualGamesSpine;
+  if (manualGamesSpine) {
+    return refreshManualScheduledGameIfNeeded(
+      game,
+      now,
+      manualGamesSpine.startTimeIso,
+      manualGamesSpine.endTimeIso,
+      resolveManualGameSourceTimeZone(void 0, manualGamesSpine.sourceTimeZone)
+    );
+  }
+  const manualEvent = game.metadata?.manualEvent;
+  if (manualEvent) {
+    return refreshManualScheduledGameIfNeeded(
+      game,
+      now,
+      manualEvent.startTime,
+      manualEvent.endTime,
+      resolveManualGameSourceTimeZone(manualEvent.sourceTimezoneIana, manualEvent.sourceTimezone)
+    );
+  }
+  return game;
+}
+function refreshManualGamesSpineGamesInLeagues(leagues, now = /* @__PURE__ */ new Date()) {
+  let changed = false;
+  const next = {};
+  for (const [key2, rows] of Object.entries(leagues)) {
+    const leagueKey = key2;
+    if (!Array.isArray(rows)) {
+      next[leagueKey] = rows;
+      continue;
+    }
+    const refreshedRows = rows.map((game) => refreshManualGamesSpineGameIfNeeded(game, now));
+    if (!changed && refreshedRows.some((game, index2) => game !== rows[index2])) {
+      changed = true;
+    }
+    next[leagueKey] = refreshedRows;
+  }
+  return changed ? next : leagues;
+}
+
+// ../grarf/desktop/src/lib/homeGamesColumnFilter.ts
+var HOME_GAMES_FILTER_STORAGE_KEY = "grarf-home-games-status-filter";
+var FILTERS = ["all", "live", "upcoming", "final"];
+function parseHomeGamesFilter(raw) {
+  if (raw && FILTERS.includes(raw)) {
+    return raw;
+  }
+  return "all";
+}
+function readHomeGamesFilterFromSession() {
+  if (typeof sessionStorage === "undefined") return "all";
+  return parseHomeGamesFilter(sessionStorage.getItem(HOME_GAMES_FILTER_STORAGE_KEY));
+}
+function writeHomeGamesFilterToSession(filter) {
+  try {
+    sessionStorage.setItem(HOME_GAMES_FILTER_STORAGE_KEY, filter);
+  } catch {
+  }
+}
+function matchHomeGamesStatusFilter(game, filter) {
+  if (filter === "all") return true;
+  if (filter === "live") return isOperationalGameNow(game);
+  if (filter === "upcoming") return isOperationalGameUpcoming(game);
+  if (filter === "final") return game.status === "final";
+  return true;
+}
+function matchGamesSpineFinalStatusFilter(game, now = /* @__PURE__ */ new Date()) {
+  if (isManuallyEnteredGame2(game) && game.status === "final") {
+    return isGameOnGamesSpineOperationalDate(game, getOperationalSportsDayDateKey(now), now);
+  }
+  return isGamesSpineYesterdayFinalGame(game, now);
+}
+function matchHomeGamesSpineStatusFilter(game, filter, now = /* @__PURE__ */ new Date()) {
+  if (filter === "final") return matchGamesSpineFinalStatusFilter(game, now);
+  return matchHomeGamesStatusFilter(game, filter);
+}
+function homeGamesFilterEmptyLabel(filter) {
+  switch (filter) {
+    case "live":
+      return "No live games currently";
+    case "upcoming":
+      return "No upcoming games on the board";
+    case "final":
+      return "No final games on the board";
+    default:
+      return "No games on the board";
+  }
+}
+
+// ../grarf/desktop/src/lib/gamesSpine/sortGamesSpineChronologically.ts
+init_define_import_meta_env();
+
+// ../grarf/desktop/src/lib/bestGameRightNow/competitorRankingMatchImportance.ts
+init_define_import_meta_env();
+var UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE = 100;
+function readSideCompetitorRankingValue(game, side) {
+  const canonical = side === "away" ? game.awayPlayerRank : game.homePlayerRank;
+  if (canonical?.rank != null && Number.isFinite(canonical.rank) && canonical.rank > 0) {
+    return canonical.rank;
+  }
+  const tennis = game.metadata?.tennis;
+  if (tennis) {
+    const seed = side === "away" ? tennis.awaySeed : tennis.homeSeed;
+    if (seed != null && seed > 0) return seed;
+    const worldRank = side === "away" ? tennis.awayWorldRank : tennis.homeWorldRank;
+    if (worldRank != null && worldRank > 0) return worldRank;
+  }
+  return UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE;
+}
+function gameUsesCompetitorRankingImportance(game) {
+  if (game.awayPlayerRank || game.homePlayerRank) return true;
+  return game.metadata?.tennis != null;
+}
+function resolveCompetitorRankingImportanceScore(game) {
+  if (!gameUsesCompetitorRankingImportance(game)) return null;
+  return readSideCompetitorRankingValue(game, "away") + readSideCompetitorRankingValue(game, "home");
+}
+function compareGamesByCompetitorRankingImportance(a2, b2) {
+  if (a2.league !== b2.league) return null;
+  if (!gameUsesCompetitorRankingImportance(a2) || !gameUsesCompetitorRankingImportance(b2)) {
+    return null;
+  }
+  const aScore = resolveCompetitorRankingImportanceScore(a2);
+  const bScore = resolveCompetitorRankingImportanceScore(b2);
+  return aScore - bScore;
+}
+function resolveCompetitorRankingImportanceBoostV1(game) {
+  const score2 = resolveCompetitorRankingImportanceScore(game);
+  if (score2 == null) return 0;
+  const maxScore = UNSEEDED_COMPETITOR_RANKING_IMPORTANCE_VALUE * 2;
+  return (maxScore - score2) / maxScore / 10;
+}
+
+// ../grarf/desktop/src/lib/gamesSpine/sortGamesSpineChronologically.ts
+function gamesSpineStatusBucketRank(status) {
+  switch (status) {
+    case "live":
+      return 0;
+    case "scheduled":
+      return 1;
+    case "final":
+      return 2;
+    case "postponed":
+      return 3;
+    default:
+      return 1;
+  }
+}
+function readStartTimeMs(game) {
+  const ms2 = game.startTimeMs;
+  if (ms2 != null && Number.isFinite(ms2) && ms2 > 0) return ms2;
+  return Number.POSITIVE_INFINITY;
+}
+function compareGamesSpineChronologically(a2, b2) {
+  const statusDelta = gamesSpineStatusBucketRank(a2.status) - gamesSpineStatusBucketRank(b2.status);
+  if (statusDelta !== 0) return statusDelta;
+  if (a2.status !== "scheduled") {
+    const rankingDelta = compareGamesByCompetitorRankingImportance(a2, b2);
+    if (rankingDelta != null && rankingDelta !== 0) return rankingDelta;
+  }
+  const startDelta = readStartTimeMs(a2) - readStartTimeMs(b2);
+  if (startDelta !== 0) return startDelta;
+  const timeDelta = String(a2.time).localeCompare(String(b2.time));
+  if (timeDelta !== 0) return timeDelta;
+  return String(a2.id).localeCompare(String(b2.id));
+}
+function sortGamesSpineChronologically2(games) {
+  return [...games].sort(compareGamesSpineChronologically);
+}
+function sortGamesSpineUpcomingByOperationalDay(games, now = /* @__PURE__ */ new Date()) {
+  const todayKey = getOperationalSportsDayDateKey(now);
+  return [...games].sort((a2, b2) => {
+    const aKey = resolveGameOperationalDateKey(a2) ?? "";
+    const bKey = resolveGameOperationalDateKey(b2) ?? "";
+    const aToday = aKey === todayKey;
+    const bToday = bKey === todayKey;
+    if (aToday !== bToday) return aToday ? -1 : 1;
+    const dateDelta = aKey.localeCompare(bKey);
+    if (dateDelta !== 0) return dateDelta;
+    return compareGamesSpineChronologically(a2, b2);
+  });
+}
+
+// ../grarf/desktop/src/lib/operationalMode/matchOperationalModeSpineFilter.ts
+init_define_import_meta_env();
+
+// ../grarf/desktop/src/lib/demo/demoNhlVegasCarolinaGame.ts
+init_define_import_meta_env();
+
+// ../grarf/desktop/src/lib/demo/isDemoDataModeEnabled.ts
+init_define_import_meta_env();
+function isDemoDataModeEnabled() {
+  return window.grarf?.demoDataModeEnabled === true;
+}
+
+// ../grarf/desktop/src/lib/demo/demoNhlVegasCarolinaGame.ts
+var DEMO_NHL_VEGAS_CAROLINA_GAME_ID = "espn-NHL-401582001";
+var DEMO_NHL_VEGAS_CAROLINA_WATCH_URL = "https://www.nhl.com/video/topic/game-recaps/mtl-at-car-recap-6397017049112";
+function isDemoNhlVegasCarolinaGameId(gameId) {
+  return isDemoDataModeEnabled() && gameId === DEMO_NHL_VEGAS_CAROLINA_GAME_ID;
+}
+function isDemoNhlVegasCarolinaGame(game) {
+  if (!isDemoDataModeEnabled()) return false;
+  if (game.id === DEMO_NHL_VEGAS_CAROLINA_GAME_ID) return true;
+  const away = game.awayTeam.toLowerCase();
+  const home = game.homeTeam.toLowerCase();
+  return game.league === "NHL" && away.includes("vegas") && home.includes("carolina");
+}
+function applyDemoNhlSpineGames(games, league2) {
+  if (!isDemoDataModeEnabled() || league2 !== "NHL") return games;
+  return games.map(
+    (g2) => isDemoNhlVegasCarolinaGame(g2) ? { ...g2, streamUrl: DEMO_NHL_VEGAS_CAROLINA_WATCH_URL } : g2
+  );
+}
+function buildDemoNhlVegasCarolinaWatchTab() {
+  return {
+    id: `demo-nhl-vegas-carolina-watch-${Date.now()}`,
+    type: "website",
+    title: "Vegas Golden Knights @ Carolina Hurricanes \xB7 Watch Live".slice(0, 88),
+    url: DEMO_NHL_VEGAS_CAROLINA_WATCH_URL,
+    closable: true
+  };
+}
+function launchDemoNhlVegasCarolinaWatch(dispatch) {
+  dispatch({ type: "open", tab: buildDemoNhlVegasCarolinaWatchTab() });
+}
+
+// ../grarf/desktop/src/lib/operationalMode/matchOperationalModeSpineFilter.ts
+function matchOperationalModeSpineFilter(game, mode) {
+  if (isDemoNhlVegasCarolinaGame(game)) return true;
+  if (mode === "LIVE") return isGameActivelyLive(game);
+  if (mode === "CATCH_UP") return game.status === "final";
+  return game.status === "scheduled";
+}
+
+// ../grarf/desktop/src/store/editorialStore.ts
 init_define_import_meta_env();
 var import_zustand6 = __toESM(require_zustand(), 1);
+
+// ../grarf/desktop/src/lib/editorial/buildFeaturedGamesFromConfig.ts
+init_define_import_meta_env();
+
+// ../grarf/shared/operations/lookup/buildFeaturedGamesFromConfig.ts
+init_define_import_meta_env();
+init_operationalSlateDate();
+function buildFeaturedGamesFromConfig(operationalDateKey = getOperationalSportsDayDateKey()) {
+  const { selections } = resolveOperationsDateEntry(operationalDateKey).featuredGames;
+  const out = {};
+  for (const row of selections) {
+    const gameKey = row.gameKey.trim();
+    if (!gameKey) continue;
+    const rank = Math.round(row.rank);
+    if (!Number.isFinite(rank) || rank < 1 || rank > 10) continue;
+    out[gameKey] = { briefingPriority: rank };
+  }
+  return out;
+}
+
+// ../grarf/desktop/src/lib/editorial/buildFeaturedGamesFromConfig.ts
+function buildFeaturedGamesFromConfig2(operationalDateKey = getOperationalSportsDayDateKey()) {
+  return buildFeaturedGamesFromConfig(operationalDateKey);
+}
+
+// ../grarf/desktop/src/store/editorialStore.ts
+var LOG10 = "[Editorial]";
+var EDIT_MODE_KEY = "grarf-editorial-edit-mode-v1";
+var AUTOSAVE_MS = 1e3;
+var emptyBundle = () => ({
+  narratives: {},
+  featuredGames: {},
+  leagueContexts: {},
+  generatedSummaries: {}
+});
+function normalizeEditorialBundle(raw) {
+  const empty = emptyBundle();
+  if (!raw || typeof raw !== "object") return empty;
+  const record = raw;
+  if (record.narratives || record.featuredGames || record.leagueContexts) {
+    return {
+      narratives: { ...empty.narratives, ...record.narratives },
+      featuredGames: {
+        ...empty.featuredGames,
+        ...record.featuredGames
+      },
+      leagueContexts: {
+        ...empty.leagueContexts,
+        ...record.leagueContexts
+      },
+      generatedSummaries: {
+        ...empty.generatedSummaries,
+        ...record.generatedSummaries
+      }
+    };
+  }
+  const narratives = { ...empty.narratives };
+  const featuredGames = { ...empty.featuredGames };
+  const leagueContexts = { ...empty.leagueContexts };
+  const legacyGames = record.games;
+  if (legacyGames && typeof legacyGames === "object") {
+    for (const [gameKey, row] of Object.entries(legacyGames)) {
+      if (typeof row?.manualNarrative === "string" && row.manualNarrative.trim()) {
+        narratives[gameKey] = { manualNarrative: row.manualNarrative.trim() };
+      }
+      const rank = row?.briefingPriority ?? row?.featuredRank;
+      if (typeof rank === "number" && Number.isFinite(rank)) {
+        featuredGames[gameKey] = { briefingPriority: Math.round(rank) };
+      }
+    }
+  }
+  const legacyLeagues = record.leagues;
+  if (legacyLeagues && typeof legacyLeagues === "object") {
+    for (const [leagueKey, row] of Object.entries(legacyLeagues)) {
+      if (typeof row?.leagueContext === "string" && row.leagueContext.trim()) {
+        leagueContexts[leagueKey.toUpperCase()] = { leagueContext: row.leagueContext.trim() };
+      }
+    }
+  }
+  return { narratives, featuredGames, leagueContexts, generatedSummaries: empty.generatedSummaries };
+}
+function withCodeFeaturedGames(bundle) {
+  return {
+    ...bundle,
+    featuredGames: buildFeaturedGamesFromConfig2()
+  };
+}
+function readEditMode() {
+  if (!isGrarfAdmin()) return false;
+  if (typeof sessionStorage === "undefined") return false;
+  try {
+    return sessionStorage.getItem(EDIT_MODE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function writeEditMode(on2) {
+  try {
+    sessionStorage.setItem(EDIT_MODE_KEY, on2 ? "1" : "0");
+  } catch {
+  }
+}
+var pendingTimers = /* @__PURE__ */ new Map();
+function debounced(key2, fn2) {
+  const prev = pendingTimers.get(key2);
+  if (prev) clearTimeout(prev);
+  pendingTimers.set(
+    key2,
+    setTimeout(() => {
+      pendingTimers.delete(key2);
+      fn2();
+    }, AUTOSAVE_MS)
+  );
+}
+var useEditorialStore = (0, import_zustand6.create)((set, get) => ({
+  bundle: emptyBundle(),
+  generationState: {},
+  loaded: false,
+  editMode: readEditMode(),
+  hydrate: (bundle) => {
+    set({
+      bundle: withCodeFeaturedGames(normalizeEditorialBundle(bundle)),
+      loaded: true
+    });
+  },
+  setGenerationState: (generationState) => {
+    set({ generationState });
+  },
+  setEditMode: (on2) => {
+    if (!isGrarfAdmin()) return;
+    writeEditMode(on2);
+    set({ editMode: on2 });
+    console.log(`${LOG10} Edit mode ${on2 ? "enabled" : "disabled"}`);
+  },
+  setManualNarrativeLocal: (gameKey, text2) => {
+    set((s2) => {
+      const narratives = { ...s2.bundle.narratives };
+      const trimmed = text2.trim();
+      if (!trimmed) {
+        if (narratives[gameKey]) {
+          const next = { ...narratives[gameKey] };
+          delete next.manualNarrative;
+          if (Object.keys(next).length === 0) delete narratives[gameKey];
+          else narratives[gameKey] = next;
+        }
+      } else {
+        narratives[gameKey] = { ...narratives[gameKey], manualNarrative: trimmed };
+      }
+      return { bundle: { ...s2.bundle, narratives } };
+    });
+  },
+  setFeaturedRankLocal: (gameKey, rank) => {
+    set((s2) => {
+      const featuredGames = { ...s2.bundle.featuredGames };
+      if (rank == null || !Number.isFinite(rank) || rank < 1 || rank > 10) {
+        delete featuredGames[gameKey];
+      } else {
+        featuredGames[gameKey] = { briefingPriority: Math.round(rank) };
+      }
+      return { bundle: { ...s2.bundle, featuredGames } };
+    });
+  },
+  setLeagueContextLocal: (leagueKey, text2) => {
+    const key2 = leagueKey.toUpperCase();
+    set((s2) => {
+      const leagueContexts = { ...s2.bundle.leagueContexts };
+      const trimmed = text2.trim();
+      if (!trimmed) delete leagueContexts[key2];
+      else leagueContexts[key2] = { leagueContext: trimmed };
+      return { bundle: { ...s2.bundle, leagueContexts } };
+    });
+  },
+  saveManualNarrative: (gameKey, text2) => {
+    const trimmed = text2.trim();
+    if (trimmed) {
+      console.log(`${LOG10} Narrative updated: "${trimmed}"`);
+    }
+    get().setManualNarrativeLocal(gameKey, text2);
+    debounced(`narrative:${gameKey}`, () => {
+      const api = window.grarf?.editorialSaveNarrative;
+      if (!api) return;
+      void api({ gameKey, manualNarrative: trimmed || null }).then((res) => {
+        if (res?.ok && res.bundle) {
+          set({ bundle: withCodeFeaturedGames(normalizeEditorialBundle(res.bundle)) });
+        }
+      });
+    });
+  },
+  /** Session-only preview in edit mode — Featured Games persist via `operations.ts`. */
+  saveFeaturedRank: (gameKey, rank) => {
+    get().setFeaturedRankLocal(gameKey, rank);
+  },
+  saveLeagueContext: (leagueKey, text2) => {
+    get().setLeagueContextLocal(leagueKey, text2);
+    debounced(`league:${leagueKey}`, () => {
+      const api = window.grarf?.editorialSaveLeagueContext;
+      if (!api) return;
+      void api({ leagueKey, leagueContext: text2.trim() || null }).then((res) => {
+        if (res?.ok && res.bundle) {
+          set({ bundle: withCodeFeaturedGames(normalizeEditorialBundle(res.bundle)) });
+        }
+      });
+    });
+  }
+}));
+async function loadEditorialBundleFromMain() {
+  const api = window.grarf?.editorialGetBundle;
+  let bundle = emptyBundle();
+  if (api) {
+    const res = await api();
+    if (res?.ok && res.bundle) {
+      bundle = normalizeEditorialBundle(res.bundle);
+    }
+  }
+  bundle = withCodeFeaturedGames(bundle);
+  const summariesApi = window.grarf?.editorialGenerationGetSummaries;
+  if (summariesApi) {
+    const sumRes = await summariesApi();
+    if (sumRes?.ok && sumRes.summaries) {
+      bundle = { ...bundle, generatedSummaries: sumRes.summaries };
+    }
+  }
+  let generationState = {};
+  const stateApi = window.grarf?.editorialGenerationGetState;
+  if (stateApi) {
+    const stateRes = await stateApi();
+    if (stateRes?.ok && stateRes.generationState) {
+      generationState = stateRes.generationState;
+    }
+  }
+  useEditorialStore.getState().hydrate(bundle);
+  useEditorialStore.getState().setGenerationState(generationState);
+}
+function mergeEditorialGenerationPayload(payload) {
+  if (payload.summaries) mergeGeneratedSummaries(payload.summaries);
+  if (payload.generationState) {
+    useEditorialStore.getState().setGenerationState(payload.generationState);
+  }
+}
+function mergeGeneratedSummaries(summaries) {
+  useEditorialStore.setState((s2) => ({
+    bundle: { ...s2.bundle, generatedSummaries: summaries ?? {} }
+  }));
+}
+
+// ../grarf/desktop/src/store/operationalModeStore.ts
+init_define_import_meta_env();
+var import_zustand7 = __toESM(require_zustand(), 1);
 function initialState() {
   const now = Date.now();
   return {
@@ -30903,7 +31009,7 @@ function getInspectableOperationalModeState() {
     manuallyOverridden
   };
 }
-var useOperationalModeStore = (0, import_zustand6.create)((set, get) => ({
+var useOperationalModeStore = (0, import_zustand7.create)((set, get) => ({
   ...initialState(),
   setModeByUser: (mode) => {
     const prev = get();
@@ -30935,7 +31041,7 @@ if (define_import_meta_env_default.DEV && typeof window !== "undefined") {
 
 // ../grarf/desktop/src/store/commandBriefingStore.ts
 init_define_import_meta_env();
-var import_zustand7 = __toESM(require_zustand(), 1);
+var import_zustand8 = __toESM(require_zustand(), 1);
 
 // ../grarf/desktop/src/lib/commandBriefing/commandBriefingDates.ts
 init_define_import_meta_env();
@@ -31042,7 +31148,7 @@ function writeSelectedDate(key2) {
   } catch {
   }
 }
-var useCommandBriefingStore = (0, import_zustand7.create)((set) => ({
+var useCommandBriefingStore = (0, import_zustand8.create)((set) => ({
   selectedDate: resolveActiveBriefingDateKey(readSelectedDate()),
   setSelectedDate: (dateKey) => {
     writeSelectedDate(dateKey);
@@ -32876,21 +32982,28 @@ function findSampleLiveGame(leagues) {
 }
 function inspectExtensionOperationalIngestProbe() {
   const render = useGamesSpineRenderStore.getState();
-  const live = useLiveGamesStore.getState();
-  const listingCounts = countExtensionOperationalListingFromLeagues(live.leagues);
+  const presentationMode = isGrarfExtensionRenderer() && isGrarfExtensionPresentationClientEnabled();
+  const leagues = presentationMode ? getOperationalSlateLeaguesSnapshot() : useLiveGamesStore.getState().leagues;
+  const listingCounts = countExtensionOperationalListingFromLeagues(leagues);
+  const storeUpdatedAt = presentationMode ? getExtensionPresentationOperationalUpdatedAt() : useLiveGamesStore.getState().updatedAt;
   return {
     health: buildExtensionOperationalIngestHealth(),
     storeGameCount: listingCounts.storeGameCount,
     listingLiveEligibleCount: listingCounts.listingLiveEligibleCount,
     listingUpcomingEligibleCount: listingCounts.listingUpcomingEligibleCount,
-    storeUpdatedAt: live.updatedAt,
-    renderDiagnostic: {
+    storeUpdatedAt,
+    renderDiagnostic: presentationMode ? {
+      lastTransportSource: "grarf_cloud",
+      lastTransportGeneratedAt: storeUpdatedAt,
+      lastTransportGameCount: listingCounts.storeGameCount,
+      operationalIngestComplete: listingCounts.storeGameCount > 0
+    } : {
       lastTransportSource: render.lastTransportSource,
       lastTransportGeneratedAt: render.lastTransportGeneratedAt,
       lastTransportGameCount: render.lastTransportGameCount,
       operationalIngestComplete: render.operationalIngestComplete
     },
-    sampleLiveGame: findSampleLiveGame(live.leagues),
+    sampleLiveGame: findSampleLiveGame(leagues),
     cloudSnapshotFetch: readExtensionOperationalCloudSnapshotFetchDiagnostic()
   };
 }
@@ -38851,7 +38964,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/store/centerPaneApplicationModeStore.ts
 init_define_import_meta_env();
-var import_zustand8 = __toESM(require_zustand(), 1);
+var import_zustand9 = __toESM(require_zustand(), 1);
 
 // ../grarf/desktop/src/lib/home/deriveCenterPaneApplicationMode.ts
 init_define_import_meta_env();
@@ -39132,7 +39245,7 @@ function deriveCenterPaneApplicationModeFromImportantLeagues(leagues, now = /* @
 
 // ../grarf/desktop/src/store/centerPaneApplicationModeStore.ts
 init_isGrarfWebRenderer();
-var useCenterPaneApplicationModeStore = (0, import_zustand8.create)((set) => ({
+var useCenterPaneApplicationModeStore = (0, import_zustand9.create)((set) => ({
   mode: isGrarfWebRenderer2() ? "livetracker" : "sportscape",
   source: "operational",
   initialDefaultApplied: isGrarfWebRenderer2(),
@@ -39161,7 +39274,7 @@ var useCenterPaneApplicationModeStore = (0, import_zustand8.create)((set) => ({
 
 // ../grarf/desktop/src/store/homeLiveSubmenuStore.ts
 init_define_import_meta_env();
-var import_zustand9 = __toESM(require_zustand(), 1);
+var import_zustand10 = __toESM(require_zustand(), 1);
 
 // ../grarf/desktop/src/types/homeLiveSubmenu.ts
 init_define_import_meta_env();
@@ -39188,7 +39301,7 @@ function consumePendingBrowserLiveSubmenuEntry() {
   pendingBrowserEntrySubmenuId = null;
   return id;
 }
-var useHomeLiveSubmenuStore = (0, import_zustand9.create)((set) => ({
+var useHomeLiveSubmenuStore = (0, import_zustand10.create)((set) => ({
   activeId: HOME_LIVE_SUBMENU_DEFAULT,
   setActiveId: (id) => set({ activeId: id }),
   resetToDefault: () => set({ activeId: HOME_LIVE_SUBMENU_DEFAULT })
@@ -39745,7 +39858,7 @@ init_isGrarfWebRenderer();
 
 // ../grarf/desktop/src/store/adminOperationsCardStore.ts
 init_define_import_meta_env();
-var import_zustand10 = __toESM(require_zustand(), 1);
+var import_zustand11 = __toESM(require_zustand(), 1);
 var EMPTY_ADMIN_OPERATIONS_CARD_FIELDS = {
   workspaceUrl: "",
   navigationMode: "center-pane",
@@ -39779,7 +39892,7 @@ function buildPersistExport(gameKey, fields) {
 function persistExportsEqual(a2, b2) {
   return a2.streamUrl === b2.streamUrl && a2.highlightVideoUrl === b2.highlightVideoUrl && a2.statusOverride === b2.statusOverride && a2.viewerMessage === b2.viewerMessage && a2.gameCardUrl === b2.gameCardUrl && a2.navigationMode === b2.navigationMode;
 }
-var useAdminOperationsCardStore = (0, import_zustand10.create)((set, get) => ({
+var useAdminOperationsCardStore = (0, import_zustand11.create)((set, get) => ({
   fieldsByGameId: {},
   persistedBaselineFieldsByGameId: {},
   setField: (gameId, field, value) => {
@@ -40209,8 +40322,8 @@ function flattenManualGamesSpineGames(sections) {
 
 // ../grarf/desktop/src/store/gamesSpineManualStore.ts
 init_define_import_meta_env();
-var import_zustand11 = __toESM(require_zustand(), 1);
-var useGamesSpineManualStore = (0, import_zustand11.create)((set) => ({
+var import_zustand12 = __toESM(require_zustand(), 1);
+var useGamesSpineManualStore = (0, import_zustand12.create)((set) => ({
   document: null,
   loadError: null,
   loadedAt: null,
@@ -40289,68 +40402,6 @@ function useManualTourDeFranceLiveRefreshMs() {
 
 // ../grarf/desktop/src/store/findLiveGame.ts
 init_grarfExtensionPresentationClient();
-
-// ../grarf/desktop/src/store/extensionPresentationStore.ts
-init_define_import_meta_env();
-var import_zustand12 = __toESM(require_zustand(), 1);
-var import_middleware = __toESM(require_middleware(), 1);
-var useExtensionPresentationStore = (0, import_zustand12.create)(
-  (0, import_middleware.subscribeWithSelector)((set, get) => ({
-    etag: null,
-    lastFetchStatus: null,
-    operational: null,
-    setPublishedOperational: (transport, options) => {
-      const generatedAt = transport.generatedAt?.trim();
-      if (!generatedAt) return false;
-      const prev = get().operational;
-      if (prev?.generatedAt === generatedAt) {
-        if (options?.etag !== void 0) {
-          set({ etag: options.etag ?? null, lastFetchStatus: options?.httpStatus ?? null });
-        }
-        return false;
-      }
-      const leagues = {};
-      for (const [key2, rows] of Object.entries(transport.leagues ?? {})) {
-        if (!Array.isArray(rows) || rows.length === 0) continue;
-        leagues[key2] = rows;
-      }
-      set({
-        etag: options?.etag ?? get().etag,
-        lastFetchStatus: options?.httpStatus ?? null,
-        operational: {
-          generatedAt,
-          leagues,
-          source: transport.source ?? "grarf_operational_service",
-          providerPoll: transport.providerPoll
-        }
-      });
-      return true;
-    },
-    recordPublishedOperationalNotModified: (options) => {
-      set({
-        etag: options?.etag ?? get().etag,
-        lastFetchStatus: options?.httpStatus ?? 304
-      });
-    }
-  }))
-);
-function getExtensionPresentationOperationalLeagues() {
-  return useExtensionPresentationStore.getState().operational?.leagues ?? {};
-}
-function findExtensionPresentationGameById(gameId) {
-  const trimmed = gameId.trim();
-  if (!trimmed) return void 0;
-  const leagues = getExtensionPresentationOperationalLeagues();
-  for (const rows of Object.values(leagues)) {
-    if (!Array.isArray(rows)) continue;
-    for (const game of rows) {
-      if (game.id === trimmed || game.grarfGameId === trimmed) return game;
-    }
-  }
-  return void 0;
-}
-
-// ../grarf/desktop/src/store/findLiveGame.ts
 function readFotmobNewsRecapUrl(game) {
   const fromMeta = game.metadata?.fotmobRecapArticleUrl?.trim();
   if (fromMeta && /^https:\/\/www\.fotmob\.com\/news\//i.test(fromMeta)) {
@@ -48557,12 +48608,81 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/services/operationalIngest/applyExtensionPublishedOperationalSnapshot.ts
 init_define_import_meta_env();
+init_operationalIngestConfig();
 function applyExtensionPublishedOperationalSnapshot(transport, options) {
   const applied = useExtensionPresentationStore.getState().setPublishedOperational(transport, options);
   if (applied) {
     writeExtensionOperationalSnapshotSessionCache(transport);
+    const publishedFeedUrl = getOperationalIngestConfig().publishedFeedUrl?.trim();
+    if (publishedFeedUrl) {
+      recordExtensionOperationalCloudSnapshotFetch({
+        transport: "published_feed",
+        url: publishedFeedUrl
+      });
+    }
   }
   return applied;
+}
+
+// ../grarf/desktop/src/services/operationalIngest/fetchExtensionPublishedOperationalSnapshot.ts
+init_define_import_meta_env();
+init_operationalIngestConfig();
+var LOG25 = "[ExtensionPresentationIngest]";
+var lastEtag = null;
+var lastNotModifiedAt = 0;
+function parsePublishedOperationalSnapshot(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const body = raw;
+  if (typeof body.generatedAt !== "string") return null;
+  const leagues = {};
+  for (const [key2, rows] of Object.entries(body.leagues ?? {})) {
+    if (!Array.isArray(rows) || rows.length === 0) continue;
+    leagues[key2] = rows;
+  }
+  return {
+    ...body,
+    source: body.source ?? "grarf_operational_service",
+    leagues
+  };
+}
+function resolveExtensionPresentationOperationalRefreshMs() {
+  const maxAgeSec = getOperationalPublishedFeedMaxAgeSec();
+  const fromCdn = maxAgeSec > 0 ? maxAgeSec * 1e3 : 6e4;
+  return Math.max(fromCdn, 3e4);
+}
+async function fetchExtensionPublishedOperationalSnapshot() {
+  const { publishedFeedUrl } = getOperationalIngestConfig();
+  if (!publishedFeedUrl?.trim()) {
+    throw new Error(`${LOG25} VITE_GRARF_OPERATIONAL_PUBLISHED_FEED_URL is required`);
+  }
+  const headers = { Accept: "application/json" };
+  if (lastEtag) {
+    headers["If-None-Match"] = lastEtag;
+  }
+  const res = await fetch(publishedFeedUrl, { cache: "no-store", headers });
+  if (res.status === 304) {
+    if (!useExtensionPresentationStore.getState().operational) {
+      lastEtag = null;
+      return fetchExtensionPublishedOperationalSnapshot();
+    }
+    lastNotModifiedAt = Date.now();
+    return { kind: "unchanged", etag: lastEtag };
+  }
+  if (!res.ok) {
+    throw new Error(`${LOG25} published feed HTTP ${res.status}`);
+  }
+  const etag = res.headers.get("etag");
+  if (etag) lastEtag = etag;
+  const raw = await res.json();
+  const transport = parsePublishedOperationalSnapshot(raw);
+  if (!transport) {
+    throw new Error(`${LOG25} published feed payload invalid`);
+  }
+  return { kind: "snapshot", transport, etag: lastEtag };
+}
+function resetExtensionPublishedOperationalFetchForTests() {
+  lastEtag = null;
+  lastNotModifiedAt = 0;
 }
 
 // ../grarf/desktop/src/extensionHost/kickoffExtensionPresentationCachedOperationalHydrate.ts
@@ -48633,11 +48753,20 @@ function isGrarfExtensionSidePanelInteractive() {
 function kickoffExtensionPresentationCachedOperationalHydrate() {
   if (!isGrarfExtensionRenderer() || !isGrarfExtensionPresentationClientEnabled()) return;
   const cached = readExtensionOperationalSnapshotSessionCache();
-  if (!cached) return;
-  const applied = applyExtensionPublishedOperationalSnapshot(cached);
-  if (applied) {
-    notifyGrarfExtensionSidePanelInteractive();
+  if (cached) {
+    const applied = applyExtensionPublishedOperationalSnapshot(cached);
+    if (applied) {
+      notifyGrarfExtensionSidePanelInteractive();
+    }
   }
+  if (useExtensionPresentationStore.getState().operational) return;
+  void fetchExtensionPublishedOperationalSnapshot().then((result) => {
+    if (useExtensionPresentationStore.getState().operational) return;
+    if (result.kind !== "snapshot") return;
+    if (applyExtensionPublishedOperationalSnapshot(result.transport, { etag: result.etag, httpStatus: 200 })) {
+      notifyGrarfExtensionSidePanelInteractive();
+    }
+  });
 }
 
 // ../grarf/desktop/src/extensionHost/kickoffExtensionOperationalSnapshotBootstrap.ts
@@ -70297,6 +70426,7 @@ function resolvePresentationHistoricalSlateR2ObjectKey(dateKey) {
 init_define_import_meta_env();
 init_operationalIngestConfig();
 var etagByObjectKey = /* @__PURE__ */ new Map();
+var bodyByObjectKey = /* @__PURE__ */ new Map();
 async function fetchGrarfPublishedR2ArtifactJson(objectKey, options) {
   const { publishedFeedUrl } = getOperationalIngestConfig();
   if (!publishedFeedUrl?.trim()) {
@@ -70311,6 +70441,17 @@ async function fetchGrarfPublishedR2ArtifactJson(objectKey, options) {
     const fetchImpl = isGrarfExtensionPresentationDataAcquisitionBlocked() ? (input, init) => fetchGrarfExtensionPresentationBounded(input, init, "published_r2_artifact") : fetch;
     const res = await fetchImpl(url, { cache: "no-store", headers, signal: AbortSignal.timeout(15e3) });
     if (res.status === 304) {
+      const cached = bodyByObjectKey.get(objectKey);
+      if (cached !== void 0) {
+        return { kind: "body", body: cached, etag };
+      }
+      if (options?.ignoreCachedEtag !== true) {
+        return fetchGrarfPublishedR2ArtifactJson(objectKey, {
+          ...options,
+          ignoreCachedEtag: true,
+          previousEtag: null
+        });
+      }
       return { kind: "unchanged", etag };
     }
     if (res.status === 404) {
@@ -70322,6 +70463,7 @@ async function fetchGrarfPublishedR2ArtifactJson(objectKey, options) {
     const responseEtag = res.headers.get("etag");
     if (responseEtag) etagByObjectKey.set(objectKey, responseEtag);
     const body = await res.json();
+    bodyByObjectKey.set(objectKey, body);
     return { kind: "body", body, etag: responseEtag };
   } catch (e2) {
     return { kind: "error", message: e2 instanceof Error ? e2.message : String(e2) };
@@ -70341,11 +70483,12 @@ function mapPublishedItems(artifact) {
   );
 }
 async function fetchPublishedGlobalHeaderTickerFeed() {
-  const fetched = await fetchGrarfPublishedR2ArtifactJson(
+  let fetched = await fetchGrarfPublishedR2ArtifactJson(
     PRESENTATION_GLOBAL_TICKER_R2_OBJECT_KEY
   );
   if (fetched.kind === "unchanged") {
-    return cachedPublished ?? {
+    if (cachedPublished) return cachedPublished;
+    return {
       items: [],
       generatedAt: null,
       stale: true
@@ -74597,7 +74740,7 @@ function resolveWorkspaceEmbedUrl(raw) {
 }
 
 // ../grarf/desktop/src/lib/highlightsTv/fetchHighlightsTvRssAppSourceVideos.ts
-var LOG25 = "[HighlightsTv][RssApp]";
+var LOG26 = "[HighlightsTv][RssApp]";
 function resolveYoutubeVideoIdFromRssItem(link, descriptionMarkup) {
   const fromLink = youtubeVideoIdFromUrl(link);
   if (fromLink) return fromLink;
@@ -74612,7 +74755,7 @@ async function fetchHighlightsTvRssAppSourceVideos(feedUrl, options) {
   if (!trimmedUrl) return [];
   const fetched = await fetchRssXml(trimmedUrl);
   if (!fetched.ok || !fetched.xml) {
-    console.warn(LOG25, "fetch_failed", {
+    console.warn(LOG26, "fetch_failed", {
       feedUrl: trimmedUrl,
       error: fetched.error ?? `http_${fetched.status ?? "unknown"}`
     });
@@ -74634,11 +74777,11 @@ async function fetchHighlightsTvRssAppSourceVideos(feedUrl, options) {
       });
     }
     if (entries.length === 0) {
-      console.warn(LOG25, "no_youtube_videos_in_feed", { feedUrl: trimmedUrl });
+      console.warn(LOG26, "no_youtube_videos_in_feed", { feedUrl: trimmedUrl });
     }
     return options?.preservePlaylistOrder === true ? entries : [...entries].reverse();
   } catch (error) {
-    console.warn(LOG25, "parse_failed", {
+    console.warn(LOG26, "parse_failed", {
       feedUrl: trimmedUrl,
       error: error instanceof Error ? error.message : String(error)
     });
@@ -80004,7 +80147,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/lib/commandBriefing/briefingPersistence.ts
 init_define_import_meta_env();
-var LOG26 = "[CommandBriefing]";
+var LOG27 = "[CommandBriefing]";
 function snapshotFromGame2(game) {
   const league2 = game.league ?? "MLB";
   return {
@@ -80031,11 +80174,11 @@ function snapshotFromGame2(game) {
 }
 function logUsingLiveGame(game) {
   if (!define_import_meta_env_default.DEV) return;
-  console.log(`${LOG26} Using live operational game`, { gameId: game.id });
+  console.log(`${LOG27} Using live operational game`, { gameId: game.id });
 }
 function logPersistedFallbackSnapshot(gameId) {
   if (!define_import_meta_env_default.DEV) return;
-  console.log(`${LOG26} Persisted fallback snapshot`, { gameId });
+  console.log(`${LOG27} Persisted fallback snapshot`, { gameId });
 }
 function persistBriefingSnapshot(game) {
   const api = window.grarf?.commandBriefingSavePersistenceEntry;
@@ -80328,7 +80471,7 @@ function FinalizedGameRetentionBridge() {
 // ../grarf/desktop/src/components/operational/YesterdayCatchUpSeedBridge.tsx
 init_define_import_meta_env();
 var import_react45 = __toESM(require_react(), 1);
-var LOG27 = "[CatchUpYesterday]";
+var LOG28 = "[CatchUpYesterday]";
 function groupFinalsByLeague(finals) {
   const leagues = {};
   for (const game of finals) {
@@ -80350,7 +80493,7 @@ function YesterdayCatchUpSeedBridge() {
         const finals = result?.finals ?? [];
         if (finals.length === 0) {
           if (define_import_meta_env_default.DEV) {
-            console.warn(`${LOG27} no yesterday finals returned`);
+            console.warn(`${LOG28} no yesterday finals returned`);
           }
           return;
         }
@@ -80358,11 +80501,11 @@ function YesterdayCatchUpSeedBridge() {
         useScheduleCacheStore.getState().setScheduleSlate(yesterdayKey2, groupFinalsByLeague(finals));
         useRecentFinalizedGamesStore.getState().mergeFinalizedGames(finals);
         if (define_import_meta_env_default.DEV) {
-          console.log(`${LOG27} seeded ${finals.length} yesterday finals for Catch Up`);
+          console.log(`${LOG28} seeded ${finals.length} yesterday finals for Catch Up`);
         }
       } catch (e2) {
         if (!cancelled && define_import_meta_env_default.DEV) {
-          console.warn(`${LOG27} seed failed`, e2);
+          console.warn(`${LOG28} seed failed`, e2);
         }
       }
     })();
@@ -80628,7 +80771,7 @@ function computeAttentionScore(input) {
 
 // ../grarf/desktop/src/lib/attentionRuntime/devLogging.ts
 init_define_import_meta_env();
-var LOG28 = "[AttentionRuntime]";
+var LOG29 = "[AttentionRuntime]";
 var lastRankingSignature = "";
 var lastRecomputeLogAt = 0;
 function rankingSignature(rankings) {
@@ -80644,7 +80787,7 @@ function logAttentionRecompute(input) {
   if (!rankingChanged && now - lastRecomputeLogAt < 6e4) return;
   lastRankingSignature = signature;
   lastRecomputeLogAt = now;
-  console.log(`${LOG28} recompute`, {
+  console.log(`${LOG29} recompute`, {
     trigger: input.trigger,
     gameCount: input.gameCount,
     top: input.rankings.slice(0, 5).map((r3) => ({
@@ -80656,13 +80799,13 @@ function logAttentionRecompute(input) {
 }
 function logResidualGravityStarted(input) {
   if (!define_import_meta_env_default.DEV) return;
-  console.log(`${LOG28} residual gravity started`, input);
+  console.log(`${LOG29} residual gravity started`, input);
 }
 function logResidualGravityDecay(states) {
   if (!define_import_meta_env_default.DEV || states.length === 0) return;
   const active2 = states.filter((s2) => s2.currentGravity > 0.5);
   if (active2.length === 0) return;
-  console.log(`${LOG28} residual gravity decay`, {
+  console.log(`${LOG29} residual gravity decay`, {
     active: active2.map((s2) => ({
       eventId: s2.eventId,
       gravity: s2.currentGravity,
@@ -81108,7 +81251,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/lib/recommendationRuntime/devLogging.ts
 init_define_import_meta_env();
-var LOG29 = "[RecommendationRuntime]";
+var LOG30 = "[RecommendationRuntime]";
 var lastPrimaryId = null;
 var lastRankingSignature2 = "";
 var lastLogAt = 0;
@@ -81128,14 +81271,14 @@ function logRecommendationUpdate(diag) {
   lastRankingSignature2 = signature;
   lastLogAt = now;
   if (primaryChanged) {
-    console.log(`${LOG29} primary transition`, {
+    console.log(`${LOG30} primary transition`, {
       from: previousPrimary,
       to: diag.primaryRecommendation,
       reasoning: diag.primaryReasoning,
       mode: diag.operationalMode
     });
   }
-  console.log(`${LOG29} recommendations`, {
+  console.log(`${LOG30} recommendations`, {
     trigger: diag.lastRecomputeReason,
     primary: diag.primaryRecommendation,
     top: diag.rankedRecommendations.slice(0, 4).map((r3) => ({
@@ -81746,12 +81889,12 @@ function resolveLiveGameWatchTarget(game) {
 }
 
 // ../grarf/desktop/src/lib/watch/providers/espnResolver.ts
-var LOG30 = "[Resolver]";
+var LOG31 = "[Resolver]";
 function resolverDebug(message, extra) {
   if (extra && Object.keys(extra).length > 0) {
-    console.log(`${LOG30} ${message}`, extra);
+    console.log(`${LOG31} ${message}`, extra);
   } else {
-    console.log(`${LOG30} ${message}`);
+    console.log(`${LOG31} ${message}`);
   }
 }
 function parseEspnEventId(game) {
@@ -81905,13 +82048,13 @@ function gameHasParamountBroadcast(game) {
 }
 
 // ../grarf/desktop/src/lib/watch/providers/paramountResolver.ts
-var LOG31 = "[Paramount]";
+var LOG32 = "[Paramount]";
 function resolveParamountWatchOption(game) {
   const cached = getCachedStreamUrl("Paramount+", game.id);
   const streamUrl = game.streamUrl?.trim() || cached;
   if (!streamUrl) return null;
   if (game.streamProvider !== "Paramount+" && !gameHasParamountBroadcast(game)) return null;
-  console.log(`${LOG31} Resolved stream URL for match`, {
+  console.log(`${LOG32} Resolved stream URL for match`, {
     gameId: game.id,
     league: game.league,
     streamUrl
@@ -81941,7 +82084,7 @@ function gameHasPeacockBroadcast(game) {
 }
 
 // ../grarf/desktop/src/lib/watch/providers/peacockResolver.ts
-var LOG32 = "[Peacock]";
+var LOG33 = "[Peacock]";
 function resolvePeacockWatchOption(game) {
   if (game.league === "WORLDCUP") return null;
   const cached = getCachedStreamUrl("Peacock", game.id);
@@ -81962,8 +82105,8 @@ function resolvePeacockWatchOption(game) {
     };
   }
   if (game.streamProvider !== "Peacock" && !gameHasPeacockBroadcast(game)) return null;
-  console.log(`${LOG32} Resolved playback URL`, streamUrl);
-  console.log(`${LOG32} Resolved stream URL for match`, {
+  console.log(`${LOG33} Resolved playback URL`, streamUrl);
+  console.log(`${LOG33} Resolved stream URL for match`, {
     gameId: game.id,
     league: game.league,
     streamUrl
@@ -82000,7 +82143,7 @@ function gameHasAppleTvResolvableStream(game) {
 }
 
 // ../grarf/desktop/src/lib/watch/providers/appleTvResolver.ts
-var LOG33 = "[AppleTV]";
+var LOG34 = "[AppleTV]";
 function resolveAppleTvWatchOption(game) {
   if (!gameHasAppleTvResolvableStream(game)) return null;
   const cached = getCachedStreamUrl("Apple TV", game.id);
@@ -82009,7 +82152,7 @@ function resolveAppleTvWatchOption(game) {
   if (game.streamProvider !== "Apple TV" && !gameHasAppleTvBroadcast(game) && game.league !== "F1") {
     return null;
   }
-  console.log(`${LOG33} Resolved stream URL for match`, {
+  console.log(`${LOG34} Resolved stream URL for match`, {
     gameId: game.id,
     league: game.league,
     streamUrl
@@ -82094,12 +82237,12 @@ init_isGrarfWebRenderer();
 
 // ../grarf/desktop/src/lib/watch/watchDebug.ts
 init_define_import_meta_env();
-var LOG34 = "[Watch]";
+var LOG35 = "[Watch]";
 function watchDebug(message, extra) {
   if (extra && Object.keys(extra).length > 0) {
-    console.log(`${LOG34} ${message}`, extra);
+    console.log(`${LOG35} ${message}`, extra);
   } else {
-    console.log(`${LOG34} ${message}`);
+    console.log(`${LOG35} ${message}`);
   }
 }
 
@@ -82131,12 +82274,12 @@ function launchLegacyMlbWatch(game, dispatch) {
 
 // ../grarf/desktop/src/lib/watch/peacockExternalLaunch.ts
 init_define_import_meta_env();
-var LOG35 = "[Peacock]";
+var LOG36 = "[Peacock]";
 var WATCH_LOG2 = "[Watch]";
 function openPeacockPlaybackExternally(url) {
   const href = url.trim();
   if (!href) return;
-  console.log(`${LOG35} Resolved playback URL`, href);
+  console.log(`${LOG36} Resolved playback URL`, href);
   console.log(`${WATCH_LOG2} Provider launchMode: external`);
   console.log(`${WATCH_LOG2} Opening Peacock stream in system browser`);
   void navigateToDestinationAsync({
@@ -82328,21 +82471,21 @@ function tryLaunchDirectStreamWatch(game, dispatch) {
 
 // ../grarf/desktop/src/lib/watch/usaNetworkWatch.ts
 init_define_import_meta_env();
-var LOG36 = "[Watch]";
+var LOG37 = "[Watch]";
 function tryLaunchUsaNetworkWatch(game) {
   const hasUsa = game.streamProvider === "USA" || gameRowHasUsaNetworkBroadcast(game);
   if (!hasUsa) return false;
   const url = game.streamUrl?.trim() || resolveUsaNetworkStreamUrl(game) || USA_NETWORK_LIVE_URL;
-  console.log(`${LOG36} Launching USA stream externally`);
-  console.log(`${LOG36} streamProvider=USA streamUrl=${url} launchMode=external`);
-  console.log(`${LOG36} Executing external launch: ${url}`);
+  console.log(`${LOG37} Launching USA stream externally`);
+  console.log(`${LOG37} streamProvider=USA streamUrl=${url} launchMode=external`);
+  console.log(`${LOG37} Executing external launch: ${url}`);
   openWatchStreamExternally(url, "USA Network");
   return true;
 }
 
 // ../grarf/desktop/src/lib/watch/wnbaWatchLive.ts
 init_define_import_meta_env();
-var LOG37 = "[WNBA]";
+var LOG38 = "[WNBA]";
 var PRIME_VIDEO_PROVIDER = "Prime Video";
 function resolveWnbaWatchStreamUrl(game) {
   const direct = game.streamUrl?.trim();
@@ -82397,13 +82540,13 @@ function gameHasResolvableWnbaWatchLive(game) {
   return resolveWnbaWatchStreamUrl(game) != null;
 }
 function logWnbaWatchLiveRendered(game) {
-  console.log(`${LOG37} WATCH LIVE rendered`, {
+  console.log(`${LOG38} WATCH LIVE rendered`, {
     gameId: game.id,
     streamProvider: game.streamProvider ?? null
   });
 }
 function logWnbaWatchLiveClicked(game) {
-  console.log(`${LOG37} WATCH LIVE clicked`, {
+  console.log(`${LOG38} WATCH LIVE clicked`, {
     gameId: game.id,
     streamProvider: game.streamProvider ?? null,
     streamUrl: resolveWnbaWatchStreamUrl(game)
@@ -82498,7 +82641,7 @@ function handleWatchLiveClick(game, dispatch) {
 
 // ../grarf/desktop/src/lib/watch/operationalWatchLive.ts
 init_define_import_meta_env();
-var LOG38 = "[WatchLive]";
+var LOG39 = "[WatchLive]";
 function gameHasOperationalWatchLive(game) {
   if (aflGameHasResolvableWatchStream(game)) return true;
   const url = game.streamUrl?.trim();
@@ -82511,9 +82654,9 @@ function logWatchLiveOperationalAlert(_game) {
 function logWatchLiveLaunch(game) {
   if (!define_import_meta_env_default.DEV) return;
   if (game.streamProvider) {
-    console.log(`${LOG38} Launching provider: ${game.streamProvider}`);
+    console.log(`${LOG39} Launching provider: ${game.streamProvider}`);
     if (game.streamProvider === "Peacock" || game.streamProvider === "USA" || game.streamProvider === "Tennis Channel+" || game.streamProvider === "FOX Sports") {
-      console.log(`${LOG38} Opening external browser`);
+      console.log(`${LOG39} Opening external browser`);
     }
   }
 }
@@ -88797,8 +88940,8 @@ function storiesFromArtifact(artifact) {
   );
 }
 function syncPublishedStories(stories) {
-  const priorCount = Object.keys(getNewswireTimelineStore.getState().storiesById).length;
-  getNewswireTimelineStore.getState().replacePublishedSnapshot(stories, { suppressAnimation: true });
+  const priorCount = Object.keys(getNewswireTimelineStore().getState().storiesById).length;
+  getNewswireTimelineStore().getState().replacePublishedSnapshot(stories, { suppressAnimation: true });
   return {
     ok: true,
     feedItemCount: stories.length,
@@ -88810,7 +88953,7 @@ async function ingestPublishedNewswireFeed() {
   let fetched = await fetchGrarfPublishedR2ArtifactJson(
     PRESENTATION_NEWSWIRE_R2_OBJECT_KEY
   );
-  const existingCount = Object.keys(getNewswireTimelineStore.getState().storiesById).length;
+  const existingCount = Object.keys(getNewswireTimelineStore().getState().storiesById).length;
   if (fetched.kind === "unchanged") {
     if (existingCount > 0) {
       return { ok: true, feedItemCount: existingCount, appended: 0, skipped: 0 };
@@ -88990,59 +89133,6 @@ function GrarfExtensionPresentationDeferredAppBridges() {
 // ../grarf/desktop/src/extensionHost/ExtensionPresentationIngestBridge.tsx
 init_define_import_meta_env();
 var import_react63 = __toESM(require_react(), 1);
-
-// ../grarf/desktop/src/services/operationalIngest/fetchExtensionPublishedOperationalSnapshot.ts
-init_define_import_meta_env();
-init_operationalIngestConfig();
-var LOG39 = "[ExtensionPresentationIngest]";
-var lastEtag = null;
-var lastNotModifiedAt = 0;
-function parsePublishedOperationalSnapshot(raw) {
-  if (!raw || typeof raw !== "object") return null;
-  const body = raw;
-  if (typeof body.generatedAt !== "string") return null;
-  const leagues = {};
-  for (const [key2, rows] of Object.entries(body.leagues ?? {})) {
-    if (!Array.isArray(rows) || rows.length === 0) continue;
-    leagues[key2] = rows;
-  }
-  return {
-    ...body,
-    source: body.source ?? "grarf_operational_service",
-    leagues
-  };
-}
-function resolveExtensionPresentationOperationalRefreshMs() {
-  const maxAgeSec = getOperationalPublishedFeedMaxAgeSec();
-  const fromCdn = maxAgeSec > 0 ? maxAgeSec * 1e3 : 6e4;
-  return Math.max(fromCdn, 3e4);
-}
-async function fetchExtensionPublishedOperationalSnapshot() {
-  const { publishedFeedUrl } = getOperationalIngestConfig();
-  if (!publishedFeedUrl?.trim()) {
-    throw new Error(`${LOG39} VITE_GRARF_OPERATIONAL_PUBLISHED_FEED_URL is required`);
-  }
-  const headers = { Accept: "application/json" };
-  if (lastEtag) {
-    headers["If-None-Match"] = lastEtag;
-  }
-  const res = await fetch(publishedFeedUrl, { cache: "no-store", headers });
-  if (res.status === 304) {
-    lastNotModifiedAt = Date.now();
-    return { kind: "unchanged", etag: lastEtag };
-  }
-  if (!res.ok) {
-    throw new Error(`${LOG39} published feed HTTP ${res.status}`);
-  }
-  const etag = res.headers.get("etag");
-  if (etag) lastEtag = etag;
-  const raw = await res.json();
-  const transport = parsePublishedOperationalSnapshot(raw);
-  if (!transport) {
-    throw new Error(`${LOG39} published feed payload invalid`);
-  }
-  return { kind: "snapshot", transport, etag: lastEtag };
-}
 
 // ../grarf/desktop/src/services/editorial/startDailyEditorialPackagePolling.ts
 init_define_import_meta_env();
@@ -93931,6 +94021,18 @@ function ExtensionPresentationIngestBridge() {
         const result = await fetchExtensionPublishedOperationalSnapshot();
         if (disposed) return;
         if (result.kind === "unchanged") {
+          if (!useExtensionPresentationStore.getState().operational) {
+            resetExtensionPublishedOperationalFetchForTests();
+            const retry = await fetchExtensionPublishedOperationalSnapshot();
+            if (disposed) return;
+            if (retry.kind === "snapshot") {
+              applyExtensionPublishedOperationalSnapshot(retry.transport, {
+                etag: retry.etag,
+                httpStatus: 200
+              });
+              return;
+            }
+          }
           useExtensionPresentationStore.getState().recordPublishedOperationalNotModified({
             etag: result.etag,
             httpStatus: 304
@@ -93944,6 +94046,19 @@ function ExtensionPresentationIngestBridge() {
       } catch (error) {
         if (define_import_meta_env_default.DEV) {
           console.warn("[ExtensionPresentationIngestBridge] refresh failed", error);
+        }
+        if (!disposed && !useExtensionPresentationStore.getState().operational) {
+          resetExtensionPublishedOperationalFetchForTests();
+          try {
+            const retry = await fetchExtensionPublishedOperationalSnapshot();
+            if (!disposed && retry.kind === "snapshot") {
+              applyExtensionPublishedOperationalSnapshot(retry.transport, {
+                etag: retry.etag,
+                httpStatus: 200
+              });
+            }
+          } catch {
+          }
         }
       }
     };
@@ -170460,44 +170575,6 @@ function resolveSportsBrowserPrototypeBrowserTabLabel(tab) {
   }
   return "New Tab";
 }
-
-// ../grarf/desktop/src/extensionHost/useOperationalSlateView.ts
-init_define_import_meta_env();
-init_isGrarfWebRenderer();
-init_grarfExtensionPresentationClient();
-function extensionUsesPresentationOperationalStore() {
-  return isGrarfExtensionRenderer() && isGrarfExtensionPresentationClientEnabled();
-}
-function useOperationalSlateLeagues() {
-  const presentationLeagues = useExtensionPresentationStore(
-    (state3) => state3.operational?.leagues ?? EMPTY_LEAGUES
-  );
-  const liveLeagues = useLiveGamesStore((state3) => state3.leagues);
-  return extensionUsesPresentationOperationalStore() ? presentationLeagues : liveLeagues;
-}
-function useOperationalSlateUpdatedAt() {
-  const presentationUpdatedAt = useExtensionPresentationStore(
-    (state3) => state3.operational?.generatedAt ?? null
-  );
-  const liveUpdatedAt = useLiveGamesStore((state3) => state3.updatedAt);
-  return extensionUsesPresentationOperationalStore() ? presentationUpdatedAt : liveUpdatedAt;
-}
-function getOperationalSlateLeaguesSnapshot() {
-  if (extensionUsesPresentationOperationalStore()) {
-    return getExtensionPresentationOperationalLeagues();
-  }
-  return useLiveGamesStore.getState().leagues;
-}
-function subscribeOperationalSlateLeagues(onStoreChange) {
-  if (extensionUsesPresentationOperationalStore()) {
-    return useExtensionPresentationStore.subscribe(
-      (state3) => state3.operational?.leagues,
-      onStoreChange
-    );
-  }
-  return useLiveGamesStore.subscribe((state3) => state3.leagues, onStoreChange);
-}
-var EMPTY_LEAGUES = {};
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeBrowserTabStrip.tsx
 var import_jsx_runtime232 = __toESM(require_jsx_runtime(), 1);
