@@ -88327,7 +88327,7 @@ init_grarfExtensionPresentationClient();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-newswire.json
-var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-11T21:17:36.775Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "Lions Agree To New Contract Extension With Sam LaPorta: Are Terms Fair?", url: "https://www.si.com/nfl/lions/onsi/lions-agree-to-new-contract-extension-with-sam-laporta-are-terms-fair", publishedAt: "2026-12-11T21:08:41.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "Way too early Women's World Cup scouting report: What USWNT can expect from Ireland, Philippines, Sweden", url: "https://www.cbssports.com/soccer/news/way-too-early-womens-world-cup-scouting-report-what-uswnt-can-expect-from-ireland-philippines-sweden/", publishedAt: "2026-12-11T21:06:52.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Alabama QB Keelon Russell to return for 2027 season", url: "https://sports.yahoo.com/college-football/breaking-news/article/alabama-qb-keelon-russell-to-return-for-2027-season-210635735.html", publishedAt: "2026-12-11T21:06:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "UFC 335 predictions, best bets: Charles Oliveira, Sergei Pavlovich among top picks to consider on loaded card", url: "https://www.cbssports.com/ufc/news/ufc-335-best-bets-predictions-charles-oliveira-diego-lopes-alex-pereira/", publishedAt: "2026-12-11T21:06:31.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "Week 14 Fantasy Football Full PPR Tight End Rankings", url: "https://sports.yahoo.com/fantasy/article/week-14-fantasy-football-full-ppr-te-rankings-163014199.html", publishedAt: "2026-12-11T21:05:04.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "NFL Analyst Devises Plan For Packers to Attack Bills' Biggest Weakness", url: "https://www.si.com/nfl/bills/onsi/week-14-nfl-analyst-devises-plan-for-packers-to-attack-bills-biggest-weakness", publishedAt: "2026-12-11T21:02:20.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "Where to watch WWE Wrestlepalooza 2026: Start time, live stream, card and matches on Saturday in Saudi Arabia", url: "https://www.cbssports.com/wwe/news/wwe-wrestlepalooza-2026-start-time-live-stream-where-to-watch/", publishedAt: "2026-12-11T20:55:00.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "John Harbaugh unconcerned about Kayvon Thibodeaux's tiff with Boomer Esiason", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/john-harbaugh-unconcerned-about-kayvon-thibodeauxs-tiff-with-boomer-esiason", publishedAt: "2026-12-11T20:53:23.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Riq Woolen, Dallas Goedert ruled out for Eagles", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/riq-woolen-dallas-goedert-ruled-out-for-eagles", publishedAt: "2026-12-11T20:51:51.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Magic Johnson denies report he's seeking investors to bid on Seattle NBA expansion franchise", url: "https://www.cbssports.com/nba/news/magic-johnson-denies-bid-seattle-nba-franchise-report/", publishedAt: "2026-12-11T20:49:43.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "Commanders Mailbag: Should Jayden Daniels Keep Playing if Washington Loses to Houston?", url: "https://www.si.com/nfl/commanders/onsi/commanders-mailbag-jayden-daniels-houston", publishedAt: "2026-12-11T20:49:18.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "The Saints Need Accountability, Not Another Mickey Loomis Sales Pitch", url: "https://www.si.com/nfl/saints/onsi/the-saints-need-accountability-not-another-mickey-loomis-sales-pitch-01m9k8y3tnfx", publishedAt: "2026-12-11T20:49:10.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "Detroit Lions Rule Out Three Against Titans, Five Questionable", url: "https://www.si.com/nfl/lions/onsi/detroit-lions-rule-out-three-against-titans-five-questionable", publishedAt: "2026-12-11T20:48:51.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "Justin Jefferson has become a target magnet in Kirko 2.0", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/justin-jefferson-has-become-a-target-magnet-in-kirko-2-0", publishedAt: "2026-12-11T20:47:40.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "Sam LaPorta, Lions agree to four-year extension", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sam-laporta-lions-agree-to-four-year-extension", publishedAt: "2026-12-11T20:45:55.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "Fantasy football rankings Week 14: Dave Richard's tough start/sit calls for the final playoff push", url: "https://www.cbssports.com/fantasy/football/news/fantasy-football-rankings-week-14-dave-richards-tough-startsit-calls-for-the-final-playoff-push/", publishedAt: "2026-12-11T20:43:17.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "Use BetMGM bonus code CBSSPORTS to get $1,500 bonus bets for Spurs vs. Celtics NBA Cup Final, Fury vs. Joshua", url: "https://www.cbssports.com/betting/news/use-betmgm-bonus-code-cbssports-to-get-1500-bonus-bets-for-spurs-vs-celtics-nba-cup-final-fury-vs-joshua/", publishedAt: "2026-12-11T20:40:03.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "Tyson Fury vs. Anthony Joshua betting promos: Get nearly $4,000 in bonuses from betting apps, sportsbooks", url: "https://www.cbssports.com/betting/news/tyson-fury-vs-anthony-joshua-betting-promos-nearly-4000-in-bonuses-betting-apps-sportsbooks/", publishedAt: "2026-12-11T20:37:36.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "How, where to bet on Tyson Fury vs. Anthony Joshua: Top betting apps, get almost $4,000 in sportsbook promos", url: "https://www.cbssports.com/betting/news/how-where-to-bet-on-tyson-fury-vs-anthony-joshua-top-betting-apps-almost-4000-in-sportsbook-promos/", publishedAt: "2026-12-11T20:36:14.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Joe Burrow, Tee Higgins off injury report, set to play", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/joe-burrow-tee-higgins-off-injury-report-set-to-play", publishedAt: "2026-12-11T20:35:36.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "LSU\u2019s Geralds win AP SEC Freshman of the Year", url: "https://sports.yahoo.com/college-football/articles/lsu-geralds-win-ap-sec-203440252.html", publishedAt: "2026-12-11T20:34:40.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "Steelers Injury Report: Jack Sawyer Takes Step Backward", url: "https://www.si.com/nfl/steelers/onsi/pittsburgh-steelers-injury-report-jack-sawyer-step-backward", publishedAt: "2026-12-11T20:34:38.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Fantasy basketball Week 9 waiver wire targets: Tristan da Silva and Ousmane Dieng capitalize on bigger roles", url: "https://www.cbssports.com/fantasy/basketball/news/fantasy-basketball-2026-week-9-waiver-wire-targets/", publishedAt: "2026-12-11T20:33:20.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "Falcons list Kyle Pitts, four others as questionable to face Browns", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-list-kyle-pitts-four-others-as-questionable-to-face-browns", publishedAt: "2026-12-11T20:33:06.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "Bucs WR Chris Godwin is questionable", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bucs-wr-chris-godwin-is-questionable", publishedAt: "2026-12-11T20:32:51.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Today's top games to watch, best bets, odds: Spurs vs. Celtics NBA Cup final and more", url: "https://www.cbssports.com/betting/news/todays-top-games-to-watch-best-bets-odds-spurs-vs-celtics-nba-cup-final-and-more/", publishedAt: "2026-12-11T20:30:47.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "Best Kalshi promo code CBSSPORTS55: Get $55 bonus for Spurs vs. Celtics NBA Cup final, Fury vs. Joshua", url: "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-get-55-bonus-for-spurs-vs-celtics-nba-cup-final-fury-vs-joshua/", publishedAt: "2026-12-11T20:30:33.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "Wake Forest football coaching search 2026: Candidates, hot board, names to watch from Demon Deacons insiders", url: "https://www.cbssports.com/college-football/news/wake-forest-football-coaching-search-2026-candidates-hot-board/", publishedAt: "2026-12-11T20:29:09.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "BYU looks to bounce back defensively against Cal State Fullerton", url: "https://www.cbssports.com/college-basketball/news/byu-looks-to-bounce-back-defensively-against-cal-state-fullerton/", publishedAt: "2026-12-11T20:29:00.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Nebraska AG sues Kalshi over online sports betting", url: "https://nebraskapublicmedia.org/en/news/news-articles/nebraska-ag-sues-kalshi-over-online-sports-betting/", publishedAt: "2026-12-11T20:26:06.000Z", source: "Nebraskapublicmedia" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Commanders rule out DL Charles Omenihu, two others", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/commanders-rule-out-dl-charles-omenihu-two-others", publishedAt: "2026-12-11T20:18:58.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "5 Burning Questions Ahead of Giants vs. Seahawks", url: "https://www.si.com/nfl/seahawks/onsi/5-burning-questions-ahead-of-giants-vs-seahawks", publishedAt: "2026-12-11T20:17:15.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "Man City auditor investigated by finance regulator", url: "https://sports.yahoo.com/sports-business/articles/man-city-auditor-investigated-finance-201706897.html", publishedAt: "2026-12-11T20:17:06.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "Spurs vs. Celtics prediction, odds, time: 2026 NBA Cup Final picks by model on 30-20 run", url: "https://www.cbssports.com/betting/news/spurs-celtics-prediction-odds-time-2026-nba-cup-final-picks-best-bets/", publishedAt: "2026-12-11T20:14:32.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "Tyson Fury vs. Anthony Joshua odds, prediction, time: Boxing picks for Dec. 11 fight card via top expert", url: "https://www.cbssports.com/betting/news/tyson-fury-anthony-joshua-odds-prediction-time-december-11-2026-fight-card-picks-bets/", publishedAt: "2026-12-11T20:12:25.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "Will Bill Belichick Return To NFL? Insiders Think It's Possible & Share Landing Spots", url: "https://www.foxsports.com/stories/nfl/bill-belichick-nfl-head-coach-rumors-cowboys-buccaneers-texans", publishedAt: "2026-12-11T20:11:39.000Z", source: "Fox" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "Next Thursday, the 11-1 49ers visit the 1-11 Chargers", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/next-thursday-the-11-1-49ers-visit-the-1-11-chargers", publishedAt: "2026-12-11T20:07:07.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "Jaxson Dart unlikely to return to the Giants for the playoffs", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jaxson-dart-unlikely-to-return-to-the-giants-for-the-playoffs", publishedAt: "2026-12-11T20:05:23.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "Kelly Sheffield discusses Wisconsin volleyball's tournament win over Indiana", url: "https://sports.yahoo.com/college-sports/articles/kelly-sheffield-discusses-wisconsin-volleyballs-200137083.html", publishedAt: "2026-12-11T20:01:37.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "Tyson Fury vs. Anthony Joshua fight predictions, odds and expert picks for epic showdown in Wales", url: "https://www.cbssports.com/boxing/news/tyson-fury-vs-anthony-joshua-fight-predictions-odds-undercard-expert-picks/", publishedAt: "2026-12-11T20:00:58.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "2026 WWE Wrestlepalooza card: Complete list of matches and participants in Perth, Australia", url: "https://www.cbssports.com/wwe/news/wwe-wrestlepalooza-2026-match-card-matches-date/", publishedAt: "2026-12-11T20:00:49.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "2027 Women\u2019s World Cup Draw live results: Full look, schedules of all 8 groups", url: "https://www.nytimes.com/athletic/interactive/womens-world-cup-2027-draw-group-stage-live-results/", publishedAt: "2026-12-11T20:00:00.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "Examining UNC basketball\u2019s two-foul participation rate", url: "https://sports.yahoo.com/mens-college-basketball/articles/examining-unc-basketball-two-foul-200000789.html", publishedAt: "2026-12-11T20:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "Inside Jake Dickert's Michigan contract: Salary, buyout, postseason bonuses for next Wolverines coach", url: "https://www.cbssports.com/college-football/news/jake-dickert-michigan-contract-salary-buyout-bonuses/", publishedAt: "2026-12-11T19:59:53.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "Jake Dickert will not coach in CFP, Wake Forest names assistant Justin Kramer as interim for postseason run", url: "https://www.cbssports.com/college-football/news/will-jake-dickert-coach-wake-forest-college-football-playoff-2026/", publishedAt: "2026-12-11T19:50:52.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "Colorado football's final statistical leaders for 2026 season", url: "https://sports.yahoo.com/college-football/articles/colorado-footballs-final-statistical-leaders-194822706.html", publishedAt: "2026-12-11T19:48:22.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "Patriots Week 14 Snap Count Analysis: What Went Wrong vs. Vikings?", url: "https://www.si.com/nfl/patriots/onsi/patriots-week-14-snap-count-analysis-what-went-wrong-vs-vikings", publishedAt: "2026-12-11T19:44:49.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "Sports Final: WashU Women\u2019s Soccer and Volleyball reflect on national championships", url: "https://sports.yahoo.com/college-sports/articles/sports-final-washu-women-soccer-194328868.html", publishedAt: "2026-12-11T19:43:28.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "LSU TE Trey'Dez Green declares for the draft", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/lsu-te-treydez-green-declares-for-the-draft", publishedAt: "2026-12-11T19:40:15.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "Fantasy football Week 14 PPR cheat sheet: Cam Ward outranks Jared Goff as Blake Corum eclipses Kyren Williams", url: "https://www.cbssports.com/fantasy/football/news/fantasy-football-2026-week-14-ppr-cheat-sheet/", publishedAt: "2026-12-11T19:40:01.000Z", source: "CBS" }] };
+var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-14T18:22:24.529Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "Eagles LB Jalyx Hunt has a broken hand", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eagles-lb-jalyx-hunt-has-a-broken-hand", publishedAt: "2026-12-14T18:17:41.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "International Swimming League All-Star Match preview: Swimmers to watch on Team Intercontinental", url: "https://sports.yahoo.com/olympics/article/international-swimming-league-all-star-match-preview-swimmers-to-watch-on-team-intercontinental-180441842.html", publishedAt: "2026-12-14T18:04:41.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Men's basketball AP poll: Illinois jumps up to No. 1 after Houston's rough loss to LSU", url: "https://sports.yahoo.com/mens-college-basketball/breaking-news/article/mens-basketball-ap-poll-illinois-jumps-up-to-no-1-after-houstons-rough-loss-to-lsu-180406075.html", publishedAt: "2026-12-14T18:04:06.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "Wake Forest assistants joining Jake Dickert at Michigan will be allowed to coach Demon Deacons in CFP", url: "https://sports.yahoo.com/college-football/breaking-news/article/wake-forest-assistants-joining-jake-dickert-at-michigan-will-be-allowed-to-coach-demon-deacons-in-cfp-180310850.html", publishedAt: "2026-12-14T18:03:10.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "Ryan Coleman-Williams officially declares for 2027 NFL Draft", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ryan-coleman-williams-officially-declares-for-2027-nfl-draft", publishedAt: "2026-12-14T18:01:56.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "Alabama WR Ryan Coleman-Williams officially declares for 2027 NFL Draft", url: "https://sports.yahoo.com/college-football/article/alabama-wr-ryan-coleman-williams-officially-declares-for-2027-nfl-draft-180202002.html", publishedAt: "2026-12-14T17:58:16.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "Women's college basketball rankings: Kentucky surges after Louisville upset, UConn crashes out of top 10", url: "https://www.cbssports.com/womens-college-basketball/news/womens-college-basketball-rankings-kentucky-surges-uconn-out-of-top-10/", publishedAt: "2026-12-14T17:57:34.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "College basketball rankings: Texas is the new No. 1, LSU jumps to No. 3 in Monday's Top 25 And 1", url: "https://www.cbssports.com/college-basketball/news/college-basketball-rankings-top-25-and-1-texas-new-no-1-lsu-will-wade-jumps-no-3/", publishedAt: "2026-12-14T17:55:59.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Fantasy Baseball Starting Pitcher Breakdown: Jacob Misiorowski headlines a youth movement", url: "https://www.nbcsports.com/fantasy/baseball/news/fantasy-baseball-starting-pitcher-breakdown-jacob-misiorowski-headlines-a-youth-movement", publishedAt: "2026-12-14T17:55:03.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Sunday Aftermath: Anthony Richardson's return, Justin Herbert's comeback, and more", url: "https://www.nbcsports.com/fantasy/football/news/sunday-aftermath-anthony-richardsons-return-justin-herberts-comeback-and-more", publishedAt: "2026-12-14T17:54:16.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "Avery Johnson transfer destinations: Why Oregon, Miami and two SEC powers could be ideal fits", url: "https://www.cbssports.com/college-football/news/avery-johnson-transfer-portal-destinations-oregon-miami/", publishedAt: "2026-12-14T17:52:24.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "NFL is investigating Sunday's league-wide headset outage", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-is-investigating-sundays-league-wide-headset-outage", publishedAt: "2026-12-14T17:52:16.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "Coaches Top 25 poll: Illinois claims top spot, LSU surges after beating previous No. 1 Houston", url: "https://www.cbssports.com/college-basketball/news/coaches-top-25-poll-illinois-claims-top-spot-lsu-surges/", publishedAt: "2026-12-14T17:50:27.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "Is Polymarket Legal in California? December 2026 Status", url: "https://www.cbssports.com/prediction/news/polymarket-california/", publishedAt: "2026-12-14T17:49:24.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "News4JAGs predictions: Jaguars will get back on track against Steelers", url: "https://www.news4jax.com/sports/2026/12/14/news4jags-predictions-jaguars-will-get-back-on-track-against-steelers/", publishedAt: "2026-12-14T17:40:26.000Z", source: "News4jax" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "College football bowl games: Confidence pool picks, 2026-27 CFP predictions, rankings, projections", url: "https://www.cbssports.com/betting/news/college-football-bowl-games-confidence-pool-picks-preidctions-playoff-strategy-2026-27/", publishedAt: "2026-12-14T17:38:38.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "Wake Forest OC Rob Ezell among several Demon Deacons staffers expected to follow Jake Dickert to Michigan", url: "https://www.cbssports.com/college-football/news/rob-ezell-jake-dickert-michigan-coaching-staff-wake-forest-exodus/", publishedAt: "2026-12-14T17:37:07.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "'Monday Night Football' prediction, odds, time: Steelers vs. Jaguars picks from expert on 40-22 roll", url: "https://www.cbssports.com/betting/news/monday-night-football-prediction-odds-spread-time-steelers-jaguars-expert-picks/", publishedAt: "2026-12-14T17:35:34.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "76ers vs. Magic prediction, odds, time: 2026 NBA picks for Monday, Dec. 14 from advanced model", url: "https://www.cbssports.com/betting/news/76ers-magic-prediction-odds-time-2026-nba-picks-monday-december-14/", publishedAt: "2026-12-14T17:34:37.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Bears TE Stephen Carlson tore his ACL Sunday", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-te-stephen-carlson-tore-his-acl-sunday", publishedAt: "2026-12-14T17:34:05.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "Bears TE Stephen Carlson tore his ACL Sunday", url: "https://sports.yahoo.com/nfl/articles/bears-te-stephen-carlson-tore-173405154.html", publishedAt: "2026-12-14T17:34:05.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "Eagles stars defend 'leader' Nick Sirianni after shutout loss: Can Super Bowl-winning coach save his job?", url: "https://www.cbssports.com/nfl/news/eagles-defend-nick-sirianni-after-loss-can-coach-save-his-job/", publishedAt: "2026-12-14T17:30:19.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Pick Six: Breaking down NFL playoff picture, plus craziest stats from Week 14 and 'MNF' picks", url: "https://www.cbssports.com/nfl/news/pick-six-breaking-down-nfl-playoff-picture-craziest-stats-week-14/", publishedAt: "2026-12-14T17:28:48.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "Jaguars vs. Steelers prediction, odds, time: 'Monday Night Football' picks from proven model", url: "https://www.cbssports.com/betting/news/jaguars-steelers-prediction-odds-start-time-monday-night-football-picks-bets/", publishedAt: "2026-12-14T17:28:10.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "Ole Miss defensive lineman named All American by AP", url: "https://sports.yahoo.com/college-football/articles/ole-miss-defensive-lineman-named-172529957.html", publishedAt: "2026-12-14T17:25:29.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Tulsa vs. Kennesaw State odds, prediction, time: 2026 Salute to Veterans Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/tulsa-kennesaw-state-odds-prediction-time-2026-salute-to-veterans-bowl-picks/", publishedAt: "2026-12-14T17:25:29.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "College Football Playoff odds, picks, predictions: Indiana-BYU, Miami-Texas Tech lead Round 1", url: "https://www.cbssports.com/college-football/news/college-football-playoff-odds-picks-predictions-2026-indiana-byu-miami-texas-tech/", publishedAt: "2026-12-14T17:22:29.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "2026 NBA betting promos: Get almost $4,000 in bonuses for top online betting apps, sportsbooks, Monday Dec. 14", url: "https://www.cbssports.com/betting/news/2026-nba-betting-promos-get-almost-4000-bonuses-top-online-betting-apps-sportsbooks-monday-december-14/", publishedAt: "2026-12-14T17:22:05.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "How to watch Philadelphia 76ers vs Orlando Magic: TV/live stream info for tonight's game", url: "https://www.nbcsports.com/nba/news/how-to-watch-philadelphia-76ers-vs-orlando-magic-tv-live-stream-info-for-tonights-game", publishedAt: "2026-12-14T17:19:00.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Some Wisconsin revelations from the Sports Reference 'mapped' feature", url: "https://sports.yahoo.com/mlb/articles/wisconsin-revelations-sports-reference-mapped-171826104.html", publishedAt: "2026-12-14T17:18:26.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Fantasy Football: Which Week 14 surges to trust and which slumps to fear heading into the playoffs, plus more risers and fallers", url: "https://sports.yahoo.com/fantasy/article/fantasy-football-which-week-14-surges-to-trust-and-which-slumps-to-fear-heading-into-the-playoffs-plus-more-risers-and-fallers-171800365.html", publishedAt: "2026-12-14T17:18:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "Kalshi Loses Unanimously in Massachusetts Supreme Court, Ordering Kalshi to Stop Pretending That Sports Bets Are Derivatives", url: "https://bettermarkets.org/newsroom/kalshi-loses-unanimously-in-massachusetts-supreme-court-ordering-kalshi-to-stop-pretending-that-sports-bets-are-derivatives/", publishedAt: "2026-12-14T17:16:22.000Z", source: "Bettermarkets" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "Report: Brandon Cisse suffered high ankle sprain on Sunday", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-brandon-cisse-suffered-high-ankle-sprain-on-sunday", publishedAt: "2026-12-14T17:14:40.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "Report: Brandon Cisse suffered high ankle sprain on Sunday", url: "https://sports.yahoo.com/nfl/articles/report-brandon-cisse-suffered-high-171439425.html", publishedAt: "2026-12-14T17:14:39.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "Packers Risk Losing Kraft Again Despite Coach\u2019s Optimism", url: "https://sports.yahoo.com/nfl/articles/packers-risk-losing-kraft-again-171324131.html", publishedAt: "2026-12-14T17:13:24.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "NBA Stock Up, Stock Down Dec. 14: Boston, Golden State rising fast, Philadelphia sliding", url: "https://www.nbcsports.com/nba/news/nba-stock-up-stock-down-dec-14-boston-golden-state-rising-fast-philadelphia-sliding", publishedAt: "2026-12-14T17:12:32.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "Fantasy Basketball High Score Perfect Lineup: Victor Wembanyama leads the way in second half of Week 7", url: "https://sports.yahoo.com/fantasy/article/fantasy-basketball-high-score-perfect-lineup-victor-wembanyama-leads-the-way-in-second-half-of-week-7-170844644.html", publishedAt: "2026-12-14T17:08:44.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "Shedeur Doesn\u2019t Have Confidence Issues | The Story with Rachel Nichols", url: "https://www.si.com/nfl/browns/video/shedeur-doesnt-have-confidence-issues", publishedAt: "2026-12-14T17:08:19.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "Women's basketball AP poll: South Carolina remains No. 1 after blowout, while Notre Dame, Kentucky surge", url: "https://sports.yahoo.com/womens-college-basketball/breaking-news/article/womens-basketball-ap-poll-south-carolina-remains-no-1-after-blowout-while-notre-dame-kentucky-surge-172003173.html", publishedAt: "2026-12-14T17:08:13.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "Dodgers hero launches second career with \u2018super special assistant\u2019 role", url: "https://sports.yahoo.com/mlb/articles/dodgers-hero-launches-second-career-170557815.html", publishedAt: "2026-12-14T17:05:57.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "Golazo 12/14/26", url: "https://www.cbssports.com/", publishedAt: "2026-12-14T17:05:35.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "Chicago Bears Receive Devastating Injury News About Devin Bush", url: "https://sports.yahoo.com/nfl/articles/chicago-bears-receive-devastating-injury-170300567.html", publishedAt: "2026-12-14T17:03:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "PGA Tour cards, Masters invites earned; LeBron James nabs first hole-in-one; notable hosts going away in 2028?", url: "https://www.cbssports.com/golf/news/pga-tour-cards-masters-invites-lebron-james-hole-in-one/", publishedAt: "2026-12-14T17:02:30.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "G League Lakers sweep two-game set against Warriors", url: "https://sports.yahoo.com/nba/articles/g-league-lakers-sweep-two-170040347.html", publishedAt: "2026-12-14T17:00:40.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "Orlando Magic Holiday Grades: Desmond Bane and Jalen Suggs", url: "https://sports.yahoo.com/nba/articles/orlando-magic-holiday-grades-desmond-170030705.html", publishedAt: "2026-12-14T17:00:30.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "USA Volleyball Names Ashleigh Huffman, PhD as Chief of Sport to Lead National Team Programs Heading into the LA28 Olympic and Paralympic \u2026", url: "https://usavolleyball.org/story/usa-volleyball-names-ashleigh-huffman-phd-as-chief-of-sport-to-lead-national-team-programs-heading-into-the-la28-olympic-and-paralympic-games/", publishedAt: "2026-12-14T17:00:00.000Z", source: "Usavolleyball" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "Cowboys draft watch: Packers loss huge for first-round pick", url: "https://sports.yahoo.com/nfl/articles/cowboys-draft-watch-packers-loss-170000180.html", publishedAt: "2026-12-14T17:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "Tucker Kraft's season may be over", url: "https://sports.yahoo.com/nfl/articles/tucker-krafts-season-may-over-165818365.html", publishedAt: "2026-12-14T16:58:18.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "Spurs will get glimpse at future with Dylan Harper, Stephon Castle as they navigate life without De'Aaron Fox", url: "https://www.cbssports.com/nba/news/spurs-future-dylan-harper-stephon-castle-life-without-deaaron-fox/", publishedAt: "2026-12-14T16:57:54.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "Troy Aikman makes sudden decision ahead of ESPN exit", url: "https://sports.yahoo.com/nfl/articles/troy-aikman-makes-sudden-decision-165637601.html", publishedAt: "2026-12-14T16:56:37.000Z", source: "Yahoo" }] };
 
 // ../grarf/desktop/src/lib/newswire/feed/mapPublishedNewswireFeedItem.ts
 init_define_import_meta_env();
@@ -89773,2197 +89773,2189 @@ init_define_import_meta_env();
 // ../grarf/desktop/bundled/daily-editorial-package-today.json
 var daily_editorial_package_today_default = {
   version: 1,
-  sportsDayKey: "2026-12-11",
-  generatedAt: "2026-12-11T16:28:03.788Z",
-  sourceSnapshotGeneratedAt: "2026-12-11T15:45:27.646Z",
+  sportsDayKey: "2026-12-14",
+  generatedAt: "2026-12-14T18:23:44.850Z",
+  sourceSnapshotGeneratedAt: "2026-12-14T18:16:55.233Z",
   games: {
-    "grarf-NBA-a49c10d97a354a53be1b233f0cc7cf43": {
-      gameId: "grarf-NBA-a49c10d97a354a53be1b233f0cc7cf43",
-      league: "NBA",
-      espnEventId: "401909456",
+    "grarf-NFL-142a218f7fd2405980650fb4277a496a": {
+      gameId: "grarf-NFL-142a218f7fd2405980650fb4277a496a",
+      league: "NFL",
+      espnEventId: "401873123",
       status: "scheduled",
-      awayTeam: "Spurs",
-      homeTeam: "Celtics",
-      awayTeamAbbrev: "SA",
-      homeTeamAbbrev: "BOS",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-      editorialHeadline: "Spurs and Celtics meet for the NBA Cup crown",
-      editorialBody: "This is [the NBA Cup](https://www.google.com/search?q=The+NBA+Cup) championship, not a regular-season meeting, with the winner taking the tournament title and a championship banner.\n\n[San Antonio](https://www.google.com/search?q=San+Antonio+NBA) enters at 20-5 and is seeking its first [NBA Cup](https://www.google.com/search?q=NBA+Cup), but [Victor Wembanyama](https://www.google.com/search?q=Victor+Wembanyama+NBA) and [Dylan Harper](https://www.google.com/search?q=Dylan+Harper+NBA) are both listed as questionable after being hurt in the semifinals.\n\nBoston arrives at 16-8 after four consecutive wins, including a semifinal performance in which [Jayson Tatum](https://www.google.com/search?q=Jayson+Tatum+NBA) scored 33 points and grabbed 10 rebounds.\n\n[The Spurs](https://www.google.com/search?q=The+Spurs+NBA) beat the [Celtics](https://www.google.com/search?q=Celtics+NBA) by 21 in their first meeting this season, but their depleted rotation makes this rematch a very different challenge.",
-      gameCenter: {
-        url: "https://www.nba.com/game/0062600001"
-      },
-      social: {
-        url: "https://x.com/search?q=Spurs%20Celtics&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+Spurs+vs+Celtics"
-      }
-    },
-    "grarf-NHL-17f9255c859045aaa93b14c7c7a1576a": {
-      gameId: "grarf-NHL-17f9255c859045aaa93b14c7c7a1576a",
-      league: "NHL",
-      espnEventId: "401892905",
-      status: "scheduled",
-      awayTeam: "Rangers",
-      homeTeam: "Red Wings",
-      awayTeamAbbrev: "NYR",
-      homeTeamAbbrev: "DET",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "15-14-2",
-      homeRecord: "10-17-3",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
-      editorialHeadline: "Rangers and Red Wings look to gain ground in Detroit",
-      editorialBody: "[The Rangers](https://www.google.com/search?q=The+Rangers+NHL) visit Detroit in a matchup between two [Original Six](https://www.google.com/search?q=Original+Six+NHL) franchises, with New York entering at 15-14-2 and the [Red Wings](https://www.google.com/search?q=Red+Wings+NHL) at 10-17-3.\n\nThe records give [the Rangers](https://www.google.com/search?q=The+Rangers+NHL) the stronger starting position, but neither club has established itself as a clear contender in the early-season standings.\n\nDetroit gets the home setting and a chance to make up ground against a familiar opponent.",
-      gameCenter: {
-        url: "https://www.nhl.com/gamecenter/nyr-vs-det/2026/12/11/2026020510"
-      },
-      social: {
-        url: "https://x.com/search?q=Rangers%20Red%20Wings&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NHL+Rangers+vs+Red+Wings"
-      }
-    },
-    "grarf-NHL-6a4a098d7b0e4511a698b8c216480fdb": {
-      gameId: "grarf-NHL-6a4a098d7b0e4511a698b8c216480fdb",
-      league: "NHL",
-      espnEventId: "401892906",
-      status: "scheduled",
-      awayTeam: "Flames",
-      homeTeam: "Flyers",
-      awayTeamAbbrev: "CGY",
-      homeTeamAbbrev: "PHI",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "14-17-2",
-      homeRecord: "10-17-6",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
-      editorialHeadline: "Flames and Flyers meet with points at a premium",
-      editorialBody: "Calgary visits Philadelphia with both teams looking to improve on difficult starts.\n\n[The Flames](https://www.google.com/search?q=The+Flames+NHL) enter at 14-17-2, while the [Flyers](https://www.google.com/search?q=Flyers+NHL) are 10-17-6, leaving both clubs in need of a run of results to improve their position.\n\nPhiladelphia has home ice, but Calgary will have an opportunity to take points from a direct opponent with a similarly challenging record.",
-      gameCenter: {
-        url: "https://www.nhl.com/gamecenter/cgy-vs-phi/2026/12/11/2026020511"
-      },
-      social: {
-        url: "https://x.com/search?q=Flames%20Flyers&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NHL+Flames+vs+Flyers"
-      }
-    },
-    "grarf-NHL-bc29109b59bd47c29d7445f44b1bb2c1": {
-      gameId: "grarf-NHL-bc29109b59bd47c29d7445f44b1bb2c1",
-      league: "NHL",
-      espnEventId: "401892907",
-      status: "scheduled",
-      awayTeam: "Islanders",
-      homeTeam: "Hurricanes",
-      awayTeamAbbrev: "NYI",
-      homeTeamAbbrev: "CAR",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "14-11-6",
-      homeRecord: "23-4-3",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
-      editorialHeadline: "Islanders face Carolina's 23-win start",
-      editorialBody: "[The Islanders](https://www.google.com/search?q=The+Islanders+NHL) draw one of the toughest assignments on the slate, visiting a Carolina team that has opened the season 23-4-3.\n\nNew York enters at 14-11-6 and will need to contain a [Hurricanes](https://www.google.com/search?q=Hurricanes+NHL) side that has built a substantial early-season advantage in the standings.\n\nCarolina has home ice and the stronger record, while [the Islanders](https://www.google.com/search?q=The+Islanders+NHL) have a chance to make a statement against one of the league's most successful teams so far.",
-      gameCenter: {
-        url: "https://www.nhl.com/gamecenter/nyi-vs-car/2026/12/11/2026020512"
-      },
-      social: {
-        url: "https://x.com/search?q=Islanders%20Hurricanes&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NHL+Islanders+vs+Hurricanes"
-      }
-    },
-    "grarf-NHL-230c91c36b4e4570be926ac3c748be4c": {
-      gameId: "grarf-NHL-230c91c36b4e4570be926ac3c748be4c",
-      league: "NHL",
-      espnEventId: "401892908",
-      status: "scheduled",
-      awayTeam: "Kings",
-      homeTeam: "Sharks",
-      awayTeamAbbrev: "LA",
-      homeTeamAbbrev: "SJ",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "13-13-2",
-      homeRecord: "14-18-3",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
-      editorialHeadline: "Kings and Sharks renew their California rivalry",
-      editorialBody: "Los Angeles visits [San Jose](https://www.google.com/search?q=San+Jose+NHL) in a [Pacific Division](https://www.google.com/search?q=Pacific+Division+NHL) matchup between California rivals.\n\n[The Kings](https://www.google.com/search?q=The+Kings+NHL) enter at 13-13-2, while the [Sharks](https://www.google.com/search?q=Sharks+NHL) are 14-18-3, putting both teams in a position where divisional points can help shape their early-season trajectory.\n\n[San Jose](https://www.google.com/search?q=San+Jose+NHL) has the home setting, but the records suggest a competitive matchup rather than a one-sided assignment.",
-      gameCenter: {
-        url: "https://www.nhl.com/gamecenter/lak-vs-sjs/2026/12/11/2026020513"
-      },
-      social: {
-        url: "https://x.com/search?q=Kings%20Sharks&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NHL+Kings+vs+Sharks"
-      }
-    },
-    "grarf-MNCAAB-e826f1565d8340f1b255cf60d7f84f86": {
-      gameId: "grarf-MNCAAB-e826f1565d8340f1b255cf60d7f84f86",
-      league: "MNCAAB",
-      espnEventId: "401927372",
-      status: "scheduled",
-      awayTeam: "Brescia",
-      homeTeam: "Evansville",
-      awayTeamAbbrev: "BRES",
-      homeTeamAbbrev: "EVAN",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "6-4",
-      statusDetail: "12/11 - 12:00 PM EST",
-      startTimeMs: 17970084e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/339.png",
-      editorialHeadline: "Evansville carries a three-game winning streak into Education Day",
-      editorialBody: "[Evansville](https://www.google.com/search?q=Evansville+college+basketball) hosts [Brescia](https://www.google.com/search?q=Brescia+college+basketball) at the [Ford Center](https://www.google.com/search?q=Ford+Center+college+basketball) for its [Education Day](https://www.google.com/search?q=Education+Day+college+basketball) game, returning home after a 76-67 road win over [Ball State](https://www.google.com/search?q=Ball+State+college+basketball).\n\n[Bryce Quinet](https://www.google.com/search?q=Bryce+Quinet+college+basketball) led the [Purple Aces](https://www.google.com/search?q=Purple+Aces+college+basketball) with 26 points and seven assists in that victory, which extended [Evansville](https://www.google.com/search?q=Evansville+college+basketball)'s winning streak to three games.\n\nThe matchup is the Aces' final nonconference contest before their next scheduled game against [Drake](https://www.google.com/search?q=Drake+college+basketball).\n\nThe game is scheduled for an 11 a.m. Central tip, with audio coverage on the [Purple Aces Radio Network](https://www.google.com/search?q=Purple+Aces+Radio+Network+college+basketball).",
-      gameCenter: {
-        url: "https://gopurpleaces.com/news/2026/12/10/mens-basketball-mens-basketball-hosts-brescia-for-education-day-game.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=Brescia%20Evansville&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Brescia+vs+Evansville"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/339.png"
-    },
-    "grarf-MNCAAB-6ac461dca8d546f2a3149eb9c4236abc": {
-      gameId: "grarf-MNCAAB-6ac461dca8d546f2a3149eb9c4236abc",
-      league: "MNCAAB",
-      espnEventId: "401926231",
-      status: "scheduled",
-      awayTeam: "Denver",
-      homeTeam: "UTSA",
-      awayTeamAbbrev: "DEN",
-      homeTeamAbbrev: "UTSA",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-8",
-      homeRecord: "4-6",
-      statusDetail: "12/11 - 12:00 PM EST",
-      startTimeMs: 17970084e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
-      editorialHeadline: "UTSA hosts Denver for an Education Day matinee",
-      editorialBody: "[UTSA](https://www.google.com/search?q=UTSA+college+basketball) welcomes [Denver](https://www.google.com/search?q=Denver+college+basketball) to the [Convocation Center](https://www.google.com/search?q=Convocation+Center+college+basketball) for an [Education Day](https://www.google.com/search?q=Education+Day+college+basketball) game and an early nonconference opportunity.\n\n[The Roadrunners](https://www.google.com/search?q=The+Roadrunners+college+basketball) have home court, with the game scheduled for an 11 a.m. Central tip.\n\nESPN+ is listed as the viewing option.\n\nThere is limited verified matchup-specific reporting available, so the main confirmed angle is the home setting and the chance for both teams to add a nonconference result.",
-      social: {
-        url: "https://x.com/search?q=Denver%20UTSA&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Denver+vs+UTSA"
-      }
-    },
-    "grarf-MNCAAB-9609219872cd46b290a1d3c411d051f8": {
-      gameId: "grarf-MNCAAB-9609219872cd46b290a1d3c411d051f8",
-      league: "MNCAAB",
-      espnEventId: "401929375",
-      status: "scheduled",
-      awayTeam: "Cumberland",
-      homeTeam: "North Alabama",
-      awayTeamAbbrev: "CMBL",
-      homeTeamAbbrev: "UNA",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "5-5",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2453.png",
-      editorialHeadline: "North Alabama looks to rebound against Cumberland",
-      editorialBody: "[North Alabama](https://www.google.com/search?q=North+Alabama+college+basketball) returns home after an 83-67 loss to [UT Martin](https://www.google.com/search?q=UT+Martin+college+basketball) and will try to respond against [Cumberland](https://www.google.com/search?q=Cumberland+college+basketball).\n\n[The Lions](https://www.google.com/search?q=The+Lions+college+basketball) are 5-5 and have built a deep rotation, with 34.9 bench points per game ranking among the nation's best.\n\n[Cumberland](https://www.google.com/search?q=Cumberland+college+basketball) enters at 4-9 and has yet to face an [NCAA Division](https://www.google.com/search?q=NCAA+Division+college+basketball) I opponent this season; [Arnez Anderson](https://www.google.com/search?q=Arnez+Anderson+college+basketball) leads the Phoenix at 17.2 points per game.\n\n[North Alabama](https://www.google.com/search?q=North+Alabama+college+basketball) is 25-0 against non-Division I opponents since moving up to Division I, a streak it will look to extend in Florence.",
-      social: {
-        url: "https://x.com/search?q=Cumberland%20North%20Alabama&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Cumberland+vs+North+Alabama"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2453.png"
-    },
-    "grarf-MNCAAB-8d8df2ef9e5e47f5aa21e70f2f399d13": {
-      gameId: "grarf-MNCAAB-8d8df2ef9e5e47f5aa21e70f2f399d13",
-      league: "MNCAAB",
-      espnEventId: "401926798",
-      status: "scheduled",
-      awayTeam: "KCU",
-      homeTeam: "Liberty",
-      awayTeamAbbrev: "KCU",
-      homeTeamAbbrev: "LIB",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "6-4",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png",
-      editorialHeadline: "Liberty looks to keep its perfect record against Kentucky Christian",
-      editorialBody: "[Liberty](https://www.google.com/search?q=Liberty+college+basketball) welcomes [Kentucky Christian](https://www.google.com/search?q=Kentucky+Christian+college+basketball) to [Liberty](https://www.google.com/search?q=Liberty+college+basketball) Arena looking to extend a series record that stands at 7-0.\n\n[The Flames](https://www.google.com/search?q=The+Flames+college+basketball) have won all four of the most recent meetings listed in the official series history, including a 98-57 result in the teams' previous meeting in November 2025.\n\nThe matchup gives [Liberty](https://www.google.com/search?q=Liberty+college+basketball) another home opportunity, while [Kentucky Christian](https://www.google.com/search?q=Kentucky+Christian+college+basketball) will try to break through against a Division I opponent that has consistently controlled this series.\n\nTipoff is scheduled for 7 p.m. Eastern, with ESPN+ carrying the game.",
-      gameCenter: {
-        url: "https://libertyflames.com/game-center/15802"
-      },
-      social: {
-        url: "https://x.com/search?q=KCU%20Liberty&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+KCU+vs+Liberty"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png"
-    },
-    "grarf-MNCAAB-660633d476c54089a84bb1a87209240e": {
-      gameId: "grarf-MNCAAB-660633d476c54089a84bb1a87209240e",
-      league: "MNCAAB",
-      espnEventId: "401925928",
-      status: "scheduled",
-      awayTeam: "SC State",
-      homeTeam: "N Kentucky",
-      awayTeamAbbrev: "SCST",
-      homeTeamAbbrev: "NKU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-6",
-      homeRecord: "6-5",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
-      editorialHeadline: "Northern Kentucky's winning run meets South Carolina State",
-      editorialBody: "[Northern Kentucky](https://www.google.com/search?q=Northern+Kentucky+college+basketball) welcomes [South Carolina State](https://www.google.com/search?q=South+Carolina+State+college+basketball) after stringing together three consecutive victories, including a 97-54 win over Defiance.\n\n[The Bulldogs](https://www.google.com/search?q=The+Bulldogs+college+basketball) also arrive with a recent win, having rallied past [Charleston Southern](https://www.google.com/search?q=Charleston+Southern+college+basketball) 59-54 behind a decisive second-half run.\n\n[South Carolina State](https://www.google.com/search?q=South+Carolina+State+college+basketball) enters at 4-6, while [Northern Kentucky](https://www.google.com/search?q=Northern+Kentucky+college+basketball) will have the home-court advantage at Truist Arena.\n\nThe matchup gives both teams an opportunity to build on a positive result before their next stretch of nonconference games.",
-      social: {
-        url: "https://x.com/search?q=SC%20State%20N%20Kentucky&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+SC+State+vs+N+Kentucky"
-      }
-    },
-    "grarf-MNCAAB-42a3f55a19b542309d989d2c1f262d5a": {
-      gameId: "grarf-MNCAAB-42a3f55a19b542309d989d2c1f262d5a",
-      league: "MNCAAB",
-      espnEventId: "401918963",
-      status: "scheduled",
-      awayTeam: "UNC Greensboro",
-      homeTeam: "NC State",
-      awayTeamAbbrev: "UNCG",
-      homeTeamAbbrev: "NCSU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-6",
-      homeRecord: "8-2",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2430.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/152.png",
-      editorialHeadline: "UNCG gets an in-state shot at NC State",
-      editorialBody: "[UNC Greensboro](https://www.google.com/search?q=UNC+Greensboro+college+basketball) heads to Raleigh for the 14th meeting between the in-state programs.\n\n[NC State](https://www.google.com/search?q=NC+State+college+basketball) has dominated the series, holding a 12-1 advantage, including a 110-64 win in the teams' most recent meeting in November 2025.\n\n[UNCG](https://www.google.com/search?q=UNC+Greensboro+college+basketball) enters at 4-6 and [NC State](https://www.google.com/search?q=NC+State+college+basketball) at 8-2, with the Wolfpack carrying the stronger early-season record and home-court advantage.\n\n[The Spartans](https://www.google.com/search?q=The+Spartans+college+basketball)' previous win in the series came in 2017, giving them a significant opportunity to challenge the historical pattern.",
-      gameCenter: {
-        url: "https://uncgspartans.com/news/2026/12/10/mens-basketball-mens-basketball-nc-state-face-off-friday.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=UNC%20Greensboro%20NC%20State&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+UNC+Greensboro+vs+NC+State"
-      }
-    },
-    "grarf-MNCAAB-333161a276ce48dba1f8b46e118ce846": {
-      gameId: "grarf-MNCAAB-333161a276ce48dba1f8b46e118ce846",
-      league: "MNCAAB",
-      espnEventId: "401906856",
-      status: "scheduled",
-      awayTeam: "Tennessee",
-      homeTeam: "Purdue",
-      awayTeamAbbrev: "TENN",
-      homeTeamAbbrev: "PUR",
-      awayRecord: "8-2",
-      homeRecord: "5-6",
-      awayScore: 0,
-      homeScore: 0,
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
-      editorialHeadline: "No. 17 Tennessee visits Purdue in a high-major nonconference test",
-      editorialBody: "No. 17 [Tennessee](https://www.google.com/search?q=Tennessee+college+basketball) travels to Mackey Arena to face [Purdue](https://www.google.com/search?q=Purdue+college+basketball) in a nationally relevant nonconference matchup.\n\nBoth programs bring recent NCAA Tournament pedigree to the floor, including a 2024 [Elite Eight](https://www.google.com/search?q=Elite+Eight+college+basketball) meeting between the schools.\n\n[The Vols](https://www.google.com/search?q=The+Vols+college+basketball) enter with the stronger early-season resume, while [Purdue](https://www.google.com/search?q=Purdue+college+basketball) looks to defend home court in a game that could shape each team's December momentum."
-    },
-    "grarf-MNCAAB-7a5f09da4cc44f93b95e861a5bdb93c7": {
-      gameId: "grarf-MNCAAB-7a5f09da4cc44f93b95e861a5bdb93c7",
-      league: "MNCAAB",
-      espnEventId: "401924923",
-      status: "scheduled",
-      awayTeam: "Wyoming",
-      homeTeam: "Colorado St",
-      awayTeamAbbrev: "WYO",
-      homeTeamAbbrev: "CSU",
-      awayRecord: "8-2",
-      homeRecord: "7-4",
-      awayScore: 0,
-      homeScore: 0,
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/36.png"
-    },
-    "grarf-MNCAAB-51c095a693ea4d0bb2f91c768b021e44": {
-      gameId: "grarf-MNCAAB-51c095a693ea4d0bb2f91c768b021e44",
-      league: "MNCAAB",
-      espnEventId: "401911402",
-      status: "scheduled",
-      awayTeam: "Grand Canyon",
-      homeTeam: "Memphis",
-      awayTeamAbbrev: "GCU",
-      homeTeamAbbrev: "MEM",
-      awayRecord: "9-1",
-      homeRecord: "7-3",
-      awayScore: 0,
-      homeScore: 0,
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
-      watch: {
-        url: "https://www.espn.com/watch/player/_/eventCalendarId/401911402?playLocation=where-to-watch%3Aguide"
-      }
-    },
-    "grarf-MNCAAB-9a55fb4618834f7a84f4fb42bded9d2a": {
-      gameId: "grarf-MNCAAB-9a55fb4618834f7a84f4fb42bded9d2a",
-      league: "MNCAAB",
-      espnEventId: "401909803",
-      status: "scheduled",
-      awayTeam: "Wichita St",
-      homeTeam: "Kansas St",
-      awayTeamAbbrev: "WICH",
-      homeTeamAbbrev: "KSU",
-      awayRecord: "9-1",
-      homeRecord: "4-6",
-      awayScore: 0,
-      homeScore: 0,
-      statusDetail: "12/11 - 8:30 PM EST",
-      startTimeMs: 1797039e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2306.png",
-      watch: {
-        url: "https://www.tntdrama.com/watchtnt/east"
-      }
-    },
-    "grarf-MNCAAB-d398133d38074b1f8fe5db7a0a9fbf33": {
-      gameId: "grarf-MNCAAB-d398133d38074b1f8fe5db7a0a9fbf33",
-      league: "MNCAAB",
-      espnEventId: "401925016",
-      status: "scheduled",
-      awayTeam: "Lamar",
-      homeTeam: "Oregon St",
-      awayTeamAbbrev: "LAM",
-      homeTeamAbbrev: "ORST",
-      awayRecord: "6-4",
-      homeRecord: "10-0",
-      awayScore: 0,
-      homeScore: 0,
-      statusDetail: "12/11 - 9:30 PM EST",
-      startTimeMs: 17970426e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2320.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png"
-    },
-    "grarf-MNCAAB-4cb2e1f69c9c450e8cf670d751aa7a31": {
-      gameId: "grarf-MNCAAB-4cb2e1f69c9c450e8cf670d751aa7a31",
-      league: "MNCAAB",
-      espnEventId: "401917566",
-      status: "scheduled",
-      awayTeam: "Prairie View",
-      homeTeam: "San Diego",
-      awayTeamAbbrev: "PV",
-      homeTeamAbbrev: "USD",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-7",
-      homeRecord: "8-3",
-      statusDetail: "12/11 - 9:30 PM EST",
-      startTimeMs: 17970426e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/301.png",
-      editorialHeadline: "San Diego can match a program-best Division I start",
-      editorialBody: "[San Diego](https://www.google.com/search?q=San+Diego+college+basketball) hosts [Prairie View](https://www.google.com/search?q=Prairie+View+college+basketball) A&M with a chance to reach 9-3 and tie the best 12-game start of its Division I era.\n\n[The Toreros](https://www.google.com/search?q=The+Toreros+college+basketball) are 8-3 after a 66-59 loss to No. 22 USC, a game in which they stayed within one point late in the second half before USC pulled away.\n\n[Prairie View](https://www.google.com/search?q=Prairie+View+college+basketball) A&M enters at 3-7 and is coming off a 68-75 loss at Pepperdine.\n\n[San Diego](https://www.google.com/search?q=San+Diego+college+basketball) has the stronger early-season record and home advantage, but the immediate storyline is whether [the Toreros](https://www.google.com/search?q=The+Toreros+college+basketball) can turn the opportunity into a milestone start.",
-      gameCenter: {
-        url: "https://usdtoreros.com/news/2026/12/10/mens-basketball-toreros-and-panthers-set-to-face-off-at-jcp-on-friday.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=Prairie%20View%20San%20Diego&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Prairie+View+vs+San+Diego"
-      },
-      watch: {
-        url: "https://www.espn.com/watch/player/_/eventCalendarId/401917566?playLocation=where-to-watch%3Aguide"
-      }
-    },
-    "grarf-MNCAAB-28aa40eb655a4af4a14d9a8f2f58020f": {
-      gameId: "grarf-MNCAAB-28aa40eb655a4af4a14d9a8f2f58020f",
-      league: "MNCAAB",
-      espnEventId: "401925883",
-      status: "scheduled",
-      awayTeam: "Montana St",
-      homeTeam: "San Diego St",
-      awayTeamAbbrev: "MTST",
-      homeTeamAbbrev: "SDSU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "5-5",
-      homeRecord: "7-2",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
-      editorialHeadline: "San Diego State's home form faces a test from Montana State",
-      editorialBody: "[Montana State](https://www.google.com/search?q=Montana+State+college+basketball) visits [San Diego State](https://www.google.com/search?q=San+Diego+State+college+basketball) at Viejas Arena, where the Aztecs have established a strong early-season home record.\n\n[San Diego State](https://www.google.com/search?q=San+Diego+State+college+basketball) enters at 7-2 after an 87-62 win over UNLV, while [Montana State](https://www.google.com/search?q=Montana+State+college+basketball) is 5-5 and coming off a 121-49 victory over [West Coast Baptist](https://www.google.com/search?q=West+Coast+Baptist+college+basketball).\n\nThe matchup offers a contrast between the Aztecs' stronger overall start and a Bobcats team that has shown offensive potential but struggled away from home.\n\n[San Diego State's](https://www.google.com/search?q=San+Diego+State+college+basketball) rebounding advantage and home-court performance are important factors to watch.",
-      gameCenter: {
-        url: "https://msubobcats.com/game-center/7953"
-      },
-      social: {
-        url: "https://x.com/search?q=Montana%20St%20San%20Diego%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Montana+St+vs+San+Diego+St"
-      }
-    },
-    "grarf-MNCAAB-a4acabda608845c0a61d801550760bdf": {
-      gameId: "grarf-MNCAAB-a4acabda608845c0a61d801550760bdf",
-      league: "MNCAAB",
-      espnEventId: "401927391",
-      status: "scheduled",
-      awayTeam: "Northern Iowa",
-      homeTeam: "UC Irvine",
-      awayTeamAbbrev: "UNI",
-      homeTeamAbbrev: "UCI",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "5-6",
-      homeRecord: "6-3",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2460.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/300.png",
-      editorialHeadline: "UC Irvine puts its home winning streak on the line against UNI",
-      editorialBody: "[Northern Iowa](https://www.google.com/search?q=Northern+Iowa+college+basketball) travels to Irvine for the final game of its nonconference schedule, looking for its first road victory of the season.\n\n[The Panthers](https://www.google.com/search?q=The+Panthers+college+basketball) are 5-6, while [UC Irvine](https://www.google.com/search?q=UC+Irvine+college+basketball) enters at 6-3 and has won three straight, including a 77-57 victory over [UC San Diego](https://www.google.com/search?q=UC+San+Diego+college+basketball).\n\n[The Anteaters](https://www.google.com/search?q=The+Anteaters+college+basketball) are also the reigning [Big West](https://www.google.com/search?q=Big+West+college+basketball) champions and have opened conference play 2-0.\n\nThe teams have split their two previous meetings, making this a useful measuring stick for both programs before the next phase of their schedules.",
-      gameCenter: {
-        url: "https://unipanthers.com/game-center/8509"
-      },
-      social: {
-        url: "https://x.com/search?q=Northern%20Iowa%20UC%20Irvine&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Northern+Iowa+vs+UC+Irvine"
-      }
-    },
-    "grarf-MNCAAB-5ede86972d2c42fe942543a673f7015e": {
-      gameId: "grarf-MNCAAB-5ede86972d2c42fe942543a673f7015e",
-      league: "MNCAAB",
-      espnEventId: "401911710",
-      status: "scheduled",
-      awayTeam: "Tennessee St",
-      homeTeam: "W Illinois",
-      awayTeamAbbrev: "TNST",
-      homeTeamAbbrev: "WIU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "5-4",
-      homeRecord: "3-9",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2710.png",
-      editorialHeadline: "Tennessee State opens OVC play on a three-game winning streak",
-      editorialBody: "[Tennessee State](https://www.google.com/search?q=Tennessee+State+college+basketball) opens its [Ohio Valley Conference](https://www.google.com/search?q=Ohio+Valley+Conference+college+basketball) schedule with a road trip to [Western Illinois](https://www.google.com/search?q=Western+Illinois+college+basketball).\n\n[The Tigers](https://www.google.com/search?q=The+Tigers+college+basketball) enter at 5-4 and have won three straight, including a 114-60 victory over Oakwood on December 9.\n\n[Western Illinois](https://www.google.com/search?q=Western+Illinois+college+basketball) is 3-9, giving [Tennessee State](https://www.google.com/search?q=Tennessee+State+college+basketball) an opportunity to carry its recent momentum into conference competition.\n\n[The Leathernecks](https://www.google.com/search?q=The+Leathernecks+college+basketball) have home court at [Western Hall](https://www.google.com/search?q=Western+Hall+college+basketball), but [the Tigers](https://www.google.com/search?q=The+Tigers+college+basketball) arrive with the stronger recent form.",
-      gameCenter: {
-        url: "https://tsutigers.com/news/2026/12/10/mens-basketball-mens-basketball-game-information-the-western-illinois-road-game"
-      },
-      social: {
-        url: "https://x.com/search?q=Tennessee%20St%20W%20Illinois&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Tennessee+St+vs+W+Illinois"
-      }
-    },
-    "grarf-MNCAAB-5a8f184392c54f5a8c3b7a9d495ab72b": {
-      gameId: "grarf-MNCAAB-5a8f184392c54f5a8c3b7a9d495ab72b",
-      league: "MNCAAB",
-      espnEventId: "401912236",
-      status: "scheduled",
-      awayTeam: "Army",
-      homeTeam: "Columbia",
-      awayTeamAbbrev: "ARMY",
-      homeTeamAbbrev: "COLU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "6-6",
-      homeRecord: "7-4",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/171.png",
-      editorialHeadline: "Army and Columbia renew a series after an eight-year gap",
-      editorialBody: "[Army](https://www.google.com/search?q=Army+college+basketball) visits [Columbia](https://www.google.com/search?q=Columbia+college+basketball) in the programs' first meeting since the 2017-18 season and the 60th matchup in the series.\n\n[The Black Knights](https://www.google.com/search?q=The+Black+Knights+college+basketball) enter at 6-6 and have won their last two meetings with [the Lions](https://www.google.com/search?q=The+Lions+college+basketball), while [Columbia](https://www.google.com/search?q=Columbia+college+basketball) is 7-4 and returns home after a 69-59 loss to Hofstra.\n\n[Columbia](https://www.google.com/search?q=Columbia+college+basketball)'s [Connor Igoe](https://www.google.com/search?q=Connor+Igoe+college+basketball) has been a standout on the glass and as a facilitator, leading the [Ivy League](https://www.google.com/search?q=Ivy+League+college+basketball) in rebounds and assists per game.\n\n[The Lions](https://www.google.com/search?q=The+Lions+college+basketball) will look to respond at [Levien Gymnasium](https://www.google.com/search?q=Levien+Gymnasium+college+basketball), while [Army](https://www.google.com/search?q=Army+college+basketball) has a chance to extend its recent head-to-head edge.",
-      gameCenter: {
-        url: "https://goarmywestpoint.com/game-center/20260"
-      },
-      social: {
-        url: "https://x.com/search?q=Army%20Columbia&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+Army+vs+Columbia"
-      }
-    },
-    "grarf-MNCAAB-d577c85c1b9c475599aa583770fd0f4e": {
-      gameId: "grarf-MNCAAB-d577c85c1b9c475599aa583770fd0f4e",
-      league: "MNCAAB",
-      espnEventId: "401927355",
-      status: "scheduled",
-      awayTeam: "NC Central",
-      homeTeam: "Drake",
-      awayTeamAbbrev: "NCCU",
-      homeTeamAbbrev: "DRKE",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-8",
-      homeRecord: "5-5",
-      statusDetail: "12/11 - 7:30 PM EST",
-      startTimeMs: 17970354e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
-      editorialHeadline: "Drake's perimeter shooting meets NCCU's long road trip",
-      editorialBody: "[North Carolina Central](https://www.google.com/search?q=North+Carolina+Central+college+basketball) begins its longest road trip of the regular season with a visit to [Drake](https://www.google.com/search?q=Drake+college+basketball) in Des Moines.\n\n[The Eagles](https://www.google.com/search?q=The+Eagles+college+basketball) are 3-8 after a 93-63 loss at VCU, while [Drake](https://www.google.com/search?q=Drake+college+basketball) enters at 5-5 with wins over Charleston and [North Dakota State](https://www.google.com/search?q=North+Dakota+State+college+basketball) and a competitive loss to No. 8 [Michigan State](https://www.google.com/search?q=Michigan+State+college+basketball).\n\n[The Bulldogs](https://www.google.com/search?q=The+Bulldogs+college+basketball)' 37.7% three-point shooting and 9.1 steals per game are central strengths, led offensively by [Jon Carroll](https://www.google.com/search?q=Jon+Carroll+college+basketball), who averages 16.2 points and 6.9 rebounds.\n\n[NCCU](https://www.google.com/search?q=NC+Central+college+basketball) coach [LeVelle Moton](https://www.google.com/search?q=LeVelle+Moton+college+basketball) is also approaching a milestone, sitting five wins short of 300 career victories.",
-      gameCenter: {
-        url: "https://nccueaglepride.com/news/2026/12/10/mens-basketball-eagles-begin-weekend-with-road-trip-to-drake.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=NC%20Central%20Drake&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+M+Basketball+NC+Central+vs+Drake"
-      }
-    },
-    "grarf-WNCAAB-3a831f3d8dfd41d58fea1254eee6b917": {
-      gameId: "grarf-WNCAAB-3a831f3d8dfd41d58fea1254eee6b917",
-      league: "WNCAAB",
-      espnEventId: "401921855",
-      status: "scheduled",
-      awayTeam: "Michigan",
-      homeTeam: "Maryland",
-      awayTeamAbbrev: "MICH",
-      homeTeamAbbrev: "MD",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "10-0",
-      homeRecord: "8-2",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
-      editorialHeadline: "Unbeaten No. 2 Michigan opens Big Ten play at No. 16 Maryland",
-      editorialBody: "[Michigan](https://www.google.com/search?q=Michigan+women's+college+basketball) takes a 10-0 record and a No. 2 national ranking to [College Park](https://www.google.com/search?q=College+Park+women's+college+basketball) for a conference opener against No. 16 [Maryland](https://www.google.com/search?q=Maryland+women's+college+basketball).\n\n[The Terrapins](https://www.google.com/search?q=The+Terrapins+women's+college+basketball) are 8-2, giving the Wolverines an immediate test as they begin Big Ten play on the road.\n\n[Michigan](https://www.google.com/search?q=Michigan+women's+college+basketball) has won six consecutive Big Ten openers, but [Maryland](https://www.google.com/search?q=Maryland+women's+college+basketball) handed the Wolverines their most recent defeat in a conference opener during the 2019-20 season.\n\nThe game is scheduled for [Xfinity Center](https://www.google.com/search?q=Xfinity+Center+women's+college+basketball), with coverage on Peacock and NBCSN.",
-      gameCenter: {
-        url: "https://mgoblue.com/game-center/30908"
-      },
-      social: {
-        url: "https://x.com/search?q=Michigan%20Maryland&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Michigan+vs+Maryland"
-      }
-    },
-    "grarf-WNCAAB-69d9e3a2ba584bcca20952a4b23d5c73": {
-      gameId: "grarf-WNCAAB-69d9e3a2ba584bcca20952a4b23d5c73",
-      league: "WNCAAB",
-      espnEventId: "401918900",
-      status: "scheduled",
-      awayTeam: "Bakersfield",
-      homeTeam: "UCLA",
-      awayTeamAbbrev: "CSUB",
-      homeTeamAbbrev: "UCLA",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-7",
-      homeRecord: "9-0",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
-      editorialHeadline: "Undefeated No. 10 UCLA hosts Bakersfield before its final home nonconference test",
-      editorialBody: "[UCLA](https://www.google.com/search?q=UCLA+women's+college+basketball) returns to [Pauley Pavilion](https://www.google.com/search?q=Pauley+Pavilion+women's+college+basketball) at 9-0 and ranked No. 10, hosting [CSU Bakersfield](https://www.google.com/search?q=CSU+Bakersfield+women's+college+basketball) in its final home nonconference game of the season.\n\n[The Roadrunners](https://www.google.com/search?q=The+Roadrunners+women's+college+basketball) enter at 2-7, making this a significant opportunity for the Bruins to protect their unbeaten record before a tougher stretch ahead.\n\n[UCLA](https://www.google.com/search?q=UCLA+women's+college+basketball) is also coming off an 81-70 road win at Oregon.\n\nThe game includes the Bruins' annual [Teddy Bear Toss](https://www.google.com/search?q=Teddy+Bear+Toss+women's+college+basketball) at halftime and is available on B1G+, with a free stream on the [Big Ten Women's](https://www.google.com/search?q=Big+Ten+Women+women's+college+basketball) [Basketball YouTube](https://www.google.com/search?q=Basketball+YouTube+women's+college+basketball) channel.",
-      gameCenter: {
-        url: "https://uclabruins.com/boxscore/19181"
-      },
-      social: {
-        url: "https://x.com/search?q=Bakersfield%20UCLA&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Bakersfield+vs+UCLA"
-      }
-    },
-    "grarf-WNCAAB-c1334763915d4f6683ccd0c0efe76118": {
-      gameId: "grarf-WNCAAB-c1334763915d4f6683ccd0c0efe76118",
-      league: "WNCAAB",
-      espnEventId: "401913839",
-      status: "scheduled",
-      awayTeam: "Houston",
-      homeTeam: "Rice",
-      awayTeamAbbrev: "HOU",
-      homeTeamAbbrev: "RICE",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "9-2",
-      homeRecord: "9-1",
-      statusDetail: "12/11 - 12:15 PM EST",
-      startTimeMs: 17970093e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
-      editorialHeadline: "Houston and Rice renew a city rivalry with matching top-10 records",
-      editorialBody: "[Houston](https://www.google.com/search?q=Houston+women's+college+basketball) and [Rice](https://www.google.com/search?q=Rice+women's+college+basketball) meet at Tudor Fieldhouse in the 62nd edition of their crosstown series, with both programs off to strong starts.\n\n[Rice](https://www.google.com/search?q=Rice+women's+college+basketball) enters at 9-1 and [Houston](https://www.google.com/search?q=Houston+women's+college+basketball) at 9-2, setting up a more competitive meeting than the historical series record might suggest: [Houston](https://www.google.com/search?q=Houston+women's+college+basketball) leads 48-13, but [Rice](https://www.google.com/search?q=Rice+women's+college+basketball) won the most recent matchup 70-56 last November.\n\n[Rice](https://www.google.com/search?q=Rice+women's+college+basketball)'s defense has been particularly effective, ranking among the national leaders in opponent field-goal and three-point percentage.\n\nThe game is scheduled for 11:15 a.m. Central; the schools' official listings differ on the video platform, with [Houston](https://www.google.com/search?q=Houston+women's+college+basketball) listing ESPN+ and [Rice](https://www.google.com/search?q=Rice+women's+college+basketball) listing ESPNU.",
-      gameCenter: {
-        url: "https://riceowls.com/game-center/29029"
-      },
-      social: {
-        url: "https://x.com/search?q=Houston%20Rice&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Houston+vs+Rice"
-      }
-    },
-    "grarf-WNCAAB-5e9fea1f9d11415783bfd03dd88f4d94": {
-      gameId: "grarf-WNCAAB-5e9fea1f9d11415783bfd03dd88f4d94",
-      league: "WNCAAB",
-      espnEventId: "401921601",
-      status: "scheduled",
-      awayTeam: "Sacramento St",
-      homeTeam: "Boise St",
-      awayTeamAbbrev: "SAC",
-      homeTeamAbbrev: "BOIS",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "6-4",
-      homeRecord: "5-5",
-      statusDetail: "12/11 - 8:30 PM EST",
-      startTimeMs: 1797039e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/16.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
-      editorialHeadline: "Boise State looks to preserve its unbeaten series record against Sacramento State",
-      editorialBody: "[Boise State](https://www.google.com/search?q=Boise+State+women's+college+basketball) hosts [Sacramento State](https://www.google.com/search?q=Sacramento+State+women's+college+basketball) at ExtraMile Arena with a 4-0 record in the all-time series.\n\n[The Broncos](https://www.google.com/search?q=The+Broncos+women's+college+basketball) enter at 5-5 and have lost three straight, while the Hornets are 6-4 and also arrive after a recent defeat.\n\n[Sacramento State's](https://www.google.com/search?q=Sacramento+State+women's+college+basketball) [Koko Akridge](https://www.google.com/search?q=Koko+Akridge+women's+college+basketball) has been a leading offensive option, averaging 17.6 points per game, while [Boise State](https://www.google.com/search?q=Boise+State+women's+college+basketball) will look to use home court to reverse its recent slide.\n\nThe game is scheduled for 6:30 p.m. [Mountain Time](https://www.google.com/search?q=Mountain+Time+women's+college+basketball) and will stream on [Pac](https://www.google.com/search?q=Pacific+women's+college+basketball)-12 YouTube.",
-      gameCenter: {
-        url: "https://broncosports.com/news/2026/12/10/womens-basketball-boise-state-hosts-sacramento-state-and-santa-clara"
-      },
-      social: {
-        url: "https://x.com/search?q=Sacramento%20St%20Boise%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Sacramento+St+vs+Boise+St"
-      }
-    },
-    "grarf-WNCAAB-71427aeefc964767ba4249e03c02c8c0": {
-      gameId: "grarf-WNCAAB-71427aeefc964767ba4249e03c02c8c0",
-      league: "WNCAAB",
-      espnEventId: "401917748",
-      status: "scheduled",
-      awayTeam: "San Diego St",
-      homeTeam: "Pacific",
-      awayTeamAbbrev: "SDSU",
-      homeTeamAbbrev: "PAC",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "5-6",
-      homeRecord: "4-5",
-      statusDetail: "12/11 - 9:00 PM EST",
-      startTimeMs: 17970408e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/279.png",
-      editorialHeadline: "San Diego State brings a fresh road win to Pacific",
-      editorialBody: "[San Diego State](https://www.google.com/search?q=San+Diego+State+women's+college+basketball) visits [Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) at the [Alex G. Spanos Center](https://www.google.com/search?q=Alex+G.+Spanos+Center+women's+college+basketball) after earning an 87-59 win at [Saint Mary's](https://www.google.com/search?q=Saint+Mary+women's+college+basketball).\n\n[The Aztecs](https://www.google.com/search?q=The+Aztecs+women's+college+basketball) shot 60 percent from the field in that victory and recorded 28 assists, a strong offensive performance after a difficult stretch of road games.\n\n[Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) is also coming off a win, having rallied past [UC Davis](https://www.google.com/search?q=UC+Davis+women's+college+basketball) 59-53 behind a strong second half and a 43-25 rebounding advantage.\n\nThe matchup pits [San Diego State's](https://www.google.com/search?q=San+Diego+State+women's+college+basketball) recent offensive rhythm against a [Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) team that has shown it can respond after falling behind. ESPN+ is the confirmed streaming option.",
-      gameCenter: {
-        url: "https://pacifictigers.com/sports/womens-basketball/schedule"
-      },
-      social: {
-        url: "https://x.com/search?q=San%20Diego%20St%20Pacific&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+San+Diego+St+vs+Pacific"
-      }
-    },
-    "grarf-WNCAAB-12e540cc15a04ac294030bb6c4565e7a": {
-      gameId: "grarf-WNCAAB-12e540cc15a04ac294030bb6c4565e7a",
-      league: "WNCAAB",
-      espnEventId: "401927519",
-      status: "scheduled",
-      awayTeam: "Southern Miss",
-      homeTeam: "Fresno St",
-      awayTeamAbbrev: "USM",
-      homeTeamAbbrev: "FRES",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "9-2",
-      homeRecord: "8-1",
-      statusDetail: "12/11 - 9:30 PM EST",
-      startTimeMs: 17970426e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
-      editorialHeadline: "Fresno State aims for an eighth straight win against Southern Miss",
-      editorialBody: "[Fresno State](https://www.google.com/search?q=Fresno+State+women's+college+basketball) returns to the [Save Mart Center](https://www.google.com/search?q=Save+Mart+Center+women's+college+basketball) looking to extend a seven-game winning streak against a [Southern Miss](https://www.google.com/search?q=Southern+Miss+women's+college+basketball) team that has also started strongly.\n\n[The Bulldogs](https://www.google.com/search?q=The+Bulldogs+women's+college+basketball) are 8-1 and have won four straight at home, while [Southern Miss](https://www.google.com/search?q=Southern+Miss+women's+college+basketball) arrives at 9-2.\n\n[Fresno State's](https://www.google.com/search?q=Fresno+State+women's+college+basketball) most recent victory was an 87-47 result over [Saint Mary's](https://www.google.com/search?q=Saint+Mary+women's+college+basketball), a performance that extended its streak to seven.\n\n[The Golden Eagles](https://www.google.com/search?q=The+Golden+Eagles+women's+college+basketball) provide a substantial test for a Bulldogs team trying to carry its momentum into the next phase of the schedule. [Pac](https://www.google.com/search?q=Pacific+women's+college+basketball)-12 YouTube is the confirmed broadcast.",
-      gameCenter: {
-        url: "https://gobulldogs.com/news/2026/12/10/womens-basketball-bulldogs-set-sights-on-eighth-straight-win-as-southern-miss-comes-to-town"
-      },
-      social: {
-        url: "https://x.com/search?q=Southern%20Miss%20Fresno%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Southern+Miss+vs+Fresno+St"
-      }
-    },
-    "grarf-WNCAAB-3dcc71d236f441b3bf9bdc41d076028b": {
-      gameId: "grarf-WNCAAB-3dcc71d236f441b3bf9bdc41d076028b",
-      league: "WNCAAB",
-      espnEventId: "401911773",
-      status: "scheduled",
-      awayTeam: "Howard",
-      homeTeam: "St Bonaventure",
-      awayTeamAbbrev: "HOW",
-      homeTeamAbbrev: "SBU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-7",
-      homeRecord: "7-3",
-      statusDetail: "12/11 - 6:00 PM EST",
-      startTimeMs: 179703e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/47.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/179.png",
-      editorialHeadline: "Howard's momentum meets a Bonnies team built for close finishes",
-      editorialBody: "[Howard](https://www.google.com/search?q=Howard+women's+college+basketball) visits [St. Bonaventure](https://www.google.com/search?q=St.+Bonaventure+women's+college+basketball) after an emphatic 83-64 win over [Monmouth](https://www.google.com/search?q=Monmouth+women's+college+basketball), with [Destiny Bynum-Johnson](https://www.google.com/search?q=Destiny+Bynum-Johnson+women's+college+basketball) scoring a career-high 24 points.\n\n[The Bonnies](https://www.google.com/search?q=The+Bonnies+women's+college+basketball) are 7-3 and have won their last two games, including a 60-57 overtime victory at Cornell.\n\n[St. Bonaventure's](https://www.google.com/search?q=St.+Bonaventure+women's+college+basketball) first 10 games have frequently been close, with four decided by five points or fewer.\n\n[Howard](https://www.google.com/search?q=Howard+women's+college+basketball), the defending MEAC champion, will test that close-game resilience in a nonconference matchup at the [Reilly Center. ESPN](https://www.google.com/search?q=Reilly+Center.+ESPN+women's+college+basketball)+ is the confirmed video platform.",
-      gameCenter: {
-        url: "https://gobonnies.com/news/2026/12/10/bonnies-return-home-to-host-howard-in-friday-night-womens-basketball.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=Howard%20St%20Bonaventure&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Howard+vs+St+Bonaventure"
-      }
-    },
-    "grarf-WNCAAB-c9238aabc10b4df990dcf3818f6d162e": {
-      gameId: "grarf-WNCAAB-c9238aabc10b4df990dcf3818f6d162e",
-      league: "WNCAAB",
-      espnEventId: "401919429",
-      status: "scheduled",
-      awayTeam: "Monmouth",
-      homeTeam: "Coppin St",
-      awayTeamAbbrev: "MONM",
-      homeTeamAbbrev: "COPP",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "7-3",
-      homeRecord: "3-9",
-      statusDetail: "12/11 - 6:00 PM EST",
-      startTimeMs: 179703e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2405.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png",
-      editorialHeadline: "Monmouth looks to bounce back against a Coppin State team coming off a road win",
-      editorialBody: "[Monmouth](https://www.google.com/search?q=Monmouth+women's+college+basketball) travels to Baltimore to close a three-game road trip against [Coppin State](https://www.google.com/search?q=Coppin+State+women's+college+basketball).\n\n[The Hawks](https://www.google.com/search?q=The+Hawks+women's+college+basketball) are 7-3 and are coming off a loss to [Howard](https://www.google.com/search?q=Howard+women's+college+basketball), while [Coppin State](https://www.google.com/search?q=Coppin+State+women's+college+basketball) enters at 3-9 after earning a 63-61 road win over LIU.\n\nThat result was only the Eagles' third win of the season, but it gives them a timely boost before returning home.\n\nThe game is scheduled for 6 p.m. Eastern at the Physical Education Complex Arena, with the [MEAC Network](https://www.google.com/search?q=MEAC+Network+women's+college+basketball) carrying the broadcast.",
-      gameCenter: {
-        url: "https://coppinstatesports.com/schedule.aspx?path=wbball&season=2026-27"
-      },
-      social: {
-        url: "https://x.com/search?q=Monmouth%20Coppin%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Monmouth+vs+Coppin+St"
-      }
-    },
-    "grarf-WNCAAB-1ed5df775b6242fdbe3958d99a745e22": {
-      gameId: "grarf-WNCAAB-1ed5df775b6242fdbe3958d99a745e22",
-      league: "WNCAAB",
-      espnEventId: "401918559",
-      status: "scheduled",
-      awayTeam: "Jackson St",
-      homeTeam: "N'Western St",
-      awayTeamAbbrev: "JKST",
-      homeTeamAbbrev: "NWST",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "2-5",
-      homeRecord: "4-6",
-      statusDetail: "12/11 - 1:00 PM EST",
-      startTimeMs: 1797012e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2466.png",
-      editorialHeadline: "Jackson State takes its road trip to Northwestern State",
-      editorialBody: "[Jackson State](https://www.google.com/search?q=Jackson+State+women's+college+basketball) visits [Northwestern State](https://www.google.com/search?q=Northwestern+State+women's+college+basketball) at Prather Coliseum in a nonconference matchup between programs looking to build consistency.\n\n[Northwestern State](https://www.google.com/search?q=Northwestern+State+women's+college+basketball) enters with a 4-6 record, while [Jackson State](https://www.google.com/search?q=Jackson+State+women's+college+basketball) is 2-5 and has played much of its early schedule away from home.\n\n[The Lady Demons](https://www.google.com/search?q=The+Lady+Demons+women's+college+basketball) have recorded wins over LSU-Shreveport, [Alabama State](https://www.google.com/search?q=Alabama+State+women's+college+basketball) and Louisiana, while the [Lady Tigers](https://www.google.com/search?q=Lady+Tigers+women's+college+basketball)' most recent victory came against Louisiana on November 29.\n\nHome court gives [Northwestern State](https://www.google.com/search?q=Northwestern+State+women's+college+basketball) an opportunity to improve its record, while [Jackson State](https://www.google.com/search?q=Jackson+State+women's+college+basketball) will look to turn its road experience into a positive result.",
-      gameCenter: {
-        url: "https://www.southland.org/schedule.aspx?schedule=2241"
-      },
-      social: {
-        url: "https://x.com/search?q=Jackson%20St%20N'Western%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Jackson+St+vs+N'Western+St"
-      }
-    },
-    "grarf-WNCAAB-7fa543ae1d3e470ba69890bf9924f06c": {
-      gameId: "grarf-WNCAAB-7fa543ae1d3e470ba69890bf9924f06c",
-      league: "WNCAAB",
-      espnEventId: "401923420",
-      status: "scheduled",
-      awayTeam: "SC State",
-      homeTeam: "Miss Valley St",
-      awayTeamAbbrev: "SCST",
-      homeTeamAbbrev: "MVSU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-7",
-      homeRecord: "0-10",
-      statusDetail: "12/11 - 1:00 PM EST",
-      startTimeMs: 1797012e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
-      editorialHeadline: "South Carolina State looks to hand winless Mississippi Valley State another setback",
-      editorialBody: "[South Carolina State](https://www.google.com/search?q=South+Carolina+State+women's+college+basketball) travels to [Mississippi Valley State](https://www.google.com/search?q=Mississippi+Valley+State+women's+college+basketball) seeking a response after a 74-60 loss to [Colorado State](https://www.google.com/search?q=Colorado+State+women's+college+basketball).\n\n[The Lady Bulldogs](https://www.google.com/search?q=The+Lady+Bulldogs+women's+college+basketball) are 4-7 and have a clear perimeter-scoring option in [Chase Thomas](https://www.google.com/search?q=Chase+Thomas+women's+college+basketball), who leads the team with 15.0 points per game and 21 made three-pointers.\n\n[Mississippi Valley State](https://www.google.com/search?q=Mississippi+Valley+State+women's+college+basketball) is 0-10 and enters after a 59-49 defeat to Mercer.\n\n[The Devilettes](https://www.google.com/search?q=The+Devilettes+women's+college+basketball) have struggled to generate efficient offense, shooting 32.8 percent from the field and 19 percent from three-point range.\n\nThe game is a nonconference meeting between MEAC and SWAC programs, with [SWAC TV](https://www.google.com/search?q=SWAC+TV+women's+college+basketball) carrying the broadcast.",
-      gameCenter: {
-        url: "https://www.scsuathletics.com/news/2026/12/11/womens-basketball-womens-basketball-travel-to-mississippi-valley-state-for-nonconference-showdown.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=SC%20State%20Miss%20Valley%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+SC+State+vs+Miss+Valley+St"
-      }
-    },
-    "grarf-WNCAAB-e02150c70ba14f478673e237e9d6a8ba": {
-      gameId: "grarf-WNCAAB-e02150c70ba14f478673e237e9d6a8ba",
-      league: "WNCAAB",
-      espnEventId: "401919945",
-      status: "scheduled",
-      awayTeam: "Mercyhurst",
-      homeTeam: "Cleveland St",
-      awayTeamAbbrev: "MERC",
-      homeTeamAbbrev: "CLE",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-7",
-      homeRecord: "5-4",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
-      editorialHeadline: "Cleveland State looks to extend its four-game winning streak against Mercyhurst",
-      editorialBody: "[Cleveland State](https://www.google.com/search?q=Cleveland+State+women's+college+basketball) hosts [Mercyhurst](https://www.google.com/search?q=Mercyhurst+women's+college+basketball) at [Woodling Gymnasium](https://www.google.com/search?q=Woodling+Gymnasium+women's+college+basketball) with a chance to extend its winning streak to five games and remain unbeaten at the venue this season.\n\n[The Vikings](https://www.google.com/search?q=The+Vikings+women's+college+basketball) enter at 5-4, while [Mercyhurst](https://www.google.com/search?q=Mercyhurst+women's+college+basketball) is 4-7.\n\nThis is only the second meeting between the programs and the first since [Mercyhurst](https://www.google.com/search?q=Mercyhurst+women's+college+basketball) joined Division I in 2024; [Cleveland State](https://www.google.com/search?q=Cleveland+State+women's+college+basketball) won the earlier matchup 84-56.\n\n[Mercyhurst](https://www.google.com/search?q=Mercyhurst+women's+college+basketball) arrives after a 68-42 victory over Niagara, so the visitors have an opportunity to test [the Vikings](https://www.google.com/search?q=The+Vikings+women's+college+basketball)' recent momentum.\n\nThe game is scheduled for 7 p.m. Eastern.",
-      gameCenter: {
-        url: "https://csuvikings.com/news/2026/12/10/cleveland-state-womens-basketball-set-to-host-mercyhurst-in-woodling-gymnasium.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=Mercyhurst%20Cleveland%20St&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Mercyhurst+vs+Cleveland+St"
-      }
-    },
-    "grarf-WNCAAB-ab95af9491e545088dfa87cf3f415981": {
-      gameId: "grarf-WNCAAB-ab95af9491e545088dfa87cf3f415981",
-      league: "WNCAAB",
-      espnEventId: "401918589",
-      status: "scheduled",
-      awayTeam: "LSU N Orleans",
-      homeTeam: "Bethune",
-      awayTeamAbbrev: "NOLA",
-      homeTeamAbbrev: "BCU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-9",
-      homeRecord: "5-4",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2443.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
-      editorialHeadline: "Bethune-Cookman seeks a fourth straight win in its rematch with LSU-New Orleans",
-      editorialBody: "[Bethune](https://www.google.com/search?q=Bethune+women's+college+basketball)-Cookman welcomes [LSU-New Orleans](https://www.google.com/search?q=LSU-New+Orleans+women's+college+basketball) for the Wildcats' final home game of 2026, looking to extend their winning streak to four.\n\n[Bethune](https://www.google.com/search?q=Bethune+women's+college+basketball)-Cookman is 5-4 and coming off a 114-38 win over [Webber International](https://www.google.com/search?q=Webber+International+women's+college+basketball), in which [Amiyah Ferguson](https://www.google.com/search?q=Amiyah+Ferguson+women's+college+basketball) scored a season-high 29 points and tied a program mark with seven three-pointers.\n\n[LSU-New Orleans](https://www.google.com/search?q=LSU-New+Orleans+women's+college+basketball) enters at 1-9 and is looking to reverse a difficult start to the season.\n\nThe teams met earlier in the campaign, when [Bethune](https://www.google.com/search?q=Bethune+women's+college+basketball)-Cookman won 72-56 on the road.\n\nThe rematch gives the Wildcats a chance to close their home calendar on a positive note.",
-      gameCenter: {
-        url: "https://bcuathletics.com/news/2026/12/10/womens-basketball-wildcats-host-rematch-with-lsu-new-orleans.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=LSU%20N%20Orleans%20Bethune&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+LSU+N+Orleans+vs+Bethune"
-      }
-    },
-    "grarf-WNCAAB-a326733882b44de28f5ab5399d78dada": {
-      gameId: "grarf-WNCAAB-a326733882b44de28f5ab5399d78dada",
-      league: "WNCAAB",
-      espnEventId: "401929112",
-      status: "scheduled",
-      awayTeam: "Shippensburg",
-      homeTeam: "Robert Morris",
-      awayTeamAbbrev: "SHIP",
-      homeTeamAbbrev: "RMU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "5-5",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2559.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
-      editorialHeadline: "Robert Morris hosts Shippensburg in a Division I exhibition",
-      editorialBody: "[Robert Morris](https://www.google.com/search?q=Robert+Morris+women's+college+basketball) welcomes [Shippensburg](https://www.google.com/search?q=Shippensburg+women's+college+basketball) to the [UPMC Events Center](https://www.google.com/search?q=UPMC+Events+Center+women's+college+basketball) for an exhibition matchup.\n\n[The Colonials](https://www.google.com/search?q=The+Colonials+women's+college+basketball) are 5-5 against Division I competition, while [Shippensburg](https://www.google.com/search?q=Shippensburg+women's+college+basketball)'s official schedule identifies the contest as an exhibition against a Division I opponent.\n\nThat distinction matters when assessing the result: the game provides [Shippensburg](https://www.google.com/search?q=Shippensburg+women's+college+basketball) with a high-level measuring stick, while [Robert Morris](https://www.google.com/search?q=Robert+Morris+women's+college+basketball) gets a nonconference tune-up.\n\nThe scheduled tip is 7 p.m. Eastern, and [Robert Morris](https://www.google.com/search?q=Robert+Morris+women's+college+basketball) lists a live video stream and live statistics for the game.",
-      gameCenter: {
-        url: "https://rmucolonials.com/coverage"
-      },
-      social: {
-        url: "https://x.com/search?q=Shippensburg%20Robert%20Morris&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Shippensburg+vs+Robert+Morris"
-      }
-    },
-    "grarf-WNCAAB-2ff7a8395ac64855a5c58560fe7ff697": {
-      gameId: "grarf-WNCAAB-2ff7a8395ac64855a5c58560fe7ff697",
-      league: "WNCAAB",
-      espnEventId: "401919955",
-      status: "scheduled",
-      awayTeam: "Framingham St",
-      homeTeam: "Stonehill",
-      awayTeamAbbrev: "FRSU",
-      homeTeamAbbrev: "STO",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "1-8",
-      statusDetail: "12/11 - 6:00 PM EST",
-      startTimeMs: 179703e7,
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png",
-      editorialHeadline: "Framingham State brings a winning record to Stonehill's final home nonconference game",
-      editorialBody: "[Stonehill](https://www.google.com/search?q=Stonehill+women's+college+basketball) hosts [Framingham State](https://www.google.com/search?q=Framingham+State+women's+college+basketball) at [Merkert Gymnasium](https://www.google.com/search?q=Merkert+Gymnasium+women's+college+basketball) in its final home nonconference game of the season.\n\n[The Skyhawks](https://www.google.com/search?q=The+Skyhawks+women's+college+basketball) enter at 1-8, while [Framingham State](https://www.google.com/search?q=Framingham+State+women's+college+basketball) is 6-3, giving the visitors the stronger record heading into the matchup.\n\n[Stonehill](https://www.google.com/search?q=Stonehill+women's+college+basketball)'s [Brooke Paquette](https://www.google.com/search?q=Brooke+Paquette+women's+college+basketball) has scored 1,164 career points and is approaching another place in the program's all-time scoring rankings.\n\nThe game gives [the Skyhawks](https://www.google.com/search?q=The+Skyhawks+women's+college+basketball) a chance to gain momentum at home against a [Division III](https://www.google.com/search?q=Division+III+women's+college+basketball) opponent, while [Framingham State](https://www.google.com/search?q=Framingham+State+women's+college+basketball) can add another road result to its winning record.\n\nCoverage is available on NESN+ and [NEC Front Row](https://www.google.com/search?q=NEC+Front+Row+women's+college+basketball).",
-      gameCenter: {
-        url: "https://stonehillskyhawks.com/news/2026/12/10/womens-basketball-set-to-welcome-framingham-state-on-nesn-friday.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=Framingham%20St%20Stonehill&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Basketball+Framingham+St+vs+Stonehill"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png"
-    },
-    "grarf-LALIGA-4e107737a2224adead693d3eb696d0d5": {
-      gameId: "grarf-LALIGA-4e107737a2224adead693d3eb696d0d5",
-      league: "LALIGA",
-      espnEventId: "401882773",
-      status: "scheduled",
-      awayTeam: "Sevilla",
-      homeTeam: "Elche",
-      awayTeamAbbrev: "SEV",
-      homeTeamAbbrev: "ELC",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "7-4-4",
-      homeRecord: "2-5-8",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970192e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
-      editorialHeadline: "New Elche coach faces immediate test against improving Sevilla",
-      editorialBody: "[Elche](https://www.google.com/search?q=Elche+La+Liga) host [Sevilla](https://www.google.com/search?q=Sevilla+La+Liga) in a meeting between a side fighting near the bottom of the table and one trying to consolidate a place in the top half.\n\n[Elche](https://www.google.com/search?q=Elche+La+Liga) sit 19th with 11 points from 15 matches, while [Sevilla](https://www.google.com/search?q=Sevilla+La+Liga) are fifth with 25 points.\n\n[Sevilla](https://www.google.com/search?q=Sevilla+La+Liga) have scored 14 goals across their last three outings in all competitions, although several players remain unavailable through injury.\n\n[Elche](https://www.google.com/search?q=Elche+La+Liga) begin a new chapter under [Pepe Contreras](https://www.google.com/search?q=Pepe+Contreras+La+Liga), who takes charge for the first time following [Mart\xEDn Anselmi's](https://www.google.com/search?q=Mart%C3%ADn+Anselmi+La+Liga) departure; suspended midfielder [Facundo Buonanotte](https://www.google.com/search?q=Facundo+Buonanotte+La+Liga) is also unavailable.\n\nThe match is at the [Mart\xEDnez Valero](https://www.google.com/search?q=Mart%C3%ADnez+Valero+La+Liga), with kickoff at 9 p.m. local time.",
-      gameCenter: {
-        url: "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-elche-cf-sevilla-fc-16"
-      },
-      social: {
-        url: "https://x.com/search?q=Elche%20Sevilla&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=LALIGA+Elche+vs+Sevilla"
-      }
-    },
-    "grarf-BUNDESLIGA-c76ee89db47741e7a1fef7c382de572e": {
-      gameId: "grarf-BUNDESLIGA-c76ee89db47741e7a1fef7c382de572e",
-      league: "BUNDESLIGA",
-      espnEventId: "401884704",
-      status: "scheduled",
-      awayTeam: "Schalke",
-      homeTeam: "Hamburg",
-      awayTeamAbbrev: "S04",
-      homeTeamAbbrev: "HSV",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "1-4-7",
-      homeRecord: "5-1-6",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970174e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
-      editorialHeadline: "Hamburg's home momentum meets Schalke's scoring crisis",
-      editorialBody: "[Hamburger SV](https://www.google.com/search?q=Hamburger+SV+Bundesliga) welcome [Schalke](https://www.google.com/search?q=Schalke+Bundesliga) to Volksparkstadion in a matchup with significant consequences for the lower half of [the Bundesliga](https://www.google.com/search?q=The+Bundesliga) table.\n\n[Hamburg](https://www.google.com/search?q=Hamburg+Bundesliga) are 11th with 16 points and have lost only once in their four most recent league matches.\n\n[Schalke](https://www.google.com/search?q=Schalke+Bundesliga) sit 16th with seven points and have gone 10 competitive games without a win; they have also struggled badly for goals in the league.\n\n[The Bundesliga's](https://www.google.com/search?q=The+Bundesliga) official preview highlights a possible milestone for [Schalke](https://www.google.com/search?q=Schalke+Bundesliga) striker [Edin D\u017Eeko](https://www.google.com/search?q=Edin+D%C5%BEeko+Bundesliga): another [Bundesliga](https://www.google.com/search?q=Bundesliga) goal would make him the oldest scorer in the competition's history.\n\n[Hamburg](https://www.google.com/search?q=Hamburg+Bundesliga)'s [Warmed Omari](https://www.google.com/search?q=Warmed+Omari+Bundesliga) is unavailable after suffering a ligament tear.",
-      gameCenter: {
-        url: "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/13/hamburger-sv-vs-fc-schalke-04/liveticker"
-      },
-      social: {
-        url: "https://x.com/search?q=Hamburg%20Schalke&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=BUNDESLIGA+Hamburg+vs+Schalke"
-      }
-    },
-    "grarf-SERIEA-ff111d8c03f04ba0aae8814b4e247d20": {
-      gameId: "grarf-SERIEA-ff111d8c03f04ba0aae8814b4e247d20",
-      league: "SERIEA",
-      espnEventId: "401874775",
-      status: "scheduled",
-      awayTeam: "Frosinone",
-      homeTeam: "Udinese",
-      awayTeamAbbrev: "FRO",
-      homeTeamAbbrev: "UDI",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "7-3-4",
-      homeRecord: "2-3-9",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970183e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-      editorialHeadline: "Udinese need a response against free-scoring Frosinone",
-      editorialBody: "[Udinese](https://www.google.com/search?q=Udinese+Serie+A) host [Frosinone](https://www.google.com/search?q=Frosinone+Serie+A) at Bluenergy Stadium in a matchup between a struggling home side and one of [Serie A's](https://www.google.com/search?q=Serie+A) more productive attacking teams.\n\n[Udinese](https://www.google.com/search?q=Udinese+Serie+A) ended a 10-game league winless spell with a victory over Fiorentina in late November but followed it with a 4-0 defeat to Juventus.\n\n[Frosinone](https://www.google.com/search?q=Frosinone+Serie+A) have shown a capacity to create chances and score freely, including a high-scoring draw with Inter, but their away results have been less impressive than their home form.\n\n[Udinese](https://www.google.com/search?q=Udinese+Serie+A) are also dealing with several injuries, including forward [Keinan Davis](https://www.google.com/search?q=Keinan+Davis+Serie+A), while [Frosinone](https://www.google.com/search?q=Frosinone+Serie+A) have attacking absences of their own.\n\nThe game is scheduled for 8:45 p.m. local time.",
-      gameCenter: {
-        url: "https://www.sportsmole.co.uk/football/udinese/preview/udinese-vs-frosinone-prediction-team-news-lineups_610840.html"
-      },
-      social: {
-        url: "https://x.com/search?q=Udinese%20Frosinone&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=SERIEA+Udinese+vs+Frosinone"
-      }
-    },
-    "grarf-LIGUE1-8425563c8bcd4607b20d5b6feb4dd613": {
-      gameId: "grarf-LIGUE1-8425563c8bcd4607b20d5b6feb4dd613",
-      league: "LIGUE1",
-      espnEventId: "401876375",
-      status: "scheduled",
-      awayTeam: "Toulouse",
-      homeTeam: "Auxerre",
-      awayTeamAbbrev: "TOU",
-      homeTeamAbbrev: "AUX",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "4-5-4",
-      homeRecord: "3-3-7",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970183e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
-      editorialHeadline: "Auxerre seek crucial points against a Toulouse side looking to rebound",
-      editorialBody: "[Auxerre](https://www.google.com/search?q=Auxerre+Ligue+1) welcome [Toulouse](https://www.google.com/search?q=Toulouse+Ligue+1) to Stade de l'Abb\xE9-Deschamps with the chance to strengthen their position above the relegation playoff line.\n\n[Auxerre](https://www.google.com/search?q=Auxerre+Ligue+1) are 15th heading into Matchday 14 and have collected points in two of their last three league fixtures after opening the campaign with three consecutive defeats.\n\n[Toulouse](https://www.google.com/search?q=Toulouse+Ligue+1) are 12th and arrive after a 2-0 home loss to [Paris Saint-Germain](https://www.google.com/search?q=Paris+Saint-Germain+Ligue+1).\n\nThe hosts have shown improved resilience in recent weeks, but this is an opportunity to turn that progress into a valuable home win.\n\nKickoff is scheduled for 8:45 p.m. local time.",
-      gameCenter: {
-        url: "https://www.sportsmole.co.uk/football/aj-auxerre/preview/auxerre-vs-toulouse-prediction-team-news-lineups_610796.html"
-      },
-      social: {
-        url: "https://x.com/search?q=Auxerre%20Toulouse&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=LIGUE1+Auxerre+vs+Toulouse"
-      }
-    },
-    "grarf-PGA-9cd3c4c8a58d460fac5ee58ba079999d": {
-      gameId: "grarf-PGA-9cd3c4c8a58d460fac5ee58ba079999d",
-      league: "PGA",
-      espnEventId: "401909147",
-      status: "live",
-      awayTeam: "PGA Tour Q-School presented by Korn Ferry",
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "Round 2 - In Progress",
-      startTimeMs: 17968788e5,
-      editorialHeadline: "Q-School Final Stage continues with Tour cards at stake",
-      editorialBody: "[The PGA Tour Q-School](https://www.google.com/search?q=The+PGA+Tour+Q-School) [Final Stage](https://www.google.com/search?q=Final+Stage) continues at [Ponte Vedra Beach](https://www.google.com/search?q=Ponte+Vedra+Beach), where five [PGA Tour](https://www.google.com/search?q=PGA+Tour) cards are on the line for the top finishers.\n\nPlayers compete across Dye's Valley Course and [Sawgrass Country Club](https://www.google.com/search?q=Sawgrass+Country+Club) through December 13.\n\nConsistency over four rounds is essential, with the opening leaderboard highlighting [Noah Goodwin](https://www.google.com/search?q=Noah+Goodwin) at eight under.",
-      gameCenter: {
-        url: "https://www.pgatour.com/korn-ferry-tour/leaderboard"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
-    },
-    "grarf-ATP-2acbb58fad9f4199aa2afba5a3a01667": {
-      gameId: "grarf-ATP-2acbb58fad9f4199aa2afba5a3a01667",
-      league: "ATP",
-      espnEventId: "187756",
-      status: "final",
-      awayTeam: "R. Sakamoto",
-      homeTeam: "M. Kouame",
-      awayScore: 3,
-      homeScore: 0,
-      statusDetail: "Next Gen ATP Finals \xB7 Group Stage \xB7 (3) Rei Sakamoto (JPN) bt (2) Moise Kouame (FRA) 4-3 (7-4) 4-2 4-1",
-      startTimeMs: 17969985e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
-      editorialHeadline: "Sakamoto wins the semifinal race against Kouame",
-      editorialBody: "[Rei Sakamoto](https://www.google.com/search?q=Rei+Sakamoto+tennis) defeated [Moise Kouame](https://www.google.com/search?q=Moise+Kouame+tennis) in straight sets to claim the final [Blue Group](https://www.google.com/search?q=Blue+Group+tennis) semifinal place at the [Next Gen ATP Finals](https://www.google.com/search?q=Next+Gen+ATP+Finals+tennis).\n\nSakamoto won 4-3, 4-2, 4-1, recovering from his opening loss to [Jan Kumst\xE1t](https://www.google.com/search?q=Jan+Kumst%C3%A1t+tennis) to finish group play with the result he needed.\n\nKouame, the youngest player in the event, had kept his qualification hopes alive after saving eight match points in his opening-round win over [Pierluigi Basile](https://www.google.com/search?q=Pierluigi+Basile+tennis), but could not repeat that escape.\n\nSakamoto advances to the semifinals, while Kouame's run ends in the group stage.",
-      gameCenter: {
-        url: "https://www.nextgenatpfinals.com/en/scores-centre/results"
-      },
-      social: {
-        url: "https://x.com/search?q=M.%20Kouame%20R.%20Sakamoto&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+M.+Kouame+vs+R.+Sakamoto"
-      }
-    },
-    "grarf-ATP-9bcca5bdfa144afbba4e90aaf0ccd9eb": {
-      gameId: "grarf-ATP-9bcca5bdfa144afbba4e90aaf0ccd9eb",
-      league: "ATP",
-      espnEventId: "187755",
-      status: "scheduled",
-      awayTeam: "J. Schwaerzler",
-      homeTeam: "D. Blanch",
-      statusDetail: "Next Gen ATP Finals \xB7 Group Stage \xB7 Reggio Calabria, Italy \xB7 Centre Court",
-      startTimeMs: 17970192e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
-      editorialHeadline: "Blanch and Schwaerzler meet for the last Red Group semifinal spot",
-      editorialBody: "[Darwin Blanch](https://www.google.com/search?q=Darwin+Blanch+tennis) and [Joel Schwaerzler](https://www.google.com/search?q=Joel+Schwaerzler+tennis) meet in a winner-takes-all [Red Group](https://www.google.com/search?q=Red+Group+tennis) contest, with the victor advancing to Saturday's semifinals.\n\nBoth players enter at 1-1: Blanch opened with a win over [Federico Cina](https://www.google.com/search?q=Federico+Cina+tennis) before losing to group leader [Martin Landaluce](https://www.google.com/search?q=Martin+Landaluce+tennis), while Schwaerzler bounced back from his own defeat to Landaluce by beating Cina.\n\nThe matchup is also a meeting of two left-handers, adding a distinctive tactical element to a match with direct qualification stakes.\n\nLandaluce has already secured first place in the group, so this result determines the other semifinalist.",
-      gameCenter: {
-        url: "https://www.nextgenatpfinals.com/en/scores-centre/results"
-      },
-      social: {
-        url: "https://x.com/search?q=D.%20Blanch%20J.%20Schwaerzler&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+D.+Blanch+vs+J.+Schwaerzler"
-      }
-    },
-    "grarf-ATP-39afbe9d4c5d4980bb0b10f5d2d2d54c": {
-      gameId: "grarf-ATP-39afbe9d4c5d4980bb0b10f5d2d2d54c",
-      league: "ATP",
-      espnEventId: "187750",
-      status: "scheduled",
-      awayTeam: "F. Cina",
-      homeTeam: "M. Landaluce",
-      statusDetail: "Next Gen ATP Finals \xB7 Group Stage \xB7 Reggio Calabria, Italy \xB7 Centre Court",
-      startTimeMs: 17970138e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
-      editorialHeadline: "Landaluce looks to finish a perfect group stage against home hope Cin\xE0",
-      editorialBody: "[Martin Landaluce](https://www.google.com/search?q=Martin+Landaluce+tennis) faces [Federico Cin](https://www.google.com/search?q=Federico+Cin+tennis)\xE0 in the final [Red Group](https://www.google.com/search?q=Red+Group+tennis) round-robin match, with the Spaniard already assured of a semifinal place and the Italian seeking his first victory at his home event.\n\nLandaluce has won both of his opening matches without dropping a set, beating [Joel Schwaerzler](https://www.google.com/search?q=Joel+Schwaerzler+tennis) and [Darwin Blanch](https://www.google.com/search?q=Darwin+Blanch+tennis) to secure first place in the group.\n\nCin\xE0 has lost both matches and is out of semifinal contention, but a home victory would still provide a meaningful finish to his tournament.\n\nThe match is scheduled for the evening session in [Reggio Calabria](https://www.google.com/search?q=Reggio+Calabria+tennis).",
-      gameCenter: {
-        url: "https://www.nextgenatpfinals.com/en/scores-centre/results"
-      },
-      social: {
-        url: "https://x.com/search?q=M.%20Landaluce%20F.%20Cina&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+M.+Landaluce+vs+F.+Cina"
-      }
-    },
-    "grarf-ATP-06d31e22c942414a93ef4700b3a23431": {
-      gameId: "grarf-ATP-06d31e22c942414a93ef4700b3a23431",
-      league: "ATP",
-      espnEventId: "187761",
-      status: "final",
-      awayTeam: "P. Basile",
-      homeTeam: "J. Kumstat",
-      awayScore: 0,
-      homeScore: 3,
-      statusDetail: "Next Gen ATP Finals \xB7 Group Stage \xB7 (6) Jan Kumstat (CZE) bt (8) Pierluigi Basile (ITA) 4-1 4-0 4-1",
-      startTimeMs: 17969946e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
-      editorialHeadline: "Kumst\xE1t completes a flawless group stage against Basile",
-      editorialBody: "[Jan Kumst\xE1t](https://www.google.com/search?q=Jan+Kumst%C3%A1t+tennis) defeated [Pierluigi Basile](https://www.google.com/search?q=Pierluigi+Basile+tennis) in straight sets to finish the [Blue Group](https://www.google.com/search?q=Blue+Group+tennis) with a perfect 3-0 record.\n\n[The Czech](https://www.google.com/search?q=The+Czech+tennis) won 4-1, 4-0, 4-1, extending a remarkable run in which he dropped very few games and had already secured his semifinal place before the match.\n\nBasile was looking for his first victory of the tournament after earlier losses to Kouame and Sakamoto, but could not slow Kumst\xE1t's momentum.\n\nKumst\xE1t moves into Saturday's semifinals as one of the tournament's strongest performers.",
-      gameCenter: {
-        url: "https://www.nextgenatpfinals.com/en/scores-centre/results"
-      },
-      social: {
-        url: "https://x.com/search?q=J.%20Kumstat%20P.%20Basile&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=ATP+J.+Kumstat+vs+P.+Basile"
-      }
-    },
-    "grarf-DP_WORLD-24c98358f9684d939fb114bbb861eafd": {
-      gameId: "grarf-DP_WORLD-24c98358f9684d939fb114bbb861eafd",
-      league: "DP_WORLD",
-      espnEventId: "401921634",
-      status: "live",
-      awayTeam: "AfrAsia Bank Mauritius Open",
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "Round 1 - Play Complete",
-      startTimeMs: 17968788e5,
-      editorialHeadline: "Mauritius Open continues with a crowded leaderboard",
-      editorialBody: "The [AfrAsia Bank Mauritius Open](https://www.google.com/search?q=AfrAsia+Bank+Mauritius+Open) continues at [Mont Choisy Le Golf](https://www.google.com/search?q=Mont+Choisy+Le+Golf) with Round 2 shaping the weekend field.\n\n[Oihan Guillamoundeguy](https://www.google.com/search?q=Oihan+Guillamoundeguy) and [Julien Sale](https://www.google.com/search?q=Julien+Sale) shared the first-round lead at nine under after matching 63s.\n\nA large group remains within striking distance as the cut line approaches.",
-      gameCenter: {
-        url: "https://sportslife.org.uk/golf/european-tour/afrasia-bank-mauritius-open-2026/"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/pga.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/pga.png"
-    },
-    "grarf-CHAMPIONSHIP-c2bae58b98ed4fa498a5bb5c61959358": {
-      gameId: "grarf-CHAMPIONSHIP-c2bae58b98ed4fa498a5bb5c61959358",
-      league: "CHAMPIONSHIP",
-      espnEventId: "401880099",
-      status: "scheduled",
-      awayTeam: "Wrexham",
-      homeTeam: "Bolton",
-      awayTeamAbbrev: "WXM",
-      homeTeamAbbrev: "BOL",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "7-8-5",
-      homeRecord: "8-3-9",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970192e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
-      editorialHeadline: "Bolton's winning streak faces a resurgent Wrexham",
-      editorialBody: "[Bolton](https://www.google.com/search?q=Bolton) welcome [Wrexham](https://www.google.com/search?q=Wrexham) to the Toughsheet Community Stadium with a chance to extend their league winning streak to four matches.\n\n[The Trotters](https://www.google.com/search?q=The+Trotters) have scored nine goals across their last three league wins and have climbed to 15th, just two points below the playoff places.\n\n[Wrexham](https://www.google.com/search?q=Wrexham) have turned their season around after winning only three of their opening 13 league games, taking four victories from their last seven.\n\n[Bolton](https://www.google.com/search?q=Bolton) have not lost to [Wrexham](https://www.google.com/search?q=Wrexham) in their last five league meetings, while [Wrexham](https://www.google.com/search?q=Wrexham) manager [Phil Parkinson](https://www.google.com/search?q=Phil+Parkinson) has drawn all three of his previous league encounters with [Bolton](https://www.google.com/search?q=Bolton).\n\nThe match is scheduled for 8 p.m. UK time and is available on Paramount+ in the United States.",
-      gameCenter: {
-        url: "https://www.efl.com/how-to-watch/upcoming-tv-games/"
-      },
-      social: {
-        url: "https://x.com/search?q=Bolton%20Wrexham&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=CHAMPIONSHIP+Bolton+vs+Wrexham"
-      }
-    },
-    "grarf-BEL1-0b4eb7abc54d4e0cabcef66681c93076": {
-      gameId: "grarf-BEL1-0b4eb7abc54d4e0cabcef66681c93076",
-      league: "BEL1",
-      espnEventId: "401878924",
-      status: "scheduled",
-      awayTeam: "OH Leuven",
-      homeTeam: "Genk",
-      awayTeamAbbrev: "OHL",
-      homeTeamAbbrev: "GENK",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "3-4-6",
-      homeRecord: "5-4-4",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970183e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
-      editorialHeadline: "Genk seek a league reset against improving OH Leuven",
-      editorialBody: "[Genk](https://www.google.com/search?q=Genk) welcome [OH Leuven](https://www.google.com/search?q=OH+Leuven) to Cegeka Arena with an opportunity to respond to a difficult run of league results.\n\nThe hosts have taken only one win from their last five league matches, although their 4-0 [Belgian Cup](https://www.google.com/search?q=Belgian+Cup) victory over Beerschot provides a more encouraging recent result.\n\n[OH Leuven](https://www.google.com/search?q=OH+Leuven) arrive in 14th place but have won three of their last five recorded matches, including a 2-1 cup victory over Antwerp.\n\n[Genk](https://www.google.com/search?q=Genk) have the stronger league position and home advantage, but Leuven's recent form gives them a credible chance to make the contest uncomfortable.",
-      gameCenter: {
-        url: "https://www.proleague.be/wedstrijden/seizoen-2026-2027-jupiler-pro-league-14-krc-genk-vs-oh-leuven-716"
-      },
-      social: {
-        url: "https://x.com/search?q=Genk%20OH%20Leuven&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=BEL1+Genk+vs+OH+Leuven"
-      }
-    },
-    "grarf-SUPERLIG-4954194b2db94d648cf2e68847f1e254": {
-      gameId: "grarf-SUPERLIG-4954194b2db94d648cf2e68847f1e254",
-      league: "SUPERLIG",
-      espnEventId: "401888364",
-      status: "scheduled",
-      awayTeam: "Amed SFK",
-      homeTeam: "\xC7orum FK",
-      awayTeamAbbrev: "AMED",
-      homeTeamAbbrev: "COR",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "8-3-3",
-      homeRecord: "5-1-8",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970084e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
-      editorialHeadline: "Amed target a return to winning ways against four-game losing \xC7orum",
-      editorialBody: "\xC7orum Belediyespor host [Amed SK](https://www.google.com/search?q=Amed+SK) in the first [Turkish Super Lig](https://www.google.com/search?q=Turkish+Super+Lig) meeting between the clubs.\n\n\xC7orum have lost four consecutive league matches, scoring only twice and conceding 13 during that stretch, and another defeat would extend the longest losing run in the club's history.\n\n[Amed](https://www.google.com/search?q=Amed+SFK) are fourth with 27 points and have responded to two straight defeats with three matches unbeaten across all competitions.\n\nThe visitors will be without suspended players [Dia Saba](https://www.google.com/search?q=Dia+Saba) and [Furkan Soyalp](https://www.google.com/search?q=Furkan+Soyalp), while \xC7orum are missing Cengiz \xDCnder and other injured players.\n\n[Amed](https://www.google.com/search?q=Amed+SFK) won the clubs' most recent meeting in the second division, but this is their first top-flight encounter.",
-      gameCenter: {
-        url: "https://www.sportsmole.co.uk/football/orum-belediyespor/preview/orum-belediyespor-vs-amed-sk-prediction-team-news-lineups_610856.html"
-      },
-      social: {
-        url: "https://x.com/search?q=%C3%87orum%20FK%20Amed%20SFK&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=SUPERLIG+%C3%87orum+FK+vs+Amed+SFK"
-      }
-    },
-    "grarf-PLL-39b6a83eda66496a9f302c7b118b6997": {
-      gameId: "grarf-PLL-39b6a83eda66496a9f302c7b118b6997",
-      league: "PLL",
-      espnEventId: "401934178",
-      status: "scheduled",
-      awayTeam: "Canada (W)",
-      homeTeam: "United States (W)",
-      awayTeamAbbrev: "CAN",
-      homeTeamAbbrev: "UNI",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "12/11 - 7:30 PM EST",
-      startTimeMs: 17970354e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/pll/500/scoreboard/135092.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/pll/500/scoreboard/135091.png",
-      editorialHeadline: "USA and Canada meet with a place in the women's sixes semifinals at stake",
-      editorialBody: "[The United States](https://www.google.com/search?q=The+United+States) and Canada meet in the women's competition at the 2026 [Global Lacrosse Games](https://www.google.com/search?q=Global+Lacrosse+Games), an international sixes event serving as part of the road to the sport's return to the Olympics at Los Angeles 2028.\n\nThe event brings together national teams featuring players from the [PLL](https://www.google.com/search?q=PLL), NLL, WLL, NCAA and other competitions.\n\nThe matchup is part of the final day of group play, with the women's semifinals scheduled for Saturday.\n\nThe game is scheduled for 7:30 p.m. Eastern and will be streamed on ESPN+.\n\nAlthough the supplied GRARF league label is [PLL](https://www.google.com/search?q=PLL), this specific fixture is an international national-team competition rather than a standard [PLL](https://www.google.com/search?q=PLL) league game.",
-      gameCenter: {
-        url: "https://www.usalacrosse.com/magazine/everything-you-need-know-about-2026-global-lacrosse-games"
-      },
-      social: {
-        url: "https://x.com/search?q=Canada%20(W)%20United%20States%20(W)&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=PLL+Canada+(W)+vs+United+States+(W)"
-      }
-    },
-    "grarf-PLL-11e30064a05d49eda69b26032eb9a2b4": {
-      gameId: "grarf-PLL-11e30064a05d49eda69b26032eb9a2b4",
-      league: "PLL",
-      espnEventId: "401934177",
-      status: "scheduled",
-      awayTeam: "Haudenosaunee (W)",
-      homeTeam: "Australia (W)",
-      awayTeamAbbrev: "HAU",
-      homeTeamAbbrev: "AUS",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      statusDetail: "12/11 - 5:30 PM EST",
-      startTimeMs: 17970282e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/pll/500/scoreboard/135094.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/pll/500/scoreboard/135093.png",
-      editorialHeadline: "Haudenosaunee and Australia close group play with a semifinal place in reach",
-      editorialBody: "Haudenosaunee and Australia meet in the final round of women's group play at the [Global Lacrosse Games](https://www.google.com/search?q=Global+Lacrosse+Games), with both national programs looking to secure their position ahead of Saturday's semifinals.\n\nThe sixes format rewards pace, transition play and quick decision-making, making possession efficiency especially important in a short tournament.\n\nThe event brings together players from the [PLL](https://www.google.com/search?q=PLL), NLL, WLL, NCAA and other competitions as the sport builds toward its Olympic return at Los Angeles 2028.\n\nThe matchup is scheduled for 5:30 p.m. Eastern and will stream on ESPN+.",
-      gameCenter: {
-        url: "https://www.usalacrosse.com/magazine/everything-you-need-know-about-2026-global-lacrosse-games"
-      },
-      social: {
-        url: "https://x.com/search?q=Haudenosaunee%20(W)%20Australia%20(W)&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=PLL+Haudenosaunee+(W)+vs+Australia+(W)"
-      }
-    },
-    "grarf-NCAAVB-0d05eb01db9a4f5ba8f6630cef895118": {
-      gameId: "grarf-NCAAVB-0d05eb01db9a4f5ba8f6630cef895118",
-      league: "NCAAVB",
-      espnEventId: "401933354",
-      status: "scheduled",
-      awayTeam: "Oregon",
-      homeTeam: "Penn State",
-      awayTeamAbbrev: "ORE",
-      homeTeamAbbrev: "PSU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "25-5",
-      homeRecord: "25-6",
-      statusDetail: "12/11 - 6:30 PM EST",
-      startTimeMs: 17970318e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
-      editorialHeadline: "Oregon and Penn State renew their rivalry with a regional final berth at stake",
-      editorialBody: "[Oregon](https://www.google.com/search?q=Oregon) and [Penn State](https://www.google.com/search?q=Penn+State) meet in Lincoln in a regional semifinal between two teams with 25 wins.\n\n[Oregon](https://www.google.com/search?q=Oregon) is 25-5 after sweeping Missouri in the second round, while [Penn State](https://www.google.com/search?q=Penn+State) is 25-6 after advancing past Yale.\n\n[The Nittany Lions](https://www.google.com/search?q=The+Nittany+Lions) have won the last four meetings between the programs, including a four-set victory in October, and lead the all-time series 7-3.\n\n[Oregon](https://www.google.com/search?q=Oregon) is seeking to reverse that recent history and reach the regional final for the first time since its 2012 run to the national championship match.\n\nThe winner advances to Sunday's regional final against either [Nebraska](https://www.google.com/search?q=Nebraska) or [Texas](https://www.google.com/search?q=Texas).",
-      gameCenter: {
-        url: "https://www.ncaa.com/news/volleyball-women/article/2026-12-10/2026-di-womens-volleyball-championship-bracket-schedule-scores"
-      },
-      social: {
-        url: "https://x.com/search?q=Oregon%20Penn%20State&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Volleyball+Oregon+vs+Penn+State"
-      }
-    },
-    "grarf-NCAAVB-7e6bda1ca5e44197917b4e9fc8485b1c": {
-      gameId: "grarf-NCAAVB-7e6bda1ca5e44197917b4e9fc8485b1c",
-      league: "NCAAVB",
-      espnEventId: "401933353",
-      status: "scheduled",
-      awayTeam: "Purdue",
-      homeTeam: "Kentucky",
-      awayTeamAbbrev: "PUR",
-      homeTeamAbbrev: "UK",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "22-9",
-      homeRecord: "25-5",
-      statusDetail: "12/11 - 2:30 PM EST",
-      startTimeMs: 17970174e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
-      editorialHeadline: "Kentucky's 10-match winning streak faces Purdue's powerful block",
-      editorialBody: "[Top-seeded Kentucky](https://www.google.com/search?q=Top-seeded+Kentucky) hosts fourth-seeded [Purdue](https://www.google.com/search?q=Purdue) in a regional semifinal built around a compelling contrast of strengths.\n\n[Kentucky](https://www.google.com/search?q=Kentucky) has won 10 straight matches and swept its first two NCAA Tournament opponents, extending its current run to 30 consecutive sets won.\n\n[Purdue](https://www.google.com/search?q=Purdue) brings one of the nation's strongest blocking teams, ranking 10th in blocks per set, and has the size and defensive presence to challenge [Kentucky](https://www.google.com/search?q=Kentucky)'s powerful attack.\n\nThe programs have met four times in [the NCAA](https://www.google.com/search?q=The+NCAA) Tournament, with each winning twice.\n\nThe winner advances to Sunday's [Lexington Regional](https://www.google.com/search?q=Lexington+Regional) final.",
-      gameCenter: {
-        url: "https://www.ncaa.com/news/volleyball-women/article/2026-12-10/2026-di-womens-volleyball-championship-bracket-schedule-scores"
-      },
-      social: {
-        url: "https://x.com/search?q=Purdue%20Kentucky&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Volleyball+Purdue+vs+Kentucky"
-      }
-    },
-    "grarf-NCAAVB-e05fbfbb09d34675a5a15ca9fb973c24": {
-      gameId: "grarf-NCAAVB-e05fbfbb09d34675a5a15ca9fb973c24",
-      league: "NCAAVB",
-      espnEventId: "401933355",
-      status: "scheduled",
-      awayTeam: "Texas",
-      homeTeam: "Nebraska",
-      awayTeamAbbrev: "TEX",
-      homeTeamAbbrev: "NEB",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "17-9",
-      homeRecord: "33-0",
-      statusDetail: "12/11 - 9:00 PM EST",
-      startTimeMs: 17970408e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
-      editorialHeadline: "Undefeated Nebraska faces Texas in a high-stakes regional rematch",
-      editorialBody: "No. 1 [Nebraska](https://www.google.com/search?q=Nebraska) puts its perfect 33-0 record on the line against No. 5 [Texas](https://www.google.com/search?q=Texas) in the [Lincoln Regional](https://www.google.com/search?q=Lincoln+Regional) semifinal.\n\n[The Huskers](https://www.google.com/search?q=The+Huskers) have dropped only seven sets all season and swept Miami to reach this stage, while [Texas](https://www.google.com/search?q=Texas) advanced with a four-set win over TCU and has won eight of its last 10 matches.\n\n[Nebraska](https://www.google.com/search?q=Nebraska) swept [Texas](https://www.google.com/search?q=Texas) in their August meeting, but the Longhorns arrive with postseason momentum and a long record of NCAA Tournament success.\n\nThe match begins approximately 30 minutes after [Oregon](https://www.google.com/search?q=Oregon)\u2013[Penn State](https://www.google.com/search?q=Penn+State) concludes, with the winner advancing to Sunday's regional final.",
-      gameCenter: {
-        url: "https://www.ncaa.com/news/volleyball-women/article/2026-12-10/2026-di-womens-volleyball-championship-bracket-schedule-scores"
-      },
-      social: {
-        url: "https://x.com/search?q=Texas%20Nebraska&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Volleyball+Texas+vs+Nebraska"
-      }
-    },
-    "grarf-NCAAVB-c2a2b564d4d14ba6bc0c0a112af39cfd": {
-      gameId: "grarf-NCAAVB-c2a2b564d4d14ba6bc0c0a112af39cfd",
-      league: "NCAAVB",
-      espnEventId: "401933352",
-      status: "scheduled",
-      awayTeam: "Indiana",
-      homeTeam: "Wisconsin",
-      awayTeamAbbrev: "IU",
-      homeTeamAbbrev: "WIS",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "19-11",
-      homeRecord: "24-8",
-      statusDetail: "12/11 - 12:00 PM EST",
-      startTimeMs: 17970084e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
-      editorialHeadline: "Wisconsin's experience meets Indiana's breakthrough tournament run",
-      editorialBody: "[Second-seeded Wisconsin](https://www.google.com/search?q=Second-seeded+Wisconsin) faces sixth-seeded [Indiana](https://www.google.com/search?q=Indiana) in the opening match of the [Lexington Regional](https://www.google.com/search?q=Lexington+Regional) semifinals.\n\n[Indiana](https://www.google.com/search?q=Indiana) is making its second consecutive regional semifinal appearance after defeating Lipscomb and third-seeded Vanderbilt to reach the final 16.\n\n[Wisconsin](https://www.google.com/search?q=Wisconsin) advanced by beating Creighton in five sets and has reached the regional semifinals in each of head coach [Kelly Sheffield's](https://www.google.com/search?q=Kelly+Sheffield) 14 seasons.\n\n[The Badgers](https://www.google.com/search?q=The+Badgers) won the teams' regular-season meeting in five sets in Madison, but [Indiana](https://www.google.com/search?q=Indiana) has shown it can challenge higher seeds after eliminating Vanderbilt.\n\nThe winner moves on to Sunday's regional final.",
-      gameCenter: {
-        url: "https://www.ncaa.com/news/volleyball-women/article/2026-12-10/2026-di-womens-volleyball-championship-bracket-schedule-scores"
-      },
-      social: {
-        url: "https://x.com/search?q=Indiana%20Wisconsin&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAA+W+Volleyball+Indiana+vs+Wisconsin"
-      }
-    },
-    "grarf-POR1-7ef0184c68d849efb5c076dcc492127e": {
-      gameId: "grarf-POR1-7ef0184c68d849efb5c076dcc492127e",
-      league: "POR1",
-      espnEventId: "401885375",
-      status: "scheduled",
-      awayTeam: "Arouca",
-      homeTeam: "Acad\xE9mico",
-      awayTeamAbbrev: "FCA",
-      homeTeamAbbrev: "ACV",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "6-3-4",
-      homeRecord: "6-2-5",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970201e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-      editorialHeadline: "Acad\xE9mico seek a response as Arouca arrive with the stronger league position",
-      editorialBody: "[Acad\xE9mico](https://www.google.com/search?q=Acad%C3%A9mico) de Viseu welcome [Arouca](https://www.google.com/search?q=Arouca) to Est\xE1dio do Fontelo looking to end a three-match losing run.\n\nThe hosts have taken credit for their performances since returning to Portugal's top division, but their recent slide has tightened the table around them.\n\n[Arouca](https://www.google.com/search?q=Arouca) sit fifth, one point ahead of [Acad\xE9mico](https://www.google.com/search?q=Acad%C3%A9mico), and will be without long-term absentee [Miguel Puche](https://www.google.com/search?q=Miguel+Puche), while [Pedro Santos](https://www.google.com/search?q=Pedro+Santos) is also a doubt.\n\nWith so little separating the clubs, the result could have an immediate impact on the crowded middle of the standings.\n\nKickoff is scheduled for 8:15 p.m. in Portugal.",
-      gameCenter: {
-        url: "https://www.sportsmole.co.uk/football/academico-de-viseu/preview/viseu-vs-arouca-prediction-team-news-lineups_610833.html"
-      },
-      social: {
-        url: "https://x.com/search?q=Acad%C3%A9mico%20Arouca&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=POR1+Acad%C3%A9mico+vs+Arouca"
-      }
-    },
-    "grarf-SAUDI-d9135106f02547399a1a653fca78d0e4": {
-      gameId: "grarf-SAUDI-d9135106f02547399a1a653fca78d0e4",
-      league: "SAUDI",
-      espnEventId: "401900860",
-      status: "scheduled",
-      awayTeam: "Al Ahli",
-      homeTeam: "Al Ittihad",
-      awayTeamAbbrev: "AHL",
-      homeTeamAbbrev: "ITT",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "10-0-4",
-      homeRecord: "8-4-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 17970102e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-      editorialHeadline: "The Jeddah derby puts fourth-place Al-Ahli and fifth-place Al-Ittihad head to head",
-      editorialBody: "Al-Ittihad host Al-Ahli at Alinma Stadium in a derby between two clubs separated by only two points.\n\nAl-Ahli arrive fourth with 30 points and have won four of their last five, including three straight victories, while Al-Ittihad sit fifth with 28 points and have taken two wins, a draw and two defeats over the same span.\n\nAl-Ahli have also held the recent head-to-head edge, winning four of the last six meetings.\n\n[Ivan Toney](https://www.google.com/search?q=Ivan+Toney) leads the league with 17 goals for Al-Ahli, while [Youssef En-Nesyri](https://www.google.com/search?q=Youssef+En-Nesyri) has scored 10 for Al-Ittihad.\n\nA home victory would move Al-Ittihad above their rivals, while an Al-Ahli win would create a five-point gap.",
-      gameCenter: {
-        url: "https://saudiproleagues.com/news/al-ittihad-v-al-ahli-jeddah-derby-preview/"
-      },
-      social: {
-        url: "https://x.com/search?q=Al%20Ittihad%20Al%20Ahli&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=Saudi+Pro+League+Al+Ittihad+vs+Al+Ahli"
-      }
-    },
-    "grarf-SAUDI-ab27bf4d36a843448b7e9d6114fe1031": {
-      gameId: "grarf-SAUDI-ab27bf4d36a843448b7e9d6114fe1031",
-      league: "SAUDI",
-      espnEventId: "401900859",
-      status: "live",
-      awayTeam: "Al Hilal",
-      homeTeam: "Al Kholood",
-      awayTeamAbbrev: "HIL",
-      homeTeamAbbrev: "KHO",
-      awayScore: 0,
-      homeScore: 1,
-      awayRecord: "12-0-1",
-      homeRecord: "5-4-5",
-      statusDetail: "HT",
-      startTimeMs: 17970006e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-      editorialHeadline: "League-leading Al-Hilal take their winning run to Al-Kholood",
-      editorialBody: "Al-Hilal travel to face Al-Kholood at Al-Hazm Club Stadium with a chance to strengthen their grip on first place.\n\nAl-Hilal lead the table with 36 points, while Al-Kholood sit ninth on 19.\n\nThe visitors have won four of their last five matches and arrive on a three-match winning streak, with three clean sheets across their last five.\n\nThey have also won each of the last five meetings with Al-Kholood.\n\nThe hosts will need to disrupt Al-Hilal's control and make the most of their home opportunity if they are to produce an upset.",
-      gameCenter: {
-        url: "https://www.sportsmole.co.uk/football/saudi-pro-league/al-kholood-vs-al-hilal_game_263420.html"
-      },
-      social: {
-        url: "https://x.com/search?q=Al%20Kholood%20Al%20Hilal&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=Saudi+Pro+League+Al+Kholood+vs+Al+Hilal"
-      }
-    },
-    "grarf-SAUDI-fe280c4bff6a431ca08470b1b06febf4": {
-      gameId: "grarf-SAUDI-fe280c4bff6a431ca08470b1b06febf4",
-      league: "SAUDI",
-      espnEventId: "401900857",
-      status: "final",
-      awayTeam: "Al Fateh",
-      homeTeam: "Al Qadsiah",
-      awayTeamAbbrev: "FAT",
-      homeTeamAbbrev: "QAD",
-      awayScore: 1,
-      homeScore: 2,
-      awayRecord: "2-3-10",
-      homeRecord: "11-1-3",
-      statusDetail: "FT",
-      startTimeMs: 17969892e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
-      editorialHeadline: "Al-Qadsiah entered as strong favorites against struggling Al-Fateh",
-      editorialBody: "Al-Qadsiah hosted Al-Fateh in a Matchweek 15 meeting between third place and the relegation zone.\n\nQadsiah entered the fixture with 31 points and four wins in their previous five matches, scoring 15 goals during that run.\n\nAl-Fateh were 16th with nine points and had lost four of their last five, conceding 11 goals.\n\n[Tijjani Reijnders](https://www.google.com/search?q=Tijjani+Reijnders) led Qadsiah with eight league goals.\n\nThe supplied slate marks this fixture final; a verified final score was not available in the sources checked, so no result is asserted here.",
-      gameCenter: {
-        url: "https://english.ajel.sa/sports/3vxjz6orv"
-      },
-      social: {
-        url: "https://x.com/search?q=Al%20Qadsiah%20Al%20Fateh&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=Saudi+Pro+League+Al+Qadsiah+vs+Al+Fateh"
-      }
-    },
-    "grarf-NBA2K-a4758dec15c2438f82ccbf0e16cc156a": {
-      gameId: "grarf-NBA2K-a4758dec15c2438f82ccbf0e16cc156a",
-      league: "NBA2K",
-      espnEventId: "401914681",
-      status: "scheduled",
-      awayTeam: "Magic",
-      homeTeam: "Hustle",
-      awayTeamAbbrev: "OSC",
-      homeTeamAbbrev: "MHU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "8-2",
-      homeRecord: "4-7",
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/osc.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/mhu.png",
-      editorialHeadline: "8-2 Osceola looks to keep rolling against the Memphis Hustle",
-      editorialBody: "[The Osceola Magic](https://www.google.com/search?q=The+Osceola+Magic) visit the [Memphis Hustle](https://www.google.com/search?q=Memphis+Hustle) in a matchup between teams heading in different directions early in the season.\n\nOsceola enters at 8-2, one of the strongest records in the league, while Memphis sits at 4-6.\n\n[The Magic](https://www.google.com/search?q=The+Magic) have built their early position through consistent results, and this road test offers another chance to strengthen their standing.\n\nMemphis needs to protect home court and find a way to slow an Osceola team that has established itself among the early contenders.",
-      gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
-      },
-      social: {
-        url: "https://x.com/search?q=Magic%20Hustle&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Magic+vs+Hustle"
-      }
-    },
-    "grarf-NBA2K-2dcd61c74d86427f82ad8c50f1c8a70a": {
-      gameId: "grarf-NBA2K-2dcd61c74d86427f82ad8c50f1c8a70a",
-      league: "NBA2K",
-      espnEventId: "401914684",
-      status: "scheduled",
-      awayTeam: "Lakers",
-      homeTeam: "Warriors",
-      awayTeamAbbrev: "CVL",
-      homeTeamAbbrev: "SCW",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "7-5",
-      homeRecord: "4-7",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/guid/ed81f2d5-eaa5-343d-5b76-c685a731f733/logos/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/scw.png",
-      editorialHeadline: "Coachella Valley Lakers head north to face the Santa Cruz Warriors",
-      editorialBody: "[The Coachella Valley Lakers](https://www.google.com/search?q=The+Coachella+Valley+Lakers) travel to [Santa Cruz](https://www.google.com/search?q=Santa+Cruz) in a [Western Conference](https://www.google.com/search?q=Western+Conference) matchup between teams looking to build consistency.\n\n[The Lakers](https://www.google.com/search?q=The+Lakers) enter at 7-5, while the [Warriors](https://www.google.com/search?q=Warriors) are 4-6.\n\n[Coachella Valley](https://www.google.com/search?q=Coachella+Valley) has the stronger record and will look to impose its offense on the road, but [Santa Cruz](https://www.google.com/search?q=Santa+Cruz) has an opportunity to use home advantage to close the gap.\n\nThe matchup is one of two late [West Coast](https://www.google.com/search?q=West+Coast) games on the Friday schedule.",
-      gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
-      },
-      social: {
-        url: "https://x.com/search?q=Lakers%20Warriors&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Lakers+vs+Warriors"
-      }
-    },
-    "grarf-NBA2K-c8ad873532ba4ab78adc51a823ebdba9": {
-      gameId: "grarf-NBA2K-c8ad873532ba4ab78adc51a823ebdba9",
-      league: "NBA2K",
-      espnEventId: "401914683",
-      status: "scheduled",
-      awayTeam: "Remix",
-      homeTeam: "Clippers",
-      awayTeamAbbrev: "RCITY",
-      homeTeamAbbrev: "SAN",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "6-5",
-      homeRecord: "8-3",
-      statusDetail: "12/11 - 10:00 PM EST",
-      startTimeMs: 17970444e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/rcity.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/san.png",
-      editorialHeadline: "San Diego's 8-3 start faces a test from the 6-5 Rip City Remix",
-      editorialBody: "[The Rip City Remix](https://www.google.com/search?q=The+Rip+City+Remix) visit [the San Diego Clippers](https://www.google.com/search?q=The+San+Diego+Clippers) in a matchup between two of the stronger teams in the [Western Conference](https://www.google.com/search?q=Western+Conference).\n\n[San Diego](https://www.google.com/search?q=San+Diego) enters at 8-3, while [Rip City](https://www.google.com/search?q=Rip+City) is 6-5 and close enough to make this an important early-season measuring stick.\n\n[The Clippers](https://www.google.com/search?q=The+Clippers) have the better record and home advantage, but the [Remix](https://www.google.com/search?q=Remix) have been competitive and can make a statement by taking a road win against one of the conference's leading teams.",
-      gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
-      },
-      social: {
-        url: "https://x.com/search?q=Remix%20Clippers&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Remix+vs+Clippers"
-      }
-    },
-    "grarf-NBA2K-0d955a75f8f04128b0e522a209148f42": {
-      gameId: "grarf-NBA2K-0d955a75f8f04128b0e522a209148f42",
-      league: "NBA2K",
-      espnEventId: "401914677",
-      status: "scheduled",
-      awayTeam: "Bulls",
-      homeTeam: "Charge",
-      awayTeamAbbrev: "WCB",
-      homeTeamAbbrev: "CLC",
+      awayTeam: "Steelers",
+      homeTeam: "Jaguars",
+      awayTeamAbbrev: "PIT",
+      homeTeamAbbrev: "JAX",
       awayScore: 0,
       homeScore: 0,
       awayRecord: "8-4",
-      homeRecord: "2-9",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/wcb.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/clc.png",
-      editorialHeadline: "8-4 Windy City Bulls take on a Cleveland team seeking a turnaround",
-      editorialBody: "[The Windy City Bulls](https://www.google.com/search?q=The+Windy+City+Bulls) travel to face the [Cleveland Charge](https://www.google.com/search?q=Cleveland+Charge) in a matchup that puts one of the league's better early records against a struggling home side.\n\n[Windy City](https://www.google.com/search?q=Windy+City) enters at 8-4, while Cleveland is 2-9.\n\n[The Bulls](https://www.google.com/search?q=The+Bulls) have the clear statistical edge, but the [Charge](https://www.google.com/search?q=Charge) will look to use home court to disrupt their opponent and halt a difficult opening stretch.\n\nA win would give [Windy City](https://www.google.com/search?q=Windy+City) another opportunity to reinforce its position among the stronger teams in the league.",
+      homeRecord: "8-4",
+      statusDetail: "12/14 - 8:15 PM EST",
+      startTimeMs: 17972973e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+      editorialHeadline: "Turnovers and AFC positioning headline an 8\u20134 showdown",
+      editorialBody: "Jacksonville needs a response after a four-turnover performance contributed to its 27\u20139 loss to Chicago.\n\n[The Jaguars](https://www.google.com/search?q=The+Jaguars+NFL) have now suffered multiple giveaways in two of their last three games, a concerning reversal after going through their first nine contests without that problem.\n\nPittsburgh arrives after back-to-back wins, most recently a 13\u201310 victory over Houston, with its defense allowing just 18 points per game and ranking among the league's best against the run.\n\nBoth teams are 8\u20134, making the result particularly important for the AFC playoff race and a potential postseason tiebreaker.",
       gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
+        url: "https://www.espn.com/nfl/game/_/gameId/401873123"
       },
       social: {
-        url: "https://x.com/search?q=Bulls%20Charge&src=typed_query"
+        url: "https://x.com/search?q=Steelers%20Jaguars&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Bulls+vs+Charge"
+        url: "https://www.google.com/search?q=NFL+Steelers+vs+Jaguars"
+      },
+      highlights: {
+        url: "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14?tab=highlights-replays"
       }
     },
-    "grarf-NBA2K-485ab2c2c8ae414689475509d82be8f6": {
-      gameId: "grarf-NBA2K-485ab2c2c8ae414689475509d82be8f6",
-      league: "NBA2K",
-      espnEventId: "401914678",
+    "grarf-EPL-dee94163f7244ea892772e503099c64b": {
+      gameId: "grarf-EPL-dee94163f7244ea892772e503099c64b",
+      league: "EPL",
+      espnEventId: "401879205",
       status: "scheduled",
-      awayTeam: "Knicks",
-      homeTeam: "Blue Coats",
-      awayTeamAbbrev: "WES",
-      homeTeamAbbrev: "DEL",
+      awayTeam: "Spurs",
+      homeTeam: "Hull",
+      awayTeamAbbrev: "TOT",
+      homeTeamAbbrev: "HUL",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "4-7",
-      homeRecord: "6-6",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/wes.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/del.png",
-      editorialHeadline: "Delaware's 6-6 record gives the Blue Coats an edge over Westchester",
-      editorialBody: "[The Westchester Knicks](https://www.google.com/search?q=The+Westchester+Knicks) visit the [Delaware Blue Coats](https://www.google.com/search?q=Delaware+Blue+Coats) in a matchup between teams seeking to move above the .500 mark.\n\nWestchester enters at 4-7, while Delaware is 6-6.\n\n[The Blue Coats](https://www.google.com/search?q=The+Blue+Coats) have the better record and home advantage, but the [Knicks](https://www.google.com/search?q=Knicks) can narrow the gap with a road result.\n\nWith both teams still working to establish their place in the standings, this is a useful early test for each side.",
+      awayRecord: "5-5-4",
+      homeRecord: "5-6-3",
+      statusDetail: "Scheduled",
+      startTimeMs: 17972784e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      editorialHeadline: "Hull put their unbeaten home record on the line against Spurs",
+      editorialBody: "[Hull](https://www.google.com/search?q=Hull+Premier+League)'s home resilience is the central storyline as [Tottenham](https://www.google.com/search?q=Spurs+Premier+League) visit the MKM Stadium.\n\n[The Tigers](https://www.google.com/search?q=The+Tigers+Premier+League) arrive after a 2\u20130 win at Bournemouth and have built momentum through a strong sequence of league performances.\n\n[Oli McBurnie](https://www.google.com/search?q=Oli+McBurnie+Premier+League) returns from suspension and gives [Hull](https://www.google.com/search?q=Hull+Premier+League) an important attacking option, while [Tottenham](https://www.google.com/search?q=Spurs+Premier+League) come into the contest after consecutive 1\u20131 draws against Arsenal and Fulham.\n\n[Spurs](https://www.google.com/search?q=Spurs+Premier+League) have several attacking absences, including Savio, [Xavi Simons](https://www.google.com/search?q=Xavi+Simons+Premier+League) and [Wilson Odobert](https://www.google.com/search?q=Wilson+Odobert+Premier+League), making their available attacking combinations particularly important.",
       gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
+        url: "https://www.fotmob.com/matches/tottenham-hotspur-vs-hull-city/2gmdmi#5795560"
       },
       social: {
-        url: "https://x.com/search?q=Knicks%20Blue%20Coats&src=typed_query"
+        url: "https://x.com/search?q=Hull%20Spurs&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Knicks+vs+Blue+Coats"
+        url: "https://www.google.com/search?q=EPL+Hull+vs+Spurs"
       }
     },
-    "grarf-NBA2K-fefd739caa2e41efa68ef447c6485252": {
-      gameId: "grarf-NBA2K-fefd739caa2e41efa68ef447c6485252",
-      league: "NBA2K",
-      espnEventId: "401914680",
+    "grarf-NBA-8f344c6977454090b0e8720adc4e8646": {
+      gameId: "grarf-NBA-8f344c6977454090b0e8720adc4e8646",
+      league: "NBA",
+      espnEventId: "401910111",
+      status: "scheduled",
+      awayTeam: "Knicks",
+      homeTeam: "Rockets",
+      awayTeamAbbrev: "NY",
+      homeTeamAbbrev: "HOU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "13-12",
+      homeRecord: "19-6",
+      statusDetail: "12/14 - 8:30 PM EST",
+      startTimeMs: 17972982e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+      editorialHeadline: "Houston's home dominance meets a struggling Knicks team",
+      editorialBody: "Houston enters this matchup among the [Western Conference's](https://www.google.com/search?q=Western+Conference+NBA) leading teams, carrying a 19\u20136 record and a remarkable home winning streak.\n\nNew York has struggled recently, losing six of its last seven games, and faces additional uncertainty with [Jalen Brunson](https://www.google.com/search?q=Jalen+Brunson+NBA) questionable because of wrist soreness.\n\n[Miles McBride](https://www.google.com/search?q=Miles+McBride+NBA) and [Jordan Clarkson](https://www.google.com/search?q=Jordan+Clarkson+NBA) are also unavailable, potentially leaving the [Knicks](https://www.google.com/search?q=Knicks+NBA) short of important backcourt options.\n\nHouston has an opportunity to capitalize on its home-court advantage against a team searching for consistency.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910111"
+      },
+      social: {
+        url: "https://x.com/search?q=Knicks%20Rockets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Knicks+vs+Rockets"
+      }
+    },
+    "grarf-NBA-ae2d51bb4aa1413095e8bc2b484deefc": {
+      gameId: "grarf-NBA-ae2d51bb4aa1413095e8bc2b484deefc",
+      league: "NBA",
+      espnEventId: "401910107",
+      status: "scheduled",
+      awayTeam: "Wizards",
+      homeTeam: "Celtics",
+      awayTeamAbbrev: "WSH",
+      homeTeamAbbrev: "BOS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "9-16",
+      homeRecord: "17-8",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      editorialHeadline: "Boston's winning momentum meets Washington's rebuilding challenge",
+      editorialBody: "Boston enters the matchup near the top of the [Eastern Conference](https://www.google.com/search?q=Eastern+Conference+NBA), while Washington continues to work through a difficult season.\n\n[The Celtics](https://www.google.com/search?q=The+Celtics+NBA) have established themselves as one of the conference's strongest teams, making this an important opportunity to maintain their position near Philadelphia.\n\nWashington's injury report lists [Justin Champagnie](https://www.google.com/search?q=Justin+Champagnie+NBA) and [Tristan Vukcevic](https://www.google.com/search?q=Tristan+Vukcevic+NBA) as unavailable, with [Kyshawn George](https://www.google.com/search?q=Kyshawn+George+NBA) questionable.\n\nBoston will look to control the game through its established rotation and continue building momentum.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910107"
+      },
+      social: {
+        url: "https://x.com/search?q=Wizards%20Celtics&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Wizards+vs+Celtics"
+      }
+    },
+    "grarf-NBA-ecf0ed5b99834bc3a5fdb133e9c97384": {
+      gameId: "grarf-NBA-ecf0ed5b99834bc3a5fdb133e9c97384",
+      league: "NBA",
+      espnEventId: "401910106",
+      status: "scheduled",
+      awayTeam: "76ers",
+      homeTeam: "Magic",
+      awayTeamAbbrev: "PHI",
+      homeTeamAbbrev: "ORL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "18-8",
+      homeRecord: "12-11",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      editorialHeadline: "Eastern contenders collide with major frontcourt absences",
+      editorialBody: "Philadelphia and Orlando enter this matchup with winning records and ambitions of remaining firmly in the [Eastern Conference](https://www.google.com/search?q=Eastern+Conference+NBA) playoff picture.\n\nThe [76ers](https://www.google.com/search?q=76ers+NBA) have one of the conference's strongest records, while Orlando has remained competitive despite significant personnel challenges.\n\nThe official injury report lists [Paolo Banchero](https://www.google.com/search?q=Paolo+Banchero+NBA) and [Franz Wagner](https://www.google.com/search?q=Franz+Wagner+NBA) as unavailable for the [Magic](https://www.google.com/search?q=Magic+NBA), a substantial loss of scoring and creation.\n\nPhiladelphia also has absences of its own, making the available supporting rotations particularly important in a matchup between two teams with postseason aspirations.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910106"
+      },
+      social: {
+        url: "https://x.com/search?q=76ers%20Magic&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+76ers+vs+Magic"
+      }
+    },
+    "grarf-NBA-6ab9fc1895c1456fa9f24cefde396941": {
+      gameId: "grarf-NBA-6ab9fc1895c1456fa9f24cefde396941",
+      league: "NBA",
+      espnEventId: "401910110",
+      status: "scheduled",
+      awayTeam: "Warriors",
+      homeTeam: "Grizzlies",
+      awayTeamAbbrev: "GS",
+      homeTeamAbbrev: "MEM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "14-10",
+      homeRecord: "17-9",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+      editorialHeadline: "Memphis looks to exploit a depleted Golden State rotation",
+      editorialBody: "Memphis has established itself among the stronger [Western Conference](https://www.google.com/search?q=Western+Conference+NBA) teams, entering with a 17\u20139 record against [Golden State's](https://www.google.com/search?q=Golden+State+NBA) 14\u201310 mark.\n\n[The Warriors](https://www.google.com/search?q=The+Warriors+NBA) face significant availability concerns, with [Jimmy Butler](https://www.google.com/search?q=Jimmy+Butler+NBA) and [Moses Moody](https://www.google.com/search?q=Moses+Moody+NBA) ruled out and [Draymond Green](https://www.google.com/search?q=Draymond+Green+NBA) listed as questionable.\n\nMemphis also has players missing, including [Ty Jerome](https://www.google.com/search?q=Ty+Jerome+NBA), [GG Jackson](https://www.google.com/search?q=GG+Jackson+NBA) and [Cameron Boozer](https://www.google.com/search?q=Cameron+Boozer+NBA).\n\nThe matchup could turn on which team handles its rotation disruptions more effectively while maintaining its defensive identity.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910110"
+      },
+      social: {
+        url: "https://x.com/search?q=Warriors%20Grizzlies&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Warriors+vs+Grizzlies"
+      }
+    },
+    "grarf-NBA-f3a69d218e8b4c12a385266a3957a0d8": {
+      gameId: "grarf-NBA-f3a69d218e8b4c12a385266a3957a0d8",
+      league: "NBA",
+      espnEventId: "401910112",
+      status: "scheduled",
+      awayTeam: "Hawks",
+      homeTeam: "Suns",
+      awayTeamAbbrev: "ATL",
+      homeTeamAbbrev: "PHX",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "15-9",
+      homeRecord: "10-14",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+      editorialHeadline: "Atlanta's top-five standing faces a test without Jalen Johnson",
+      editorialBody: "Atlanta has positioned itself among the [Eastern Conference's](https://www.google.com/search?q=Eastern+Conference+NBA) better teams, entering at 15\u20139, while Phoenix is attempting to climb from the middle of the Western standings.\n\n[The Hawks](https://www.google.com/search?q=The+Hawks+NBA) will be without [Jalen Johnson](https://www.google.com/search?q=Jalen+Johnson+NBA), whose absence removes an important contributor from their rotation.\n\n[CJ McCollum](https://www.google.com/search?q=CJ+McCollum+NBA) is also listed out for Atlanta, creating additional questions about its available offensive options.\n\nPhoenix has an opportunity to take advantage of those absences on its home floor.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910112"
+      },
+      social: {
+        url: "https://x.com/search?q=Hawks%20Suns&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Hawks+vs+Suns"
+      }
+    },
+    "grarf-NBA-60be5fb6025341c4aa4d884a9a56f8d7": {
+      gameId: "grarf-NBA-60be5fb6025341c4aa4d884a9a56f8d7",
+      league: "NBA",
+      espnEventId: "401910114",
+      status: "scheduled",
+      awayTeam: "Pelicans",
+      homeTeam: "Lakers",
+      awayTeamAbbrev: "NO",
+      homeTeamAbbrev: "LAL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-18",
+      homeRecord: "18-6",
+      statusDetail: "12/14 - 10:00 PM EST",
+      startTimeMs: 17973036e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      editorialHeadline: "Lakers' strong start faces a challenge without Luka Doncic",
+      editorialBody: "Los Angeles enters among the [Western Conference](https://www.google.com/search?q=Western+Conference+NBA) leaders with an 18\u20136 record, while [New Orleans](https://www.google.com/search?q=New+Orleans+NBA) has struggled to find consistency at 7\u201318.\n\n[The Lakers](https://www.google.com/search?q=The+Lakers+NBA) nevertheless face an important personnel challenge, with [Luka Doncic](https://www.google.com/search?q=Luka+Doncic+NBA) officially ruled out because of a calf contusion.\n\nHis absence places greater responsibility on the remaining offensive rotation to create opportunities and maintain the team's scoring production.\n\n[New Orleans](https://www.google.com/search?q=New+Orleans+NBA) will look to take advantage of the situation and produce a result against one of the conference's leading teams.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910114"
+      },
+      social: {
+        url: "https://x.com/search?q=Pelicans%20Lakers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Pelicans+vs+Lakers"
+      }
+    },
+    "grarf-NBA-b53a84a784b748eca67ca7376404e979": {
+      gameId: "grarf-NBA-b53a84a784b748eca67ca7376404e979",
+      league: "NBA",
+      espnEventId: "401910108",
+      status: "scheduled",
+      awayTeam: "Heat",
+      homeTeam: "Bulls",
+      awayTeamAbbrev: "MIA",
+      homeTeamAbbrev: "CHI",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "16-8",
+      homeRecord: "10-14",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+      editorialHeadline: "Miami looks to strengthen its Eastern Conference position",
+      editorialBody: "Miami arrives with a 16\u20138 record and a place among the [Eastern Conference's](https://www.google.com/search?q=Eastern+Conference+NBA) leading teams, while Chicago is attempting to improve its position after a difficult opening stretch.\n\n[The Heat](https://www.google.com/search?q=The+Heat+NBA) have established a more consistent winning profile and will look to maintain that momentum on the road.\n\nMiami's official injury report lists [Giannis Antetokounmpo](https://www.google.com/search?q=Giannis+Antetokounmpo+NBA) as available, while [Pelle Larsson](https://www.google.com/search?q=Pelle+Larsson+NBA) is questionable.\n\nChicago's final availability report remains an important outstanding detail ahead of the matchup.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910108"
+      },
+      social: {
+        url: "https://x.com/search?q=Heat%20Bulls&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Heat+vs+Bulls"
+      }
+    },
+    "grarf-NBA-66116acde836457eae546002db836e4f": {
+      gameId: "grarf-NBA-66116acde836457eae546002db836e4f",
+      league: "NBA",
+      espnEventId: "401910109",
+      status: "scheduled",
+      awayTeam: "Bucks",
+      homeTeam: "Mavericks",
+      awayTeamAbbrev: "MIL",
+      homeTeamAbbrev: "DAL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-21",
+      homeRecord: "13-10",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+      editorialHeadline: "Dallas looks to capitalize on Milwaukee's difficult season",
+      editorialBody: "Dallas enters with a 13\u201310 record and a considerably stronger position than Milwaukee, which has struggled to a 5\u201321 start.\n\n[The Mavericks](https://www.google.com/search?q=The+Mavericks+NBA) have an opportunity to use their home advantage against a [Bucks](https://www.google.com/search?q=Bucks+NBA) team that has had difficulty finding consistency, particularly away from home.\n\nMilwaukee will also be without [Myles Turner](https://www.google.com/search?q=Myles+Turner+NBA), while [Kyle Kuzma](https://www.google.com/search?q=Kyle+Kuzma+NBA) is questionable and [Gary Trent Jr](https://www.google.com/search?q=Gary+Trent+Jr+NBA). is listed as probable.\n\nDallas will look to take advantage of the availability situation and avoid allowing a struggling opponent to stay competitive.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910109"
+      },
+      social: {
+        url: "https://x.com/search?q=Bucks%20Mavericks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Bucks+vs+Mavericks"
+      }
+    },
+    "grarf-NBA-665ec06ae46a4c7583222b0d5ccd8d54": {
+      gameId: "grarf-NBA-665ec06ae46a4c7583222b0d5ccd8d54",
+      league: "NBA",
+      espnEventId: "401910104",
+      status: "scheduled",
+      awayTeam: "Raptors",
+      homeTeam: "Hornets",
+      awayTeamAbbrev: "TOR",
+      homeTeamAbbrev: "CHA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "10-14",
+      homeRecord: "6-17",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+      editorialHeadline: "Toronto looks to exploit Charlotte's offensive struggles",
+      editorialBody: "The 10-14 [Raptors](https://www.google.com/search?q=Raptors+NBA) visit the 6-17 [Hornets](https://www.google.com/search?q=Hornets+NBA) in a matchup between two teams trying to gain ground in the [Eastern Conference](https://www.google.com/search?q=Eastern+Conference+NBA).\n\nToronto has the stronger overall scoring profile, while Charlotte's rebounding has been a relative strength despite its difficult start.\n\n[The Hornets](https://www.google.com/search?q=The+Hornets+NBA) will need to turn that work on the glass into more efficient offense against a Toronto defense that has allowed 112 points per game.\n\nThe teams meet for the second time this season, giving both sides another opportunity to establish an edge in the series.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910104"
+      },
+      social: {
+        url: "https://x.com/search?q=Raptors%20Hornets&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Raptors+vs+Hornets"
+      },
+      preview: {
+        url: "https://www.cbssports.com/nba/gametracker/preview/NBA_20261214_TOR@CHA/"
+      }
+    },
+    "grarf-NBA-901736e684dd445dac536f8ac7b6bfbd": {
+      gameId: "grarf-NBA-901736e684dd445dac536f8ac7b6bfbd",
+      league: "NBA",
+      espnEventId: "401910105",
       status: "scheduled",
       awayTeam: "Nets",
-      homeTeam: "905",
-      awayTeamAbbrev: "LIN",
-      homeTeamAbbrev: "RAP",
+      homeTeam: "Pistons",
+      awayTeamAbbrev: "BKN",
+      homeTeamAbbrev: "DET",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-16",
+      homeRecord: "15-9",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+      editorialHeadline: "Brooklyn's road streak faces a test against Detroit",
+      editorialBody: "The 8-16 [Nets](https://www.google.com/search?q=Nets+NBA) arrive in Detroit looking to extend a three-game road winning streak against a [Pistons](https://www.google.com/search?q=Pistons+NBA) team sitting at 15-9.\n\nDetroit won the first meeting between these teams, and will try to use its home-court advantage to respond after a recent loss to Indiana.\n\nBrooklyn has struggled for consistency this season, particularly against [Eastern Conference](https://www.google.com/search?q=Eastern+Conference+NBA) opponents, but its recent road form gives the matchup a more competitive edge.\n\nThe availability of key players will be worth watching as both teams finalize their lineups.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910105"
+      },
+      social: {
+        url: "https://x.com/search?q=Nets%20Pistons&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Nets+vs+Pistons"
+      },
+      preview: {
+        url: "https://www.cbssports.com/nba/gametracker/preview/NBA_20261214_BKN@DET/"
+      }
+    },
+    "grarf-NBA-90d0800ebd4949eb8284a27b2e5c5251": {
+      gameId: "grarf-NBA-90d0800ebd4949eb8284a27b2e5c5251",
+      league: "NBA",
+      espnEventId: "401910113",
+      status: "scheduled",
+      awayTeam: "Timberwolves",
+      homeTeam: "Jazz",
+      awayTeamAbbrev: "MIN",
+      homeTeamAbbrev: "UTAH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "19-7",
+      homeRecord: "7-19",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+      editorialHeadline: "Minnesota's strong season meets a Utah team searching for consistency",
+      editorialBody: "The 19-7 [Timberwolves](https://www.google.com/search?q=Timberwolves+NBA) visit a 7-19 [Jazz](https://www.google.com/search?q=Jazz+NBA) team as Minnesota looks to keep building momentum in the [Western Conference](https://www.google.com/search?q=Western+Conference+NBA).\n\nMinnesota has won five of its past six games, but will be without [Anthony Edwards](https://www.google.com/search?q=Anthony+Edwards+NBA), while several other rotation players are listed as questionable.\n\n[Utah](https://www.google.com/search?q=Jazz+NBA) has won four of its past five, though turnovers remain a recurring problem; the [Jazz](https://www.google.com/search?q=Jazz+NBA) committed 14 in the second half of their recent loss to Denver.\n\nThe matchup also marks the second meeting between the teams this season, with Minnesota having won the first.",
+      gameCenter: {
+        url: "https://www.espn.com/nba/game/_/gameId/401910113"
+      },
+      social: {
+        url: "https://x.com/search?q=Timberwolves%20Jazz&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+Timberwolves+vs+Jazz"
+      },
+      preview: {
+        url: "https://www.cbssports.com/nba/gametracker/preview/NBA_20261214_MIN@UTA/"
+      }
+    },
+    "grarf-NHL-0277e8f1e05641d59f4e553dd4a1565a": {
+      gameId: "grarf-NHL-0277e8f1e05641d59f4e553dd4a1565a",
+      league: "NHL",
+      espnEventId: "401892928",
+      status: "scheduled",
+      awayTeam: "Oilers",
+      homeTeam: "Canadiens",
+      awayTeamAbbrev: "EDM",
+      homeTeamAbbrev: "MTL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "24-7-4",
+      homeRecord: "16-12-6",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+      editorialHeadline: "Edmonton's seven-game surge meets Montreal's new-look attack",
+      editorialBody: "[The NHL-leading Oilers](https://www.google.com/search?q=The+NHL-leading+Oilers) visit Montreal looking to extend a season-best seven-game winning streak and complete an unbeaten stretch through their five-game road trip.\n\nEdmonton has outscored opponents 23-10 during its current run, with [Connor McDavid](https://www.google.com/search?q=Connor+McDavid+NHL) producing 19 points across those seven games.\n\nMontreal enters with a 16-12-6 record and a recent 5-2 win over Columbus, while [Dylan Larkin](https://www.google.com/search?q=Dylan+Larkin+NHL) has scored in each of his first three games since joining the [Canadiens](https://www.google.com/search?q=Canadiens+NHL).\n\nThe challenge for the home side is containing an Edmonton attack that has been producing consistently at both ends of the ice.",
+      gameCenter: {
+        url: "https://www.espn.com/nhl/game/_/gameId/401892928"
+      },
+      social: {
+        url: "https://x.com/search?q=Oilers%20Canadiens&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Oilers+vs+Canadiens"
+      }
+    },
+    "grarf-NHL-38e0b646cf4d49a49108c31509ec192a": {
+      gameId: "grarf-NHL-38e0b646cf4d49a49108c31509ec192a",
+      league: "NHL",
+      espnEventId: "401892929",
+      status: "scheduled",
+      awayTeam: "Mammoth",
+      homeTeam: "Avalanche",
+      awayTeamAbbrev: "UTA",
+      homeTeamAbbrev: "COL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "18-13-3",
+      homeRecord: "20-9-3",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+      editorialHeadline: "Utah's winning momentum meets Colorado's response opportunity",
+      editorialBody: "[The Mammoth](https://www.google.com/search?q=The+Mammoth+NHL) visit the [Avalanche](https://www.google.com/search?q=Avalanche+NHL) with an 18-13-3 record and consecutive wins, including a commanding 7-1 result against Chicago.\n\nColorado is 20-9-3 but enters after back-to-back losses, most recently a 2-0 home defeat against Washington.\n\nUtah won the first meeting of the season and will try to carry that confidence into another divisional matchup.\n\nColorado needs a sharper offensive performance as it continues its homestand, while Utah has an opportunity to strengthen its position in the [Western Conference](https://www.google.com/search?q=Western+Conference+NHL) wild-card race.",
+      gameCenter: {
+        url: "https://www.espn.com/nhl/game/_/gameId/401892929"
+      },
+      social: {
+        url: "https://x.com/search?q=Mammoth%20Avalanche&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Mammoth+vs+Avalanche"
+      }
+    },
+    "grarf-NHL-91c216458e724300aae9c0913703764b": {
+      gameId: "grarf-NHL-91c216458e724300aae9c0913703764b",
+      league: "NHL",
+      espnEventId: "401892927",
+      status: "scheduled",
+      awayTeam: "Panthers",
+      homeTeam: "Flyers",
+      awayTeamAbbrev: "FLA",
+      homeTeamAbbrev: "PHI",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "20-10-3",
+      homeRecord: "11-17-6",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+      editorialHeadline: "Florida's hot streak puts pressure on a Flyers team trying to reset",
+      editorialBody: "[The Panthers](https://www.google.com/search?q=The+Panthers+NHL) arrive in Philadelphia with a 20-10-3 record, three consecutive wins, and eight victories in their past 10 games.\n\nFlorida's attack has been led by [Matthew Tkachuk](https://www.google.com/search?q=Matthew+Tkachuk+NHL), who has 40 points, although he is questionable with an upper-body injury.\n\n[The Flyers](https://www.google.com/search?q=The+Flyers+NHL) are 11-17-6 but enter with some relief after snapping a five-game losing streak with a shutout win over Calgary.\n\nPhiladelphia will need to carry that defensive performance forward against one of the league's more productive teams in recent weeks.",
+      gameCenter: {
+        url: "https://www.espn.com/nhl/game/_/gameId/401892927"
+      },
+      social: {
+        url: "https://x.com/search?q=Panthers%20Flyers&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Panthers+vs+Flyers"
+      }
+    },
+    "grarf-NHL-4258a2b82e6641efa2120b2b011d0175": {
+      gameId: "grarf-NHL-4258a2b82e6641efa2120b2b011d0175",
+      league: "NHL",
+      espnEventId: "401892930",
+      status: "scheduled",
+      awayTeam: "Canucks",
+      homeTeam: "Sharks",
+      awayTeamAbbrev: "VAN",
+      homeTeamAbbrev: "SJ",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "7-26-2",
+      homeRecord: "15-18-3",
+      statusDetail: "12/14 - 10:00 PM EST",
+      startTimeMs: 17973036e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+      editorialHeadline: "San Jose looks to build on a win against a Vancouver team finally moving forward",
+      editorialBody: "[The Sharks](https://www.google.com/search?q=The+Sharks+NHL) host the [Canucks](https://www.google.com/search?q=Canucks+NHL) with a 15-18-3 record and a chance to build on a recent 5-2 win over Los Angeles.\n\nVancouver is 7-26-2 and remains near the bottom of the standings, but its latest victory snapped a nine-game winless stretch.\n\n[Elias Pettersson](https://www.google.com/search?q=Elias+Pettersson+NHL) has returned to the lineup after missing 10 games, giving the [Canucks](https://www.google.com/search?q=Canucks+NHL) an important offensive presence back.\n\n[San Jose](https://www.google.com/search?q=San+Jose+NHL) has the stronger recent results, but Vancouver will look to turn its first win in weeks into the start of a more sustained recovery.",
+      gameCenter: {
+        url: "https://www.espn.com/nhl/game/_/gameId/401892930"
+      },
+      social: {
+        url: "https://x.com/search?q=Canucks%20Sharks&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Canucks+vs+Sharks"
+      }
+    },
+    "grarf-NHL-8310668e093a4af9b81a869d5d9f220e": {
+      gameId: "grarf-NHL-8310668e093a4af9b81a869d5d9f220e",
+      league: "NHL",
+      espnEventId: "401892926",
+      status: "scheduled",
+      awayTeam: "Sabres",
+      homeTeam: "Senators",
+      awayTeamAbbrev: "BUF",
+      homeTeamAbbrev: "OTT",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "14-13-5",
+      homeRecord: "22-9-4",
+      statusDetail: "12/14 - 2:00 PM EST",
+      startTimeMs: 17972748e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+      editorialHeadline: "Atlantic Division leader Ottawa faces a Buffalo team coming off an overtime win",
+      editorialBody: "[The Senators](https://www.google.com/search?q=The+Senators+NHL) host the [Sabres](https://www.google.com/search?q=Sabres+NHL) with a 22-9-4 record and a five-point cushion atop the [Atlantic Division](https://www.google.com/search?q=Atlantic+Division+NHL).\n\nOttawa has won 13 of its past 19 games, although its four-game winning streak ended with a 1-0 overtime loss to Edmonton.\n\nBuffalo enters at 14-13-5 after earning an overtime victory against Anaheim, with [Owen Power](https://www.google.com/search?q=Owen+Power+NHL) scoring the winner.\n\nThe teams have already played a tight contest this season, and Ottawa will look to maintain its divisional advantage against a Buffalo side trying to climb back toward the playoff picture.",
+      gameCenter: {
+        url: "https://www.espn.com/nhl/game/_/gameId/401892926"
+      },
+      social: {
+        url: "https://x.com/search?q=Sabres%20Senators&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NHL+Sabres+vs+Senators"
+      }
+    },
+    "grarf-MNCAAB-89c2cc3096aa4ce5b1cbefc771742114": {
+      gameId: "grarf-MNCAAB-89c2cc3096aa4ce5b1cbefc771742114",
+      league: "MNCAAB",
+      espnEventId: "401921737",
+      status: "scheduled",
+      awayTeam: "Arizona St",
+      homeTeam: "Oregon St",
+      awayTeamAbbrev: "ASU",
+      homeTeamAbbrev: "ORST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-2",
+      homeRecord: "11-0",
+      statusDetail: "12/14 - 10:00 PM EST",
+      startTimeMs: 17973036e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      editorialHeadline: "Undefeated Oregon State puts its 11-0 start on the line against Arizona State",
+      editorialBody: "[Oregon State](https://www.google.com/search?q=Oregon+State+college+basketball) enters this matchup at 11-0, its best start since the 1980-81 season, and is one of the few remaining undefeated teams in Division I.\n\n[The Beavers](https://www.google.com/search?q=The+Beavers+college+basketball) have been especially productive offensively, averaging 92.8 points per game, and will face an [Arizona State](https://www.google.com/search?q=Arizona+State+college+basketball) team that arrives at 8-2 with a three-game winning streak.\n\n[The Sun Devils](https://www.google.com/search?q=The+Sun+Devils+college+basketball) are facing one of their first major road tests of the season against a familiar former conference rival.\n\nA [win](https://www.google.com/search?q=Winthrop+college+basketball) would move [Oregon State](https://www.google.com/search?q=Oregon+State+college+basketball) to 12-0 and further strengthen the early-season story surrounding its turnaround.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401921737/arizona-st-oregon-st"
+      },
+      social: {
+        url: "https://x.com/search?q=Arizona%20St%20Oregon%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Arizona+St+vs+Oregon+St"
+      }
+    },
+    "grarf-MNCAAB-227e0297105f4318ae375ccdbb0f7843": {
+      gameId: "grarf-MNCAAB-227e0297105f4318ae375ccdbb0f7843",
+      league: "MNCAAB",
+      espnEventId: "401917573",
+      status: "scheduled",
+      awayTeam: "Santa Clara",
+      homeTeam: "McNeese",
+      awayTeamAbbrev: "SCU",
+      homeTeamAbbrev: "MCN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "8-4",
+      homeRecord: "8-2",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2541.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2377.png",
+      editorialHeadline: "McNeese brings a six-game winning streak into neutral-site matchup with Santa Clara",
+      editorialBody: "[Santa Clara](https://www.google.com/search?q=Santa+Clara+college+basketball) and [McNeese](https://www.google.com/search?q=McNeese+college+basketball) meet at Lee's Family Forum in a neutral-site matchup between two teams looking to strengthen their nonconference resumes.\n\n[McNeese](https://www.google.com/search?q=McNeese+college+basketball) enters on a six-game winning streak and has shown strong recent form, while [Santa Clara](https://www.google.com/search?q=Santa+Clara+college+basketball) will look to use its scoring ability and rebounding to control the matchup.\n\nThe game offers both programs a useful test outside their conference schedules, with [McNeese](https://www.google.com/search?q=McNeese+college+basketball) aiming to extend its run and [Santa Clara](https://www.google.com/search?q=Santa+Clara+college+basketball) looking to halt it.\n\nThe contest is part of the [Jack Jones Classic](https://www.google.com/search?q=Jack+Jones+Classic+college+basketball).",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401917573/santa-clara-mcneese"
+      },
+      social: {
+        url: "https://x.com/search?q=Santa%20Clara%20McNeese&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Santa+Clara+vs+McNeese"
+      }
+    },
+    "grarf-MNCAAB-a242d48d7f114ee28be80c8efc49ba35": {
+      gameId: "grarf-MNCAAB-a242d48d7f114ee28be80c8efc49ba35",
+      league: "MNCAAB",
+      espnEventId: "401921750",
+      status: "scheduled",
+      awayTeam: "Stetson",
+      homeTeam: "Cincinnati",
+      awayTeamAbbrev: "STET",
+      homeTeamAbbrev: "CIN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-7",
+      homeRecord: "9-1",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
+      editorialHeadline: "Cincinnati's seven-game winning streak faces a Stetson team seeking a breakthrough",
+      editorialBody: "[Cincinnati](https://www.google.com/search?q=Cincinnati+college+basketball) enters at 9-1 and riding a seven-game winning streak after an emphatic 95-81 victory over rival Xavier.\n\n[Tyler Tejada](https://www.google.com/search?q=Tyler+Tejada+college+basketball) led that performance with 34 points, and the Bearcats have established themselves as one of the stronger teams in the Big 12's early-season picture.\n\n[Stetson](https://www.google.com/search?q=Stetson+college+basketball) is 3-7 and has faced a demanding nonconference schedule, including several high-major opponents.\n\n[Cincinnati](https://www.google.com/search?q=Cincinnati+college+basketball) holds a 2-1 advantage in the series and will look to continue its strong home form.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401921750/stetson-cincinnati"
+      },
+      social: {
+        url: "https://x.com/search?q=Stetson%20Cincinnati&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Stetson+vs+Cincinnati"
+      },
+      watch: {
+        url: "https://www.espn.com/watch/player/_/eventCalendarId/401921750?playLocation=where-to-watch%3Aguide"
+      }
+    },
+    "grarf-MNCAAB-5aa6675fe96d475d8a5ef87cd156120d": {
+      gameId: "grarf-MNCAAB-5aa6675fe96d475d8a5ef87cd156120d",
+      league: "MNCAAB",
+      espnEventId: "401919036",
+      status: "scheduled",
+      awayTeam: "Cameron",
+      homeTeam: "Wichita St",
+      awayTeamAbbrev: "CAMR",
+      homeTeamAbbrev: "WICH",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "9-2",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/guid/82202073-0002-a3ba-570a-f0e2b941a1bc/logos/default.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+      editorialHeadline: "Wichita State's 11-game home winning streak faces a test from Cameron",
+      editorialBody: "[Wichita State](https://www.google.com/search?q=Wichita+State+college+basketball) enters at 9-2 and has won 11 consecutive games at Charles Koch Arena, while [Cameron](https://www.google.com/search?q=Cameron+college+basketball) arrives at 1-8.\n\n[The Shockers](https://www.google.com/search?q=The+Shockers+college+basketball) have received standout production from [William Berg](https://www.google.com/search?q=William+Berg+college+basketball), who is averaging 17.5 points and 12 rebounds, and guard [Jordan Frison](https://www.google.com/search?q=Jordan+Frison+college+basketball) has been a major playmaker with 5.7 assists per game.\n\n[Wichita State](https://www.google.com/search?q=Wichita+State+college+basketball) is also shooting 40.9 percent from three-point range and has one of the nation's better perimeter defenses.\n\n[Cameron](https://www.google.com/search?q=Cameron+college+basketball) is rebuilding with a reshaped roster, making this a significant test against a Division I opponent.\n\nThe game is a nonconference matchup against a [Division II](https://www.google.com/search?q=Division+II+college+basketball) program.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401919036/cameron-wichita-st"
+      },
+      social: {
+        url: "https://x.com/search?q=Cameron%20Wichita%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Cameron+vs+Wichita+St"
+      },
+      watch: {
+        url: "https://www.espn.com/watch/player/_/eventCalendarId/401919036?playLocation=where-to-watch%3Aguide"
+      }
+    },
+    "grarf-MNCAAB-0dc564809cb94fe89b46693d21f56053": {
+      gameId: "grarf-MNCAAB-0dc564809cb94fe89b46693d21f56053",
+      league: "MNCAAB",
+      espnEventId: "401924924",
+      status: "scheduled",
+      awayTeam: "Winthrop",
+      homeTeam: "Wyoming",
+      awayTeamAbbrev: "WIN",
+      homeTeamAbbrev: "WYO",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "3-9",
+      homeRecord: "8-3",
+      statusDetail: "12/14 - 8:30 PM EST",
+      startTimeMs: 17972982e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2737.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
+      editorialHeadline: "Wyoming's unbeaten home record faces a Winthrop team struggling away from home",
+      editorialBody: "[Wyoming](https://www.google.com/search?q=Wyoming+college+basketball) enters at 8-3 and has won all six of its home games, making Laramie a difficult destination for a [Winthrop](https://www.google.com/search?q=Winthrop+college+basketball) team that is 3-9 overall and 1-5 on the road.\n\n[The Cowboys](https://www.google.com/search?q=The+Cowboys+college+basketball) are coming off an overtime loss to [Colorado State](https://www.google.com/search?q=Colorado+State+college+basketball) despite a 29-point performance from [Nasir Meyer](https://www.google.com/search?q=Nasir+Meyer+college+basketball).\n\n[Wyoming](https://www.google.com/search?q=Wyoming+college+basketball)'s rebounding has been a major strength, while [Winthrop](https://www.google.com/search?q=Winthrop+college+basketball) has struggled to keep opponents from scoring efficiently.\n\n[The Eagles](https://www.google.com/search?q=The+Eagles+college+basketball) will need a much stronger defensive performance to threaten [the Cowboys](https://www.google.com/search?q=The+Cowboys+college+basketball)' home record.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401924924/winthrop-wyoming"
+      },
+      social: {
+        url: "https://x.com/search?q=Winthrop%20Wyoming&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Winthrop+vs+Wyoming"
+      }
+    },
+    "grarf-MNCAAB-730392d6ef1b4b99be6f023af8535f5a": {
+      gameId: "grarf-MNCAAB-730392d6ef1b4b99be6f023af8535f5a",
+      league: "MNCAAB",
+      espnEventId: "401925945",
+      status: "scheduled",
+      awayTeam: "Denver",
+      homeTeam: "Utah Tech",
+      awayTeamAbbrev: "DEN",
+      homeTeamAbbrev: "UTU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-8",
+      homeRecord: "5-6",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
+      editorialHeadline: "Denver closes a lengthy road swing against a Utah Tech team that has owned the series",
+      editorialBody: "[Denver](https://www.google.com/search?q=Denver+college+basketball) visits [Utah Tech](https://www.google.com/search?q=Utah+Tech+college+basketball) in the final game of a nine-game road swing, looking to build on an 81-73 [win](https://www.google.com/search?q=Winthrop+college+basketball) at UTSA.\n\n[The Pioneers](https://www.google.com/search?q=The+Pioneers+college+basketball) enter with a 3-8 record against Division I opponents, while [Utah Tech](https://www.google.com/search?q=Utah+Tech+college+basketball) is 2-6 and has won all three previous meetings between the programs.\n\n[Denver](https://www.google.com/search?q=Denver+college+basketball)'s [Carson Johnson](https://www.google.com/search?q=Carson+Johnson+college+basketball) produced a career-best 34 points in its latest victory, giving [the Pioneers](https://www.google.com/search?q=The+Pioneers+college+basketball) an important offensive weapon to carry into this matchup.\n\n[Utah Tech](https://www.google.com/search?q=Utah+Tech+college+basketball) will try to protect its home floor and extend its perfect record in the series.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401925945/denver-utah-tech"
+      },
+      social: {
+        url: "https://x.com/search?q=Denver%20Utah%20Tech&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Denver+vs+Utah+Tech"
+      },
+      watch: {
+        url: "https://www.espn.com/watch/player/_/eventCalendarId/401925945?playLocation=where-to-watch%3Aguide"
+      }
+    },
+    "grarf-MNCAAB-eda3add74edf4ecb8d7fe4ac9cb93f0f": {
+      gameId: "grarf-MNCAAB-eda3add74edf4ecb8d7fe4ac9cb93f0f",
+      league: "MNCAAB",
+      espnEventId: "401911527",
+      status: "scheduled",
+      awayTeam: "CA Baptist",
+      homeTeam: "UC Davis",
+      awayTeamAbbrev: "CBU",
+      homeTeamAbbrev: "UCD",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-5",
+      homeRecord: "6-4",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2856.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
+      editorialHeadline: "California Baptist takes a four-game winning streak into its Davis road test",
+      editorialBody: "[California Baptist](https://www.google.com/search?q=California+Baptist+college+basketball) visits [UC Davis](https://www.google.com/search?q=UC+Davis+college+basketball) looking to extend a four-game winning streak that has brought the Lancers back to .500 after a difficult opening stretch.\n\n[CBU](https://www.google.com/search?q=CA+Baptist+college+basketball) has averaged 78.5 points during the run and has won the rebounding battle in each of those four victories.\n\n[UC Davis](https://www.google.com/search?q=UC+Davis+college+basketball) enters at 6-4 and will try to protect its home floor against a team gaining confidence at the right time.\n\nThe matchup also marks the first meeting between the programs since 1966.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401911527/ca-baptist-uc-davis"
+      },
+      social: {
+        url: "https://x.com/search?q=CA%20Baptist%20UC%20Davis&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+CA+Baptist+vs+UC+Davis"
+      }
+    },
+    "grarf-MNCAAB-14ff5c2745c547c78252d713c3bf421b": {
+      gameId: "grarf-MNCAAB-14ff5c2745c547c78252d713c3bf421b",
+      league: "MNCAAB",
+      espnEventId: "401921730",
+      status: "scheduled",
+      awayTeam: "N Colorado",
+      homeTeam: "Stanford",
+      awayTeamAbbrev: "UNCO",
+      homeTeamAbbrev: "STAN",
       awayScore: 0,
       homeScore: 0,
       awayRecord: "6-5",
+      homeRecord: "7-4",
+      statusDetail: "12/14 - 10:00 PM EST",
+      startTimeMs: 17973036e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      editorialHeadline: "Stanford's homestand continues against a Northern Colorado team improving on the road",
+      editorialBody: "[Stanford](https://www.google.com/search?q=Stanford+college+basketball) welcomes [Northern Colorado](https://www.google.com/search?q=Northern+Colorado+college+basketball) after opening the season 7-4, with [Julius Price](https://www.google.com/search?q=Julius+Price+college+basketball) leading [the Cardinal](https://www.google.com/search?q=The+Cardinal+college+basketball) at 16.4 points per game.\n\n[The Bears](https://www.google.com/search?q=The+Bears+college+basketball) are 6-5 and have won two straight, but their road form remains a concern: they are winless in three true road games this season.\n\n[Northern Colorado](https://www.google.com/search?q=Northern+Colorado+college+basketball) has been efficient from three-point range and will try to use that strength to challenge [Stanford](https://www.google.com/search?q=Stanford+college+basketball)'s defense.\n\n[The Cardinal](https://www.google.com/search?q=The+Cardinal+college+basketball) are playing the first of their final nonconference home games and will look to protect their home floor.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401921730/n-colorado-stanford"
+      },
+      social: {
+        url: "https://x.com/search?q=N%20Colorado%20Stanford&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+N+Colorado+vs+Stanford"
+      }
+    },
+    "grarf-MNCAAB-f20847b5a4d24be98f146ee932bc820b": {
+      gameId: "grarf-MNCAAB-f20847b5a4d24be98f146ee932bc820b",
+      league: "MNCAAB",
+      espnEventId: "401920764",
+      status: "scheduled",
+      awayTeam: "Charleston",
+      homeTeam: "Belmont",
+      awayTeamAbbrev: "COFC",
+      homeTeamAbbrev: "BEL",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "7-4",
+      homeRecord: "7-4",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/232.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2057.png",
+      editorialHeadline: "Charleston and Belmont meet in a balanced mid-major matchup",
+      editorialBody: "Both teams enter at 7-4, setting up a competitive nonconference meeting between programs with contrasting strengths.\n\n[Charleston](https://www.google.com/search?q=Charleston+college+basketball) has been the more productive scoring team, averaging 78 points per game, but [Belmont](https://www.google.com/search?q=Belmont+college+basketball) has been more effective defensively and has won five straight at home.\n\n[The Cougars](https://www.google.com/search?q=The+Cougars+college+basketball) are coming off a 126-65 victory over Voorhees, while [Belmont](https://www.google.com/search?q=Belmont+college+basketball)'s recent results have been more uneven.\n\nThe home-court advantage gives the Bruins an opportunity to slow [Charleston](https://www.google.com/search?q=Charleston+college+basketball)'s offense and claim a useful nonconference [win](https://www.google.com/search?q=Winthrop+college+basketball).",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401920764/charleston-belmont"
+      },
+      social: {
+        url: "https://x.com/search?q=Charleston%20Belmont&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Charleston+vs+Belmont"
+      }
+    },
+    "grarf-MNCAAB-db014ede0c4b4afeb7290953a5c1b3da": {
+      gameId: "grarf-MNCAAB-db014ede0c4b4afeb7290953a5c1b3da",
+      league: "MNCAAB",
+      espnEventId: "401926737",
+      status: "scheduled",
+      awayTeam: "N'Western St",
+      homeTeam: "UT Martin",
+      awayTeamAbbrev: "NWST",
+      homeTeamAbbrev: "UTM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-6",
+      homeRecord: "8-4",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2466.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2630.png",
+      editorialHeadline: "UT Martin's home strength meets a Northwestern State team looking for a road breakthrough",
+      editorialBody: "[UT Martin](https://www.google.com/search?q=UT+Martin+college+basketball) is 8-4 and has won all three of its home games, while [Northwestern State](https://www.google.com/search?q=Northwestern+State+college+basketball) arrives at 4-6 with a 1-5 record away from home.\n\n[The Skyhawks](https://www.google.com/search?q=The+Skyhawks+college+basketball) are coming off an 83-67 [win](https://www.google.com/search?q=Winthrop+college+basketball) over [North Alabama](https://www.google.com/search?q=North+Alabama+college+basketball), led by [Sasha Savkov's](https://www.google.com/search?q=Sasha+Savkov+college+basketball) 23 points.\n\nSavkov has been a consistent perimeter threat, shooting 42.1 percent from three-point range.\n\n[Northwestern State](https://www.google.com/search?q=Northwestern+State+college+basketball) will need to disrupt [UT Martin's](https://www.google.com/search?q=UT+Martin+college+basketball) offensive rhythm and improve its road execution to pull off the upset.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401926737/nwestern-st-ut-martin"
+      },
+      social: {
+        url: "https://x.com/search?q=N'Western%20St%20UT%20Martin&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+N'Western+St+vs+UT+Martin"
+      }
+    },
+    "grarf-MNCAAB-dd11bb84cf0e44879da55d12c5005c07": {
+      gameId: "grarf-MNCAAB-dd11bb84cf0e44879da55d12c5005c07",
+      league: "MNCAAB",
+      espnEventId: "401926860",
+      status: "scheduled",
+      awayTeam: "Towson",
+      homeTeam: "Howard",
+      awayTeamAbbrev: "TOW",
+      homeTeamAbbrev: "HOW",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-4",
       homeRecord: "6-5",
-      statusDetail: "12/11 - 7:30 PM EST",
-      startTimeMs: 17970354e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/lin.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/rap.png",
-      editorialHeadline: "Evenly matched Nets and Raptors 905 meet in a regional rivalry",
-      editorialBody: "[Long Island](https://www.google.com/search?q=Long+Island) and Raptors [905](https://www.google.com/search?q=905) enter this matchup with identical 6-5 records, making it one of the most balanced contests on the schedule.\n\n[The Nets](https://www.google.com/search?q=The+Nets) travel to face a [905](https://www.google.com/search?q=905) side with an opportunity to gain separation in the standings.\n\nWith both teams sitting just above .500, the result could provide an early advantage in a closely contested group of [Eastern Conference](https://www.google.com/search?q=Eastern+Conference) teams.",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/119.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/47.png",
+      editorialHeadline: "Towson brings a three-game winning streak into its Washington matchup with Howard",
+      editorialBody: "[Towson](https://www.google.com/search?q=Towson+college+basketball) visits [Howard](https://www.google.com/search?q=Howard+college+basketball) looking to extend a three-game winning streak after a 12-day break between games.\n\n[The Tigers](https://www.google.com/search?q=The+Tigers+college+basketball) are 6-4 and have received balanced scoring from [Jaquan Womack](https://www.google.com/search?q=Jaquan+Womack+college+basketball), [Zion Stanford](https://www.google.com/search?q=Zion+Stanford+college+basketball) and [Ben Roseborough](https://www.google.com/search?q=Ben+Roseborough+college+basketball), each averaging more than 12 points per game.\n\n[Howard](https://www.google.com/search?q=Howard+college+basketball) is 6-5 and has a leading scorer in [Cedric Taylor III](https://www.google.com/search?q=Cedric+Taylor+III+college+basketball), who contributes 17.7 points and eight rebounds per game.\n\nThe programs are tied in their all-time series, adding another layer to a matchup between nearby nonconference opponents.",
       gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401926860/towson-howard"
       },
       social: {
-        url: "https://x.com/search?q=Nets%20905&src=typed_query"
+        url: "https://x.com/search?q=Towson%20Howard&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Nets+vs+905"
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Towson+vs+Howard"
       }
     },
-    "grarf-NBA2K-093dc6caf80d432aae134b798789882b": {
-      gameId: "grarf-NBA2K-093dc6caf80d432aae134b798789882b",
-      league: "NBA2K",
-      espnEventId: "401914682",
+    "grarf-MNCAAB-b1a88b8a4a0f45338137c172125ef19f": {
+      gameId: "grarf-MNCAAB-b1a88b8a4a0f45338137c172125ef19f",
+      league: "MNCAAB",
+      espnEventId: "401929435",
       status: "scheduled",
-      awayTeam: "Squadron",
-      homeTeam: "Legends",
-      awayTeamAbbrev: "LAK",
-      homeTeamAbbrev: "TEX",
+      awayTeam: "Buena Vista",
+      homeTeam: "S Dakota St",
+      awayTeamAbbrev: "BVU",
+      homeTeamAbbrev: "SDST",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "2-9",
+      awayRecord: "\u2014",
+      homeRecord: "8-4",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/63.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+      editorialHeadline: "South Dakota State hosts Division III Buena Vista in a nonconference matchup",
+      editorialBody: "[South Dakota State](https://www.google.com/search?q=South+Dakota+State+college+basketball) welcomes [Buena Vista](https://www.google.com/search?q=Buena+Vista+college+basketball) for a matchup that gives the Jackrabbits a chance to close out their nonconference schedule at home.\n\n[Buena Vista](https://www.google.com/search?q=Buena+Vista+college+basketball), a [Division III](https://www.google.com/search?q=Division+III+college+basketball) program, enters the game at 8-4 and will face a substantial step up in competition against a Division I opponent.\n\nThe matchup offers [South Dakota State](https://www.google.com/search?q=South+Dakota+State+college+basketball) an opportunity to work on its execution and rotation ahead of the next stretch of its schedule.\n\n[Buena Vista](https://www.google.com/search?q=Buena+Vista+college+basketball) will look to make the most of the opportunity against a higher-division opponent.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401929435/buena-vista-s-dakota-st"
+      },
+      social: {
+        url: "https://x.com/search?q=Buena%20Vista%20S%20Dakota%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Buena+Vista+vs+S+Dakota+St"
+      }
+    },
+    "grarf-MNCAAB-42fb2d7db1e64b348f195d93d1529041": {
+      gameId: "grarf-MNCAAB-42fb2d7db1e64b348f195d93d1529041",
+      league: "MNCAAB",
+      espnEventId: "401929443",
+      status: "scheduled",
+      awayTeam: "Tuskegee",
+      homeTeam: "Southern Miss",
+      awayTeamAbbrev: "TUSK",
+      homeTeamAbbrev: "USM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "5-7",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2657.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
+      editorialHeadline: "Southern Miss looks to end a four-game skid against Division II Tuskegee",
+      editorialBody: "[Southern Miss](https://www.google.com/search?q=Southern+Miss+college+basketball) returns to Reed Green Coliseum at 5-7, looking to end a four-game losing streak before [Sun Belt](https://www.google.com/search?q=Sun+Belt+college+basketball) play begins.\n\n[The Golden Eagles](https://www.google.com/search?q=The+Golden+Eagles+college+basketball) have four players averaging double figures, led by [Jalyke Gaines-Wyatt](https://www.google.com/search?q=Jalyke+Gaines-Wyatt+college+basketball) at 16.6 points per game.\n\n[Tuskegee](https://www.google.com/search?q=Tuskegee+college+basketball) is 4-4 and arrives after splitting its last two games, but the [Division II](https://www.google.com/search?q=Division+II+college+basketball) program will be playing this contest as an exhibition.\n\n[Southern Miss](https://www.google.com/search?q=Southern+Miss+college+basketball) needs a more convincing performance at home to regain momentum after consecutive losses to undefeated [Oregon State](https://www.google.com/search?q=Oregon+State+college+basketball) and [McNeese](https://www.google.com/search?q=McNeese+college+basketball).",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401929443/tuskegee-southern-miss"
+      },
+      social: {
+        url: "https://x.com/search?q=Tuskegee%20Southern%20Miss&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Tuskegee+vs+Southern+Miss"
+      }
+    },
+    "grarf-MNCAAB-2fd204022f0c494da7de8b3840cb8f7c": {
+      gameId: "grarf-MNCAAB-2fd204022f0c494da7de8b3840cb8f7c",
+      league: "MNCAAB",
+      espnEventId: "401919833",
+      status: "live",
+      awayTeam: "Mt Aloysius",
+      homeTeam: "Mercyhurst",
+      awayTeamAbbrev: "MTAL",
+      homeTeamAbbrev: "MERC",
+      awayScore: 18,
+      homeScore: 33,
+      awayRecord: "\u2014",
+      homeRecord: "6-7",
+      statusDetail: "1:54 - 1st Half",
+      startTimeMs: 17972676e5,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png",
+      editorialHeadline: "Mercyhurst looks to protect its home court against Division III Mount Aloysius",
+      editorialBody: "[Mercyhurst](https://www.google.com/search?q=Mercyhurst+college+basketball) hosts [Mount Aloysius](https://www.google.com/search?q=Mount+Aloysius+college+basketball) in its final nonconference home game, with the Lakers looking to rebound from a difficult loss at Syracuse.\n\n[Mercyhurst](https://www.google.com/search?q=Mercyhurst+college+basketball) is 6-7 overall and has been considerably stronger at home, where it is unbeaten in two games.\n\n[Mount Aloysius](https://www.google.com/search?q=Mount+Aloysius+college+basketball) is 3-5 and has won three of its last five after opening the season with four consecutive defeats.\n\nThe programs have met twice before, with [Mercyhurst](https://www.google.com/search?q=Mercyhurst+college+basketball) winning both encounters.\n\n[Mount Aloysius](https://www.google.com/search?q=Mount+Aloysius+college+basketball) is a [Division III](https://www.google.com/search?q=Division+III+college+basketball) opponent, making this a non-Division I matchup for the Lakers.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401919833/mt-aloysius-mercyhurst"
+      },
+      social: {
+        url: "https://x.com/search?q=Mt%20Aloysius%20Mercyhurst&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Mt+Aloysius+vs+Mercyhurst"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png"
+    },
+    "grarf-MNCAAB-cb2f1db2af6c48b59ef06a7678dcacc1": {
+      gameId: "grarf-MNCAAB-cb2f1db2af6c48b59ef06a7678dcacc1",
+      league: "MNCAAB",
+      espnEventId: "401922235",
+      status: "final",
+      awayTeam: "Queens",
+      homeTeam: "Sacred Heart",
+      awayTeamAbbrev: "QUC",
+      homeTeamAbbrev: "SHU",
+      awayScore: 89,
+      homeScore: 85,
+      awayRecord: "5-7",
       homeRecord: "4-6",
-      statusDetail: "12/11 - 8:00 PM EST",
-      startTimeMs: 17970372e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/lak.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/tex.png",
-      editorialHeadline: "Texas Legends look to capitalize on the Squadron's difficult start",
-      editorialBody: "[The Laketown Squadron](https://www.google.com/search?q=The+Laketown+Squadron) travel to the [Texas Legends](https://www.google.com/search?q=Texas+Legends) in a matchup between teams with contrasting early records.\n\nLaketown enters at 2-9, while Texas is 4-6 and has a chance to move closer to the .500 mark.\n\n[The Legends](https://www.google.com/search?q=The+Legends) will look to make home court count against a [Squadron](https://www.google.com/search?q=Squadron) team that needs to find more consistency.\n\n[For Laketown](https://www.google.com/search?q=For+Laketown), a road win would be a valuable step toward turning around its season.",
+      statusDetail: "Final",
+      startTimeMs: 1797264e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2511.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
+      editorialHeadline: "Queens and Sacred Heart meet in a closely matched early-season contest",
+      editorialBody: "[Queens University](https://www.google.com/search?q=Queens+University+college+basketball) visits [Sacred Heart](https://www.google.com/search?q=Sacred+Heart+college+basketball) in a matchup between two teams looking to improve their early-season records.\n\n[Queens](https://www.google.com/search?q=Queens+college+basketball) enters at 5-7, while [Sacred Heart](https://www.google.com/search?q=Sacred+Heart+college+basketball) is 3-6, with both programs trying to find consistency against Division I competition.\n\n[Queens](https://www.google.com/search?q=Queens+college+basketball) has shown scoring potential but has struggled against stronger opponents, while [Sacred Heart](https://www.google.com/search?q=Sacred+Heart+college+basketball) will look to use its home court to turn a competitive matchup into a valuable [win](https://www.google.com/search?q=Winthrop+college+basketball).\n\nThe game gives both teams an opportunity to build momentum before conference play.",
       gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401922235/queens-sacred-heart"
       },
       social: {
-        url: "https://x.com/search?q=Squadron%20Legends&src=typed_query"
+        url: "https://x.com/search?q=Queens%20Sacred%20Heart&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Squadron+vs+Legends"
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Queens+vs+Sacred+Heart"
       }
     },
-    "grarf-NBA2K-3a99b9eee7164c6988aedd8efe6f9654": {
-      gameId: "grarf-NBA2K-3a99b9eee7164c6988aedd8efe6f9654",
-      league: "NBA2K",
-      espnEventId: "401914676",
+    "grarf-MNCAAB-dd9d4d93987e422da30a50c2375b342f": {
+      gameId: "grarf-MNCAAB-dd9d4d93987e422da30a50c2375b342f",
+      league: "MNCAAB",
+      espnEventId: "401927869",
+      status: "live",
+      awayTeam: "Justice",
+      homeTeam: "N Arizona",
+      awayTeamAbbrev: "JUS",
+      homeTeamAbbrev: "NAU",
+      awayScore: 41,
+      homeScore: 65,
+      awayRecord: "\u2014",
+      homeRecord: "4-6",
+      statusDetail: "13:17 - 2nd Half",
+      startTimeMs: 17972676e5,
+      awayLogoUrl: "https://a.espncdn.com/guid/593f7eb2-a40e-34c5-9f07-a4e8d4da61b7/logos/default.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2464.png",
+      editorialHeadline: "Northern Arizona hosts non-Division I Justice College in a home opportunity",
+      editorialBody: "[Northern Arizona](https://www.google.com/search?q=Northern+Arizona+college+basketball) welcomes [Justice College](https://www.google.com/search?q=Justice+College+college+basketball) to Flagstaff in a nonconference matchup against a non-Division I opponent.\n\n[The Lumberjacks](https://www.google.com/search?q=The+Lumberjacks+college+basketball) enter at 2-6 against Division I competition and will look to use the game to build confidence and improve their execution.\n\n[Justice College](https://www.google.com/search?q=Justice+College+college+basketball) provides a different level of competition, making this an opportunity for [Northern Arizona](https://www.google.com/search?q=Northern+Arizona+college+basketball) to focus on its own performance and establish better rhythm.\n\n[The Lumberjacks](https://www.google.com/search?q=The+Lumberjacks+college+basketball) will be expected to control the game at home.",
+      gameCenter: {
+        url: "https://www.espn.com/mens-college-basketball/game/_/gameId/401927869/justice-n-arizona"
+      },
+      social: {
+        url: "https://x.com/search?q=Justice%20N%20Arizona&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+M+Basketball+Justice+vs+N+Arizona"
+      }
+    },
+    "grarf-WNCAAB-f8d4619463394ed7ae7aff4c8c18747e": {
+      gameId: "grarf-WNCAAB-f8d4619463394ed7ae7aff4c8c18747e",
+      league: "WNCAAB",
+      espnEventId: "401907097",
       status: "scheduled",
-      awayTeam: "Skyhawks",
-      homeTeam: "Go-Go",
-      awayTeamAbbrev: "CPS",
-      homeTeamAbbrev: "CAP",
+      awayTeam: "North Texas",
+      homeTeam: "Oklahoma St",
+      awayTeamAbbrev: "UNT",
+      homeTeamAbbrev: "OKST",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "5-8",
-      homeRecord: "2-10",
-      statusDetail: "12/11 - 7:00 PM EST",
-      startTimeMs: 17970336e5,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/cps.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/cap.png",
-      editorialHeadline: "The 5-8 Skyhawks visit a Go-Go team looking for traction",
-      editorialBody: "[The College Park Skyhawks](https://www.google.com/search?q=The+College+Park+Skyhawks) visit the [Capital City Go-Go](https://www.google.com/search?q=Capital+City+Go-Go) in a matchup between two teams looking to build momentum.\n\n[College Park](https://www.google.com/search?q=College+Park) enters at 5-8, while [Capital City](https://www.google.com/search?q=Capital+City) is 2-10.\n\n[The Skyhawks](https://www.google.com/search?q=The+Skyhawks) have the stronger record and will look to take advantage of the opportunity, while the [Go-Go](https://www.google.com/search?q=Go-Go) need a home performance that can help reverse their early-season struggles.\n\nThe regional matchup offers [Capital City](https://www.google.com/search?q=Capital+City) a chance to make progress against a team within reach.",
+      awayRecord: "8-2",
+      homeRecord: "9-4",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
+      editorialHeadline: "North Texas takes a seven-of-eight winning stretch into a challenging road test at Oklahoma State",
+      editorialBody: "[North Texas](https://www.google.com/search?q=North+Texas+women's+college+basketball) visits [Oklahoma State](https://www.google.com/search?q=Oklahoma+State+women's+college+basketball) in a matchup between two teams that have started the season well.\n\n[The Mean Green](https://www.google.com/search?q=The+Mean+Green+women's+college+basketball) are 8-2 and have won seven of their last eight games, while the Cowgirls enter at 9-4 and have been particularly strong at home.\n\n[North Texas](https://www.google.com/search?q=North+Texas+women's+college+basketball) has been scoring efficiently, averaging 85.6 points per game, and will look to test an [Oklahoma State](https://www.google.com/search?q=Oklahoma+State+women's+college+basketball) defense that has allowed 60.9 per contest.\n\nThe game is an important nonconference test for both programs before their respective conference schedules begin.",
       gameCenter: {
-        url: "https://www.nba.com/gleague/schedule"
+        url: "https://www.espn.com/wncaab/game/_/gameId/401907097"
       },
       social: {
-        url: "https://x.com/search?q=Skyhawks%20Go-Go&src=typed_query"
+        url: "https://x.com/search?q=North%20Texas%20Oklahoma%20St&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NBA+G+League+Skyhawks+vs+Go-Go"
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+North+Texas+vs+Oklahoma+St"
       }
     },
-    "grarf-NCAAMSOC-30920513ba3a4bdfb933e8675fbff67b": {
-      gameId: "grarf-NCAAMSOC-30920513ba3a4bdfb933e8675fbff67b",
+    "grarf-WNCAAB-3900fc1a4be2418d83226f2a666d251b": {
+      gameId: "grarf-WNCAAB-3900fc1a4be2418d83226f2a666d251b",
+      league: "WNCAAB",
+      espnEventId: "401920012",
+      status: "live",
+      awayTeam: "Ohio",
+      homeTeam: "S Illinois",
+      awayTeamAbbrev: "OHIO",
+      homeTeamAbbrev: "SIU",
+      awayScore: 41,
+      homeScore: 46,
+      awayRecord: "4-3",
+      homeRecord: "7-4",
+      statusDetail: "2:53 - 3rd Quarter",
+      startTimeMs: 17972676e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/79.png",
+      editorialHeadline: "Southern Illinois brings stronger recent form into its home matchup with Ohio",
+      editorialBody: "[Ohio](https://www.google.com/search?q=Ohio+women's+college+basketball) visits [Southern Illinois](https://www.google.com/search?q=Southern+Illinois+women's+college+basketball) in a nonconference matchup between programs heading in different directions.\n\n[The Bobcats](https://www.google.com/search?q=The+Bobcats+women's+college+basketball) are 4-3 and have relied on defensive pressure, forcing more than 22 turnovers per game, while the Salukis enter at 7-4 and have won four of their last five.\n\n[Southern Illinois](https://www.google.com/search?q=Southern+Illinois+women's+college+basketball) has been more productive offensively and has defended its home floor well, making the Salukis a difficult opponent for an [Ohio](https://www.google.com/search?q=Ohio+women's+college+basketball) team still looking to establish consistency.\n\n[The Bobcats](https://www.google.com/search?q=The+Bobcats+women's+college+basketball) will need to turn their defensive pressure into efficient scoring opportunities.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401920012"
+      },
+      social: {
+        url: "https://x.com/search?q=Ohio%20S%20Illinois&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Ohio+vs+S+Illinois"
+      }
+    },
+    "grarf-WNCAAB-ab9b36de13a142629233d7ad25a3cb81": {
+      gameId: "grarf-WNCAAB-ab9b36de13a142629233d7ad25a3cb81",
+      league: "WNCAAB",
+      espnEventId: "401929021",
+      status: "scheduled",
+      awayTeam: "Cleveland St",
+      homeTeam: "Akron",
+      awayTeamAbbrev: "CLE",
+      homeTeamAbbrev: "AKR",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-5",
+      homeRecord: "3-7",
+      statusDetail: "12/14 - 6:00 PM EST",
+      startTimeMs: 17972892e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2006.png",
+      editorialHeadline: "Cleveland State looks to rebound against an Akron team coming off an overtime thriller",
+      editorialBody: "[Cleveland State](https://www.google.com/search?q=Cleveland+State+women's+college+basketball) travels to [Akron](https://www.google.com/search?q=Akron+women's+college+basketball) in a matchup between two teams looking to improve their records before conference play.\n\n[The Vikings](https://www.google.com/search?q=The+Vikings+women's+college+basketball) enter at 5-5 and own a 29-18 advantage in the all-time series, including four wins in the last five meetings.\n\n[Akron](https://www.google.com/search?q=Akron+women's+college+basketball) is 3-7 but comes off an impressive double-overtime victory over Yale, powered by 26-point performances from [Jessie Joaquim](https://www.google.com/search?q=Jessie+Joaquim+women's+college+basketball) and [Shaena Brew](https://www.google.com/search?q=Shaena+Brew+women's+college+basketball).\n\n[Cleveland State](https://www.google.com/search?q=Cleveland+State+women's+college+basketball) will need to contain [Akron](https://www.google.com/search?q=Akron+women's+college+basketball)'s frontcourt production and recover from its recent loss to Mercyhurst.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401929021"
+      },
+      social: {
+        url: "https://x.com/search?q=Cleveland%20St%20Akron&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Cleveland+St+vs+Akron"
+      }
+    },
+    "grarf-WNCAAB-66b689b80c7a4111b4f221dcdefda5d2": {
+      gameId: "grarf-WNCAAB-66b689b80c7a4111b4f221dcdefda5d2",
+      league: "WNCAAB",
+      espnEventId: "401916075",
+      status: "scheduled",
+      awayTeam: "Samford",
+      homeTeam: "Lipscomb",
+      awayTeamAbbrev: "SAM",
+      homeTeamAbbrev: "LIP",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "5-6",
+      homeRecord: "2-7",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/288.png",
+      editorialHeadline: "Samford carries the stronger record into its Nashville visit against Lipscomb",
+      editorialBody: "[Samford](https://www.google.com/search?q=Samford+women's+college+basketball) visits [Lipscomb](https://www.google.com/search?q=Lipscomb+women's+college+basketball) looking to recover from a double-overtime loss to [USC Upstate](https://www.google.com/search?q=USC+Upstate+women's+college+basketball) and improve on its 5-6 start.\n\n[The Bulldogs](https://www.google.com/search?q=The+Bulldogs+women's+college+basketball) have a 4-0 advantage in the all-time series and bring a more established scoring group into the matchup.\n\n[Lipscomb](https://www.google.com/search?q=Lipscomb+women's+college+basketball) is 2-7 and will need a stronger defensive effort after allowing 78 points in its latest loss to [Georgia Tech](https://www.google.com/search?q=Georgia+Tech+women's+college+basketball).\n\n[The Bison](https://www.google.com/search?q=The+Bison+women's+college+basketball) will try to use home court to make the contest competitive and snap their difficult stretch.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401916075"
+      },
+      social: {
+        url: "https://x.com/search?q=Samford%20Lipscomb&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Samford+vs+Lipscomb"
+      }
+    },
+    "grarf-WNCAAB-71d3a911aa26480484e30a888caa0eb9": {
+      gameId: "grarf-WNCAAB-71d3a911aa26480484e30a888caa0eb9",
+      league: "WNCAAB",
+      espnEventId: "401906898",
+      status: "scheduled",
+      awayTeam: "Bethune",
+      homeTeam: "Florida",
+      awayTeamAbbrev: "BCU",
+      homeTeamAbbrev: "FLA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-4",
+      homeRecord: "6-4",
+      statusDetail: "12/14 - 6:00 PM EST",
+      startTimeMs: 17972892e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+      editorialHeadline: "Bethune-Cookman takes a four-game winning streak into its first SEC test of the season",
+      editorialBody: "[Bethune](https://www.google.com/search?q=Bethune+women's+college+basketball)-Cookman visits [Florida](https://www.google.com/search?q=Florida+women's+college+basketball) with both teams entering at 6-4, but [the Wildcats](https://www.google.com/search?q=The+Wildcats+women's+college+basketball) bring a four-game winning streak into the matchup.\n\n[Bethune](https://www.google.com/search?q=Bethune+women's+college+basketball)-Cookman is pursuing the program's first victory over an SEC opponent and will face a [Florida](https://www.google.com/search?q=Florida+women's+college+basketball) team looking to use its home floor to halt that momentum.\n\n[The Wildcats](https://www.google.com/search?q=The+Wildcats+women's+college+basketball) have gained confidence from their recent run and will need to maintain their rebounding and defensive intensity against a higher-profile opponent.\n\n[Florida](https://www.google.com/search?q=Florida+women's+college+basketball) has an opportunity to make a statement in its final stretch of nonconference play.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401906898"
+      },
+      social: {
+        url: "https://x.com/search?q=Bethune%20Florida&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Bethune+vs+Florida"
+      }
+    },
+    "grarf-WNCAAB-6b7655946a67456795f91304fa5bc5ad": {
+      gameId: "grarf-WNCAAB-6b7655946a67456795f91304fa5bc5ad",
+      league: "WNCAAB",
+      espnEventId: "401918547",
+      status: "scheduled",
+      awayTeam: "Stetson",
+      homeTeam: "Abilene Chrstn",
+      awayTeamAbbrev: "STET",
+      homeTeamAbbrev: "ACU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-8",
+      homeRecord: "8-1",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
+      editorialHeadline: "Undefeated-at-home Abilene Christian welcomes a Stetson team struggling on the road",
+      editorialBody: "[Abilene Christian](https://www.google.com/search?q=Abilene+Christian+women's+college+basketball) enters at 8-1 and has won five consecutive games, while [Stetson](https://www.google.com/search?q=Stetson+women's+college+basketball) arrives at 4-8 after a difficult opening stretch.\n\n[The Wildcats](https://www.google.com/search?q=The+Wildcats+women's+college+basketball) have been especially dominant at home, where they are unbeaten, and have averaged nearly 90 points per game in those contests.\n\n[Stetson](https://www.google.com/search?q=Stetson+women's+college+basketball) has struggled away from home, losing all six of its road games, and will face a difficult challenge against one of the stronger teams in the [United Athletic Conference](https://www.google.com/search?q=United+Athletic+Conference+women's+college+basketball).\n\n[Abilene Christian](https://www.google.com/search?q=Abilene+Christian+women's+college+basketball) will look to maintain its winning streak and protect its home record.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401918547"
+      },
+      social: {
+        url: "https://x.com/search?q=Stetson%20Abilene%20Chrstn&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Stetson+vs+Abilene+Chrstn"
+      }
+    },
+    "grarf-WNCAAB-e5e50265c81c47119830e63c59acd5d8": {
+      gameId: "grarf-WNCAAB-e5e50265c81c47119830e63c59acd5d8",
+      league: "WNCAAB",
+      espnEventId: "401912984",
+      status: "final",
+      awayTeam: "SC State",
+      homeTeam: "Georgia",
+      awayTeamAbbrev: "SCST",
+      homeTeamAbbrev: "UGA",
+      awayScore: 46,
+      homeScore: 92,
+      awayRecord: "5-8",
+      homeRecord: "8-3",
+      statusDetail: "Final",
+      startTimeMs: 1797264e6,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+      editorialHeadline: "Georgia looks to extend its dominance of South Carolina State",
+      editorialBody: "[Georgia](https://www.google.com/search?q=Georgia+women's+college+basketball) hosts [South Carolina State](https://www.google.com/search?q=South+Carolina+State+women's+college+basketball) in an in-state matchup that has historically favored [the Bulldogs](https://www.google.com/search?q=The+Bulldogs+women's+college+basketball).\n\n[Georgia](https://www.google.com/search?q=Georgia+women's+college+basketball) leads the all-time series 12-1 and has never lost to the [Lady Bulldogs](https://www.google.com/search?q=Lady+Bulldogs+women's+college+basketball) in Athens.\n\n[The Bulldogs](https://www.google.com/search?q=The+Bulldogs+women's+college+basketball) enter at 8-3 and will look to use their size and depth to control the game against a [South Carolina State](https://www.google.com/search?q=South+Carolina+State+women's+college+basketball) team still searching for consistency.\n\nThe visitors face a difficult challenge against an SEC opponent, while [Georgia](https://www.google.com/search?q=Georgia+women's+college+basketball) has an opportunity to build momentum before its next stretch of nonconference games.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401912984"
+      },
+      social: {
+        url: "https://x.com/search?q=SC%20State%20Georgia&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+SC+State+vs+Georgia"
+      }
+    },
+    "grarf-WNCAAB-4cea175ead514bc187cecebe92babe6d": {
+      gameId: "grarf-WNCAAB-4cea175ead514bc187cecebe92babe6d",
+      league: "WNCAAB",
+      espnEventId: "401912999",
+      status: "live",
+      awayTeam: "West Georgia",
+      homeTeam: "Alabama",
+      awayTeamAbbrev: "WGA",
+      homeTeamAbbrev: "ALA",
+      awayScore: 54,
+      homeScore: 59,
+      awayRecord: "7-2",
+      homeRecord: "10-2",
+      statusDetail: "End of 3rd Quarter",
+      startTimeMs: 17972676e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+      editorialHeadline: "West Georgia takes its winning momentum into a major SEC test at Alabama",
+      editorialBody: "[West Georgia](https://www.google.com/search?q=West+Georgia+women's+college+basketball) visits [Alabama](https://www.google.com/search?q=Alabama+women's+college+basketball) after winning seven of its last eight games, bringing a 7-2 record and a 4-1 mark away from home into one of its toughest tests of the season.\n\n[The Crimson Tide](https://www.google.com/search?q=The+Crimson+Tide+women's+college+basketball) enter at 10-2 and have won four straight, with an especially strong home record.\n\n[West Georgia's](https://www.google.com/search?q=West+Georgia+women's+college+basketball) [Grace O'Gara](https://www.google.com/search?q=Grace+O'Gara+women's+college+basketball) and [Sydne Tolbert](https://www.google.com/search?q=Sydne+Tolbert+women's+college+basketball) give the Wolves a productive scoring combination, but [Alabama](https://www.google.com/search?q=Alabama+women's+college+basketball) presents a significant step up in competition.\n\nA road victory would be one of the biggest results in [West Georgia's](https://www.google.com/search?q=West+Georgia+women's+college+basketball) program history.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401912999"
+      },
+      social: {
+        url: "https://x.com/search?q=West%20Georgia%20Alabama&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+West+Georgia+vs+Alabama"
+      }
+    },
+    "grarf-WNCAAB-72704119e8f04031a069f790a705f830": {
+      gameId: "grarf-WNCAAB-72704119e8f04031a069f790a705f830",
+      league: "WNCAAB",
+      espnEventId: "401917738",
+      status: "scheduled",
+      awayTeam: "Pacific",
+      homeTeam: "UC San Diego",
+      awayTeamAbbrev: "PAC",
+      homeTeamAbbrev: "UCSD",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-6",
+      homeRecord: "7-2",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/279.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/28.png",
+      editorialHeadline: "UC San Diego's strong start faces a Pacific team looking to rebound",
+      editorialBody: "[Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) travels to [La Jolla](https://www.google.com/search?q=La+Jolla+women's+college+basketball) to face a [UC San Diego](https://www.google.com/search?q=UC+San+Diego+women's+college+basketball) team that has opened the season 7-2.\n\n[The Tigers](https://www.google.com/search?q=The+Tigers+women's+college+basketball) are 4-6 and coming off a 60-49 loss to [San Diego State](https://www.google.com/search?q=San+Diego+State+women's+college+basketball), while the Tritons have established themselves as a difficult opponent at home.\n\n[Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) will need a stronger offensive performance and disciplined defense to disrupt [UC San Diego's](https://www.google.com/search?q=UC+San+Diego+women's+college+basketball) rhythm.\n\nThe matchup gives the Tritons an opportunity to add another nonconference win and gives [Pacific](https://www.google.com/search?q=Pacific+women's+college+basketball) a chance to respond after its recent setback.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401917738"
+      },
+      social: {
+        url: "https://x.com/search?q=Pacific%20UC%20San%20Diego&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Pacific+vs+UC+San+Diego"
+      },
+      watch: {
+        url: "https://www.espn.com/watch/player/_/eventCalendarId/401917738?playLocation=where-to-watch%3Aguide"
+      }
+    },
+    "grarf-WNCAAB-e976e3ca1ec743b1995c34dc725a7f4e": {
+      gameId: "grarf-WNCAAB-e976e3ca1ec743b1995c34dc725a7f4e",
+      league: "WNCAAB",
+      espnEventId: "401921499",
+      status: "scheduled",
+      awayTeam: "UTEP",
+      homeTeam: "Bakersfield",
+      awayTeamAbbrev: "UTEP",
+      homeTeamAbbrev: "CSUB",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-5",
+      homeRecord: "2-8",
+      statusDetail: "12/14 - 9:30 PM EST",
+      startTimeMs: 17973018e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2638.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
+      editorialHeadline: "UTEP looks for its first road win in the final game of a six-game trip",
+      editorialBody: "[UTEP](https://www.google.com/search?q=UTEP+women's+college+basketball) visits [CSU Bakersfield](https://www.google.com/search?q=CSU+Bakersfield+women's+college+basketball) looking to end a six-game road stretch with its first away victory of the season.\n\n[The Miners](https://www.google.com/search?q=The+Miners+women's+college+basketball) enter at 6-5, while the Roadrunners are 2-8 and coming off a difficult loss to UCLA.\n\n[UTEP](https://www.google.com/search?q=UTEP+women's+college+basketball) has received balanced production from [Mary Moses Amaniyo](https://www.google.com/search?q=Mary+Moses+Amaniyo+women's+college+basketball) and [Imani Warren](https://www.google.com/search?q=Imani+Warren+women's+college+basketball), while [Isabel Jo\xE3o](https://www.google.com/search?q=Isabel+Jo%C3%A3o+women's+college+basketball) has been a consistent presence on the boards.\n\n[Bakersfield](https://www.google.com/search?q=Bakersfield+women's+college+basketball) will try to use home court and its defensive pressure to disrupt [the Miners](https://www.google.com/search?q=The+Miners+women's+college+basketball), but [UTEP](https://www.google.com/search?q=UTEP+women's+college+basketball) has an opportunity to close its road swing with a much-needed result.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401921499"
+      },
+      social: {
+        url: "https://x.com/search?q=UTEP%20Bakersfield&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+UTEP+vs+Bakersfield"
+      },
+      watch: {
+        url: "https://www.espn.com/watch/player/_/eventCalendarId/401921499?playLocation=where-to-watch%3Aguide"
+      }
+    },
+    "grarf-WNCAAB-6b8a4780bb574c608f041baa372e40d6": {
+      gameId: "grarf-WNCAAB-6b8a4780bb574c608f041baa372e40d6",
+      league: "WNCAAB",
+      espnEventId: "401921622",
+      status: "scheduled",
+      awayTeam: "New Mexico St",
+      homeTeam: "UC Irvine",
+      awayTeamAbbrev: "NMSU",
+      homeTeamAbbrev: "UCI",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-4",
+      homeRecord: "6-3",
+      statusDetail: "12/14 - 9:30 PM EST",
+      startTimeMs: 17973018e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/300.png",
+      editorialHeadline: "UC Irvine's home strength meets New Mexico State's defensive challenge",
+      editorialBody: "[New Mexico State](https://www.google.com/search?q=New+Mexico+State+women's+college+basketball) visits [UC Irvine](https://www.google.com/search?q=UC+Irvine+women's+college+basketball) for a nonconference matchup between two teams with winning records.\n\n[The Aggies](https://www.google.com/search?q=The+Aggies+women's+college+basketball) enter at 6-4, while the Anteaters are 5-3 and have been particularly effective at home.\n\n[UC Irvine](https://www.google.com/search?q=UC+Irvine+women's+college+basketball) has made defensive pressure a defining feature of its season, forcing at least 17 turnovers in every game and ranking among the nation's leaders in steals.\n\n[New Mexico State](https://www.google.com/search?q=New+Mexico+State+women's+college+basketball) will need to take care of the ball and limit transition opportunities to challenge the Anteaters on their home floor.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401921622"
+      },
+      social: {
+        url: "https://x.com/search?q=New%20Mexico%20St%20UC%20Irvine&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+New+Mexico+St+vs+UC+Irvine"
+      }
+    },
+    "grarf-WNCAAB-2fd3c2f257a14befbc181671958c0202": {
+      gameId: "grarf-WNCAAB-2fd3c2f257a14befbc181671958c0202",
+      league: "WNCAAB",
+      espnEventId: "401931635",
+      status: "scheduled",
+      awayTeam: "Mobile",
+      homeTeam: "Florida A&M",
+      awayTeamAbbrev: "MOBL",
+      homeTeamAbbrev: "FAMU",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "1-7",
+      statusDetail: "12/14 - 6:30 PM EST",
+      startTimeMs: 1797291e6,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png",
+      editorialHeadline: "Florida A&M welcomes Mobile as the Rattlers begin a three-game home stretch",
+      editorialBody: "[Florida A&M](https://www.google.com/search?q=Florida+A%26M+women's+college+basketball) opens a three-game homestand against the University of [Mobile](https://www.google.com/search?q=Mobile+women's+college+basketball) in a nonconference matchup.\n\n[The Rattlers](https://www.google.com/search?q=The+Rattlers+women's+college+basketball) enter at 1-7, but several of their losses have been decided by four points or fewer, and their recent defensive performances have shown improvement.\n\n[Mobile](https://www.google.com/search?q=Mobile+women's+college+basketball) arrives at 5-8 and has been more productive offensively, averaging 69.2 points per game.\n\n[Florida A&M](https://www.google.com/search?q=Florida+A%26M+women's+college+basketball) will look to build on its improved recent play and take advantage of home court against an opponent from the NAIA level.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401931635"
+      },
+      social: {
+        url: "https://x.com/search?q=Mobile%20Florida%20A%26M&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Mobile+vs+Florida+A%26M"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png"
+    },
+    "grarf-WNCAAB-fcd7370346e84cedaecf1eb6872dcff6": {
+      gameId: "grarf-WNCAAB-fcd7370346e84cedaecf1eb6872dcff6",
+      league: "WNCAAB",
+      espnEventId: "401927940",
+      status: "scheduled",
+      awayTeam: "Saint Francis",
+      homeTeam: "Hampton",
+      awayTeamAbbrev: "SFPA",
+      homeTeamAbbrev: "HAMP",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "2-6",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2598.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2261.png",
+      editorialHeadline: "Hampton hosts Saint Francis in a matchup against a program making the move to Division III",
+      editorialBody: "[Hampton](https://www.google.com/search?q=Hampton+women's+college+basketball) welcomes [Saint Francis](https://www.google.com/search?q=Saint+Francis+women's+college+basketball) for its only home game of December, looking to recover from a loss to Howard and begin a demanding three-game week.\n\n[The Pirates](https://www.google.com/search?q=The+Pirates+women's+college+basketball) are led by [Kiki McElrath](https://www.google.com/search?q=Kiki+McElrath+women's+college+basketball), who is averaging 18.4 points per game and recently recorded her first collegiate double-double.\n\n[Saint Francis](https://www.google.com/search?q=Saint+Francis+women's+college+basketball) enters after a difficult loss to Hiram and is playing its first season as a [Division III](https://www.google.com/search?q=Division+III+women's+college+basketball) member after leaving Division I.\n\n[Hampton](https://www.google.com/search?q=Hampton+women's+college+basketball) will look to use its experience and home advantage to control the matchup.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401927940"
+      },
+      social: {
+        url: "https://x.com/search?q=Saint%20Francis%20Hampton&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Saint+Francis+vs+Hampton"
+      }
+    },
+    "grarf-WNCAAB-102ccb7143704c90a2d5db14049514a6": {
+      gameId: "grarf-WNCAAB-102ccb7143704c90a2d5db14049514a6",
+      league: "WNCAAB",
+      espnEventId: "401918615",
+      status: "scheduled",
+      awayTeam: "Alabama St",
+      homeTeam: "SE Louisiana",
+      awayTeamAbbrev: "ALST",
+      homeTeamAbbrev: "SELA",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-6",
+      homeRecord: "3-7",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2545.png",
+      editorialHeadline: "Southeastern Louisiana looks to use home court against Alabama State",
+      editorialBody: "[Alabama State](https://www.google.com/search?q=Alabama+State+women's+college+basketball) visits [Southeastern Louisiana](https://www.google.com/search?q=Southeastern+Louisiana+women's+college+basketball) for a nonconference matchup between two teams looking to find consistency before conference play.\n\n[The Lady Lions](https://www.google.com/search?q=The+Lady+Lions+women's+college+basketball) return to the [University Center](https://www.google.com/search?q=University+Center+women's+college+basketball) after a difficult stretch and will look to make their home-court advantage count.\n\n[Alabama State](https://www.google.com/search?q=Alabama+State+women's+college+basketball) faces a challenging road assignment and will need to limit turnovers and improve its defensive execution to keep the game close.\n\n[Southeastern Louisiana](https://www.google.com/search?q=Southeastern+Louisiana+women's+college+basketball) has an opportunity to build momentum with a home result.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401918615"
+      },
+      social: {
+        url: "https://x.com/search?q=Alabama%20St%20SE%20Louisiana&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Alabama+St+vs+SE+Louisiana"
+      }
+    },
+    "grarf-WNCAAB-56c6c10282d94c99b0793d45a95516b8": {
+      gameId: "grarf-WNCAAB-56c6c10282d94c99b0793d45a95516b8",
+      league: "WNCAAB",
+      espnEventId: "401918710",
+      status: "scheduled",
+      awayTeam: "Miss Valley St",
+      homeTeam: "Arkansas St",
+      awayTeamAbbrev: "MVSU",
+      homeTeamAbbrev: "ARST",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "0-11",
+      homeRecord: "2-8",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+      editorialHeadline: "Arkansas State hosts Mississippi Valley State in a nonconference opportunity",
+      editorialBody: "[Mississippi Valley State](https://www.google.com/search?q=Mississippi+Valley+State+women's+college+basketball) travels to Jonesboro to face [Arkansas State](https://www.google.com/search?q=Arkansas+State+women's+college+basketball) in a nonconference matchup.\n\n[The Red Wolves](https://www.google.com/search?q=The+Red+Wolves+women's+college+basketball) will look to use their home floor and the challenge of a Division I opponent to continue developing their rotation ahead of conference play.\n\n[Mississippi Valley State](https://www.google.com/search?q=Mississippi+Valley+State+women's+college+basketball) faces a difficult road test against an [Arkansas State](https://www.google.com/search?q=Arkansas+State+women's+college+basketball) program with the advantage in depth and level of competition.\n\nThe visitors will need an efficient offensive performance and disciplined defense to make the game competitive.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401918710"
+      },
+      social: {
+        url: "https://x.com/search?q=Miss%20Valley%20St%20Arkansas%20St&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Miss+Valley+St+vs+Arkansas+St"
+      }
+    },
+    "grarf-WNCAAB-c0292f7cc11248f4b6c798c27215fec9": {
+      gameId: "grarf-WNCAAB-c0292f7cc11248f4b6c798c27215fec9",
+      league: "WNCAAB",
+      espnEventId: "401927973",
+      status: "scheduled",
+      awayTeam: "Georgian Court",
+      homeTeam: "Stony Brook",
+      awayTeamAbbrev: "GCTU",
+      homeTeamAbbrev: "STBK",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "7-2",
+      statusDetail: "12/14 - 6:31 PM EST",
+      startTimeMs: 179729106e4,
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
+      editorialHeadline: "Stony Brook faces a major mismatch against Division II Georgian Court",
+      editorialBody: "[Stony Brook](https://www.google.com/search?q=Stony+Brook+women's+college+basketball) hosts [Georgian Court](https://www.google.com/search?q=Georgian+Court+women's+college+basketball) as [the Seawolves](https://www.google.com/search?q=The+Seawolves+women's+college+basketball) continue their nonconference schedule against a [Division II](https://www.google.com/search?q=Division+II+women's+college+basketball) opponent.\n\n[Stony Brook](https://www.google.com/search?q=Stony+Brook+women's+college+basketball) enters at 7-2 and has been strong defensively, allowing just 53.7 points per game.\n\n[Georgian Court](https://www.google.com/search?q=Georgian+Court+women's+college+basketball) is playing its second game against a Division I opponent on consecutive days, making this a demanding stretch for [the Lions](https://www.google.com/search?q=The+Lions+women's+college+basketball).\n\n[The Seawolves](https://www.google.com/search?q=The+Seawolves+women's+college+basketball) will look to control the boards, create turnovers, and protect their home floor against a program facing a significant step up in competition.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401927973"
+      },
+      social: {
+        url: "https://x.com/search?q=Georgian%20Court%20Stony%20Brook&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Georgian+Court+vs+Stony+Brook"
+      },
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png"
+    },
+    "grarf-WNCAAB-6f2d4aa7f4a643929277186ad9006eff": {
+      gameId: "grarf-WNCAAB-6f2d4aa7f4a643929277186ad9006eff",
+      league: "WNCAAB",
+      espnEventId: "401927953",
+      status: "scheduled",
+      awayTeam: "Missouri Bapt",
+      homeTeam: "Lindenwood",
+      awayTeamAbbrev: "MOBU",
+      homeTeamAbbrev: "LIN",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "3-9",
+      statusDetail: "12/14 - 7:00 PM EST",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2880.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2815.png",
+      editorialHeadline: "Lindenwood's defense faces a Missouri Baptist team built around the glass",
+      editorialBody: "[Lindenwood](https://www.google.com/search?q=Lindenwood+women's+college+basketball) returns home looking to respond to a 57-47 loss to [South Dakota](https://www.google.com/search?q=South+Dakota+women's+college+basketball).\n\n[The Lions](https://www.google.com/search?q=The+Lions+women's+college+basketball) have held six opponents below 60 points and are allowing just 57.8 points per game, with [Brenna Rucker](https://www.google.com/search?q=Brenna+Rucker+women's+college+basketball) contributing 7.4 rebounds and 1.7 steals per contest.\n\n[Missouri Baptist](https://www.google.com/search?q=Missouri+Baptist+women's+college+basketball) arrives at 4-7 after a 69-62 win over Baker, with [Sydney Reddin](https://www.google.com/search?q=Sydney+Reddin+women's+college+basketball) leading the Spartans at 14.5 points per game and [Kamryn Winch](https://www.google.com/search?q=Kamryn+Winch+women's+college+basketball) averaging 12 rebounds.\n\n[Missouri Baptist's](https://www.google.com/search?q=Missouri+Baptist+women's+college+basketball) rebounding strength gives it a potential route to extra possessions, but its 19.1 turnovers per game could be costly against a [Lindenwood](https://www.google.com/search?q=Lindenwood+women's+college+basketball) defense that has been effective at disrupting opponents.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401927953"
+      },
+      social: {
+        url: "https://x.com/search?q=Missouri%20Bapt%20Lindenwood&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+Missouri+Bapt+vs+Lindenwood"
+      }
+    },
+    "grarf-WNCAAB-d2cb76019df043f7bcd09ff9ee33f529": {
+      gameId: "grarf-WNCAAB-d2cb76019df043f7bcd09ff9ee33f529",
+      league: "WNCAAB",
+      espnEventId: "401929799",
+      status: "scheduled",
+      awayTeam: "UNT Dallas",
+      homeTeam: "East Texas A&M",
+      awayTeamAbbrev: "UNTD",
+      homeTeamAbbrev: "ETAM",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "\u2014",
+      homeRecord: "4-6",
+      statusDetail: "12/14 - 7:30 PM EST",
+      startTimeMs: 17972946e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/123546.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2837.png",
+      editorialHeadline: "East Texas A&M opens its longest Division I-era homestand against UNT Dallas",
+      editorialBody: "[East Texas A&M](https://www.google.com/search?q=East+Texas+A%26M+women's+college+basketball) begins a five-game homestand after a road loss to [Louisiana Tech](https://www.google.com/search?q=Louisiana+Tech+women's+college+basketball), playing its second game in less than 30 hours.\n\n[The Lions](https://www.google.com/search?q=The+Lions+women's+college+basketball) are 4-6 and will try to protect an unbeaten home record while snapping a two-game skid.\n\n[UNT Dallas](https://www.google.com/search?q=UNT+Dallas+women's+college+basketball) is 4-5, with [Senese Rainey](https://www.google.com/search?q=Senese+Rainey+women's+college+basketball) leading the Trailblazers at 12.9 points per game.\n\n[East Texas A&M](https://www.google.com/search?q=East+Texas+A%26M+women's+college+basketball) has won all four previous meetings between the programs in Commerce, by an average margin of 39.8 points.\n\nThe matchup gives [the Lions](https://www.google.com/search?q=The+Lions+women's+college+basketball) an opportunity to reset at home, while [UNT Dallas](https://www.google.com/search?q=UNT+Dallas+women's+college+basketball) looks to make this meeting more competitive than the previous encounters.",
+      gameCenter: {
+        url: "https://www.espn.com/wncaab/game/_/gameId/401929799"
+      },
+      social: {
+        url: "https://x.com/search?q=UNT%20Dallas%20East%20Texas%20A%26M&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NCAA+W+Basketball+UNT+Dallas+vs+East+Texas+A%26M"
+      }
+    },
+    "grarf-LALIGA-41418dcb886242babc45079f0460b2de": {
+      gameId: "grarf-LALIGA-41418dcb886242babc45079f0460b2de",
+      league: "LALIGA",
+      espnEventId: "401882772",
+      status: "scheduled",
+      awayTeam: "Celta Vigo",
+      homeTeam: "Espanyol",
+      awayTeamAbbrev: "CEL",
+      homeTeamAbbrev: "ESP",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "2-7-6",
+      homeRecord: "4-5-6",
+      statusDetail: "Scheduled",
+      startTimeMs: 17972784e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      editorialHeadline: "Espanyol look to turn their unbeaten run into a long-awaited home win against Celta",
+      editorialBody: "[Espanyol](https://www.google.com/search?q=Espanyol+La+Liga) have gone five matches without defeat and will try to translate that form into a home victory.\n\nThey sit 14th in the table with 17 points, but their home supporters have not seen a league win since the opening weekend.\n\n[Celta Vigo](https://www.google.com/search?q=Celta+Vigo+La+Liga) arrive after seven consecutive league away matches without a win and sit four points behind [Espanyol](https://www.google.com/search?q=Espanyol+La+Liga).\n\nTheir squad will be without [Iago Aspas](https://www.google.com/search?q=Iago+Aspas+La+Liga), \xC1lvaro N\xFA\xF1ez and [Sebasti\xE1n C\xE1ceres](https://www.google.com/search?q=Sebasti%C3%A1n+C%C3%A1ceres+La+Liga), leaving the visitors with important absences as they try to reverse their away form.",
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5868165"
+      },
+      social: {
+        url: "https://x.com/search?q=Espanyol%20Celta%20Vigo&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=LALIGA+Espanyol+vs+Celta+Vigo"
+      }
+    },
+    "grarf-SERIEA-7d70b6e94e314acca74d8255f6b60770": {
+      gameId: "grarf-SERIEA-7d70b6e94e314acca74d8255f6b60770",
+      league: "SERIEA",
+      espnEventId: "401874783",
+      status: "scheduled",
+      awayTeam: "Monza",
+      homeTeam: "Juventus",
+      awayTeamAbbrev: "MON",
+      homeTeamAbbrev: "JUV",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-1-9",
+      homeRecord: "7-3-4",
+      statusDetail: "Scheduled",
+      startTimeMs: 17972775e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      editorialHeadline: "Juventus bring a strong home defensive run into the meeting with Monza",
+      editorialBody: "[Juventus](https://www.google.com/search?q=Juventus+Serie+A) return to the Allianz Stadium looking to extend a run of three consecutive [Serie A](https://www.google.com/search?q=Serie+A) home wins without conceding.\n\n[The Bianconeri](https://www.google.com/search?q=The+Bianconeri+Serie+A) have also scored four goals in each of their last two home league matches, giving them a chance to make an emphatic attacking statement.\n\nTheir recent head-to-head record is encouraging: [Juventus](https://www.google.com/search?q=Juventus+Serie+A) have won all four of their most recent [Serie A](https://www.google.com/search?q=Serie+A) meetings with [Monza](https://www.google.com/search?q=Monza+Serie+A), scoring exactly twice in each.\n\n[Monza](https://www.google.com/search?q=Monza+Serie+A) face a difficult assignment against a side that has been particularly effective at home.",
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/monza-vs-juventus/27yw8c#5749784"
+      },
+      social: {
+        url: "https://x.com/search?q=Juventus%20Monza&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Juventus+vs+Monza"
+      }
+    },
+    "grarf-SERIEA-8b061df04eae4099bd75e440559213f8": {
+      gameId: "grarf-SERIEA-8b061df04eae4099bd75e440559213f8",
+      league: "SERIEA",
+      espnEventId: "401875032",
+      status: "live",
+      awayTeam: "Genoa",
+      homeTeam: "Atalanta",
+      awayTeamAbbrev: "GEN",
+      homeTeamAbbrev: "ATA",
+      awayScore: 0,
+      homeScore: 1,
+      awayRecord: "5-2-7",
+      homeRecord: "5-4-5",
+      statusDetail: "45'+2'",
+      startTimeMs: 17972694e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      editorialHeadline: "Elmas puts Atalanta in front against Genoa",
+      editorialBody: "[Atalanta](https://www.google.com/search?q=Atalanta+Serie+A) have made the breakthrough against [Genoa](https://www.google.com/search?q=Genoa+Serie+A), with [Eljif Elmas](https://www.google.com/search?q=Eljif+Elmas+Serie+A) scoring the opening goal.\n\nThe hosts are looking to build on that advantage and control the match, while [Genoa](https://www.google.com/search?q=Genoa+Serie+A) must find a response to avoid leaving empty-handed.\n\nThe early goal gives [Atalanta](https://www.google.com/search?q=Atalanta+Serie+A) the initiative, but the contest remains open as [Genoa](https://www.google.com/search?q=Genoa+Serie+A) look for a way back into the game.",
+      gameCenter: {
+        url: "https://www.fotmob.com/matches/atalanta-vs-genoa/2wqssb#5749780"
+      },
+      social: {
+        url: "https://x.com/search?q=Atalanta%20Genoa&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SERIEA+Atalanta+vs+Genoa"
+      }
+    },
+    "grarf-WTA-28a5fddaf7114843a48e0ef9bed8f029": {
+      gameId: "grarf-WTA-28a5fddaf7114843a48e0ef9bed8f029",
+      league: "WTA",
+      espnEventId: "187600",
+      status: "final",
+      awayTeam: "M. Timofeeva",
+      homeTeam: "E. Lene",
+      awayScore: 2,
+      homeScore: 0,
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 (2) Maria Timofeeva (UZB) bt Emma Lene (FRA) 6-4 6-1",
+      startTimeMs: 17972448e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+      editorialHeadline: "Timofeeva advances with a straight-sets win over Lene",
+      editorialBody: "Second seed [Maria Timofeeva](https://www.google.com/search?q=Maria+Timofeeva+tennis) moved through the opening round in Limoges with a 6-4, 6-1 victory over [Emma Lene](https://www.google.com/search?q=Emma+Lene+tennis).\n\nThe difference in the match was particularly clear on return: Timofeeva won 61 percent of Lene's first-serve return points and converted three of her five break-point opportunities.\n\nThe win sends the world No. 70 into the next round after a controlled performance against the French wild card.",
+      recap: {
+        url: "https://www.espn.com/wta/recap/_/gameId/187600",
+        headline: "Timofeeva advances with a straight-sets win over Lene"
+      },
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187600"
+      },
+      social: {
+        url: "https://x.com/search?q=E.%20Lene%20M.%20Timofeeva&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+E.+Lene+vs+M.+Timofeeva"
+      }
+    },
+    "grarf-WTA-397accc2116d4be2b9181684304442b6": {
+      gameId: "grarf-WTA-397accc2116d4be2b9181684304442b6",
+      league: "WTA",
+      espnEventId: "187601",
+      status: "final",
+      awayTeam: "L. Stefanini",
+      homeTeam: "J. Lim",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 Jenny Lim (FRA) bt (5) Lucrezia Stefanini (ITA) 6-4 6-4",
+      startTimeMs: 17972502e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+      editorialHeadline: "Jenny Lim knocks out fifth seed Stefanini in straight sets",
+      editorialBody: "Wild card [Jenny Lim](https://www.google.com/search?q=Jenny+Lim+tennis) produced one of the notable early results in Limoges, defeating fifth seed [Lucrezia Stefanini](https://www.google.com/search?q=Lucrezia+Stefanini+tennis) 6-4, 6-4.\n\nLim, ranked outside the top 300, made the most of her opportunities on return, winning 55 percent of the break points she faced and taking six of ten return games.\n\nStefanini's stronger first-serve percentage was not enough to prevent Lim from securing the upset and advancing.",
+      recap: {
+        url: "https://www.espn.com/wta/recap/_/gameId/187601",
+        headline: "Jenny Lim knocks out fifth seed Stefanini in straight sets"
+      },
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187601"
+      },
+      social: {
+        url: "https://x.com/search?q=J.%20Lim%20L.%20Stefanini&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+J.+Lim+vs+L.+Stefanini"
+      }
+    },
+    "grarf-WTA-8a03f3eb74c740afaa2cd39ac5ca8042": {
+      gameId: "grarf-WTA-8a03f3eb74c740afaa2cd39ac5ca8042",
+      league: "WTA",
+      espnEventId: "187603",
+      status: "final",
+      awayTeam: "L. Nguyen Tan",
+      homeTeam: "J. Garland",
+      awayScore: 0,
+      homeScore: 2,
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 (8) Joanna Garland (TPO) bt Lucie Nguyen Tan (FRA) 6-1 6-1",
+      startTimeMs: 17972568e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/tpo.png",
+      editorialHeadline: "Eighth seed Garland cruises past Nguyen Tan",
+      editorialBody: "Eighth seed [Joanna Garland](https://www.google.com/search?q=Joanna+Garland+tennis) advanced past [Lucie Nguyen Tan](https://www.google.com/search?q=Lucie+Nguyen+Tan+tennis) with a dominant 6-1, 6-1 result.\n\nGarland, ranked No. 138, was the clear favorite against the world No. 366 wild card and backed that status up with a comfortable straight-sets win.\n\nThe result sends Garland into the next round of the Limoges draw.",
+      recap: {
+        url: "https://www.espn.com/wta/recap/_/gameId/187603",
+        headline: "Eighth seed Garland cruises past Nguyen Tan"
+      },
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187603"
+      },
+      social: {
+        url: "https://x.com/search?q=J.%20Garland%20L.%20Nguyen%20Tan&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+J.+Garland+vs+L.+Nguyen+Tan"
+      }
+    },
+    "grarf-WTA-1cbe884c47a046668b145b00935ef9a4": {
+      gameId: "grarf-WTA-1cbe884c47a046668b145b00935ef9a4",
+      league: "WTA",
+      espnEventId: "187591",
+      status: "live",
+      awayTeam: "A. Laboutkova",
+      homeTeam: "L. Pigato",
+      awayScore: 1,
+      homeScore: 1,
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 6-4, 3-6, 4-5",
+      startTimeMs: 17972646e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      editorialHeadline: "Laboutkova and Pigato battle into a deciding set",
+      editorialBody: "[Aneta Laboutkova](https://www.google.com/search?q=Aneta+Laboutkova+tennis) and sixth seed [Lisa Pigato](https://www.google.com/search?q=Lisa+Pigato+tennis) are locked in a competitive opening-round match in Limoges.\n\nLaboutkova took the first set 6-4, but Pigato responded by claiming the second 6-3 to force a decider.\n\nThe match remains live, with both players having found ways to disrupt the other's service games.\n\nThe winner will move on from a matchup that has already swung momentum between the two sets.",
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187591"
+      },
+      social: {
+        url: "https://x.com/search?q=L.%20Pigato%20A.%20Laboutkova&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+L.+Pigato+vs+A.+Laboutkova"
+      }
+    },
+    "grarf-WTA-99440e848e8740008d10bb52589cef82": {
+      gameId: "grarf-WTA-99440e848e8740008d10bb52589cef82",
+      league: "WTA",
+      espnEventId: "187602",
+      status: "scheduled",
+      awayTeam: "A. Kucmova",
+      homeTeam: "B. Cengiz",
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 Limoges, France \xB7 Centre",
+      startTimeMs: 17972706e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+      editorialHeadline: "Cengiz enters as the higher-ranked player against qualifier Kucmova",
+      editorialBody: "[Berfu Cengiz](https://www.google.com/search?q=Berfu+Cengiz+tennis) faces [Aneta Kucmova](https://www.google.com/search?q=Aneta+Kucmova+tennis) in a first-round meeting between a ranked player and a qualifier.\n\nCengiz is ranked around No. 237, while Kucmova's singles ranking is not listed in the available match data; her doubles ranking is No. 109.\n\nCengiz is the higher-ranked singles player and enters as the projected favorite, but Kucmova has already come through qualifying to reach the main draw.\n\nThe indoor hard-court matchup gives the qualifier an opportunity to test herself against a more established singles opponent.",
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187602"
+      },
+      social: {
+        url: "https://x.com/search?q=B.%20Cengiz%20A.%20Kucmova&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+B.+Cengiz+vs+A.+Kucmova"
+      }
+    },
+    "grarf-WTA-ef1610e33d7b41238f9bc9c3f1856af4": {
+      gameId: "grarf-WTA-ef1610e33d7b41238f9bc9c3f1856af4",
+      league: "WTA",
+      espnEventId: "187583",
+      status: "final",
+      awayTeam: "W. Falkowska / I. Haverlag",
+      homeTeam: "J. Avdeeva / P. Iatcenko",
+      awayScore: 2,
+      homeScore: 0,
+      statusDetail: "Open BLS de Limoges \xB7 Quarterfinal \xB7 (2) Weronika Falkowska (POL) & Isabelle Haverlag (NED) bt Julia Avdeeva (RUS) & Polina Iatcenko (RUS) 7-6 (7-5) 6-2",
+      startTimeMs: 17972391e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+      editorialHeadline: "Falkowska and Haverlag defeat Avdeeva and Iatcenko in Limoges doubles",
+      editorialBody: "[Weronika Falkowska](https://www.google.com/search?q=Weronika+Falkowska+tennis) and [Isabelle Haverlag](https://www.google.com/search?q=Isabelle+Haverlag+tennis) defeated [Julia Avdeeva](https://www.google.com/search?q=Julia+Avdeeva+tennis) and [Polina Iatcenko](https://www.google.com/search?q=Polina+Iatcenko+tennis) in a competitive doubles quarterfinal.\n\nThe second-seeded pairing prevailed 7-6, 6-2, taking the opening set in a tiebreak before pulling away in the second.\n\nFalkowska and Haverlag were particularly effective behind their first serve, winning 85 percent of those points.\n\nThe result sends the winning pair through while ending the doubles campaign for Avdeeva and Iatcenko.",
+      recap: {
+        url: "https://www.espn.com/wta/recap/_/gameId/187583",
+        headline: "Falkowska and Haverlag defeat Avdeeva and Iatcenko in Limoges doubles"
+      },
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187583"
+      },
+      social: {
+        url: "https://x.com/search?q=J.%20Avdeeva%20%2F%20P.%20Iatcenko%20W.%20Falkowska%20%2F%20I.%20Haverlag&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+J.+Avdeeva+%2F+P.+Iatcenko+vs+W.+Falkowska+%2F+I.+Haverlag"
+      }
+    },
+    "grarf-WTA-2e141b67c86b47a0bbcd06a60d7f9679": {
+      gameId: "grarf-WTA-2e141b67c86b47a0bbcd06a60d7f9679",
+      league: "WTA",
+      espnEventId: "187597",
+      status: "final",
+      awayTeam: "L. Boulard",
+      homeTeam: "M. Bolkvadze",
+      awayScore: 0,
+      homeScore: 0,
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 Liv Boulard (FRA) bt Mariam Bolkvadze (GEO) 6-1 ret",
+      startTimeMs: 17972613e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/geo.png",
+      editorialHeadline: "Qualifier Boulard advances after Bolkvadze retires",
+      editorialBody: "French qualifier [Liv Boulard](https://www.google.com/search?q=Liv+Boulard+tennis) advanced past [Mariam Bolkvadze](https://www.google.com/search?q=Mariam+Bolkvadze+tennis) after the Georgian retired with Boulard leading 6-1 in the opening set.\n\nBoulard had established control early, winning three of the first four return games and taking the opening set in 24 minutes.\n\nThe retirement brings an abrupt end to Bolkvadze's campaign and gives the 18-year-old qualifier a place in the next round.",
+      recap: {
+        url: "https://www.espn.com/wta/recap/_/gameId/187597",
+        headline: "Qualifier Boulard advances after Bolkvadze retires"
+      },
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187597"
+      },
+      social: {
+        url: "https://x.com/search?q=M.%20Bolkvadze%20L.%20Boulard&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+M.+Bolkvadze+vs+L.+Boulard"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/bolkvadze-mariam-vySLbjQG/boulard-liv-bs7eRItT/?mid=Cvyz93zJ"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/bolkvadze-mariam-vySLbjQG/boulard-liv-bs7eRItT/?mid=Cvyz93zJ"
+      }
+    },
+    "grarf-WTA-005b97430b634aa58c3d985c1a7c0770": {
+      gameId: "grarf-WTA-005b97430b634aa58c3d985c1a7c0770",
+      league: "WTA",
+      espnEventId: "187590",
+      status: "scheduled",
+      awayTeam: "P. Iatcenko",
+      homeTeam: "M. Ristic",
+      statusDetail: "Open BLS de Limoges \xB7 Round 1 \xB7 Limoges, France \xB7 Centre",
+      startTimeMs: 17973252e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/countries/500/ser.png",
+      editorialHeadline: "Iatcenko and Ristic meet in a Limoges first-round matchup",
+      editorialBody: "[Polina Iatcenko](https://www.google.com/search?q=Polina+Iatcenko+tennis) faces [Mia Ristic](https://www.google.com/search?q=Mia+Ristic+tennis) in the opening round of the [WTA](https://www.google.com/search?q=WTA+tennis) 125 event in Limoges.\n\nIatcenko is also involved in the tournament's doubles draw, adding another competitive assignment to her schedule.\n\nRistic will look to make the most of the singles opportunity and advance into the next round.\n\nThe match is part of a busy opening stretch for the Limoges field, where seeded players and qualifiers are beginning their campaigns on indoor hard courts.",
+      gameCenter: {
+        url: "https://www.espn.com/tennis/match/_/gameId/187590"
+      },
+      social: {
+        url: "https://x.com/search?q=M.%20Ristic%20P.%20Iatcenko&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=WTA+M.+Ristic+vs+P.+Iatcenko"
+      },
+      stats: {
+        url: "https://www.flashscoreusa.com/game/tennis/ristic-mia-fy9ZGfoI/iatcenko-polina-ADlgOFQL/?mid=IZh1XPwB"
+      },
+      boxScore: {
+        url: "https://www.flashscoreusa.com/game/tennis/ristic-mia-fy9ZGfoI/iatcenko-polina-ADlgOFQL/?mid=IZh1XPwB"
+      }
+    },
+    "grarf-SUPERLIG-c95497429b0448c0af62a096fb3f16b6": {
+      gameId: "grarf-SUPERLIG-c95497429b0448c0af62a096fb3f16b6",
+      league: "SUPERLIG",
+      espnEventId: "401888228",
+      status: "live",
+      awayTeam: "Besiktas",
+      homeTeam: "Gaziantep",
+      awayTeamAbbrev: "BES",
+      homeTeamAbbrev: "GAZ",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "9-2-3",
+      homeRecord: "2-2-10",
+      statusDetail: "55'",
+      startTimeMs: 17972676e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png",
+      editorialHeadline: "Be\u015Fikta\u015F control the early exchanges but Gaziantep hold firm",
+      editorialBody: "Be\u015Fikta\u015F have had the stronger opening against [Gaziantep](https://www.google.com/search?q=Gaziantep), enjoying the majority of possession and producing more shots in the first half.\n\nThe visitors have created the clearer opportunity but have not yet found a breakthrough.\n\n[Gaziantep](https://www.google.com/search?q=Gaziantep) are defending deep and looking for chances to counter, knowing that a positive result would be valuable in their effort to climb away from the bottom of the table.\n\nBe\u015Fikta\u015F, meanwhile, are trying to turn their territorial advantage into a goal and extend their unbeaten league run.",
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5904830"
+      },
+      social: {
+        url: "https://x.com/search?q=Gaziantep%20Besiktas&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=SUPERLIG+Gaziantep+vs+Besiktas"
+      }
+    },
+    "grarf-POR1-09f239b223cb4f16ba2cf3e635d6411f": {
+      gameId: "grarf-POR1-09f239b223cb4f16ba2cf3e635d6411f",
+      league: "POR1",
+      espnEventId: "401885368",
+      status: "scheduled",
+      awayTeam: "Braga",
+      homeTeam: "Benfica",
+      awayTeamAbbrev: "SCB",
+      homeTeamAbbrev: "SLB",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-3-4",
+      homeRecord: "11-1-1",
+      statusDetail: "Scheduled",
+      startTimeMs: 17972793e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      editorialHeadline: "Benfica put their winning run on the line against Braga",
+      editorialBody: "[Benfica](https://www.google.com/search?q=Benfica) enter this matchup aiming for a seventh consecutive [Primeira Liga](https://www.google.com/search?q=Primeira+Liga) victory after a productive stretch across domestic and European competition.\n\nTheir 6-1 win over [OFI Crete](https://www.google.com/search?q=OFI+Crete) in the [Europa League](https://www.google.com/search?q=Europa+League) was an emphatic response following their domestic victory over Nacional.\n\n[Braga](https://www.google.com/search?q=Braga) arrive after a narrow loss away to Brann and now face a difficult challenge in Lisbon.\n\n[Benfica](https://www.google.com/search?q=Benfica) will look to establish control through their attacking quality and home support, while [Braga](https://www.google.com/search?q=Braga) need to stay organized and take advantage of any opportunities to counter.",
+      gameCenter: {
+        url: "https://www.fotmob.com/match/5887706"
+      },
+      social: {
+        url: "https://x.com/search?q=Benfica%20Braga&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=POR1+Benfica+vs+Braga"
+      }
+    },
+    "grarf-NBA2K-335639f5899e4d01b8dfe3882c849e8d": {
+      gameId: "grarf-NBA2K-335639f5899e4d01b8dfe3882c849e8d",
+      league: "NBA2K",
+      espnEventId: "401914698",
+      status: "scheduled",
+      awayTeam: "Legends",
+      homeTeam: "Spurs",
+      awayTeamAbbrev: "TEX",
+      homeTeamAbbrev: "AUS",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "6-6",
+      homeRecord: "11-1",
+      statusDetail: "12/14 - 8:00 PM EST",
+      startTimeMs: 17972964e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/tex.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/aus.png",
+      editorialHeadline: "Texas face a major challenge against the high-flying Austin Spurs",
+      editorialBody: "Austin enter the matchup with an 11-1 record and one of the strongest starts in the G League.\n\n[The Spurs](https://www.google.com/search?q=The+Spurs) have been especially effective at both ends of the floor, while Texas arrive with a 5-6 record and need a strong performance to keep pace in the division.\n\n[The Legends](https://www.google.com/search?q=The+Legends) will have to handle Austin's pressure and limit the opportunities that have helped [the Spurs](https://www.google.com/search?q=The+Spurs) build their early-season record.\n\nThe matchup gives Texas a chance to measure itself against one of the league's top teams.",
+      gameCenter: {
+        url: "https://www.espn.com/nba2k/game/_/gameId/401914698"
+      },
+      social: {
+        url: "https://x.com/search?q=Legends%20Spurs&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+G+League+Legends+vs+Spurs"
+      }
+    },
+    "grarf-NBA2K-943aba12fb24411fab3100323efbae86": {
+      gameId: "grarf-NBA2K-943aba12fb24411fab3100323efbae86",
+      league: "NBA2K",
+      espnEventId: "401914699",
+      status: "scheduled",
+      awayTeam: "Hustle",
+      homeTeam: "Capitanes",
+      awayTeamAbbrev: "MHU",
+      homeTeamAbbrev: "MXC",
+      awayScore: 0,
+      homeScore: 0,
+      awayRecord: "4-8",
+      homeRecord: "4-8",
+      statusDetail: "12/14 - 9:00 PM EST",
+      startTimeMs: 17973e8,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/mhu.png",
+      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/nba-development/500/scoreboard/mxc.png",
+      editorialHeadline: "Memphis and Mexico City look to gain ground in the South Division",
+      editorialBody: "Memphis and [Mexico City](https://www.google.com/search?q=Mexico+City) enter this matchup with similar records and a chance to improve their position in the [South Division](https://www.google.com/search?q=South+Division).\n\n[The Hustle](https://www.google.com/search?q=The+Hustle) have had difficulty building consistency, while [the Capitanes](https://www.google.com/search?q=The+Capitanes) are also looking to turn their season around.\n\nWith neither side establishing a clear advantage in the standings, the contest offers an important opportunity to build momentum.\n\nMemphis will look to improve its recent results, while [Mexico City](https://www.google.com/search?q=Mexico+City) have the benefit of playing at Arena CDMX.",
+      gameCenter: {
+        url: "https://www.espn.com/nba2k/game/_/gameId/401914699"
+      },
+      social: {
+        url: "https://x.com/search?q=Hustle%20Capitanes&src=typed_query"
+      },
+      search: {
+        url: "https://www.google.com/search?q=NBA+G+League+Hustle+vs+Capitanes"
+      }
+    },
+    "grarf-NCAAMSOC-02aee03915374e96a27457f270e2bcab": {
+      gameId: "grarf-NCAAMSOC-02aee03915374e96a27457f270e2bcab",
       league: "NCAAMSOC",
-      espnEventId: "401932624",
+      espnEventId: "401932625",
       status: "scheduled",
       awayTeam: "Oregon State",
-      homeTeam: "SMU",
-      awayTeamAbbrev: "ORST",
-      homeTeamAbbrev: "SMU",
-      awayScore: 0,
-      homeScore: 0,
-      awayRecord: "14-5-4",
-      homeRecord: "17-3-1",
-      statusDetail: "Scheduled",
-      startTimeMs: 1797039e6,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
-      editorialHeadline: "Oregon State's giant-killing run meets top-seeded SMU",
-      editorialBody: "[Sixth-seeded Oregon State](https://www.google.com/search?q=Sixth-seeded+Oregon+State) faces No. 1 [SMU](https://www.google.com/search?q=SMU) in the second Men's [College Cup](https://www.google.com/search?q=College+Cup) semifinal after the Beavers eliminated top-seeded Indiana 2-0 in the quarterfinals.\n\n[Oregon State](https://www.google.com/search?q=Oregon+State) reaches the national semifinals for the second time in program history and has shown it can handle elite opposition.\n\n[SMU](https://www.google.com/search?q=SMU) arrives after a 3-1 quarterfinal victory over [South Carolina](https://www.google.com/search?q=South+Carolina) and brings a veteran group that went unbeaten through the regular season.\n\n[The Mustangs](https://www.google.com/search?q=The+Mustangs) have conceded only 11 goals in 21 matches and recorded 13 shutouts, making their defensive organization a major challenge for [Oregon State](https://www.google.com/search?q=Oregon+State).\n\nThe winner advances to Monday's national championship.",
-      gameCenter: {
-        url: "https://theacc.com/news/2026/12/10/mens-soccer-smu-competes-in-2026-mens-college-cup-on-friday-night.aspx"
-      },
-      social: {
-        url: "https://x.com/search?q=SMU%20Oregon%20State&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=NCAAMSOC+SMU+vs+Oregon+State"
-      }
-    },
-    "grarf-NCAAMSOC-c416151cb827451b98e3427cda5a1982": {
-      gameId: "grarf-NCAAMSOC-c416151cb827451b98e3427cda5a1982",
-      league: "NCAAMSOC",
-      espnEventId: "401932623",
-      status: "scheduled",
-      awayTeam: "Cornell",
       homeTeam: "Marshall",
-      awayTeamAbbrev: "COR",
+      awayTeamAbbrev: "ORST",
       homeTeamAbbrev: "MRSH",
       awayScore: 0,
       homeScore: 0,
-      awayRecord: "17-1-3",
-      homeRecord: "12-7-3",
+      awayRecord: "14-6-4",
+      homeRecord: "13-7-3",
       statusDetail: "Scheduled",
-      startTimeMs: 179703e7,
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
+      startTimeMs: 17972928e5,
+      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
       homeLogoUrl: "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
-      editorialHeadline: "Cornell's historic return meets Marshall's battle-tested postseason run",
-      editorialBody: "[Cornell](https://www.google.com/search?q=Cornell) meets [Marshall](https://www.google.com/search?q=Marshall) in the first national semifinal, with [the Big Red](https://www.google.com/search?q=The+Big+Red) making their first [College Cup](https://www.google.com/search?q=College+Cup) appearance since 1972.\n\n[Cornell](https://www.google.com/search?q=Cornell) is 17-3-1 and has outscored its four NCAA Tournament opponents 14-1, including a 1-0 quarterfinal win at UCLA.\n\n[The Big Red](https://www.google.com/search?q=The+Big+Red) will be without defender [Justin Melly](https://www.google.com/search?q=Justin+Melly), who was sent off late against UCLA.\n\n[Marshall](https://www.google.com/search?q=Marshall) enters at 12-3-7 and has advanced through three consecutive penalty shootouts, an extraordinary route to the national semifinals.\n\n[The Thundering Herd](https://www.google.com/search?q=The+Thundering+Herd) won the 2020 national championship and will look to use that postseason experience against a [Cornell](https://www.google.com/search?q=Cornell) team enjoying the strongest tournament run in program history.\n\nThe winner advances to Monday's championship match.",
+      editorialHeadline: "Oregon State chase their first national title against experienced Marshall",
+      editorialBody: "[Oregon State](https://www.google.com/search?q=Oregon+State) have reached the [College Cup](https://www.google.com/search?q=College+Cup) final for the first time in program history after surviving a dramatic semifinal against top-seeded SMU.\n\n[The Beavers](https://www.google.com/search?q=The+Beavers) scored a late equalizer before advancing 5-3 on penalties, with [Milo Wray](https://www.google.com/search?q=Milo+Wray) converting the decisive attempt.\n\n[Marshall](https://www.google.com/search?q=Marshall) arrive with championship experience, having won the 2020 national title and reached their third final since that triumph.\n\n[The Thundering Herd](https://www.google.com/search?q=The+Thundering+Herd) booked their place with a 1-0 win over Cornell.\n\n[Oregon State's](https://www.google.com/search?q=Oregon+State) historic run now faces its toughest test against a [Marshall](https://www.google.com/search?q=Marshall) side familiar with the demands of a national championship match.",
       gameCenter: {
-        url: "https://cornellbigred.com/sports/2026/12/3/cornell-mens-soccer-at-the-ncaa-championships.aspx"
+        url: "https://www.espn.com/soccer/match/_/gameId/401932625"
       },
       social: {
-        url: "https://x.com/search?q=Marshall%20Cornell&src=typed_query"
+        url: "https://x.com/search?q=Marshall%20Oregon%20State&src=typed_query"
       },
       search: {
-        url: "https://www.google.com/search?q=NCAAMSOC+Marshall+vs+Cornell"
+        url: "https://www.google.com/search?q=NCAAMSOC+Marshall+vs+Oregon+State"
       }
-    },
-    "manual-event-boxing-tyson-fury-vs-anthony-joshua-2026-12-11": {
-      gameId: "manual-event-boxing-tyson-fury-vs-anthony-joshua-2026-12-11",
-      league: "BOXING",
-      status: "scheduled",
-      awayTeam: "Tyson Fury",
-      homeTeam: "Anthony Joshua",
-      awayRecord: "\u2014",
-      homeRecord: "\u2014",
-      startTimeMs: 17970372e5,
-      editorialHeadline: "Tyson Fury vs. Anthony Joshua: A decade in the making",
-      editorialBody: "Fury and Joshua finally meet in a heavyweight showdown with legacy implications for both fighters.\n\nFury brings a significant size advantage after weighing 270 pounds, while Joshua came in at 252.\n\nThe 12-round contest headlines the Netflix event in Cardiff, with [Deontay Wilder](https://www.google.com/search?q=Deontay+Wilder) vs. [Martin Bakole](https://www.google.com/search?q=Martin+Bakole) serving as the co-main event.",
-      recap: {
-        url: "https://sports.yahoo.com/boxing/live/tyson-fury-vs-anthony-joshua-live-results-round-by-round-updates-ring-walks-for-todays-netflix-fight-140000082.html",
-        headline: "Tyson Fury vs. Anthony Joshua: A decade in the making"
-      },
-      social: {
-        url: "https://x.com/search?q=Tyson%20Fury%20Anthony%20Joshua&src=typed_query"
-      },
-      search: {
-        url: "https://www.google.com/search?q=BOXING+Tyson+Fury+vs+Anthony+Joshua"
-      },
-      awayLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png",
-      homeLogoUrl: "https://a.espncdn.com/i/teamlogos/leagues/500/default.png"
     }
   },
   dailySummary: {
-    title: "Championship stakes take center stage across college sports",
+    title: "Playoff pressure, a national championship and a surging Oilers team define Monday's slate",
     sourceLabel: "GRARF Daily Summary",
     structured: {
       leagues: [
         {
-          leagueKey: "BOXING",
-          leagueLabel: "Boxing",
-          headline: "Fury and Joshua finally settle a decade-long heavyweight rivalry",
-          editorialBody: "One of [boxing](https://www.google.com/search?q=Boxing)'s most anticipated matchups finally arrives as [Tyson Fury](https://www.google.com/search?q=Tyson+Fury) and [Anthony Joshua](https://www.google.com/search?q=Anthony+Joshua) meet at Principality Stadium in Cardiff.\n\n[The British](https://www.google.com/search?q=The+British) heavyweight stars have spent more than a decade circling a showdown that repeatedly failed to materialize.\n\nNow, both former two-time unified champions get the chance to settle the debate in the ring.\n\nFury enters at 270 pounds, 18 heavier than Joshua at 252, adding another dimension to a matchup between Fury's size and ring craft and Joshua's reputation for punching power.\n\nThe scheduled 12-round fight headlines a Netflix card that also features [Deontay Wilder](https://www.google.com/search?q=Deontay+Wilder) against [Martin Bakole](https://www.google.com/search?q=Martin+Bakole).\n\nThe main card begins at 5:00 [PM Central](https://www.google.com/search?q=PM+Central), with the Fury\u2013Joshua ring walks projected for approximately 7:00 [PM Central](https://www.google.com/search?q=PM+Central).",
+          leagueKey: "NFL",
+          leagueLabel: "NFL",
+          headline: "Steelers and Jaguars meet with an AFC playoff tiebreaker in view",
+          editorialBody: "Both teams enter at 8\u20134, making Monday night's meeting more than a routine late-season game.\n\nJacksonville is coming off a turnover-heavy loss to Chicago; Pittsburgh has won two straight, including a narrow defensive victory over Houston.\n\nThe winner gains a valuable head-to-head edge in a crowded AFC race.",
           gameIds: [
-            "manual-event-boxing-tyson-fury-vs-anthony-joshua-2026-12-11"
+            "grarf-NFL-142a218f7fd2405980650fb4277a496a"
+          ]
+        },
+        {
+          leagueKey: "EPL",
+          leagueLabel: "English Premier League",
+          headline: "Hull's unbeaten home run faces its biggest test against Spurs",
+          editorialBody: "[Hull](https://www.google.com/search?q=Hull+Premier+League) welcome [Tottenham](https://www.google.com/search?q=Spurs+Premier+League) to the MKM Stadium with an opportunity to test their impressive home form against one of English football's established top-flight clubs.\n\n[The Tigers](https://www.google.com/search?q=The+Tigers+Premier+League) arrive after a 2\u20130 victory at Bournemouth, extending a strong run of results, while [Tottenham](https://www.google.com/search?q=Spurs+Premier+League) have drawn their last two league matches, including the [North London](https://www.google.com/search?q=North+London+Premier+League) derby.\n\n[Hull](https://www.google.com/search?q=Hull+Premier+League)'s home resilience and the attacking contribution of [Oli McBurnie](https://www.google.com/search?q=Oli+McBurnie+Premier+League) give the hosts reasons for confidence, but [Tottenham](https://www.google.com/search?q=Spurs+Premier+League) possess the individual quality to punish defensive mistakes.\n\nThe matchup offers an intriguing contrast between [Hull](https://www.google.com/search?q=Hull+Premier+League)'s momentum and [Tottenham](https://www.google.com/search?q=Spurs+Premier+League)'s need to turn promising performances into victories.",
+          gameIds: [
+            "grarf-EPL-dee94163f7244ea892772e503099c64b"
           ]
         },
         {
           leagueKey: "NBA",
           leagueLabel: "NBA",
-          headline: "Spurs and Celtics meet at Hinkle Fieldhouse for the NBA Cup crown",
-          editorialBody: "[The NBA Cup](https://www.google.com/search?q=The+NBA+Cup) reaches its championship game in Indianapolis, where [San Antonio](https://www.google.com/search?q=San+Antonio+NBA) and Boston meet for the tournament title at historic Hinkle Fieldhouse.\n\n[The Spurs](https://www.google.com/search?q=The+Spurs+NBA) are making their second consecutive [Cup Final](https://www.google.com/search?q=Cup+Final+NBA) appearance and are looking to finish the job after last year's defeat, while the [Celtics](https://www.google.com/search?q=Celtics+NBA) arrive on a four-game winning streak.\n\n[San Antonio's](https://www.google.com/search?q=San+Antonio+NBA) health is the major variable: [Victor Wembanyama](https://www.google.com/search?q=Victor+Wembanyama+NBA) and [Dylan Harper](https://www.google.com/search?q=Dylan+Harper+NBA) are questionable, with several other rotation players unavailable.\n\nBoston, led by [Jayson Tatum](https://www.google.com/search?q=Jayson+Tatum+NBA), has an opportunity to turn its recent momentum into a championship.",
+          headline: "Philadelphia and Orlando face an important Eastern Conference test with key players missing",
+          editorialBody: "Both teams enter with winning records and postseason ambitions, but Orlando faces a major challenge with [Paolo Banchero](https://www.google.com/search?q=Paolo+Banchero+NBA) and [Franz Wagner](https://www.google.com/search?q=Franz+Wagner+NBA) listed as unavailable.\n\nPhiladelphia also has rotation absences to manage.\n\nThe matchup could turn on which supporting cast handles the personnel disruption more effectively.",
           gameIds: [
-            "grarf-NBA-a49c10d97a354a53be1b233f0cc7cf43"
+            "grarf-NBA-90d0800ebd4949eb8284a27b2e5c5251",
+            "grarf-NBA-901736e684dd445dac536f8ac7b6bfbd",
+            "grarf-NBA-665ec06ae46a4c7583222b0d5ccd8d54",
+            "grarf-NBA-8f344c6977454090b0e8720adc4e8646",
+            "grarf-NBA-ae2d51bb4aa1413095e8bc2b484deefc",
+            "grarf-NBA-ecf0ed5b99834bc3a5fdb133e9c97384",
+            "grarf-NBA-6ab9fc1895c1456fa9f24cefde396941",
+            "grarf-NBA-f3a69d218e8b4c12a385266a3957a0d8",
+            "grarf-NBA-60be5fb6025341c4aa4d884a9a56f8d7",
+            "grarf-NBA-b53a84a784b748eca67ca7376404e979",
+            "grarf-NBA-66116acde836457eae546002db836e4f"
           ]
         },
         {
           leagueKey: "NHL",
           leagueLabel: "NHL",
-          headline: "Carolina's strong start headlines a four-game NHL slate",
-          editorialBody: "Carolina brings a 23-4-3 record into a home matchup with [the Islanders](https://www.google.com/search?q=The+Islanders+NHL), making that the clearest standings-driven game on the schedule.\n\nThe other three contests offer different kinds of tests: [the Rangers](https://www.google.com/search?q=The+Rangers+NHL) visit Detroit, Calgary travels to Philadelphia, and [the Kings](https://www.google.com/search?q=The+Kings+NHL) meet the [Sharks](https://www.google.com/search?q=Sharks+NHL) in a [Pacific Division](https://www.google.com/search?q=Pacific+Division+NHL) matchup.\n\nThe records show a wide range of early-season form, with Carolina setting the pace and several of the other clubs looking to gain ground.\n\nAll four games offer opportunities to collect important points as the season develops.",
+          headline: "Edmonton's seven-game winning streak puts the league's top team in the spotlight",
+          editorialBody: "[The Oilers](https://www.google.com/search?q=The+Oilers+NHL) arrive in Montreal with the [NHL](https://www.google.com/search?q=NHL)'s best point total and a 7\u20130\u20130 run in which they have outscored opponents 23\u201310.\n\n[Connor McDavid](https://www.google.com/search?q=Connor+McDavid+NHL) has contributed 19 points during the streak and carries an 11-game point streak into the matchup.\n\nA win would cap an unbeaten five-game road trip and extend Edmonton's run to eight.",
           gameIds: [
-            "grarf-NHL-bc29109b59bd47c29d7445f44b1bb2c1",
-            "grarf-NHL-17f9255c859045aaa93b14c7c7a1576a",
-            "grarf-NHL-6a4a098d7b0e4511a698b8c216480fdb",
-            "grarf-NHL-230c91c36b4e4570be926ac3c748be4c"
+            "grarf-NHL-0277e8f1e05641d59f4e553dd4a1565a",
+            "grarf-NHL-38e0b646cf4d49a49108c31509ec192a",
+            "grarf-NHL-91c216458e724300aae9c0913703764b",
+            "grarf-NHL-4258a2b82e6641efa2120b2b011d0175",
+            "grarf-NHL-8310668e093a4af9b81a869d5d9f220e"
           ]
         },
         {
           leagueKey: "MNCAAB",
           leagueLabel: "NCAA M Basketball",
-          headline: "No. 17 Tennessee's trip to Purdue headlines a 17-game slate",
-          editorialBody: "The day's biggest national matchup sends No. 17 [Tennessee](https://www.google.com/search?q=Tennessee+college+basketball) to Mackey Arena to face [Purdue](https://www.google.com/search?q=Purdue+college+basketball), a meeting between two programs with recent deep NCAA Tournament runs and a history that includes the 2024 [Elite Eight](https://www.google.com/search?q=Elite+Eight+college+basketball).\n\nThat high-major test anchors a broad slate that also features an in-state rivalry game between [UNC Greensboro](https://www.google.com/search?q=UNC+Greensboro+college+basketball) and [NC State](https://www.google.com/search?q=NC+State+college+basketball), plus [Tennessee State's](https://www.google.com/search?q=Tennessee+State+college+basketball) [Ohio Valley Conference](https://www.google.com/search?q=Ohio+Valley+Conference+college+basketball) opener at [Western Illinois](https://www.google.com/search?q=Western+Illinois+college+basketball).\n\nElsewhere, [Evansville](https://www.google.com/search?q=Evansville+college+basketball) brings a three-game winning streak into its [Education Day](https://www.google.com/search?q=Education+Day+college+basketball) matchup with [Brescia](https://www.google.com/search?q=Brescia+college+basketball), while [Liberty](https://www.google.com/search?q=Liberty+college+basketball) looks to maintain its unbeaten series record against [Kentucky Christian](https://www.google.com/search?q=Kentucky+Christian+college+basketball).\n\nAcross the 17 games, the slate mixes a nationally relevant contest with regional rivalries, early conference tests, and opportunities for teams to build momentum.",
+          headline: "A full nonconference slate closes with Cincinnati's winning run and several intriguing mid-major tests",
+          editorialBody: "The completed 16-game slate offers a broad cross-section of early-season college basketball, from [Cincinnati](https://www.google.com/search?q=Cincinnati+college+basketball)'s strong start to competitive mid-major matchups such as [Denver](https://www.google.com/search?q=Denver+college+basketball) at [Utah Tech](https://www.google.com/search?q=Utah+Tech+college+basketball) and [California Baptist](https://www.google.com/search?q=California+Baptist+college+basketball) at [UC Davis](https://www.google.com/search?q=UC+Davis+college+basketball).\n\n[Oregon State's](https://www.google.com/search?q=Oregon+State+college+basketball) undefeated start against [Arizona State](https://www.google.com/search?q=Arizona+State+college+basketball) was another major storyline, while several games featured Division I programs facing opponents from lower divisions.\n\nThe schedule gives teams one more opportunity to build momentum and strengthen their resumes before conference play becomes the focus.\n\nThe final games include [Denver](https://www.google.com/search?q=Denver+college+basketball)'s road test at [Utah Tech](https://www.google.com/search?q=Utah+Tech+college+basketball) and a pair of contests featuring non-Division I opponents.",
           gameIds: [
-            "grarf-MNCAAB-333161a276ce48dba1f8b46e118ce846",
-            "grarf-MNCAAB-8d8df2ef9e5e47f5aa21e70f2f399d13",
-            "grarf-MNCAAB-e826f1565d8340f1b255cf60d7f84f86",
-            "grarf-MNCAAB-28aa40eb655a4af4a14d9a8f2f58020f",
-            "grarf-MNCAAB-a4acabda608845c0a61d801550760bdf",
-            "grarf-MNCAAB-42a3f55a19b542309d989d2c1f262d5a",
-            "grarf-MNCAAB-5ede86972d2c42fe942543a673f7015e",
-            "grarf-MNCAAB-5a8f184392c54f5a8c3b7a9d495ab72b",
-            "grarf-MNCAAB-d577c85c1b9c475599aa583770fd0f4e",
-            "grarf-MNCAAB-4cb2e1f69c9c450e8cf670d751aa7a31",
-            "grarf-MNCAAB-6ac461dca8d546f2a3149eb9c4236abc",
-            "grarf-MNCAAB-9609219872cd46b290a1d3c411d051f8",
-            "grarf-MNCAAB-660633d476c54089a84bb1a87209240e"
-          ],
-          unsummarizedGameIds: [
-            "grarf-MNCAAB-7a5f09da4cc44f93b95e861a5bdb93c7",
-            "grarf-MNCAAB-51c095a693ea4d0bb2f91c768b021e44",
-            "grarf-MNCAAB-9a55fb4618834f7a84f4fb42bded9d2a",
-            "grarf-MNCAAB-d398133d38074b1f8fe5db7a0a9fbf33"
+            "grarf-MNCAAB-730392d6ef1b4b99be6f023af8535f5a",
+            "grarf-MNCAAB-2fd204022f0c494da7de8b3840cb8f7c",
+            "grarf-MNCAAB-cb2f1db2af6c48b59ef06a7678dcacc1",
+            "grarf-MNCAAB-dd9d4d93987e422da30a50c2375b342f",
+            "grarf-MNCAAB-a242d48d7f114ee28be80c8efc49ba35",
+            "grarf-MNCAAB-f20847b5a4d24be98f146ee932bc820b",
+            "grarf-MNCAAB-14ff5c2745c547c78252d713c3bf421b",
+            "grarf-MNCAAB-0dc564809cb94fe89b46693d21f56053",
+            "grarf-MNCAAB-db014ede0c4b4afeb7290953a5c1b3da",
+            "grarf-MNCAAB-dd11bb84cf0e44879da55d12c5005c07",
+            "grarf-MNCAAB-eda3add74edf4ecb8d7fe4ac9cb93f0f",
+            "grarf-MNCAAB-5aa6675fe96d475d8a5ef87cd156120d",
+            "grarf-MNCAAB-b1a88b8a4a0f45338137c172125ef19f",
+            "grarf-MNCAAB-42fb2d7db1e64b348f195d93d1529041",
+            "grarf-MNCAAB-89c2cc3096aa4ce5b1cbefc771742114",
+            "grarf-MNCAAB-227e0297105f4318ae375ccdbb0f7843"
           ]
         },
         {
           leagueKey: "WNCAAB",
           leagueLabel: "NCAA W Basketball",
-          headline: "No. 2 Michigan's Big Ten opener anchors a 14-game women's slate",
-          editorialBody: "The day's biggest national storyline is No. 2 [Michigan](https://www.google.com/search?q=Michigan+women's+college+basketball) opening Big Ten play at No. 16 [Maryland](https://www.google.com/search?q=Maryland+women's+college+basketball), an early conference test between two ranked programs.\n\nNo. 10 [UCLA](https://www.google.com/search?q=UCLA+women's+college+basketball) also puts its unbeaten record on the line against [Bakersfield](https://www.google.com/search?q=Bakersfield+women's+college+basketball), while [Houston](https://www.google.com/search?q=Houston+women's+college+basketball) and [Rice](https://www.google.com/search?q=Rice+women's+college+basketball) renew their crosstown rivalry with both teams carrying strong records.\n\nBeyond those marquee matchups, the slate features several meaningful regional tests: [Fresno State's](https://www.google.com/search?q=Fresno+State+women's+college+basketball) attempt to extend its winning streak against [Southern Miss](https://www.google.com/search?q=Southern+Miss+women's+college+basketball), [Howard](https://www.google.com/search?q=Howard+women's+college+basketball)'s visit to St.\n\nBonaventure, and [Boise State's](https://www.google.com/search?q=Boise+State+women's+college+basketball) meeting with [Sacramento State](https://www.google.com/search?q=Sacramento+State+women's+college+basketball).\n\nThe remaining games offer teams opportunities to build momentum before conference schedules become more demanding.",
+          headline: "Alabama, Georgia and a busy nonconference slate headline the 18-game card",
+          editorialBody: "The completed 18-game slate brings together a wide range of nonconference tests, from established Division I programs facing lower-division opponents to several matchups that offer more competitive measuring sticks.\n\n[Alabama](https://www.google.com/search?q=Alabama+women's+college+basketball) enters its meeting with [West Georgia](https://www.google.com/search?q=West+Georgia+women's+college+basketball) at 10-2, while [Georgia](https://www.google.com/search?q=Georgia+women's+college+basketball) looks to protect its home record against [South Carolina State](https://www.google.com/search?q=South+Carolina+State+women's+college+basketball).\n\n[Stony Brook](https://www.google.com/search?q=Stony+Brook+women's+college+basketball) also faces a [Georgian Court](https://www.google.com/search?q=Georgian+Court+women's+college+basketball) team stepping up against Division I competition.\n\nElsewhere, [New Mexico State](https://www.google.com/search?q=New+Mexico+State+women's+college+basketball) meets [UC Irvine](https://www.google.com/search?q=UC+Irvine+women's+college+basketball) in a matchup featuring the Anteaters' disruptive defense, and [East Texas A&M](https://www.google.com/search?q=East+Texas+A%26M+women's+college+basketball) begins an extended homestand against [UNT Dallas](https://www.google.com/search?q=UNT+Dallas+women's+college+basketball).\n\n[Lindenwood](https://www.google.com/search?q=Lindenwood+women's+college+basketball) brings one of the slate's stronger defensive profiles into its meeting with [Missouri Baptist](https://www.google.com/search?q=Missouri+Baptist+women's+college+basketball), having held opponents to 57.8 points per game.\n\nWith several games already underway and the remaining contests spread across the evening, the slate offers a useful snapshot of teams at different stages of their nonconference schedules.",
           gameIds: [
-            "grarf-WNCAAB-3a831f3d8dfd41d58fea1254eee6b917",
-            "grarf-WNCAAB-1ed5df775b6242fdbe3958d99a745e22",
-            "grarf-WNCAAB-7fa543ae1d3e470ba69890bf9924f06c",
-            "grarf-WNCAAB-e02150c70ba14f478673e237e9d6a8ba",
-            "grarf-WNCAAB-ab95af9491e545088dfa87cf3f415981",
-            "grarf-WNCAAB-a326733882b44de28f5ab5399d78dada",
-            "grarf-WNCAAB-2ff7a8395ac64855a5c58560fe7ff697",
-            "grarf-WNCAAB-69d9e3a2ba584bcca20952a4b23d5c73",
-            "grarf-WNCAAB-c1334763915d4f6683ccd0c0efe76118",
-            "grarf-WNCAAB-5e9fea1f9d11415783bfd03dd88f4d94",
-            "grarf-WNCAAB-71427aeefc964767ba4249e03c02c8c0",
-            "grarf-WNCAAB-12e540cc15a04ac294030bb6c4565e7a",
-            "grarf-WNCAAB-3dcc71d236f441b3bf9bdc41d076028b",
-            "grarf-WNCAAB-c9238aabc10b4df990dcf3818f6d162e"
+            "grarf-WNCAAB-6f2d4aa7f4a643929277186ad9006eff",
+            "grarf-WNCAAB-d2cb76019df043f7bcd09ff9ee33f529",
+            "grarf-WNCAAB-4cea175ead514bc187cecebe92babe6d",
+            "grarf-WNCAAB-e5e50265c81c47119830e63c59acd5d8",
+            "grarf-WNCAAB-72704119e8f04031a069f790a705f830",
+            "grarf-WNCAAB-6b8a4780bb574c608f041baa372e40d6",
+            "grarf-WNCAAB-e976e3ca1ec743b1995c34dc725a7f4e",
+            "grarf-WNCAAB-2fd3c2f257a14befbc181671958c0202",
+            "grarf-WNCAAB-fcd7370346e84cedaecf1eb6872dcff6",
+            "grarf-WNCAAB-102ccb7143704c90a2d5db14049514a6",
+            "grarf-WNCAAB-56c6c10282d94c99b0793d45a95516b8",
+            "grarf-WNCAAB-c0292f7cc11248f4b6c798c27215fec9",
+            "grarf-WNCAAB-f8d4619463394ed7ae7aff4c8c18747e",
+            "grarf-WNCAAB-3900fc1a4be2418d83226f2a666d251b",
+            "grarf-WNCAAB-ab9b36de13a142629233d7ad25a3cb81",
+            "grarf-WNCAAB-66b689b80c7a4111b4f221dcdefda5d2",
+            "grarf-WNCAAB-71d3a911aa26480484e30a888caa0eb9",
+            "grarf-WNCAAB-6b7655946a67456795f91304fa5bc5ad"
           ]
         },
         {
           leagueKey: "LALIGA",
-          leagueLabel: "Laliga",
-          headline: "Sevilla's push up the table meets Elche's fight to escape the bottom three",
-          editorialBody: "[Sevilla](https://www.google.com/search?q=Sevilla+La+Liga) travel to the [Mart\xEDnez Valero](https://www.google.com/search?q=Mart%C3%ADnez+Valero+La+Liga) for Matchday 16 looking to build on a recent run of high-scoring performances and strengthen their position in the upper half of the table.\n\n[Elche](https://www.google.com/search?q=Elche+La+Liga) are 19th and need points to move away from the relegation places, but arrive after a difficult run of league results.\n\nThe match also brings a managerial change into focus: [Pepe Contreras](https://www.google.com/search?q=Pepe+Contreras+La+Liga) is set to take charge of his first [Elche](https://www.google.com/search?q=Elche+La+Liga) game after [Mart\xEDn Anselmi's](https://www.google.com/search?q=Mart%C3%ADn+Anselmi+La+Liga) departure.\n\n[Sevilla](https://www.google.com/search?q=Sevilla+La+Liga) have injury absences of their own, while [Elche](https://www.google.com/search?q=Elche+La+Liga) will be without the suspended [Facundo Buonanotte](https://www.google.com/search?q=Facundo+Buonanotte+La+Liga).",
+          leagueLabel: "LaLiga",
+          headline: "Espanyol's unbeaten run meets Celta's difficult away form",
+          editorialBody: "[Espanyol](https://www.google.com/search?q=Espanyol+La+Liga) welcome [Celta Vigo](https://www.google.com/search?q=Celta+Vigo+La+Liga) to the RCDE Stadium with an opportunity to extend a five-match unbeaten run.\n\nThe hosts sit 14th with 17 points after 15 matches, but are still looking to end a home winning drought that has lasted since the opening weekend.\n\n[Celta](https://www.google.com/search?q=Celta+Vigo+La+Liga) arrive four points behind their opponents and have gone seven league away matches without a victory.\n\nThe visitors will also be without [Iago Aspas](https://www.google.com/search?q=Iago+Aspas+La+Liga), \xC1lvaro N\xFA\xF1ez and [Sebasti\xE1n C\xE1ceres](https://www.google.com/search?q=Sebasti%C3%A1n+C%C3%A1ceres+La+Liga).\n\n[Espanyol](https://www.google.com/search?q=Espanyol+La+Liga)'s recent resilience gives them a chance to take advantage of [Celta](https://www.google.com/search?q=Celta+Vigo+La+Liga)'s road struggles, although the visitors have enough quality to make this an important test for the home side.",
           gameIds: [
-            "grarf-LALIGA-4e107737a2224adead693d3eb696d0d5"
-          ]
-        },
-        {
-          leagueKey: "BUNDESLIGA",
-          leagueLabel: "Bundesliga",
-          headline: "Hamburg look to deepen Schalke's relegation worries",
-          editorialBody: "[Hamburger SV](https://www.google.com/search?q=Hamburger+SV+Bundesliga) host [Schalke](https://www.google.com/search?q=Schalke+Bundesliga) at Volksparkstadion to open Matchday 13, with the clubs moving in opposite directions.\n\n[Hamburg](https://www.google.com/search?q=Hamburg+Bundesliga) have taken points in three of their last four league matches and sit 11th, while [Schalke](https://www.google.com/search?q=Schalke+Bundesliga) are in the bottom three after a prolonged winless stretch.\n\n[Schalke](https://www.google.com/search?q=Schalke+Bundesliga)'s difficulty scoring has become a defining problem, and the visitors face a [Hamburg](https://www.google.com/search?q=Hamburg+Bundesliga) side that has been difficult to beat at home.\n\n[Hamburg](https://www.google.com/search?q=Hamburg+Bundesliga) also have defensive absences, including [Warmed Omari](https://www.google.com/search?q=Warmed+Omari+Bundesliga), while [Schalke](https://www.google.com/search?q=Schalke+Bundesliga) arrive with several players unavailable.",
-          gameIds: [
-            "grarf-BUNDESLIGA-c76ee89db47741e7a1fef7c382de572e"
+            "grarf-LALIGA-41418dcb886242babc45079f0460b2de"
           ]
         },
         {
           leagueKey: "SERIEA",
           leagueLabel: "Serie A",
-          headline: "Frosinone's attacking form gives struggling Udinese a difficult assignment",
-          editorialBody: "[Udinese](https://www.google.com/search?q=Udinese+Serie+A) host [Frosinone](https://www.google.com/search?q=Frosinone+Serie+A) with the teams arriving in very different situations.\n\n[Udinese](https://www.google.com/search?q=Udinese+Serie+A) have struggled to turn performances into results and sit near the bottom of the table, while promoted [Frosinone](https://www.google.com/search?q=Frosinone+Serie+A) have been one of the more entertaining sides in the division.\n\n[Frosinone](https://www.google.com/search?q=Frosinone+Serie+A)'s matches have featured plenty of attacking action, but their away form has been less convincing than their home performances.\n\n[Udinese](https://www.google.com/search?q=Udinese+Serie+A) need a response after a heavy defeat to Juventus, making this a valuable opportunity for both clubs.",
+          headline: "Atalanta take the initiative against Genoa in the Serie A live slate",
+          editorialBody: "[Atalanta](https://www.google.com/search?q=Atalanta+Serie+A) have made the breakthrough through [Eljif Elmas](https://www.google.com/search?q=Eljif+Elmas+Serie+A) and are trying to turn that early advantage into points.\n\n[Genoa](https://www.google.com/search?q=Genoa+Serie+A) need a response, while the result offers [Atalanta](https://www.google.com/search?q=Atalanta+Serie+A) a chance to capitalize on home advantage.\n\nThis is the day's live [Serie A](https://www.google.com/search?q=Serie+A) storyline, distinct from [Juventus](https://www.google.com/search?q=Juventus+Serie+A)'s later scheduled meeting with [Monza](https://www.google.com/search?q=Monza+Serie+A).",
           gameIds: [
-            "grarf-SERIEA-ff111d8c03f04ba0aae8814b4e247d20"
+            "grarf-SERIEA-7d70b6e94e314acca74d8255f6b60770",
+            "grarf-SERIEA-8b061df04eae4099bd75e440559213f8"
           ]
         },
         {
-          leagueKey: "LIGUE1",
-          leagueLabel: "Ligue 1",
-          headline: "Auxerre look to create breathing room as Toulouse arrive after a setback",
-          editorialBody: "[Auxerre](https://www.google.com/search?q=Auxerre+Ligue+1) host [Toulouse](https://www.google.com/search?q=Toulouse+Ligue+1) with the opportunity to move further clear of the relegation playoff places.\n\n[Auxerre](https://www.google.com/search?q=Auxerre+Ligue+1) are 15th and have taken points in two of their last three league matches, while [Toulouse](https://www.google.com/search?q=Toulouse+Ligue+1) sit 12th after a home defeat to [Paris Saint-Germain](https://www.google.com/search?q=Paris+Saint-Germain+Ligue+1).\n\nThe hosts have shown signs of improvement after a difficult start, but need to turn that progress into wins.\n\n[Toulouse](https://www.google.com/search?q=Toulouse+Ligue+1) will look to respond and maintain distance from the bottom end of the table.",
+          leagueKey: "WTA",
+          leagueLabel: "WTA",
+          headline: "Jenny Lim delivers an early Limoges upset by eliminating fifth seed Stefanini",
+          editorialBody: "Wild card [Jenny Lim](https://www.google.com/search?q=Jenny+Lim+tennis) defeated fifth seed [Lucrezia Stefanini](https://www.google.com/search?q=Lucrezia+Stefanini+tennis) 6\u20134, 6\u20134, one of the tournament's notable early results.\n\nLim, ranked outside the top 300, took advantage of her opportunities on return to send the higher-ranked Italian out of the draw.\n\nThe result gives Lim a significant breakthrough at the [WTA](https://www.google.com/search?q=WTA+tennis) 125 event.",
           gameIds: [
-            "grarf-LIGUE1-8425563c8bcd4607b20d5b6feb4dd613"
-          ]
-        },
-        {
-          leagueKey: "PGA",
-          leagueLabel: "PGA Tour",
-          headline: "Five PGA Tour cards are on the line at Q-School Final Stage",
-          editorialBody: "[The PGA Tour Q-School](https://www.google.com/search?q=The+PGA+Tour+Q-School) [Final Stage](https://www.google.com/search?q=Final+Stage) runs December 10\u201313 at two courses in [Ponte Vedra Beach](https://www.google.com/search?q=Ponte+Vedra+Beach), Florida, with five [PGA Tour](https://www.google.com/search?q=PGA+Tour) cards available to the top finishers.\n\nPlayers compete across Dye's Valley Course and [Sawgrass Country Club](https://www.google.com/search?q=Sawgrass+Country+Club), making consistency over four rounds essential.\n\nThe opening-round leaderboard has [Noah Goodwin](https://www.google.com/search?q=Noah+Goodwin) at eight under, with [Travis Trace](https://www.google.com/search?q=Travis+Trace) and [Chris Korte](https://www.google.com/search?q=Chris+Korte) tied at six under in the available live snapshot.\n\nThe event is a final opportunity for players to secure a place on the 2027 [PGA Tour](https://www.google.com/search?q=PGA+Tour), and every round carries significant career implications.",
-          gameIds: [
-            "grarf-PGA-9cd3c4c8a58d460fac5ee58ba079999d"
-          ]
-        },
-        {
-          leagueKey: "ATP",
-          leagueLabel: "ATP",
-          headline: "Next Gen ATP Finals reach a decisive day as semifinal places are settled",
-          editorialBody: "The [Next Gen ATP Finals](https://www.google.com/search?q=Next+Gen+ATP+Finals+tennis) bring the group stage to a close in [Reggio Calabria](https://www.google.com/search?q=Reggio+Calabria+tennis), with four matches determining the final semifinal places and completing the round-robin picture.\n\n[Rei Sakamoto](https://www.google.com/search?q=Rei+Sakamoto+tennis) beat [Moise Kouame](https://www.google.com/search?q=Moise+Kouame+tennis) to claim the remaining [Blue Group](https://www.google.com/search?q=Blue+Group+tennis) berth, joining [Jan Kumst\xE1t](https://www.google.com/search?q=Jan+Kumst%C3%A1t+tennis) in the last four.\n\nKumst\xE1t also completed a perfect group stage with a win over [Pierluigi Basile](https://www.google.com/search?q=Pierluigi+Basile+tennis), while the [Red Group's](https://www.google.com/search?q=Red+Group+tennis) final qualification contest featured [Darwin Blanch](https://www.google.com/search?q=Darwin+Blanch+tennis) against [Joel Schwaerzler](https://www.google.com/search?q=Joel+Schwaerzler+tennis).\n\n[Martin Landaluce](https://www.google.com/search?q=Martin+Landaluce+tennis) had already secured the [Red Group's](https://www.google.com/search?q=Red+Group+tennis) top spot, leaving the final matches to decide who joins him in Saturday's semifinals.",
-          gameIds: [
-            "grarf-ATP-2acbb58fad9f4199aa2afba5a3a01667",
-            "grarf-ATP-9bcca5bdfa144afbba4e90aaf0ccd9eb",
-            "grarf-ATP-39afbe9d4c5d4980bb0b10f5d2d2d54c",
-            "grarf-ATP-06d31e22c942414a93ef4700b3a23431"
-          ]
-        },
-        {
-          leagueKey: "DP_WORLD",
-          leagueLabel: "DP World",
-          headline: "Mauritius Open moves into Round 2 with a crowded leaderboard",
-          editorialBody: "The [AfrAsia Bank Mauritius Open](https://www.google.com/search?q=AfrAsia+Bank+Mauritius+Open) is underway at [Mont Choisy Le Golf](https://www.google.com/search?q=Mont+Choisy+Le+Golf), where the field is competing across four rounds from December 10\u201313.\n\nFrench players [Oihan Guillamoundeguy](https://www.google.com/search?q=Oihan+Guillamoundeguy) and [Julien Sale](https://www.google.com/search?q=Julien+Sale) shared the first-round lead at nine under after matching 63s, with [Maxence Giboudot](https://www.google.com/search?q=Maxence+Giboudot) one shot back.\n\nA large group of players remains within striking distance, including several [South Africans](https://www.google.com/search?q=South+Africans) who opened at seven under.\n\nRound 2 is now in progress, and the cut line will begin to shape the weekend's contenders.",
-          gameIds: [
-            "grarf-DP_WORLD-24c98358f9684d939fb114bbb861eafd"
-          ]
-        },
-        {
-          leagueKey: "CHAMPIONSHIP",
-          leagueLabel: "EFL Championship",
-          headline: "Bolton's three-game winning run meets Wrexham's improving form",
-          editorialBody: "[Bolton Wanderers](https://www.google.com/search?q=Bolton+Wanderers) host [Wrexham](https://www.google.com/search?q=Wrexham) in a [Friday-night Championship](https://www.google.com/search?q=Friday-night+Championship) meeting between two sides arriving in strong form.\n\n[Bolton](https://www.google.com/search?q=Bolton) have won three consecutive league matches and could make it four in a row in the second tier for the first time since 2013.\n\n[Wrexham](https://www.google.com/search?q=Wrexham) have also improved after a difficult opening stretch, winning four of their last seven league games.\n\n[Bolton](https://www.google.com/search?q=Bolton) have held the historical edge in recent league meetings, going unbeaten in their last five against [Wrexham](https://www.google.com/search?q=Wrexham), while [Phil Parkinson](https://www.google.com/search?q=Phil+Parkinson) returns to face his former club.",
-          gameIds: [
-            "grarf-CHAMPIONSHIP-c2bae58b98ed4fa498a5bb5c61959358"
-          ]
-        },
-        {
-          leagueKey: "BEL1",
-          leagueLabel: "Belgian Pro League",
-          headline: "Genk look to turn recent league struggles around against OH Leuven",
-          editorialBody: "[Genk](https://www.google.com/search?q=Genk) host [OH Leuven](https://www.google.com/search?q=OH+Leuven) at Cegeka Arena in a Matchday 14 fixture between two teams separated by six points in the table.\n\n[Genk](https://www.google.com/search?q=Genk) sit seventh with 19 points from 13 matches, while Leuven are 14th with 13.\n\n[Genk](https://www.google.com/search?q=Genk)'s recent league form has been uneven, with one win in their last five, although a 4-0 [Belgian Cup](https://www.google.com/search?q=Belgian+Cup) victory over Beerschot offered a timely lift.\n\nLeuven have collected three wins in their last five recorded matches and will look to carry that form into a difficult away fixture.",
-          gameIds: [
-            "grarf-BEL1-0b4eb7abc54d4e0cabcef66681c93076"
+            "grarf-WTA-005b97430b634aa58c3d985c1a7c0770",
+            "grarf-WTA-ef1610e33d7b41238f9bc9c3f1856af4",
+            "grarf-WTA-2e141b67c86b47a0bbcd06a60d7f9679",
+            "grarf-WTA-28a5fddaf7114843a48e0ef9bed8f029",
+            "grarf-WTA-397accc2116d4be2b9181684304442b6",
+            "grarf-WTA-8a03f3eb74c740afaa2cd39ac5ca8042",
+            "grarf-WTA-1cbe884c47a046668b145b00935ef9a4",
+            "grarf-WTA-99440e848e8740008d10bb52589cef82"
           ]
         },
         {
           leagueKey: "SUPERLIG",
           leagueLabel: "S\xFCper Lig",
-          headline: "Amed's strong start faces a major test at struggling \xC7orum",
-          editorialBody: "[Amed SK](https://www.google.com/search?q=Amed+SK) travel to \xC7orum Belediyespor with a chance to strengthen their position among the league's leading sides.\n\n[Amed](https://www.google.com/search?q=Amed+SFK) sit fourth with 27 points from 14 matches, while \xC7orum are 11th with 16 points and have lost four consecutive league games.\n\nThe hosts have struggled to score during that run, while [Amed](https://www.google.com/search?q=Amed+SFK) have recovered from a brief dip with three matches unbeaten across all competitions.\n\nThe match also marks the first meeting between the clubs in the Turkish top flight.",
+          headline: "Be\u015Fikta\u015F look to maintain their European push against struggling Gaziantep",
+          editorialBody: "Be\u015Fikta\u015F arrive in [Gaziantep](https://www.google.com/search?q=Gaziantep) with a significant advantage in league position and recent form.\n\nThe visitors sit fourth and have gone six league matches without defeat, while [Gaziantep](https://www.google.com/search?q=Gaziantep) are near the bottom of the table and have struggled to find results.\n\nBe\u015Fikta\u015F have the stronger attacking numbers and are led by [Du\u0161an Vlahovi](https://www.google.com/search?q=Du%C5%A1an+Vlahovi)\u0107, while [Gaziantep](https://www.google.com/search?q=Gaziantep) need a result to begin moving away from the relegation places.\n\nThe match began with Be\u015Fikta\u015F controlling more of the possession and creating the clearer early opportunities, but the teams remained level during the first half.",
           gameIds: [
-            "grarf-SUPERLIG-4954194b2db94d648cf2e68847f1e254"
-          ]
-        },
-        {
-          leagueKey: "PLL",
-          leagueLabel: "PLL",
-          headline: "Four nations bring Olympic sixes intensity to the Global Lacrosse Games",
-          editorialBody: "The women's competition at the [Global Lacrosse Games](https://www.google.com/search?q=Global+Lacrosse+Games) reaches its final day of group play with Haudenosaunee facing Australia and [the United States](https://www.google.com/search?q=The+United+States) meeting Canada.\n\nThe four-team international event features national sides drawn from the [PLL](https://www.google.com/search?q=PLL), NLL, WLL, NCAA and other lacrosse communities, competing under the sixes format that will be used at the 2028 [Los Angeles Olympics](https://www.google.com/search?q=Los+Angeles+Olympics).\n\nThe two Friday results determine the final group-stage picture before the women's semifinals on Saturday.\n\nWith national pride and Olympic preparation intersecting, these matchups offer a meaningful test of how the leading sixes programs stack up.",
-          gameIds: [
-            "grarf-PLL-39b6a83eda66496a9f302c7b118b6997",
-            "grarf-PLL-11e30064a05d49eda69b26032eb9a2b4"
-          ]
-        },
-        {
-          leagueKey: "NCAAVB",
-          leagueLabel: "NCAA W Volleyball",
-          headline: "Four regional semifinals put eight volleyball powers on the Final Four path",
-          editorialBody: "[The NCAA](https://www.google.com/search?q=The+NCAA) women's volleyball tournament reaches a pivotal Friday: [Wisconsin](https://www.google.com/search?q=Wisconsin) faces [Indiana](https://www.google.com/search?q=Indiana) and [Kentucky](https://www.google.com/search?q=Kentucky) meets [Purdue](https://www.google.com/search?q=Purdue) in Lexington, while [Oregon](https://www.google.com/search?q=Oregon) takes on [Penn State](https://www.google.com/search?q=Penn+State) before [Nebraska](https://www.google.com/search?q=Nebraska) faces [Texas](https://www.google.com/search?q=Texas) in [Lincoln. The](https://www.google.com/search?q=Lincoln.+The) winners move one step closer to the national semifinals.",
-          gameIds: [
-            "grarf-NCAAVB-0d05eb01db9a4f5ba8f6630cef895118",
-            "grarf-NCAAVB-7e6bda1ca5e44197917b4e9fc8485b1c",
-            "grarf-NCAAVB-e05fbfbb09d34675a5a15ca9fb973c24",
-            "grarf-NCAAVB-c2a2b564d4d14ba6bc0c0a112af39cfd"
+            "grarf-SUPERLIG-c95497429b0448c0af62a096fb3f16b6"
           ]
         },
         {
           leagueKey: "POR1",
           leagueLabel: "Primeira Liga",
-          headline: "Acad\xE9mico look to halt a three-match slide against Arouca",
-          editorialBody: "[Acad\xE9mico](https://www.google.com/search?q=Acad%C3%A9mico) de Viseu host [Arouca](https://www.google.com/search?q=Arouca) in the opening match of Matchday 14, with only one point separating the sides after 13 rounds.\n\n[Acad\xE9mico](https://www.google.com/search?q=Acad%C3%A9mico) have made an encouraging return to the top flight after a long absence, but arrive on a three-match losing streak.\n\n[Arouca](https://www.google.com/search?q=Arouca) sit fifth and are level on points with the teams immediately below them, making this a chance to strengthen their position in the upper half of the table.\n\nThe hosts will look to use home advantage at Est\xE1dio do Fontelo to stop their slide, while [Arouca](https://www.google.com/search?q=Arouca) aim to convert their stronger league position into an important away result.",
+          headline: "Benfica's winning run faces a serious test against Braga",
+          editorialBody: "[Benfica](https://www.google.com/search?q=Benfica) are targeting a seventh consecutive league victory, but [Braga](https://www.google.com/search?q=Braga) offer a demanding opponent in one of the day's leading European fixtures.\n\n[Benfica](https://www.google.com/search?q=Benfica)'s recent 6\u20131 European win adds momentum; [Braga](https://www.google.com/search?q=Braga) will try to disrupt it after a narrow defeat in Norway.\n\nThe result matters to both sides as the [Primeira Liga](https://www.google.com/search?q=Primeira+Liga) season moves through its 14th matchday.",
           gameIds: [
-            "grarf-POR1-7ef0184c68d849efb5c076dcc492127e"
-          ]
-        },
-        {
-          leagueKey: "SAUDI",
-          leagueLabel: "Saudi Pro League",
-          headline: "Jeddah rivals meet with the Saudi title race tightening",
-          editorialBody: "Al-Ittihad and Al-Ahli meet in a high-stakes derby with the clubs separated by just two points in the supplied league table. Al-Ahli arrives in fourth place, two points ahead of fifth-place Al-Ittihad, making this a significant test in the race near the top of the [Saudi Pro League](https://www.google.com/search?q=Saudi+Pro+League).",
-          gameIds: [
-            "grarf-SAUDI-d9135106f02547399a1a653fca78d0e4",
-            "grarf-SAUDI-ab27bf4d36a843448b7e9d6114fe1031",
-            "grarf-SAUDI-fe280c4bff6a431ca08470b1b06febf4"
+            "grarf-POR1-09f239b223cb4f16ba2cf3e635d6411f"
           ]
         },
         {
           leagueKey: "NBA2K",
           leagueLabel: "NBA G League",
-          headline: "Nine-game G League slate features a crowded night of Tip-Off Tournament action",
-          editorialBody: "The G League's nine-game Friday slate brings together several of the early [Tip-Off Tournament](https://www.google.com/search?q=Tip-Off+Tournament) contenders, with strong records on both sides of multiple matchups.\n\n[The Osceola Magic](https://www.google.com/search?q=The+Osceola+Magic) enter at 8-2, while the [Greensboro Swarm](https://www.google.com/search?q=Greensboro+Swarm) are 9-2 and the [Maine Celtics](https://www.google.com/search?q=Maine+Celtics) 8-3.\n\n[The San Diego Clippers](https://www.google.com/search?q=The+San+Diego+Clippers) have also made an impressive start at 8-3, setting up a demanding test for the 6-5 [Rip City Remix](https://www.google.com/search?q=Rip+City+Remix).\n\nOther closely matched contests include [Long Island](https://www.google.com/search?q=Long+Island) against Raptors [905](https://www.google.com/search?q=905), both 6-5, and Westchester against Delaware, where [the Blue Coats](https://www.google.com/search?q=The+Blue+Coats) hold a two-game edge in the standings.\n\nThe slate also includes the previously delivered Swarm\u2013Celtics matchup, completing the nine-game league schedule.",
+          headline: "Unbeaten Austin Spurs headline a two-game G League slate",
+          editorialBody: "The G League schedule features two [South Division](https://www.google.com/search?q=South+Division) matchups with very different recent profiles.\n\nAustin have emerged as one of the strongest teams in the league, carrying an 11-1 record into their meeting with Texas.\n\n[The Legends](https://www.google.com/search?q=The+Legends) have been more inconsistent and enter the matchup below .500.\n\nThe other contest pairs Memphis with [Mexico City](https://www.google.com/search?q=Mexico+City), with both teams looking to improve their position in a tightly grouped division.\n\n[The Capitanes](https://www.google.com/search?q=The+Capitanes) and [Hustle](https://www.google.com/search?q=Hustle) have each been working through uneven starts, making their head-to-head meeting an opportunity to gain ground.",
           gameIds: [
-            "grarf-NBA2K-a4758dec15c2438f82ccbf0e16cc156a",
-            "grarf-NBA2K-2dcd61c74d86427f82ad8c50f1c8a70a",
-            "grarf-NBA2K-c8ad873532ba4ab78adc51a823ebdba9",
-            "grarf-NBA2K-0d955a75f8f04128b0e522a209148f42",
-            "grarf-NBA2K-485ab2c2c8ae414689475509d82be8f6",
-            "grarf-NBA2K-fefd739caa2e41efa68ef447c6485252",
-            "grarf-NBA2K-093dc6caf80d432aae134b798789882b",
-            "grarf-NBA2K-3a99b9eee7164c6988aedd8efe6f9654"
+            "grarf-NBA2K-335639f5899e4d01b8dfe3882c849e8d",
+            "grarf-NBA2K-943aba12fb24411fab3100323efbae86"
           ]
         },
         {
           leagueKey: "NCAAMSOC",
           leagueLabel: "NCAA Men's Soccer",
-          headline: "Cornell's first College Cup appearance since 1972 meets Marshall's penalty-kick resilience",
-          editorialBody: "[Cornell](https://www.google.com/search?q=Cornell) is back in the [College Cup](https://www.google.com/search?q=College+Cup) for the first time since 1972, but faces a [Marshall](https://www.google.com/search?q=Marshall) side that has survived three straight NCAA matches on penalty kicks. In the other semifinal, top-seeded [SMU](https://www.google.com/search?q=SMU) takes on [Oregon State](https://www.google.com/search?q=Oregon+State), which eliminated No. 1 Indiana in the quarterfinals. Both winners advance to Monday's national championship.",
+          headline: "Oregon State has a chance to make program history in the College Cup final",
+          editorialBody: "[Oregon State](https://www.google.com/search?q=Oregon+State) reaches its first men's [College Cup](https://www.google.com/search?q=College+Cup) final after eliminating top-seeded SMU on penalties following a late equalizer.\n\nStanding in the way is [Marshall](https://www.google.com/search?q=Marshall), the 2020 national champion and a program appearing in its third final since that title.\n\n[The Beavers](https://www.google.com/search?q=The+Beavers) are one win from the first national championship in program history.",
           gameIds: [
-            "grarf-NCAAMSOC-30920513ba3a4bdfb933e8675fbff67b",
-            "grarf-NCAAMSOC-c416151cb827451b98e3427cda5a1982"
+            "grarf-NCAAMSOC-02aee03915374e96a27457f270e2bcab"
           ]
         }
       ],
-      otherLeaguesOnToday: [
-        {
-          leagueKey: "CLUBFRIENDLY",
-          leagueLabel: "Club Friendly"
-        }
-      ]
+      otherLeaguesOnToday: []
     },
     gameReferences: []
   },
-  contentHash: "c613499c917a70aa3b7befd8d08a641ded0d61426e1b655ec1b38eb8507cf047"
+  contentHash: "7ac67248bcd15e5920da780a045afe97c94a4d4d3325e27c02c7cc1823f66127"
 };
 
 // ../grarf/desktop/src/extensionHost/resolveBundledExtensionTodayDailyEditorialPackage.ts
@@ -96009,7 +96001,7 @@ init_define_import_meta_env();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-timeline-clips.json
-var presentation_timeline_clips_default = { schemaVersion: 1, generatedAt: "2026-12-11T21:15:24.436Z", clips: [{ id: "jtfyHlSNjM0", title: "Spin-O-Rama + Buzzer Beater!", thumbnail: "https://i3.ytimg.com/vi/jtfyHlSNjM0/hqdefault.jpg", publishedAt: "2026-12-11T21:00:35+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/jtfyHlSNjM0", descriptionSnippet: "Blackhawks forward Anton Frondell beats the buzzer with this spinning backhand during the Hawks' 5-2 loss to the Jets\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey ", hasShortsPath: true }, { id: "9vBNvb-tsf8", title: "LaLiga is a top ___ league in the world \u{1F440} #MorningFooty", thumbnail: "https://i2.ytimg.com/vi/9vBNvb-tsf8/hqdefault.jpg", publishedAt: "2026-12-11T20:51:41+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/9vBNvb-tsf8", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "n2tp9geWIn8", title: "Actions are going to speak louder than words' - Shams on the Cavs' 50-point loss \u{1F633} | NBA Today", thumbnail: "https://i3.ytimg.com/vi/n2tp9geWIn8/hqdefault.jpg", publishedAt: "2026-12-11T20:20:01+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/n2tp9geWIn8", descriptionSnippet: "Shams Charania joins Malika Andrews on NBA Today to discuss the latest surrounding the Cleveland Cavaliers amid their struggling start to the season. Then, Bobby Marks, Chiney Ogwumike and Kendrick Perkins join Malika Andrews to discuss the state of the Cavs after their 50-point ", hasShortsPath: true }, { id: "MBUGn22-CS4", title: "\u2018We\u2019re winning!\u2019 - Stephen A. Smith\u2019s tell all on The Pat McAfee Show", thumbnail: "https://i2.ytimg.com/vi/MBUGn22-CS4/hqdefault.jpg", publishedAt: "2026-12-11T20:17:56+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/MBUGn22-CS4", descriptionSnippet: "On The Pat McAfee Show, Stephen A. Smith joins Pat McAfee to talk through: \n0:00 Stephen A.\u2019s first reactions\n3:30 Stephen A.\u2019s \u201Cresponsibility\u201D \n6:00 \u201CYou\u2019re Stephen A., bro\u201D\n9:00 The business is changing \n14:00 Raising the bar\n20:30 Pittsburgh Steelers and Aaron Rodgers\n27:30 W", hasShortsPath: true }, { id: "owVq6shaRqk", title: "BC Place was POPPIN in @WhitecapsFC win over San Jose\u{1F37F} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i4.ytimg.com/vi/owVq6shaRqk/hqdefault.jpg", publishedAt: "2026-12-11T20:13:44+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/owVq6shaRqk", hasShortsPath: true }, { id: "JYHcNj5cx7k", title: "Setting device to @AudiUSA MLS Cup Playoffs mode\u{1F50A}", thumbnail: "https://i3.ytimg.com/vi/JYHcNj5cx7k/hqdefault.jpg", publishedAt: "2026-12-11T20:07:31+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/JYHcNj5cx7k", hasShortsPath: true }, { id: "wQFgrdGOIH8", title: "Stick toss cellys go hard", thumbnail: "https://i4.ytimg.com/vi/wQFgrdGOIH8/hqdefault.jpg", publishedAt: "2026-12-11T20:00:38+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/wQFgrdGOIH8", descriptionSnippet: "Will Smith is the latest player to join in on this celebration\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #highlights", hasShortsPath: true }, { id: "XhpgaWbo_ro", title: "Thoughts on the New York Liberty hiring James Wade as head coach! | Chiney Today", thumbnail: "https://i1.ytimg.com/vi/XhpgaWbo_ro/hqdefault.jpg", publishedAt: "2026-12-11T20:00:04+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/XhpgaWbo_ro", descriptionSnippet: "Not sure why fans aren't feeling this one. New York Liberty just hired a bonafide winner as their new Head Coach who knows how to get the most out of star-studded rosters. #WNBA #NewYork #Breaking\n\n\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "3wZpVuFRt_E", title: "The Best of Hugo Lloris | MLS Saves Compilation", thumbnail: "https://i4.ytimg.com/vi/3wZpVuFRt_E/hqdefault.jpg", publishedAt: "2026-12-11T19:53:26+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/3wZpVuFRt_E", descriptionSnippet: "@LAFC goalkeeper Hugo Lloris has retired from professional soccer, ending a legendary career spanning over two decades.\n\n\u201CAfter three incredible seasons in Los Angeles, I\u2019ve made the decision to bring my professional playing career to an end,\u201D Lloris said. \u201CMy time at LAFC has me", hasShortsPath: true }, { id: "XXMjfOxw9sA", title: "\u{1F6A8} Shams Charania reveals MAJOR NBA Slam Dunk Contest news \u{1F6A8} | The Pat McAfee Show", thumbnail: "https://i1.ytimg.com/vi/XXMjfOxw9sA/hqdefault.jpg", publishedAt: "2026-12-11T19:02:51+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/XXMjfOxw9sA", descriptionSnippet: "Shams Charania joins The Pat McAfee Show to discuss the NBA Cup Final between the San Antonio Spurs and Boston Celtics and reveals news on the NBA Slam Dunk Contest. \n\n\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "iuqCnAKtoLE", title: "Indiana Hoosiers vs. Wisconsin Badgers | NCAA Regional Highlights | ESPN College Volleyball", thumbnail: "https://i2.ytimg.com/vi/iuqCnAKtoLE/hqdefault.jpg", publishedAt: "2026-12-11T19:02:01+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/iuqCnAKtoLE", descriptionSnippet: "Watch the highlights as the No. 2 Wisconsin Badgers defeat the No. 6 Indiana Hoosiers in three sets in the NCAA Regional Semifinal to advance to the Regional Final where the team will face No. 4 Purdue or No. 1 Kentucky. \n\n\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#", hasShortsPath: true }, { id: "BnkhRBvLwMo", title: "Why the Chiefs are the best equipped to win the AFC | SVPod", thumbnail: "https://i3.ytimg.com/vi/BnkhRBvLwMo/hqdefault.jpg", publishedAt: "2026-12-11T18:52:59+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/BnkhRBvLwMo", descriptionSnippet: "Scott Van Pelt and Stanford Steve Coughlin break down the teams in the AFC, sharing who they think will ultimately come out on top. Steve dives in on why he thinks it\u2019s the Chiefs.\n#chiefs #kansascitychiefs #nfl #nflfootball\n\n\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/", hasShortsPath: true }, { id: "yLWlwSQ2Z2k", title: "Liv Morgan on facing Kelani Jordan \u{1F440}", thumbnail: "https://i2.ytimg.com/vi/yLWlwSQ2Z2k/hqdefault.jpg", publishedAt: "2026-12-11T18:27:20+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/yLWlwSQ2Z2k", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "vBTjf6ng_C4", title: "12 teams. Four rounds. 1 National Champion @CapitalOne", thumbnail: "https://i3.ytimg.com/vi/vBTjf6ng_C4/hqdefault.jpg", publishedAt: "2026-12-11T18:20:19+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/vBTjf6ng_C4", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "nkm45Ka8nt4", title: "Trio of saves against THAT Big 2", thumbnail: "https://i3.ytimg.com/vi/nkm45Ka8nt4/hqdefault.jpg", publishedAt: "2026-12-11T18:00:15+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/nkm45Ka8nt4", descriptionSnippet: "Sabres goalie Colten Ellis comes up with back-to-back-to back saves to deny Connor McDavid, Leon Draisaitl and then McDavid again!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n", hasShortsPath: true }, { id: "-dfmgt4JGcc", title: "Stephen A. & Skip Bayless DEBATE Cowboys, Heat, Browns and Longhorns! \u{1F5E3}\uFE0F\u{1F525} | First Take", thumbnail: "https://i2.ytimg.com/vi/-dfmgt4JGcc/hqdefault.jpg", publishedAt: "2026-12-11T17:43:39+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/-dfmgt4JGcc", descriptionSnippet: "Watch the best moments from today's show with Skip Bayless and Stephen A. Smith on First Take.\n \n0:00 Skip Bayless' tweet\n0:30 Can the Vikings win the NFC with Kirk Cousins at QB?\n4:19 Reacting to Michigan hiring Jake Dickert as head coach\n7:21 Confidence level in the Cleveland B", hasShortsPath: true }, { id: "rd18udYiGw8", title: `"I Don't Care About Goalies!" \u{1F605}\u{1F9E4}`, thumbnail: "https://i3.ytimg.com/vi/rd18udYiGw8/hqdefault.jpg", publishedAt: "2026-12-11T17:00:10+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/rd18udYiGw8", descriptionSnippet: "Who holds the record for the most Premier League goals in history? What is the largest stadium to have hosted Premier League football? Which goalkeeper has the most clean sheets? How many teams have won the Premier League? \n\nYou can watch the full episode here:\nhttps://youtu.be/f", hasShortsPath: true }, { id: "xPFhheQ7T8g", title: "What's Wrong With UConn? Sarah Strong Can't Do It Alone | Chiney Today", thumbnail: "https://i1.ytimg.com/vi/xPFhheQ7T8g/hqdefault.jpg", publishedAt: "2026-12-11T17:00:10+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/xPFhheQ7T8g", descriptionSnippet: "Sarah Strong can only do so much. \n \nDespite a dominant performance from the reigning National Player of the Year, UConn fell to Notre Dame and is off to its worst 11-game start since the 1991-92 season.\nChiney Ogwumike and ESPN Senior Researcher Jason Joseph break down what went", hasShortsPath: true }, { id: "6YRfCGgnJXw", title: "Spain SHOWS OUT: Relive Arsenal vs. Real Madrid & Barcelona vs. Manchester City", thumbnail: "https://i3.ytimg.com/vi/6YRfCGgnJXw/hqdefault.jpg", publishedAt: "2026-12-11T16:52:51+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/6YRfCGgnJXw", descriptionSnippet: "Relive all the action from Matchday 6 in the UEFA Champions League with crucial matchups; Arsenal vs. Real Madrid and Barcelona vs. Manchester City taking centerstage. Plus, Massimiliano Allegri discusses his tactical approach and his endless experience in the UCL with Milan, Juv", hasShortsPath: true }, { id: "HYloAbV0I38", title: "'Absolutely not!' - Skip SOUNDS OFF on why Jerry Jones shouldn't hire Bill Belichick \u{1F5E3}\uFE0F | First Take", thumbnail: "https://i1.ytimg.com/vi/HYloAbV0I38/hqdefault.jpg", publishedAt: "2026-12-11T16:42:21+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/HYloAbV0I38", descriptionSnippet: "On First Take, Stephen A. Smith, Dan Orlovsky and Skip Bayless debate whether Jerry Jones should look to pursue Bill Belichick as the Dallas Cowboys' next head coach. \n \n0:00 Should Jerry Jones pursue Bill Belichick?\n0:30 Skip Bayless says no!\n3:10 Stephen A. weighs in \n8:00 Dan ", hasShortsPath: true }, { id: "-np387xEYbA", title: '"2 minute minor, roughing" \u{1F610}', thumbnail: "https://i2.ytimg.com/vi/-np387xEYbA/hqdefault.jpg", publishedAt: "2026-12-11T16:00:24+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/-np387xEYbA", descriptionSnippet: "Arguing his case does nothing to prevent a roughing call on the Mammoth defenseman\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #highlights", hasShortsPath: true }, { id: "g8azLB_08gM", title: "Aston Villa Fans Experience Gameday As Chicago Bears! | Discovering Football", thumbnail: "https://i4.ytimg.com/vi/g8azLB_08gM/hqdefault.jpg", publishedAt: "2026-12-11T16:00:12+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/g8azLB_08gM", descriptionSnippet: "Reiss and Declan are Aston Villa fans visiting Chicago, Illinois to experience an NFL gameday like true locals. Chicago Bears fans Big Keith and his daughter Callie introduce them to Bears kicker Cairo Santos, welcome them to their home to discuss favourite fan stories, watch Ast", hasShortsPath: true }, { id: "htcWwGrIg0w", title: "THIS Brentford Player Is Making Things Happen! \u{1F44F}", thumbnail: "https://i1.ytimg.com/vi/htcWwGrIg0w/hqdefault.jpg", publishedAt: "2026-12-11T15:30:15+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/htcWwGrIg0w", descriptionSnippet: "Mikkel Damsgaard has no goals or assists this Premier League season, yet he's one of the most dangerous players in the league. Every attack begins with the Brentford midfielder, whether it's passing from deep, quick one-twos or a free kick into the box. James Lawrence Allcot expl", hasShortsPath: true }, { id: "frUfbyPXhpg", title: "HIGH STAKES Serie A Matchday! Lazio vs. Roma & Napoli vs. Milan \u{1F525} | Match Previews", thumbnail: "https://i3.ytimg.com/vi/frUfbyPXhpg/hqdefault.jpg", publishedAt: "2026-12-11T15:04:15+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/frUfbyPXhpg", descriptionSnippet: "The Scudetto race is on in Italy and a pair of massive matchups will have significant implications this weekend. Matteo Bonetti joins the Morning Footy crew to preview the Derby della Capitale as first place Lazio hosts city rivals Roma. Plus, can Ruben Amorim's AC Milan maintain", hasShortsPath: true }, { id: "0ADW1fixuMI", title: "La Liga is DOMINATING UEFA Competitions! + Can Barcelona reach 100 POINTS in La Liga?", thumbnail: "https://i1.ytimg.com/vi/0ADW1fixuMI/hqdefault.jpg", publishedAt: "2026-12-11T14:38:08+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/0ADW1fixuMI", descriptionSnippet: "La Liga is in flying form in the all UEFA competition this season, can the Spaniards keep it up? Phil Kitromilides join the Morning Footy crew to breakdown everything concerning Spanish football. Barcelona are running away with the league, but can they reach 100 points? Plus, Rea", hasShortsPath: true }, { id: "L-0Rr8c90PM", title: "Manchester City vs. Chelsea: Which side has the EDGE? | Premier League PREVIEW", thumbnail: "https://i1.ytimg.com/vi/L-0Rr8c90PM/hqdefault.jpg", publishedAt: "2026-12-11T14:09:29+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/L-0Rr8c90PM", descriptionSnippet: "Enzo Maresca is set to face his former side as Manchester City host Chelsea in a massive Premier League clash at the weekend. Michael Timbs joined by Nico Cantor and Charlie Davies do a deep dive into the numbers ahead of the match on Saturday. The crew take a closer look at how ", hasShortsPath: true }, { id: "dL-Qj-ZYHUA", title: "How many mini basketballs are in the NBA Cup? \u{1F440} \u{1F3C6} The Celtics & Spurs make their best guesses!", thumbnail: "https://i1.ytimg.com/vi/dL-Qj-ZYHUA/hqdefault.jpg", publishedAt: "2026-12-11T14:00:27+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/dL-Qj-ZYHUA", hasShortsPath: true }, { id: "0jvjbVMet2U", title: "HILARIOUS Yaya Toure and Eden Hazard Moment \u{1F602}", thumbnail: "https://i1.ytimg.com/vi/0jvjbVMet2U/hqdefault.jpg", publishedAt: "2026-12-11T13:00:31+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/0jvjbVMet2U", descriptionSnippet: "Yaya Toure couldn't resist playfully slapping Eden Hazard in the tunnel before Manchester City's 1\u20131 draw against Chelsea at the Etihad Stadium in the Premier League 2014/15 season.\n\nLove this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://prem", hasShortsPath: true }, { id: "fx0oW5ynGh0", title: "Do Players Have Ball Knowledge? | On The Spot", thumbnail: "https://i3.ytimg.com/vi/fx0oW5ynGh0/hqdefault.jpg", publishedAt: "2026-12-11T11:00:03+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/fx0oW5ynGh0", descriptionSnippet: "Who holds the record for the most Premier League goals in history? What is the largest stadium to have hosted Premier League football? Which goalkeeper has the most clean sheets? How many teams have won the Premier League? \n\nWe quizzed active Premier League players like Alisson B", hasShortsPath: true }, { id: "Qmo0FjgXP6Q", title: "FPL Deadline Countdown | Last-Minute Advice | GW15", thumbnail: "https://i2.ytimg.com/vi/Qmo0FjgXP6Q/hqdefault.jpg", publishedAt: "2026-12-11T10:46:16+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/Qmo0FjgXP6Q", descriptionSnippet: "Join Lee Bonfield and Az Phillips live from 11:30\u201312:30 GMT, as we run through our final Gameweek 15 team talk before the 13:30 GMT deadline.\n\nWe're talking captaincy calls, last-minute transfers, differentials, and anything you need to lock in your squad before the whistle. Tune", hasShortsPath: true }, { id: "5es_dTGTP7Q", title: "NBA's Nightly Recap | December 10, 2026", thumbnail: "https://i2.ytimg.com/vi/5es_dTGTP7Q/hqdefault.jpg", publishedAt: "2026-12-11T08:42:05+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/5es_dTGTP7Q", descriptionSnippet: "0:00 Jazz at Lakers\n2:29 Knicks at Hornets\n4:19 Pelicans at Nets\n6:18 Bulls at Magic\n7:57 Timberwolves at Kings\n9:50 Pacers at Wizards\n11:34 Thunder at Suns\n13:17 Rockets at Clippers \n14:57 Pistons at 76ers\n16:34 Raptors at Bucks\n18:18 Trail Blazers at Mavericks \n19:52 Nuggets at", hasShortsPath: true }, { id: "UnpshVFq9UE", title: "NBA's Top 10 Plays of the Night | December 10, 2026", thumbnail: "https://i2.ytimg.com/vi/UnpshVFq9UE/hqdefault.jpg", publishedAt: "2026-12-11T07:13:46+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/UnpshVFq9UE", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "vzTjtcCMvd8", title: "Kevin Durant (33 PTS) & Alperen \u015Eeng\xFCn (21 PTS) Combine for 54 PTS in Win Over Clippers \u{1F525}", thumbnail: "https://i3.ytimg.com/vi/vzTjtcCMvd8/hqdefault.jpg", publishedAt: "2026-12-11T06:44:16+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/vzTjtcCMvd8", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "L0fGCr1TTV4", title: "STEPH CURRY: \u201CI PROBABLY WOULDN\u2019T HAVE WENT TO DAVIDSON\u201D \u{1F602}", thumbnail: "https://i1.ytimg.com/vi/L0fGCr1TTV4/hqdefault.jpg", publishedAt: "2026-12-11T06:40:00+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/L0fGCr1TTV4", hasShortsPath: true }, { id: "bu29NmDH3d4", title: "Final 1:59 THE ENDING DREAMS ARE MADE OF \u{1F62E} Jazz at Lakers | December 10, 2026", thumbnail: "https://i3.ytimg.com/vi/bu29NmDH3d4/hqdefault.jpg", publishedAt: "2026-12-11T06:17:21+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/bu29NmDH3d4", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "CG8jXh44W44", title: "Keyonte George Gets AMBUSHED By Mo Bamba After The Game \u{1F602}\u{1F4A6}", thumbnail: "https://i4.ytimg.com/vi/CG8jXh44W44/hqdefault.jpg", publishedAt: "2026-12-11T06:07:27+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/CG8jXh44W44", hasShortsPath: true }, { id: "Nm366I6mCss", title: "KEYONTE GEORGE DELIVERS IN THE CLUTCH \u{1F525}", thumbnail: "https://i3.ytimg.com/vi/Nm366I6mCss/hqdefault.jpg", publishedAt: "2026-12-11T06:03:44+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/Nm366I6mCss", hasShortsPath: true }, { id: "Vic25q0hsbU", title: "Ausar Thompson\u2019s INSANE Swat \u{1F92F}", thumbnail: "https://i3.ytimg.com/vi/Vic25q0hsbU/hqdefault.jpg", publishedAt: "2026-12-11T06:00:46+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/Vic25q0hsbU", hasShortsPath: true }, { id: "XdWgq3xUmOA", title: "Ovi's Not Just a Goal Scorer \u{1F624}\u{1F4A5}", thumbnail: "https://i1.ytimg.com/vi/XdWgq3xUmOA/hqdefault.jpg", publishedAt: "2026-12-11T04:50:45+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/XdWgq3xUmOA", descriptionSnippet: "Alex Ovechkin showed he's still got plenty of physicality in his game, lining up Vince Dunn and delivering a solid hit during the Capitals' matchup with the Kraken.\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ", hasShortsPath: true }, { id: "wamcHWjQdTg", title: "A Signed Stick and Hot Cheetos? Perfect. \u{1F923}\u{1F336}\uFE0F", thumbnail: "https://i4.ytimg.com/vi/wamcHWjQdTg/hqdefault.jpg", publishedAt: "2026-12-11T03:59:49+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/wamcHWjQdTg", descriptionSnippet: "The Ovi farewell tour rolled through Seattle, and the Kraken made sure to keep things light with a couple of joke gifts. Ovechkin was presented with an autographed stick from Kraken head coach Lane Lambert as a playful nod to their history together, along with a bag of Hot Cheeto", hasShortsPath: true }, { id: "tEq3PQpksM0", title: "SILENCE!", thumbnail: "https://i1.ytimg.com/vi/tEq3PQpksM0/hqdefault.jpg", publishedAt: "2026-12-11T03:54:32+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/tEq3PQpksM0", descriptionSnippet: "Ducks forward Beckett Sennecke scores in OT to give Anaheim the 4-3 win over the Canadiens \n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #highlights", hasShortsPath: true }, { id: "O6k3bHKEd5s", title: "What are they FEEDING these Hutson boys!? \u{1F631}\u{1F92F}", thumbnail: "https://i4.ytimg.com/vi/O6k3bHKEd5s/hqdefault.jpg", publishedAt: "2026-12-11T03:37:44+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/O6k3bHKEd5s", descriptionSnippet: "Cole Huston, Washington Capitals defenseman and younger brother of standout Montreal d-man Lane Hutson, buries what might end up being the GOAL OF THE YEAR against the Kraken!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosB", hasShortsPath: true }, { id: "AZoiPiMZfm4", title: "GOAL-OF-THE-YEAR candidate from COLE HUTSON", thumbnail: "https://i2.ytimg.com/vi/AZoiPiMZfm4/hqdefault.jpg", publishedAt: "2026-12-11T03:31:40+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/AZoiPiMZfm4", descriptionSnippet: "Capitals defenseman with his Goal-of-the-Year submission, putting Washington up 1-0 on the Kraken in the 1st.\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #highlig", hasShortsPath: true }, { id: "cktC9a-RMAQ", title: "Pellegrino Matarazzo turns down USMNT to stay with Real Sociedad \u{1F1FA}\u{1F1F8}\u{1F440} #UELToday", thumbnail: "https://i4.ytimg.com/vi/cktC9a-RMAQ/hqdefault.jpg", publishedAt: "2026-12-11T01:29:33+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/cktC9a-RMAQ", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "rM-myk8nC-Q", title: "36-year-old NEC striker is a BLAST from the PAST \u{1F525} #UELToday", thumbnail: "https://i3.ytimg.com/vi/rM-myk8nC-Q/hqdefault.jpg", publishedAt: "2026-12-11T01:20:10+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/rM-myk8nC-Q", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "M4AgI9lONvc", title: "Tom Brady on best QB rivalries of all time & how backup QBs can seize their chance as NFL starters", thumbnail: "https://i2.ytimg.com/vi/M4AgI9lONvc/hqdefault.jpg", publishedAt: "2026-12-11T00:45:34+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/M4AgI9lONvc", descriptionSnippet: "Tom Brady discussed his mindset as a backup quarterback for the New England Patriots and how backup QBs can seize their opportunity to start in the NFL. Brady also weighed in on the NFL's fourth-down debate, whether coaches are becoming too aggressive, and the greatest quarterbac", hasShortsPath: true }, { id: "wQAc_Mffi_8", title: "Jos\xE9 Mourinho reflects on the challenge of securing a victory against Arsenal at the Emirates \u{1F5E3}\uFE0F", thumbnail: "https://i4.ytimg.com/vi/wQAc_Mffi_8/hqdefault.jpg", publishedAt: "2026-12-10T23:58:42+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/wQAc_Mffi_8", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "mH7WOJ-zBn4", title: "Good to fair chance this was Micah\u2019s best week ever \u2764\uFE0F\u{1F923} #UCLToday", thumbnail: "https://i2.ytimg.com/vi/mH7WOJ-zBn4/hqdefault.jpg", publishedAt: "2026-12-10T23:47:23+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/mH7WOJ-zBn4", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "m1RTvgPSOyk", title: "\u201CTOUGH CHALLENGE\u201D Rose on Bournemouth\u2019s NARROW DEFEAT to Viktoria Plze\u0148", thumbnail: "https://i2.ytimg.com/vi/m1RTvgPSOyk/hqdefault.jpg", publishedAt: "2026-12-10T23:38:39+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/m1RTvgPSOyk", descriptionSnippet: "Hear what the players and managers had to say following loss for Bournemouth versus Viktoria Plze\u0148.\n\n00:00 Marco Rose\n02:23 Radoslav Kov\xE1\u010D\n02:55 Patrik Hro\u0161ovsk\xFD\n04:31 Christophe Kobongo\n05:56 Lewis Cook\n07:11 David Brooks\n\n#football #cbs #soccer #cbssports #cbssportsgolazo #uel ", hasShortsPath: true }, { id: "7MCAAhZD33g", title: "\u201CWe THROW THE WIN AWAY\u201D H\xFCrzeler on Brighton DRAW versus Monaco", thumbnail: "https://i4.ytimg.com/vi/7MCAAhZD33g/hqdefault.jpg", publishedAt: "2026-12-10T23:25:01+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/7MCAAhZD33g", descriptionSnippet: "Hear what the players and managers had to say following a 2-2 draw between Brighton and Monaco.\n\n00:00 Yasin Ayari\n01:48 Fabian H\xFCrzeler\n03:59 Eric Dier\n06:12 Jack Hinshelwood\n08:47 Ibrahim Osman\n\n#football #cbs #soccer #cbssports #cbssportsgolazo #uecl #uefaeuropaconferenceleagu", hasShortsPath: true }, { id: "88z_FdoYy-Q", title: "\u201CIn a GOOD MOMENT\u201D Amorim on AC Milan SIXTH STRAIGHT Win", thumbnail: "https://i1.ytimg.com/vi/88z_FdoYy-Q/hqdefault.jpg", publishedAt: "2026-12-10T23:11:04+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/88z_FdoYy-Q", descriptionSnippet: "Hear what the players and managers had to say following a win for AC Milan against Sunderland.\n\n00:00 Ruben Amorim\n02:46 R\xE9gis Le Bris\n05:18 Luke O'Nien\n07:35 Ardon Jashari\n08:27 Thomas Meunier\n\n#football #cbs #soccer #cbssports #cbssportsgolazo #uel #uefaeuropaleague #europaleag", hasShortsPath: true }, { id: "RNxHCXJ8f0g", title: "Can the Bengals make the proper adjustments vs the Chiefs in yet another rain game? #bengals #nfl", thumbnail: "https://i3.ytimg.com/vi/RNxHCXJ8f0g/hqdefault.jpg", publishedAt: "2026-12-10T20:54:13+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/RNxHCXJ8f0g", descriptionSnippet: "#FOXSports #NFL #football\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' Yo", hasShortsPath: true }, { id: "DzypRmP-_90", title: "Tom Brady addresses the current state of Michigan Football #TomBrady #Michigan #Football", thumbnail: "https://i1.ytimg.com/vi/DzypRmP-_90/hqdefault.jpg", publishedAt: "2026-12-10T20:50:46+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/DzypRmP-_90", descriptionSnippet: "#FOXSports #CFB #Michigan\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' Yo", hasShortsPath: true }, { id: "5zisZ0lK2Ko", title: "Tom Brady on Josh Allen's Struggles, Peyton Manning's Influence & 49ers Dominance | The Herd", thumbnail: "https://i2.ytimg.com/vi/5zisZ0lK2Ko/hqdefault.jpg", publishedAt: "2026-12-10T20:43:19+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/5zisZ0lK2Ko", descriptionSnippet: "Tom Brady joins Colin Cowherd to preview the Game of the Week between the Cincinnati Bengals and Kansas City Chiefs, how Brock Purdy and the San Francisco 49ers have dominated this season, and why Josh Allen has struggled this season.\n\n#FOXSports #NFL #TomBrady \n\nAll your FOX fav", hasShortsPath: true }, { id: "Ldrgg4h2K9o", title: "Patrick Mahomes is a certified winner. #brady #tombrady #nfl #football #mahomes #chiefs", thumbnail: "https://i1.ytimg.com/vi/Ldrgg4h2K9o/hqdefault.jpg", publishedAt: "2026-12-10T20:31:08+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/Ldrgg4h2K9o", descriptionSnippet: "#FOXSports #NFL\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube chan", hasShortsPath: true }, { id: "BYCH_gXpbfI", title: "What makes this Niners team so dominant? #tombrady #brady #49ers #niners #NFL #football", thumbnail: "https://i3.ytimg.com/vi/BYCH_gXpbfI/hqdefault.jpg", publishedAt: "2026-12-10T20:12:28+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/BYCH_gXpbfI", descriptionSnippet: "#FOXSports #NFL\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube chan", hasShortsPath: true }, { id: "iE8x34dk0O0", title: "Can Josh Allen get back to his MVP-caliber self? #tombrady #brady #joshallen #nfl #football", thumbnail: "https://i2.ytimg.com/vi/iE8x34dk0O0/hqdefault.jpg", publishedAt: "2026-12-10T20:09:32+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/iE8x34dk0O0", descriptionSnippet: "#FOXSports #NFL\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube chan", hasShortsPath: true }, { id: "jQkwlQFbanw", title: "Tom Brady\u2019s Week 13 NFL Power Rankings", thumbnail: "https://i3.ytimg.com/vi/jQkwlQFbanw/hqdefault.jpg", publishedAt: "2026-12-10T18:10:20+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/jQkwlQFbanw", descriptionSnippet: "#FOXSports #lions #detroit #bears #chicago \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes foota", hasShortsPath: true }, { id: "kX7qPMG4ne8", title: "POV: Bruno Fernandes Scoring For Man United \u{1F534}", thumbnail: "https://i4.ytimg.com/vi/kX7qPMG4ne8/hqdefault.jpg", publishedAt: "2026-12-10T16:01:12+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/kX7qPMG4ne8", descriptionSnippet: "Using PLPlayerVR, we break down how Mbuemo, Dalot and Fernandes combined to score Man United\u2019s third against Coventry City.\n\nTry it yourself with @PLPlayerVR.\n\nLove this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: h", hasShortsPath: true }, { id: "Dpu39z0h6OE", title: "Get READY For Festive Fixtures \u{1F384} | FPL 2026/27", thumbnail: "https://i1.ytimg.com/vi/Dpu39z0h6OE/hqdefault.jpg", publishedAt: "2026-12-10T15:57:25+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/Dpu39z0h6OE", descriptionSnippet: "There is a fixture swing incoming on the run up to the festive period. Find out the best teams to focus on and which players to bring in to your squad to make the most of the next few Gameweeks.\n\nPLUS: Dominic Calvert-Lewin - will his form continue? How to prepare for Jo\xE3o Pedro\u2019", hasShortsPath: true }, { id: "opjU10_XJws", title: "Hudson-Odoi vs Yates: Who knows The MOST About Their Teammates?", thumbnail: "https://i4.ytimg.com/vi/opjU10_XJws/hqdefault.jpg", publishedAt: "2026-12-10T14:01:25+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/opjU10_XJws", descriptionSnippet: "Nottingham Forest\u2019s Ryan Yates and Callum Hudson-Odoi go head-to-head to see who knows the most about their teammates in Mates\u2019 Traits.\n\nHow many did you get right? Let us know in the comments below!\n\nLove this video? We\u2019ve got even more for you to enjoy on the Premier League App", hasShortsPath: true }, { id: "1WZ-mLDNKdQ", title: "BC Place Erupts as Vancouver\u2019s MLS Cup Chase Continues | Audi Playoff Rewind", thumbnail: "https://i2.ytimg.com/vi/1WZ-mLDNKdQ/hqdefault.jpg", publishedAt: "2026-12-10T13:00:21+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/1WZ-mLDNKdQ", descriptionSnippet: "Audi Playoff Rewind takes you inside an electric night at BC Place as the Vancouver Whitecaps came from behind to defeat the San Jose Earthquakes 4-2 and advance to the Western Conference Final.\n\nRelive the goals, incredible crowd atmosphere and biggest moments of this six-goal t", hasShortsPath: true }, { id: "TYieeBhO864", title: "Even The Commentator Was Shocked \u{1F633}\u{1F399}\uFE0F", thumbnail: "https://i1.ytimg.com/vi/TYieeBhO864/hqdefault.jpg", publishedAt: "2026-12-10T12:59:46+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/TYieeBhO864", descriptionSnippet: "During the match between Spurs v Arsenal, the commentator could not believe that Tottenham defender Pedro Porro hit the woodwork not once, but TWICE!\n\nLove this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://pr", hasShortsPath: true }, { id: "gv6r4C06u4w", title: "How This Team That DOESN'T Pass Keeps Winning", thumbnail: "https://i4.ytimg.com/vi/gv6r4C06u4w/hqdefault.jpg", publishedAt: "2026-12-10T11:24:11+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/gv6r4C06u4w", descriptionSnippet: "Hull City are impressing in their first season back in the Premier League! Led by the tactics of Sergej Jakirovic, find out exactly how the Tigers are turning teams over despite having less of the ball, taking fewer shots AND bypassing an entire section of the pitch! This is The ", hasShortsPath: true }, { id: "WwVFPqY0aOk", title: "Header And CARTWHEEL?! \u{1F938}\u200D\u2642\uFE0F", thumbnail: "https://i4.ytimg.com/vi/WwVFPqY0aOk/hqdefault.jpg", publishedAt: "2026-12-10T09:41:05+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/WwVFPqY0aOk", descriptionSnippet: "During Sunderland's incredible derby day victory against Newcastle, Nordi Mukiele was the star man - just look at the commitment and the landing in this challenge with Harvey Barnes. Incredible. \n\nLove this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS", hasShortsPath: true }, { id: "gNloHlXP5Ck", title: "Tom Brady\u2019s Week 13 NFL Power Rankings", thumbnail: "https://i4.ytimg.com/vi/gNloHlXP5Ck/hqdefault.jpg", publishedAt: "2026-12-09T23:41:26+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/gNloHlXP5Ck", descriptionSnippet: "#FOXSports #patriots #tom #brady #football #nfl #power #ranking \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and be", hasShortsPath: true }, { id: "aj6c43Bpjfw", title: "Tom Brady\u2019s Week 13 NFL Power Rankings", thumbnail: "https://i2.ytimg.com/vi/aj6c43Bpjfw/hqdefault.jpg", publishedAt: "2026-12-09T23:08:34+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/aj6c43Bpjfw", descriptionSnippet: "Tom Brady lists his top 10 teams for Week 13 which include the Chicago Bears, San Francisco 49ers, Detroit Lions and more!\n\nPresented by @verizon \n\n#FOXSports #NFL #TomBrady \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #W", hasShortsPath: true }, { id: "QJQRkyXFnac", title: "St. Louis CITY SC Is One Step Closer to History | Audi Playoff Rewind", thumbnail: "https://i2.ytimg.com/vi/QJQRkyXFnac/hqdefault.jpg", publishedAt: "2026-12-09T21:00:32+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/QJQRkyXFnac", descriptionSnippet: "Audi Playoff Rewind takes you inside St. Louis CITY SC\u2019s historic 2-0 win over FC Dallas in the Western Conference Semifinals of the 2026 Audi MLS Cup Playoffs.\n\nFrom the pregame atmosphere to the two late goals that sealed the victory, relive the biggest moments, raw emotions an", hasShortsPath: true }, { id: "20FktsQdgmI", title: "Nothing\u2019s keeping Allan Saint-Maximin off the pitch\u{1F4AA} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i3.ytimg.com/vi/20FktsQdgmI/hqdefault.jpg", publishedAt: "2026-12-09T17:49:35+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/20FktsQdgmI", hasShortsPath: true }, { id: "gmS3A4M8U_o", title: "Mayhem at BC Place!\u{1F976} // Power Cam pres. by @PoweradeUS", thumbnail: "https://i4.ytimg.com/vi/gmS3A4M8U_o/hqdefault.jpg", publishedAt: "2026-12-09T17:43:53+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/gmS3A4M8U_o", hasShortsPath: true }, { id: "iNdrRKUs23s", title: "@Charlotte.F.C traditions\u{1F451} Throne fit for a king // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i2.ytimg.com/vi/iNdrRKUs23s/hqdefault.jpg", publishedAt: "2026-12-09T16:34:07+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/iNdrRKUs23s", hasShortsPath: true }, { id: "XEHXzrWpHkA", title: "@WhitecapsFC sing Stand By Me after advancing in the @AudiUSA MLS Cup Playoffs\u{1F499}", thumbnail: "https://i1.ytimg.com/vi/XEHXzrWpHkA/hqdefault.jpg", publishedAt: "2026-12-09T16:17:28+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/XEHXzrWpHkA", hasShortsPath: true }, { id: "8hxaWsYdBik", title: "Thomas M\xFCller, 6 Goals & the Best Bench Reactions | Vancouver vs. San Jose", thumbnail: "https://i1.ytimg.com/vi/8hxaWsYdBik/hqdefault.jpg", publishedAt: "2026-12-09T13:00:33+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/8hxaWsYdBik", descriptionSnippet: "Power Cam presented by POWERADE takes you inside the technical areas as the Vancouver Whitecaps and San Jose Earthquakes face off in the Western Conference Semifinals of the Audi 2026 MLS Cup Playoffs.\n\nFrom Thomas M\xFCller to the players and coaching staffs on both benches, experi", hasShortsPath: true }, { id: "awTnwh3h7q4", title: "The Queen City Erupts as Saint-Maximin Sparks Charlotte FC\u2019s Win | Audi Playoff Rewind", thumbnail: "https://i2.ytimg.com/vi/awTnwh3h7q4/hqdefault.jpg", publishedAt: "2026-12-08T21:30:18+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/awTnwh3h7q4", descriptionSnippet: "The Queen City erupted as Charlotte FC beat FC Cincinnati 3\u20131 to reach its first Eastern Conference Final.\n\nRelive the Audi MLS Cup Playoffs showdown in Audi Playoff Rewind. Allan Saint-Maximin broke the deadlock on the counter, Rodolfo Aloko doubled the lead with a volley, and P", hasShortsPath: true }, { id: "uliDhnsyZp0", title: "@stlCITYsc showing out in Dallas\u{1F3AC} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i2.ytimg.com/vi/uliDhnsyZp0/hqdefault.jpg", publishedAt: "2026-12-08T17:46:19+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/uliDhnsyZp0", hasShortsPath: true }, { id: "klsLKUSoLEo", title: "Bruce Bochy is going to Cooperstown!", thumbnail: "https://i4.ytimg.com/vi/klsLKUSoLEo/hqdefault.jpg", publishedAt: "2026-12-07T01:34:31+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/klsLKUSoLEo", descriptionSnippet: "#MLB #baseball #HallOfFame #Cooperstown #FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scen", hasShortsPath: true }, { id: "iim_Mt0W7_0", title: "Dusty Baker, Hall of Famer!", thumbnail: "https://i2.ytimg.com/vi/iim_Mt0W7_0/hqdefault.jpg", publishedAt: "2026-12-07T01:32:15+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/iim_Mt0W7_0", descriptionSnippet: "#MLB #baseball #HallOfFame #Cooperstown #FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scen", hasShortsPath: true }, { id: "KI8TazY9YVw", title: "MLB Players vs Cricket Stars (MLBx Mumbai ft. Deepak Chahar and Radha Yadav)", thumbnail: "https://i4.ytimg.com/vi/KI8TazY9YVw/hqdefault.jpg", publishedAt: "2026-12-01T01:00:10+00:00", source: "MLB", videoUrl: "https://www.youtube.com/shorts/KI8TazY9YVw", descriptionSnippet: "Cricket vs. Baseball: It\u2019s time to see who can hit more home runs, cricketers or MLB players. \n\nIn today\u2019s video, we put cricket stars Deepak Chahar and Radha Yadav to the ultimate test as they competed against MLB stars Jonny Gomes and Jake Arrieta in our team-centric home run d", hasShortsPath: true }, { id: "-UTXx0wFjgA", title: "MLB Stars React to Their Greatest Home Runs at MLBx Japan!", thumbnail: "https://i2.ytimg.com/vi/-UTXx0wFjgA/hqdefault.jpg", publishedAt: "2026-12-01T00:00:13+00:00", source: "MLB", videoUrl: "https://www.youtube.com/shorts/-UTXx0wFjgA", descriptionSnippet: "Jonny Gomes, Dae-Ho Lee and Kaz Matsui take a trip down memory lane at MLBx Japan as they react to some of the greatest home runs of their careers. Hear the stories behind their biggest swings and relive unforgettable moments before they try to recreate those power swings at the ", hasShortsPath: true }, { id: "B76vYHy1-Yw", title: "Who Is the Best Golfer in MLB?", thumbnail: "https://i3.ytimg.com/vi/B76vYHy1-Yw/hqdefault.jpg", publishedAt: "2026-11-30T23:00:16+00:00", source: "MLB", videoUrl: "https://www.youtube.com/shorts/B76vYHy1-Yw", descriptionSnippet: "Who is the best golfer in Major League Baseball?\n\nFrom November 10-12, 2026, MLB stars and legends traded the diamond for the fairways at the Capital One MLB Open at Shadow Creek in Las Vegas.\n\nHosted by Roger Steele, Reading the Signs takes you inside the competition, camaraderi", hasShortsPath: true }] };
+var presentation_timeline_clips_default = { schemaVersion: 1, generatedAt: "2026-12-14T18:10:15.891Z", clips: [{ id: "XV2iiDxUQJA", title: "NBA's TOP Dunks of Week 8 | 2026-27 Season", thumbnail: "https://i1.ytimg.com/vi/XV2iiDxUQJA/hqdefault.jpg", publishedAt: "2026-12-14T18:00:07+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/XV2iiDxUQJA", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "Q8j8XW6Ij8c", title: "Rate JT\u2019s breakfast on a scale of 1-10 \u{1F914}\u{1F37D}\uFE0F", thumbnail: "https://i2.ytimg.com/vi/Q8j8XW6Ij8c/hqdefault.jpg", publishedAt: "2026-12-14T17:55:58+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/Q8j8XW6Ij8c", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "5pk5jj_D4pM", title: "LeBron was HYPE for his first ever hole-in-one \u{1F973}\u26F3\uFE0F (\u{1F3A5}: LeBron James/IG)", thumbnail: "https://i2.ytimg.com/vi/5pk5jj_D4pM/hqdefault.jpg", publishedAt: "2026-12-14T17:55:40+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/5pk5jj_D4pM", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "6ftyCHMniuA", title: "Szoboszlai OVER Haaland?! EA FC 27 TEAM OF THE YEAR Debate", thumbnail: "https://i3.ytimg.com/vi/6ftyCHMniuA/hqdefault.jpg", publishedAt: "2026-12-14T17:45:07+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/6ftyCHMniuA", descriptionSnippet: "Love this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://preml.ge/PLAppAYT\n\nThe EA FC 27 Team of the Year nominees are in, and our hosts have to decide which Premier League players make it into the final XI, wi", hasShortsPath: true }, { id: "WlY80i27OfI", title: "NBA's TOP Plays of Week 8 | 2026-27 Season", thumbnail: "https://i4.ytimg.com/vi/WlY80i27OfI/hqdefault.jpg", publishedAt: "2026-12-14T17:33:34+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/WlY80i27OfI", descriptionSnippet: "Never miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "n60sRqbo5A8", title: "What place will Man Utd finish in this season? \u{1F440}\u{1F534} #MorningFooty", thumbnail: "https://i3.ytimg.com/vi/n60sRqbo5A8/hqdefault.jpg", publishedAt: "2026-12-14T17:19:13+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/n60sRqbo5A8", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "GMzSKfV1A9o", title: "Expectations for the John Cena Classic \u{1F37F} | First Take", thumbnail: "https://i4.ytimg.com/vi/GMzSKfV1A9o/hqdefault.jpg", publishedAt: "2026-12-14T17:02:28+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/GMzSKfV1A9o", descriptionSnippet: "John Cena joins Stephen A. Smith and Courtney Cronin on First Take to talk about the John Cena Classic.\n\n\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN #WWE #FirstTake", hasShortsPath: true }, { id: "83yF0g68-yA", title: "Can the Bills win the SB giving up this many points?", thumbnail: "https://i1.ytimg.com/vi/83yF0g68-yA/hqdefault.jpg", publishedAt: "2026-12-14T17:00:35+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/83yF0g68-yA", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "L6cq2fPuqfE", title: "The 2026 Emirates NBA Cup Championship MINI-MOVIE \u{1F3AC} \u{1F3C6}", thumbnail: "https://i1.ytimg.com/vi/L6cq2fPuqfE/hqdefault.jpg", publishedAt: "2026-12-14T17:00:30+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/L6cq2fPuqfE", descriptionSnippet: "Four teams. One champion. Go all-access through the Semifinals and Championship of the 2026 Emirates NBA Cup! Relive the Celtics\u2019 run to the title, culminating in a showdown with the San Antonio Spurs at historic Hinkle Fieldhouse in Indianapolis. \u{1F3C6}\n\nNever miss a moment with the", hasShortsPath: true }, { id: "pGCmucVjRms", title: "Florian Wirtz's Creativity Is Special! \u{1FA84}", thumbnail: "https://i1.ytimg.com/vi/pGCmucVjRms/hqdefault.jpg", publishedAt: "2026-12-14T17:00:29+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/pGCmucVjRms", descriptionSnippet: "Love this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://preml.ge/PLAppAYT\n\nFlorian Wirtz plays creative bounce pass to Jeremie Frimpong during Liverpool v Leeds at Anfield!\n\nInstagram https://www.instagram.com", hasShortsPath: true }, { id: "xbxOWi8c4pc", title: "Dan weighs in on Bo Nix and the Broncos", thumbnail: "https://i1.ytimg.com/vi/xbxOWi8c4pc/hqdefault.jpg", publishedAt: "2026-12-14T16:45:40+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/xbxOWi8c4pc", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "0Ux0pxPfGGU", title: "'They exorcised demons!' - Michael Irvin credits the Bengals for win over Chiefs \u{1F44F} | First Take", thumbnail: "https://i1.ytimg.com/vi/0Ux0pxPfGGU/hqdefault.jpg", publishedAt: "2026-12-14T16:19:43+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/0Ux0pxPfGGU", descriptionSnippet: "On First Take, Stephen A. Smith, Dan Orlovsky and Michael Irvin react to the Cincinnati Bengals beating the Kansas City Chiefs, 30-20, to improve to 9-4 this season. \n \n0:00 Confident Joe Burrow and the Bengals have found the winning formula? \n2:11 Dan O on Burrow throwing in the", hasShortsPath: true }, { id: "A8k1MEsW1gY", title: "High praise from Michael Irvin \u{1F64C}", thumbnail: "https://i2.ytimg.com/vi/A8k1MEsW1gY/hqdefault.jpg", publishedAt: "2026-12-14T16:03:04+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/A8k1MEsW1gY", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "yIeyUw02VNM", title: "@WhitecapsFC won the West, but Ralph Priso wants the Cup!\u{1F624} // \u200B MLS Cup presented by @AudiUSA", thumbnail: "https://i2.ytimg.com/vi/yIeyUw02VNM/hqdefault.jpg", publishedAt: "2026-12-14T16:02:32+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/yIeyUw02VNM", hasShortsPath: true }, { id: "keMfICsqEvY", title: "How far can the Chiefs go? \u{1F914}", thumbnail: "https://i4.ytimg.com/vi/keMfICsqEvY/hqdefault.jpg", publishedAt: "2026-12-14T15:49:00+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/keMfICsqEvY", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "ldYt2AcpjmA", title: "Dan SOUNDS OFF \u{1F5E3}\uFE0F 'Did the parade of Josh Allen's career being over ... that canceled?' | First Take", thumbnail: "https://i1.ytimg.com/vi/ldYt2AcpjmA/hqdefault.jpg", publishedAt: "2026-12-14T15:45:35+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/ldYt2AcpjmA", descriptionSnippet: "On First Take, Stephen A. Smith, Dan Orlovsky and Michael Irvin react to the Buffalo Bills storming back to beat the Green Bay Packers 40-37 in Week 14. \n \n0:00 Was the result more about the Bills' comeback or the Packers' collapse? \n2:00 Michael Irvin's thoughts on the Bills' co", hasShortsPath: true }, { id: "vB2PgP0tvco", title: "Stephen Curry\u2019s Record-Breaking 3-PT Moment \u{1F92F} UNCUT", thumbnail: "https://i3.ytimg.com/vi/vB2PgP0tvco/hqdefault.jpg", publishedAt: "2026-12-14T15:32:34+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/vB2PgP0tvco", descriptionSnippet: "Five years ago today, Stephen Curry made history at Madison Square Garden! Relive every second of the buildup to his record-breaking three-pointer, the moment he surpassed Ray Allen, and the celebration that followed. \n\nNever miss a moment with the latest news, trending stories a", hasShortsPath: true }, { id: "cTUJcvd5LfQ", title: "Shedeur Sanders Is a Different QB Than Last Season | The Domonique Foxworth Show", thumbnail: "https://i4.ytimg.com/vi/cTUJcvd5LfQ/hqdefault.jpg", publishedAt: "2026-12-14T15:30:16+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/cTUJcvd5LfQ", descriptionSnippet: "Domonique Foxworth, Charlie Kravitz, and Bill Barnwell break down Shedeur Sanders' 30 for 33 performance in the Browns' win against the Falcons and discuss how much he has improved since last season. For this conversation and more, check out the full episode, presented by @allsta", hasShortsPath: true }, { id: "UfB2iLIzx-o", title: "Dan O was baffled \u{1F602}", thumbnail: "https://i2.ytimg.com/vi/UfB2iLIzx-o/hqdefault.jpg", publishedAt: "2026-12-14T15:26:17+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/UfB2iLIzx-o", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "OL-E9QQqqUY", title: "Michael Irvin is in denial \u2702\uFE0F\u{1F923}", thumbnail: "https://i4.ytimg.com/vi/OL-E9QQqqUY/hqdefault.jpg", publishedAt: "2026-12-14T15:24:26+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/OL-E9QQqqUY", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "8pTYPrpTUE0", title: "Domonique = NOT a fan of the Packers\u2019 leather helmets", thumbnail: "https://i1.ytimg.com/vi/8pTYPrpTUE0/hqdefault.jpg", publishedAt: "2026-12-14T15:12:08+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/8pTYPrpTUE0", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "c7qNDX90-gI", title: "A NEW LOW for Manchester United? | Manchester United lose 2-1 to Crystal Palace", thumbnail: "https://i4.ytimg.com/vi/c7qNDX90-gI/hqdefault.jpg", publishedAt: "2026-12-14T15:05:06+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/c7qNDX90-gI", descriptionSnippet: "Yesterday in the English Premier League, there was a bottom-of-the-table clash between Mauricio Pochettino\u2019s Manchester United vs. Crystal Palace, ending 2-1 in favor of Crystal Palace and causing United to drop even more points in the race to escape relegation. Now tied with Pal", hasShortsPath: true }, { id: "6hLvd8Tx2oU", title: "Heel Cena just hit different \u{1F62E}\u200D\u{1F4A8}", thumbnail: "https://i3.ytimg.com/vi/6hLvd8Tx2oU/hqdefault.jpg", publishedAt: "2026-12-14T15:02:18+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/6hLvd8Tx2oU", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "XH7Cwk0impg", title: "12 Years in the Making: New England Revolution Returns to MLS Cup | Audi Playoff Rewind", thumbnail: "https://i1.ytimg.com/vi/XH7Cwk0impg/hqdefault.jpg", publishedAt: "2026-12-14T14:30:33+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/XH7Cwk0impg", descriptionSnippet: "\u{1F4FA} Watch every match on Apple TV: http://apple.co/MLS\n\nThe \u{1F410} plays here: https://www.mlssoccer.com/messi/\n\n\u27A1\uFE0F Subscribe Now: https://www.youtube.com/c/mls\n\n\u27A1\uFE0F Follow us on:\n- TikTok: https://www.tiktok.com/@mls?lang=en\n- Instagram: http://instagram.com/mls\n- Twitter: https://twi", hasShortsPath: true }, { id: "4ez5Pm-woAQ", title: "Michael Porter Jr. Makes Pelicans HISTORY With 28 PTS In His Debut! \u{1F525} | December 13, 2026", thumbnail: "https://i1.ytimg.com/vi/4ez5Pm-woAQ/hqdefault.jpg", publishedAt: "2026-12-14T13:44:58+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/4ez5Pm-woAQ", descriptionSnippet: "Watch the highlights from his 28-point performance, setting the record for the most points in a Pelicans debut and surpassing DeMarcus Cousins\u2019 27 points on February 23, 2017.\n\nNever miss a moment with the latest news, trending stories and highlights to bring you closer to your f", hasShortsPath: true }, { id: "JIEYQiGvp1w", title: "You NEED To See This Save \u{1F92F}", thumbnail: "https://i3.ytimg.com/vi/JIEYQiGvp1w/hqdefault.jpg", publishedAt: "2026-12-14T08:00:07+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/JIEYQiGvp1w", descriptionSnippet: "Love this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://preml.ge/PLAppAYT\n\nJordan Pickford with an incredible stop! \n\nhttps://www.instagram.com/premierleague/\nhttps://x.com/premierleague\nhttps://www.facebook.c", hasShortsPath: true }, { id: "27YM-58UFRE", title: "A tough loss with a tough ending for the Giants today #giants #newyork #ny #nygiants #newyorkgiants", thumbnail: "https://i3.ytimg.com/vi/27YM-58UFRE/hqdefault.jpg", publishedAt: "2026-12-14T06:57:56+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/27YM-58UFRE", descriptionSnippet: "(Via X/SNYGiants)\n\n#FOXSports #NFL #Football\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes foot", hasShortsPath: true }, { id: "Z0DC-7JHdFQ", title: "NBA's Top Plays of the Night | December 13, 2026", thumbnail: "https://i3.ytimg.com/vi/Z0DC-7JHdFQ/hqdefault.jpg", publishedAt: "2026-12-14T06:11:18+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/Z0DC-7JHdFQ", descriptionSnippet: "NBA's Top Plays of the Night\n\nNever miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "QfL6yMXJtfg", title: "NBA's Nightly Recap | December 13, 2026", thumbnail: "https://i2.ytimg.com/vi/QfL6yMXJtfg/hqdefault.jpg", publishedAt: "2026-12-14T06:09:02+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/QfL6yMXJtfg", descriptionSnippet: "0:00 Clippers at Spurs\n3:07 Rockets at Bulls\n6:05 Raptors at Thunder\n10:40 Celtics at Nets\n12:06 Pelicans at Kings\n15:03 Pistons at Pacers\n18:03 Player of the night\n21:10 Top 10 Plays of the night\n25:56 NBA Standings\n\nNever miss a moment with the latest news, trending stories and", hasShortsPath: true }, { id: "Mc7RLVgXGek", title: "This ending between Clippers and Spurs was INSANE", thumbnail: "https://i2.ytimg.com/vi/Mc7RLVgXGek/hqdefault.jpg", publishedAt: "2026-12-14T04:58:24+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/Mc7RLVgXGek", hasShortsPath: true }, { id: "GL2Ujt5Gt7Q", title: "Exclusive Postgame Access With Roommates Brooklyn Raines & Josh Wynder", thumbnail: "https://i4.ytimg.com/vi/GL2Ujt5Gt7Q/hqdefault.jpg", publishedAt: "2026-12-14T04:49:40+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/GL2Ujt5Gt7Q", descriptionSnippet: "Go behind the scenes with New England Revolution teammates and roommates Brooklyn Raines and Josh Wynder as they make their way out of the stadium after clinching a spot in the MLS Cup presented by Audi.\n\nFrom their immediate postgame emotions to candid conversations on the walk ", hasShortsPath: true }, { id: "x4wKaawnrCU", title: "Is There Another Defenseman-Turned-Forward in Tampa?! \u{1F440}", thumbnail: "https://i1.ytimg.com/vi/x4wKaawnrCU/hqdefault.jpg", publishedAt: "2026-12-14T04:29:33+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/x4wKaawnrCU", descriptionSnippet: "Is Ryan McDonagh auditioning for forward too?! \u{1F602} The Lightning defenseman takes off on a shorthanded breakaway and buries Tampa Bay's seventh goal against the Blues!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGO", hasShortsPath: true }, { id: "K_QpJ06Iqy8", title: "First the Hit, Then the Shove! \u{1F62D}", thumbnail: "https://i4.ytimg.com/vi/K_QpJ06Iqy8/hqdefault.jpg", publishedAt: "2026-12-14T03:36:53+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/K_QpJ06Iqy8", descriptionSnippet: "Jake Guentzel just can't catch a break! \u{1F62D} Robert Thomas delivers a reverse hit, then shoves Guentzel over during the faceoff for a shift he'd probably like to forget!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevG", hasShortsPath: true }, { id: "k78_7g5bvmc", title: "McKenna's Got That Scoring Touch!", thumbnail: "https://i4.ytimg.com/vi/k78_7g5bvmc/hqdefault.jpg", publishedAt: "2026-12-14T03:08:00+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/k78_7g5bvmc", descriptionSnippet: "Gavin McKenna finds the back of the net against the Anaheim Ducks, pulling the Toronto Maple Leafs within one!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #highli", hasShortsPath: true }, { id: "_f9YquudQp0", title: "Zibanejad goes through ALL the Blue Jackets to set up Tarasenko!", thumbnail: "https://i4.ytimg.com/vi/_f9YquudQp0/hqdefault.jpg", publishedAt: "2026-12-14T02:41:04+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/_f9YquudQp0", descriptionSnippet: "Rangers center Mika Zibanejad dangles through ALL the Blue Jackets and sets up Vladimir Tarasenko for the go-ahead goal!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hock", hasShortsPath: true }, { id: "kZchVdkYqbE", title: "It's Tarasenko's Birthday and He'll Score If He Wants To! \u{1F973}", thumbnail: "https://i4.ytimg.com/vi/kZchVdkYqbE/hqdefault.jpg", publishedAt: "2026-12-14T02:40:21+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/kZchVdkYqbE", descriptionSnippet: "It's Tarasenko's birthday, and he's giving Rangers fans a reason to celebrate! \u{1F382} A 2-1 game-winning goal against Columbus makes his return to the Garden even sweeter!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevG", hasShortsPath: true }, { id: "1miu0v3-ZYc", title: "Bobrovsky Covers Some SERIOUS Ground \u{1F631}", thumbnail: "https://i2.ytimg.com/vi/1miu0v3-ZYc/hqdefault.jpg", publishedAt: "2026-12-14T01:13:44+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/1miu0v3-ZYc", descriptionSnippet: "Not so fast, Sennecke! \u{1F6AB} Sergei Bobrovsky shows off his incredible lateral movement to shut down the Ducks rookie!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #hockey #h", hasShortsPath: true }, { id: "0C7IW5mM8LM", title: "Didn't even let them finish the goal announcement! \u{1F60E}\u{1F986}", thumbnail: "https://i1.ytimg.com/vi/0C7IW5mM8LM/hqdefault.jpg", publishedAt: "2026-12-14T00:59:34+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/0C7IW5mM8LM", descriptionSnippet: "Ducks center Leo Carlsson silences the crowd AND the PA announcer, burying the equalizer less than 30 seconds after Auston Matthews gives the Leafs the lead!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7n", hasShortsPath: true }, { id: "LHYlWKJPfAc", title: "That's NOT the Opponent \u{1F62D}", thumbnail: "https://i1.ytimg.com/vi/LHYlWKJPfAc/hqdefault.jpg", publishedAt: "2026-12-14T00:51:17+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/LHYlWKJPfAc", descriptionSnippet: "Two Columbus Blue Jackets players accidentally collide with each other, sending one player's stick flying. Wrong team, boys!\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com/nhl\n\n\u{1F525}MORE NHL VIDEOS: https://youtube.com/playlist?list=PL1NbHSfosBuGoyOevGOoJ6nHPD7nDRVFn&si=MHZlxPpXKq2JlQx1\n\n#nhl #", hasShortsPath: true }, { id: "TFIhX9GYG6k", title: "EVERY Goal From The Weekend\u2019s Matches | 2026/27 Premier League Highlights", thumbnail: "https://i1.ytimg.com/vi/TFIhX9GYG6k/hqdefault.jpg", publishedAt: "2026-12-14T00:44:37+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/TFIhX9GYG6k", descriptionSnippet: "Sit back and enjoy all 32 goals from Saturday and Sunday\u2019s nine Premier League matches!\n\n0:00 Fulham 0-2 Brentford\n0:27 Ipswich 0-3 Newcastle\n0:58 Man City 3-3 Chelsea\n1:31 Arsenal 4-1 Bournemouth\n2:00 Brighton 2-1 Everton\n2:21 Sunderland 2-2 Nottingham Forest\n3:03 Coventry 0-6 A", hasShortsPath: true }, { id: "8Tl9XktS0Jk", title: "This Rookie Lap Is SAFE \u{1F602}", thumbnail: "https://i1.ytimg.com/vi/8Tl9XktS0Jk/hqdefault.jpg", publishedAt: "2026-12-14T00:35:44+00:00", source: "NHL", videoUrl: "https://www.youtube.com/shorts/8Tl9XktS0Jk", descriptionSnippet: "Toronto Maple Leafs rookie Ben Danford takes his rookie lap, and Sergei Bobrovsky makes sure not to interrupt this one! \u{1F602} After accidentally hijacking Gavin McKenna's rookie lap, Bobrovsky learned his lesson and stayed out of the way this time.\n\n\u25B6\uFE0F SUBSCRIBE: https://youtube.com", hasShortsPath: true }, { id: "Gb32UVtTfFo", title: "Words can't describe what just happened... #giants #seahawks #nfl", thumbnail: "https://i4.ytimg.com/vi/Gb32UVtTfFo/hqdefault.jpg", publishedAt: "2026-12-14T00:20:23+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/Gb32UVtTfFo", descriptionSnippet: "#FOXSports #football #seattle #newyork #nyc \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes foot", hasShortsPath: true }, { id: "9DKjWUmf1ys", title: "Manchester United stay in the bottom 3, Real Madrid on FIRE | Golazo Matchday FULL SHOW", thumbnail: "https://i2.ytimg.com/vi/9DKjWUmf1ys/hqdefault.jpg", publishedAt: "2026-12-14T00:18:12+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/9DKjWUmf1ys", descriptionSnippet: "Join Poppy Miller, Nigel Reo-Coker, Mike Grella, and Marco Messina for our Golazo Matchday LIVE, recapping this weekend's football action around the world. We recap Real Madrid's 5-0 win over Osasuna Also, discussing Manchester United and their relegation battle as they lose once", hasShortsPath: true }, { id: "pEZh9fMIW1Y", title: "89-YARD TD for Jaxon Smith-Njigba as Seahawks dominate Giants #football #nfl #seahawks #seattle", thumbnail: "https://i1.ytimg.com/vi/pEZh9fMIW1Y/hqdefault.jpg", publishedAt: "2026-12-14T00:10:23+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/pEZh9fMIW1Y", descriptionSnippet: "#FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube channel ", hasShortsPath: true }, { id: "H9zNeGH34qg", title: "Manchester United continues to LOSE | Is this rock bottom for United?", thumbnail: "https://i1.ytimg.com/vi/H9zNeGH34qg/hqdefault.jpg", publishedAt: "2026-12-13T23:04:13+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/H9zNeGH34qg", descriptionSnippet: "Manchester United lost once again, and now sit in 19th place in the Premier League, making it just 2 wins in 15 league matches for the Red Devils. Poppy Miller, Marco Messina, Nigel Reo-Coker, and Mike Grella recap their 2-1 defeat to Crystal Palace, and ask whether or not Manche", hasShortsPath: true }, { id: "wokWcDEogkg", title: "Martin Odegaard At His Brilliant Best \u2728", thumbnail: "https://i4.ytimg.com/vi/wokWcDEogkg/hqdefault.jpg", publishedAt: "2026-12-13T23:01:33+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/wokWcDEogkg", descriptionSnippet: "Love this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://preml.ge/PLAppAYT\n\nMartin Odegaard with an excellent performance for Arsenal against Bournemouth!\n\nhttps://www.instagram.com/premierleague/\nhttps://x.com", hasShortsPath: true }, { id: "-xKSWOoLvNE", title: "Thomas Frank LOVED Palace's Goals Against Man Utd \u{1F44F}", thumbnail: "https://i2.ytimg.com/vi/-xKSWOoLvNE/hqdefault.jpg", publishedAt: "2026-12-13T23:00:41+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/-xKSWOoLvNE", descriptionSnippet: "Love this video? We\u2019ve got even more for you to enjoy on the Premier League App\niOS: https://preml.ge/PLAppYT\nAndroid: https://preml.ge/PLAppAYT\n\nThomas Frank loved Crystal Palace's goals in a big win over Man Utd!\n\nhttps://www.instagram.com/premierleague/\nhttps://x.com/premierle", hasShortsPath: true }, { id: "9Oj5O4Wys4M", title: "Are Lazio FINALLY Scudetto contenders? | Lazio extend Serie A lead with 2-1 derby win vs. Roma", thumbnail: "https://i2.ytimg.com/vi/9Oj5O4Wys4M/hqdefault.jpg", publishedAt: "2026-12-13T22:58:47+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/9Oj5O4Wys4M", descriptionSnippet: "The first Derby della Capitale of the season was a great match, as first-placed Lazio extended their lead in Serie A by taking down crosstown rivals Roma 2-1. Poppy Miller, Nigel Reo-Coker, Mike Grella, and Marco Messina recap all the drama from the match and discuss Lazio's chan", hasShortsPath: true }, { id: "UHP_SgMrvOc", title: "Lions\u2019 Dan Campbell on Chuck Clark\u2019s Ejection vs Titans #Nfl #football #lions #detroit", thumbnail: "https://i2.ytimg.com/vi/UHP_SgMrvOc/hqdefault.jpg", publishedAt: "2026-12-13T22:58:11+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/UHP_SgMrvOc", descriptionSnippet: "#FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube channel ", hasShortsPath: true }, { id: "2zn4cpUzzx0", title: "Real Madrid DOMINATE Osasuna | Can they win the UCL this season?", thumbnail: "https://i3.ytimg.com/vi/2zn4cpUzzx0/hqdefault.jpg", publishedAt: "2026-12-13T22:56:28+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/2zn4cpUzzx0", descriptionSnippet: "Real Madrid shone again as they beat Osasuna 5-0, taking 9 goals in their last 2 matches for Jose Mourinho's side. Poppy Miller, Nigel Reo-Coker, Mike Grella, and Marco Messina discuss how far Real Madrid can go in the Champions League this year and highlight the incredible turna", hasShortsPath: true }, { id: "PsnlhXb6P14", title: "Shedeur Sanders & Deion Sanders share touching postgame moment after a big win #football #nfl", thumbnail: "https://i1.ytimg.com/vi/PsnlhXb6P14/hqdefault.jpg", publishedAt: "2026-12-13T22:55:44+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/PsnlhXb6P14", descriptionSnippet: "#FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTube channel ", hasShortsPath: true }, { id: "31JiTZBDJBE", title: "Tom Brady\u2019s LFG Player of the Game: Bengals\u2019 Chase Brown | Week 14 DIGITAL EXCLUSIVE", thumbnail: "https://i4.ytimg.com/vi/31JiTZBDJBE/hqdefault.jpg", publishedAt: "2026-12-13T22:09:36+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/31JiTZBDJBE", descriptionSnippet: "Tom Brady awards Cincinnati Bengals RB Chase Brown with the LFG Player of the Game after his big performance against the Kansas City Chiefs in Week 14.\n\nPresented by @verizon \n\n#FoxSports #NFL #TomBrady #Football \n\nAll your FOX favorites. All in one app. FOX Sports is now streami", hasShortsPath: true }, { id: "U41p9_C3cd8", title: "Tom Brady\u2019s LFG Player of the Game: Bengals\u2019 Chase Brown | Week 14 DIGITAL EXCLUSIVE", thumbnail: "https://i2.ytimg.com/vi/U41p9_C3cd8/hqdefault.jpg", publishedAt: "2026-12-13T22:05:05+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/U41p9_C3cd8", descriptionSnippet: "Presented by @verizon \n\n#FOXSports #NFL #TomBrady #Bengals \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind ", hasShortsPath: true }, { id: "ZG1jMW41BUk", title: "Napoli vs. Milan: Extended Highlights | Serie A | CBS Sports Golazo", thumbnail: "https://i3.ytimg.com/vi/ZG1jMW41BUk/hqdefault.jpg", publishedAt: "2026-12-13T21:57:11+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/ZG1jMW41BUk", descriptionSnippet: "Napoli couldn't exploit a favorable match-up against Lecce, losing more ground. Milan entered the Scudetto fray thanks to a five-game winning streak.\n\n#ACmilan #milan #napoli #naples  #seriea #italianseriea #soccer #football #highlights #cbs #cbssportsgolazo #cbssports \n\nStream U", hasShortsPath: true }, { id: "wszAbgS5yYs", title: "Tom Brady on how Backup QBs can rise to being a starter #football #nfl #patriots #quarterback", thumbnail: "https://i4.ytimg.com/vi/wszAbgS5yYs/hqdefault.jpg", publishedAt: "2026-12-13T21:00:01+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/wszAbgS5yYs", descriptionSnippet: "Presented By @verizon \n\n#FOXSports \n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX ", hasShortsPath: true }, { id: "CocfEURhCSw", title: "Tom Brady's Spotify wrapped has some bangers on it #nfl #football #music", thumbnail: "https://i4.ytimg.com/vi/CocfEURhCSw/hqdefault.jpg", publishedAt: "2026-12-13T20:34:58+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/CocfEURhCSw", descriptionSnippet: "Presented By @verizon \n\n#FOXSports\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX S", hasShortsPath: true }, { id: "tawXjaqa1TY", title: "Chuck Clark had to be tackled by teammates after getting ejected #NFL #Lions", thumbnail: "https://i1.ytimg.com/vi/tawXjaqa1TY/hqdefault.jpg", publishedAt: "2026-12-13T19:37:38+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/tawXjaqa1TY", descriptionSnippet: "#FOXSports #NFL #Lions\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' YouTu", hasShortsPath: true }, { id: "4J3QsPLw3fE", title: "Parma vs. Fiorentina: Extended Highlights | Serie A | CBS Sports Golazo", thumbnail: "https://i1.ytimg.com/vi/4J3QsPLw3fE/hqdefault.jpg", publishedAt: "2026-12-13T19:20:34+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/4J3QsPLw3fE", descriptionSnippet: "Parma fared better than in previous rounds but suffered their fourth loss in a row against Milan. Instead, Fiorentina bounced back versus Cagliari.\n\n#Parma #Fiorentina #seriea #italianseriea #soccer #football #highlights #cbs #cbssportsgolazo #cbssports \n\nStream UCL on Paramount+", hasShortsPath: true }, { id: "eVeakaZHr0E", title: "Baker Mayfield finds Ted Hurst for a TD while going to the ground #NFL #buccaneers", thumbnail: "https://i2.ytimg.com/vi/eVeakaZHr0E/hqdefault.jpg", publishedAt: "2026-12-13T19:00:32+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/eVeakaZHr0E", descriptionSnippet: "#FOXSports #NFL #Buccaneers\n\nAll your FOX favorites. All in one app. FOX Sports is now streaming on FOX One. Try 7 days free today #WeLiveForLive - https://www.fox.com/\n\nAbout FOX Sports:\nWith exclusive highlights, original programming, and behind the scenes footage, FOX Sports' ", hasShortsPath: true }, { id: "OYQnRz2r7bo", title: "Tom Brady on Brock Purdy's MVP case, Patrick Mahomes is 'Deadpool' & Gronk Jules Christmas gifts", thumbnail: "https://i4.ytimg.com/vi/OYQnRz2r7bo/hqdefault.jpg", publishedAt: "2026-12-13T18:31:26+00:00", source: "FOX", videoUrl: "https://www.youtube.com/shorts/OYQnRz2r7bo", descriptionSnippet: "Tom Brady weighed in on San Francisco 49ers quarterback Brock Purdy's MVP case, revealed what he would get Rob Gronkowski and Julian Edelman for Christmas, and put his knowledge of his former teammates to the test.\n\n#FOXSports #NFL #TomBrady \n\nAll your FOX favorites. All in one a", hasShortsPath: true }, { id: "AFYXKiwZjW4", title: "Lazio vs. Roma | The BATTLE FOR ROME in Derby della Capitale NAILBITER! | Serie A", thumbnail: "https://i2.ytimg.com/vi/AFYXKiwZjW4/hqdefault.jpg", publishedAt: "2026-12-13T18:00:31+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/AFYXKiwZjW4", descriptionSnippet: "Relive the match highlights in the Italian Serie A contest between Lazio vs. Roma\n\n#lazio #roma #derbydellacapitale #soccer #football #italianseriea #cbs #cbssportsgolazo #cbssportsnetwork #cbssports \nStream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended High", hasShortsPath: true }, { id: "RNF4hcMGwJo", title: "Inter vs. Torino: Extended Highlights | Serie A | CBS Sports Golazo", thumbnail: "https://i3.ytimg.com/vi/RNF4hcMGwJo/hqdefault.jpg", publishedAt: "2026-12-13T16:32:56+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/RNF4hcMGwJo", descriptionSnippet: "Inter rallied to grab a point versus Frosinone after falling into a three-goal hole. Torino staved off another loss with a late goal against Genoa.\n\n#inter #intermilan #torino  #seriea #italianseriea #soccer #football #highlights #cbs #cbssportsgolazo #cbssports \n\nStream UCL on P", hasShortsPath: true }, { id: "S3HtGnQYxgY", title: "Lazio vs. Roma: Extended Highlights | Serie A | CBS Sports Golazo", thumbnail: "https://i4.ytimg.com/vi/S3HtGnQYxgY/hqdefault.jpg", publishedAt: "2026-12-13T15:45:33+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/S3HtGnQYxgY", descriptionSnippet: "Lazio and Roma may have looked ahead to the derby too much, as the former had to rally to draw with Atalanta, while the latter were beaten by Bologna.\n\n#lazio #roma #seriea #italianseriea #soccer #football #highlights #cbs #cbssportsgolazo #cbssports \nStream UCL on Paramount+ - h", hasShortsPath: true }, { id: "zwo2-e_aaqQ", title: "CLUTCH From Ronald Araujo \u23F0", thumbnail: "https://i3.ytimg.com/vi/zwo2-e_aaqQ/hqdefault.jpg", publishedAt: "2026-12-13T10:37:20+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/zwo2-e_aaqQ", descriptionSnippet: "Ronald Araujo is building a reputation at Liverpool for being the last line of defence and standing up when it matters most. Here he made an incredible goalline clearance against Leeds to keep his team in the game!\n\nLove this video? We\u2019ve got even more for you to enjoy on the Pre", hasShortsPath: true }, { id: "7TZSMnpl6dQ", title: "Thomas M\xFCller Celebrates Another Western Conference Title with Vancouver! | Audi MLS Cup Playoffs", thumbnail: "https://i4.ytimg.com/vi/7TZSMnpl6dQ/hqdefault.jpg", publishedAt: "2026-12-13T06:56:57+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/7TZSMnpl6dQ", descriptionSnippet: "Andrew Wiebe speaks with Thomas M\xFCller in the @WhitecapsFC after their defeat of St. Louis CITY SC, capturing the Western Conference Title for the second consecutive season and securing an appearance in MLS Cup presented by @AudiUSA. \n\n\u{1F4FA} Watch every match on Apple TV: http://app", hasShortsPath: true }, { id: "H8ktfZRtpDw", title: "@esmuellert has led @WhitecapsFC to 2 finals in 2 seasons\u{1F973} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i1.ytimg.com/vi/H8ktfZRtpDw/hqdefault.jpg", publishedAt: "2026-12-13T06:54:56+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/H8ktfZRtpDw", hasShortsPath: true }, { id: "cVqDcTJSN60", title: "POV: @WhitecapsFC going back-to-back\u{1F3C6} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i4.ytimg.com/vi/cVqDcTJSN60/hqdefault.jpg", publishedAt: "2026-12-13T05:48:14+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/cVqDcTJSN60", hasShortsPath: true }, { id: "WPM6rcK0oXA", title: "@WhitecapsFC are back in MLS Cup pres. by @audi", thumbnail: "https://i4.ytimg.com/vi/WPM6rcK0oXA/hqdefault.jpg", publishedAt: "2026-12-13T05:37:24+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/WPM6rcK0oXA", hasShortsPath: true }, { id: "0TrPBCfwuus", title: "@WhitecapsFC back to back CHAMPIONS out West!!\u{1F389} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i1.ytimg.com/vi/0TrPBCfwuus/hqdefault.jpg", publishedAt: "2026-12-13T04:58:57+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/0TrPBCfwuus", hasShortsPath: true }, { id: "Z1wOKxHtjA0", title: "@WhitecapsFC back to back CHAMPIONS of the West!\u{1F3C6}\u{1F973} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i3.ytimg.com/vi/Z1wOKxHtjA0/hqdefault.jpg", publishedAt: "2026-12-13T04:53:30+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/Z1wOKxHtjA0", hasShortsPath: true }, { id: "uZxK18Yos-k", title: "Vancouver Whitecaps Are Western Conference Champions! | 2026 Audi MLS Cup Playoffs", thumbnail: "https://i2.ytimg.com/vi/uZxK18Yos-k/hqdefault.jpg", publishedAt: "2026-12-13T04:38:55+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/uZxK18Yos-k", descriptionSnippet: "\u{1F4FA} Watch every match on Apple TV: http://apple.co/MLS\n\nThe \u{1F410} plays here: https://www.mlssoccer.com/messi/\n\n\u27A1\uFE0F Subscribe Now: https://www.youtube.com/c/mls\n\n\u27A1\uFE0F Follow us on:\n- TikTok: https://www.tiktok.com/@mls?lang=en\n- Instagram: http://instagram.com/mls\n- Twitter: https://twi", hasShortsPath: true }, { id: "3usuhw2YrnI", title: "Vancouver Whitecaps vs. St. Louis CITY SC | Full Match Highlights | 2026 Audi MLS Cup Playoffs", thumbnail: "https://i4.ytimg.com/vi/3usuhw2YrnI/hqdefault.jpg", publishedAt: "2026-12-13T04:37:38+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/3usuhw2YrnI", descriptionSnippet: "The Western Conference Final comes to a head with the winner punching their ticket to MLS Cup presented by @AudiUSA! \n\n\u{1F4FA} Watch every match on Apple TV: http://apple.co/MLS\n\nThe \u{1F410} plays here: https://www.mlssoccer.com/messi/\n\n\u27A1\uFE0F Subscribe Now: https://www.youtube.com/c/mls\n\n\u27A1\uFE0F F", hasShortsPath: true }, { id: "xXMHDj55Sq4", title: "TWO Goals for Brian White and @WhitecapsFC!!\u{1F631} // @AudiUSA MLS Cup Playoffs", thumbnail: "https://i1.ytimg.com/vi/xXMHDj55Sq4/hqdefault.jpg", publishedAt: "2026-12-13T03:47:51+00:00", source: "MLS", videoUrl: "https://www.youtube.com/shorts/xXMHDj55Sq4", hasShortsPath: true }, { id: "2iR6-cgWZpY", title: "Chelsea's young squad showing flashes of brilliance under Xabi Alonso \u26A1\uFE0F #Scoreline", thumbnail: "https://i3.ytimg.com/vi/2iR6-cgWZpY/hqdefault.jpg", publishedAt: "2026-12-13T01:35:05+00:00", source: "Golazo", videoUrl: "https://www.youtube.com/shorts/2iR6-cgWZpY", descriptionSnippet: "Stream UCL on Paramount+ - http://bit.ly/UCLonParamount\nWatch UCL Extended Highlights - https://www.youtube.com/playlist?list=PLkwBiY2Dq-oYX--AqrRszzMR4_C8YwiBn\nWatch UCL Today with Thierry Henry, Kate Scott, Micah Richards and Jamie Carragher - https://www.youtube.com/playlist?l", hasShortsPath: true }, { id: "4NIs12h7Hz8", title: "Amazing James Trafford Double Save! \u{1F631}", thumbnail: "https://i1.ytimg.com/vi/4NIs12h7Hz8/hqdefault.jpg", publishedAt: "2026-12-12T23:15:23+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/4NIs12h7Hz8", descriptionSnippet: "Liverpool v Leeds may have ended goalless, but the match wasn't without lots of chances on goal. Add to that some incredible work from the visiting goalkeeper James Trafford, including this remarkable double save to deny Victor Munoz and Florian Wirtz!\n\nLove this video? We\u2019ve got", hasShortsPath: true }, { id: "jXzM0MLCBDA", title: "Can You Believe This Didn't Go In? \u{1F37F}", thumbnail: "https://i3.ytimg.com/vi/jXzM0MLCBDA/hqdefault.jpg", publishedAt: "2026-12-12T22:39:20+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/jXzM0MLCBDA", descriptionSnippet: "100 minutes on the clock between Man City and Chelsea. The ball falls to the feet of Erling Haaland. But no one could have predicted that the Norwegian star would fire over the bar, especially head coach Enzo Maresca!\n\nLove this video? We\u2019ve got even more for you to enjoy on the ", hasShortsPath: true }, { id: "Qmo0FjgXP6Q", title: "FPL Deadline Countdown | Last-Minute Advice | GW15", thumbnail: "https://i2.ytimg.com/vi/Qmo0FjgXP6Q/hqdefault.jpg", publishedAt: "2026-12-12T12:35:41+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/Qmo0FjgXP6Q", descriptionSnippet: "Join Lee Bonfield and Az Phillips live from 11:30\u201312:30 GMT, as we run through our final Gameweek 15 team talk before the 13:30 GMT deadline.\n\nWe're talking captaincy calls, last-minute transfers, differentials, and anything you need to lock in your squad before the whistle. Tune", hasShortsPath: true }, { id: "rd18udYiGw8", title: `"I Don't Care About Goalies!" \u{1F605}\u{1F9E4}`, thumbnail: "https://i3.ytimg.com/vi/rd18udYiGw8/hqdefault.jpg", publishedAt: "2026-12-11T17:00:10+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/rd18udYiGw8", descriptionSnippet: "Who holds the record for the most Premier League goals in history? What is the largest stadium to have hosted Premier League football? Which goalkeeper has the most clean sheets? How many teams have won the Premier League? \n\nYou can watch the full episode here:\nhttps://youtu.be/f", hasShortsPath: true }, { id: "g8azLB_08gM", title: "Aston Villa Fans Experience Gameday As Chicago Bears! | Discovering Football", thumbnail: "https://i4.ytimg.com/vi/g8azLB_08gM/hqdefault.jpg", publishedAt: "2026-12-11T16:00:12+00:00", source: "EPL", videoUrl: "https://www.youtube.com/shorts/g8azLB_08gM", descriptionSnippet: "Reiss and Declan are Aston Villa fans visiting Chicago, Illinois to experience an NFL gameday like true locals. Chicago Bears fans Big Keith and his daughter Callie introduce them to Bears kicker Cairo Santos, welcome them to their home to discuss favourite fan stories, watch Ast", hasShortsPath: true }, { id: "KI8TazY9YVw", title: "MLB Players vs Cricket Stars (MLBx Mumbai ft. Deepak Chahar and Radha Yadav)", thumbnail: "https://i4.ytimg.com/vi/KI8TazY9YVw/hqdefault.jpg", publishedAt: "2026-12-01T01:00:10+00:00", source: "MLB", videoUrl: "https://www.youtube.com/shorts/KI8TazY9YVw", descriptionSnippet: "Cricket vs. Baseball: It\u2019s time to see who can hit more home runs, cricketers or MLB players. \n\nIn today\u2019s video, we put cricket stars Deepak Chahar and Radha Yadav to the ultimate test as they competed against MLB stars Jonny Gomes and Jake Arrieta in our team-centric home run d", hasShortsPath: true }] };
 
 // ../grarf/desktop/src/extensionHost/resolveBundledExtensionPresentationTimelineClips.ts
 var bundledArtifact2 = presentation_timeline_clips_default;
@@ -101796,7 +101788,7 @@ init_define_import_meta_env();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-timeline-social.json
-var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-11T21:17:38.520Z", events: [{ id: "livetrack-b118a1883ffaa59705ad9db4", league: "Pulse1", sport: "Pulse1", sourceLabel: "SInow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SInow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/SInow/status/2131496550652141714", headline: "RT @ConorOrr: Thought this was really well done from @MattVerderame on the future of Travis Kelce https://t.co/6sVsLAGgyE\u2014 @SInow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8414c36ce2ba575a8619b95c", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/awfulannouncing/status/2131495883237675233", headline: "Chris Fowler finds it \u2018weird\u2019 he hasn\u2019t talked to Gio Lopez or Jake Dickert ahead of Heisman ceremony https://t.co/gN6JwUwVUJ\u2014 @awfulannouncing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-025ca37e0c708fb6dc2b464a", league: "Pulse2", sport: "Pulse2", sourceLabel: "FriedgeHNIC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FriedgeHNIC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/FriedgeHNIC/status/2131495565741703442", headline: "Wrap from Florida: https://t.co/4dQWsvPOUT\u2014 @FriedgeHNIC Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f94eeaf8f709643a8c5c8f80", league: "Pulse2", sport: "Pulse2", sourceLabel: "ufc", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufc" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/ufc/status/2131495543016919260", headline: "A fighter with a designer\u2019s eye! \u{1F3A8}We asked @INNERG_UFC to rate some BMF posters![ #UFC335 | DEC 12 at 9pmET on @ParamountPlus ]\u2014 @ufc Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f94eeaf8f709643a8c5c8f80", league: "Pulse4", sport: "Pulse4", sourceLabel: "ufc", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufc" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/ufc/status/2131495543016919260", headline: "A fighter with a designer\u2019s eye! \u{1F3A8}We asked @INNERG_UFC to rate some BMF posters![ #UFC335 | DEC 12 at 9pmET on @ParamountPlus ]\u2014 @ufc Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-156a04df231420bedea158fc", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAFNation247", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAFNation247" }, embed: { provider: "article", tweetId: "pulse-submenu-4-1", tweetUrl: "https://x.com/NCAAFNation247/status/2131495380051452182", headline: "How do we feel about this hire for New Mexico?\u2014 @NCAAFNation247 Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b82f441c90194e1eb721255", league: "Pulse2", sport: "Pulse2", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/NFL/status/2131495097254518871", headline: "a dream come true for this young fan \u{1F979} (via itsmonicamorales/IG)\u2014 @NFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b82f441c90194e1eb721255", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-2", tweetUrl: "https://x.com/NFL/status/2131495097254518871", headline: "a dream come true for this young fan \u{1F979} (via itsmonicamorales/IG)\u2014 @NFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d70bd23ebfb9aaf89fd66e63", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/UnderdogNFL/status/2131494774112948456", headline: "Omar Cooper Jr. (ankle, groin) not listed on injury report for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9da4e9bd6a5c41a0752b36d5", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-4", tweetUrl: "https://x.com/TheAthleticFC/status/2131494481593786410", headline: "Hugo Lloris, France\u2019s most-capped men\u2019s international, has announced his retirement as a player after three seasons with Los Angeles FC.The goalkeeper, 39, captained his country to the 2018 World Cup and is Tottenham Hotspur\u2019s record appearance-holder in the Premier League.Full story \u2B07\uFE0F https://t.co/eJjOw17U9S\u2014 @TheAthleticFC Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-460dd05d468be3575c2ab8bb", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/UnderdogNFL/status/2131494612196049369", headline: "Seth McGowan (hamstring) listed questionable for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-60bbbfaa492190717a2cda32", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/usatodaysports/status/2131494324248404272", headline: "Watch as Denver Broncos offensive lineman Garett Bolles reunites with his former high school coach Jason Walker. https://t.co/hAlisCN8bf\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-62559f4e018f15ced4d76e3f", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/NBA/status/2131494457807900989", headline: `ZACH HARPER: "You go against Wemby in practice... what is that like?"HARRISON BARNES: "It's extremely difficult." \u{1F602} @hbarnes sat down with the NBA X Live crew yesterday... tune into tonight's X-exclusive live show at 5:45 PM ET!\u2014 @NBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-848e947e22bb0e7a45787f6c", league: "Pulse2", sport: "Pulse2", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/NFL/status/2131494239662227601", headline: "David Montgomery became QB1 on this play \u{1F3AF}TENvsDET \u2013 Sunday 1pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd0d5ae894af89628605aef7", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-2-7", tweetUrl: "https://x.com/GolfDigest/status/2131494239565730154", headline: "Let this be the convincing you need to consider the Queen City for your next golf trip. \u{1F64C} https://t.co/bPQO7PF3gQ\u2014 @GolfDigest Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZRFE-tXYAAJd-4.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ef3eb6cd729f677e9e42123d", league: "Pulse2", sport: "Pulse2", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/NFL/status/2131494235132031444", headline: "@49ers NFL x Nike Rivalries uniforms will be in action on Sunday LARvsSF \u2013 Sunday 4:25pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWm-SWQAA_rQy.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-848e947e22bb0e7a45787f6c", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/NFL/status/2131494239662227601", headline: "David Montgomery became QB1 on this play \u{1F3AF}TENvsDET \u2013 Sunday 1pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd0d5ae894af89628605aef7", league: "Pulse3", sport: "Pulse3", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-3-1", tweetUrl: "https://x.com/GolfDigest/status/2131494239565730154", headline: "Let this be the convincing you need to consider the Queen City for your next golf trip. \u{1F64C} https://t.co/bPQO7PF3gQ\u2014 @GolfDigest Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZRFE-tXYAAJd-4.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-56e8da86e89b51833aefb2cb", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-2", tweetUrl: "https://x.com/DAZNBoxing/status/2131494236176392276", headline: "Anthony Joshua was in trouble with Callum Smith last time out \u{1F605} #BivolSmith | Dec 12 | Live on DAZN \u25AA\uFE0F\u2014 @DAZNBoxing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ef3eb6cd729f677e9e42123d", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-3", tweetUrl: "https://x.com/NFL/status/2131494235132031444", headline: "@49ers NFL x Nike Rivalries uniforms will be in action on Sunday LARvsSF \u2013 Sunday 4:25pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWm-SWQAA_rQy.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-62559f4e018f15ced4d76e3f", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/NBA/status/2131494457807900989", headline: `ZACH HARPER: "You go against Wemby in practice... what is that like?"HARRISON BARNES: "It's extremely difficult." \u{1F602} @hbarnes sat down with the NBA X Live crew yesterday... tune into tonight's X-exclusive live show at 5:45 PM ET!\u2014 @NBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-848e947e22bb0e7a45787f6c", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-6", tweetUrl: "https://x.com/NFL/status/2131494239662227601", headline: "David Montgomery became QB1 on this play \u{1F3AF}TENvsDET \u2013 Sunday 1pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-56e8da86e89b51833aefb2cb", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-7", tweetUrl: "https://x.com/DAZNBoxing/status/2131494236176392276", headline: "Anthony Joshua was in trouble with Callum Smith last time out \u{1F605} #BivolSmith | Dec 12 | Live on DAZN \u25AA\uFE0F\u2014 @DAZNBoxing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ef3eb6cd729f677e9e42123d", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/NFL/status/2131494235132031444", headline: "@49ers NFL x Nike Rivalries uniforms will be in action on Sunday LARvsSF \u2013 Sunday 4:25pm ET on FOX/FOX OneStream on @NFLPlus\u2014 @NFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWm-SWQAA_rQy.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dd6a9ce6c122247121ffcb67", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-9", tweetUrl: "https://x.com/DPWorldTour/status/2131494233936629810", headline: "The 8th hole proved to be the toughest test today, with just 11 birdies made. @PeterFinchGolf was among those to card one \u{1F4AA} #FortinetThreatScore | @Fortinet\u2014 @DPWorldTour Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZRDkGbWgAAuRi6.jpg", videoUrl: "" }, timestamp: "2026-12-11T21:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e3dcaf512c02f7d38004baae", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/YahooSports/status/2131494075173937529", headline: "Alabama QB Keelon Russell has agreed to a new deal with the Crimson Tide to return in 2027, per @PeteThamel. Russell threw for 2,696 yards and 22 touchdowns this season.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWkM7WwAAf4YX.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f916cc573da9dc2a29a4c9a8", league: "Pulse2", sport: "Pulse2", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/MLS/status/2131494140613734866", headline: "Talk about a turnaround! @nerevolution have bounced back in a major way. \u{1F44F} // @Audi MLS Cup Playoffs\u2014 @MLS Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQsRzWgAARHyB.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e3dcaf512c02f7d38004baae", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/YahooSports/status/2131494075173937529", headline: "Alabama QB Keelon Russell has agreed to a new deal with the Crimson Tide to return in 2027, per @PeteThamel. Russell threw for 2,696 yards and 22 touchdowns this season.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWkM7WwAAf4YX.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f916cc573da9dc2a29a4c9a8", league: "Pulse3", sport: "Pulse3", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-3-4", tweetUrl: "https://x.com/MLS/status/2131494140613734866", headline: "Talk about a turnaround! @nerevolution have bounced back in a major way. \u{1F44F} // @Audi MLS Cup Playoffs\u2014 @MLS Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQsRzWgAARHyB.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e3dcaf512c02f7d38004baae", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-5", tweetUrl: "https://x.com/YahooSports/status/2131494075173937529", headline: "Alabama QB Keelon Russell has agreed to a new deal with the Crimson Tide to return in 2027, per @PeteThamel. Russell threw for 2,696 yards and 22 touchdowns this season.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSWkM7WwAAf4YX.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-da13a62a77a95032c94f6283", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/ESPNNBA/status/2131493999022158100", headline: `"We have seen that teams and big men that get up into Wemby, ... tend to have success against the San Antonio Spurs." @KendrickPerkins wants the Celtics' bigs to play physical against Wemby in the NBA Cup Championship \u{1F512}\u2014 @ESPNNBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f916cc573da9dc2a29a4c9a8", league: "Pulse4", sport: "Pulse4", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-10", tweetUrl: "https://x.com/MLS/status/2131494140613734866", headline: "Talk about a turnaround! @nerevolution have bounced back in a major way. \u{1F44F} // @Audi MLS Cup Playoffs\u2014 @MLS Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQsRzWgAARHyB.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-21f4e7676fbc804a24883a95", league: "Pulse4", sport: "Pulse4", sourceLabel: "NASCARONFOX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NASCARONFOX" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/NASCARONFOX/status/2131494047596552335", headline: "RT @SPEEDonFOX: Supercars champion Broc Feeney is coming to NASCAR! @KevinHarvick and @wbuxtonofficial discuss with @BrodieKostecki and @will_brown87.\u2014 @NASCARONFOX Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-da13a62a77a95032c94f6283", league: "Pulse4", sport: "Pulse4", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-12", tweetUrl: "https://x.com/ESPNNBA/status/2131493999022158100", headline: `"We have seen that teams and big men that get up into Wemby, ... tend to have success against the San Antonio Spurs." @KendrickPerkins wants the Celtics' bigs to play physical against Wemby in the NBA Cup Championship \u{1F512}\u2014 @ESPNNBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0882162a1cb7cf3870bed2ea", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/NCAAVolleyball/status/2131493817949843805", headline: "The confidence is contagious \u{1F929}Brooklyn DeLeye on what makes Morgan Gaerte so fun to play alongside AND the energy @KentuckyVB is bringing into the Regional Final #NCAAWVB x \u{1F3A5} ESPN\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-16b09be7eea76031abfb5a3c", league: "Pulse4", sport: "Pulse4", sourceLabel: "LigaBBVAMX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "LigaBBVAMX" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/LigaBBVAMX/status/2131493763444887770", headline: "\xA1La elecci\xF3n m\xE1s esperada est\xE1 por llegar! \u{1F60E}Muy pronto conocer\xE1s a los nominados y podr\xE1s votar por tu favorito para convertirse en el #TecateJugadorDelTorneoAP26. \u{1F525}\xBFYa tienes al tuyo en mente? \u{1F440} @CervezaTecate #TecatePorTi \u2728 #LaLigaDeLaAfici\xF3n\u2014 @LigaBBVAMX Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4ab12adf4621f626c78af5d7", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/RotoWireNFL/status/2131493519432814791", headline: "@Eagles More Details \u{1F449} https://t.co/qtRb5vbyxH\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3c459b86b19aabd76fb84a9", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-8", tweetUrl: "https://x.com/RotoWireNFL/status/2131493518665211962", headline: "@Eagles More Details \u{1F449} https://t.co/KLOqwtkVOe\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8eeee393171752377ad42c15", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-15", tweetUrl: "https://x.com/NCAAVolleyball/status/2131493490429489597", headline: "33RD STRAIGHT SET WIN AND @KentuckyVB SECURES THE SWEEP \u203C\uFE0F\u{1F44F} #NCAAWVB x \u{1F3A5} ESPN\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a59aa9aa62236fac6950d079", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/NFL_Stats/status/2131493226356093016", headline: "#49ers this season\u2026\u2022 11-1 record\u2022 +123 point differential (1st)\u2022 30.8 points per game (1st)\u2022 391.3 yards per game (2nd)\u2014 @NFL_Stats Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSVykJWoAEKsiY.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a59aa9aa62236fac6950d079", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-4-16", tweetUrl: "https://x.com/NFL_Stats/status/2131493226356093016", headline: "#49ers this season\u2026\u2022 11-1 record\u2022 +123 point differential (1st)\u2022 30.8 points per game (1st)\u2022 391.3 yards per game (2nd)\u2014 @NFL_Stats Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSVykJWoAEKsiY.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9121af2cbf410af41aef148c", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBCSportsSoccer", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBCSportsSoccer" }, embed: { provider: "article", tweetId: "pulse-submenu-3-10", tweetUrl: "https://x.com/NBCSportsSoccer/status/2131493131908473235", headline: "The hustle by Willian resulted in Chelsea\u2019s sensational counterattack to break the deadlock!\u{1F4FA} Manchester City v. Chelsea: Saturday 12:30 p.m. ET on NBC & Peacock\u2014 @NBCSportsSoccer Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-46905247ce893c39cb42e6eb", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-11", tweetUrl: "https://x.com/RotoWireNFL/status/2131493029617832237", headline: "@packers More Details \u{1F449} https://t.co/z5vDRYujrl\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-687f4c520a547f324abf4860", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuroLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuroLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/EuroLeague/status/2131493010344923498", headline: "That's a PG y'all, @S_CISCO_2 with a huge block to stop Ndiaye! \u274C #MotorolaMagicMoment @Moto | @Paobcgr\u2014 @EuroLeague Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-daddae4cef40e51e74639502", league: "Pulse1", sport: "Pulse1", sourceLabel: "SInow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SInow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/SInow/status/2131492872209793391", headline: "The @HeismanTrophy finalists are in NYC \u{1F64C}\u2014 @SInow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ff2722e2d07ff7d8eb12d036", league: "Pulse2", sport: "Pulse2", sourceLabel: "ShamsCharania", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ShamsCharania" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/ShamsCharania/status/2131492801879605274", headline: "Reporting for NBA Today on a whirlwind Nets-Pelicans MPJ-Murphy trade agreement and where both teams go from here:\u2014 @ShamsCharania Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6c047b80e451232d8010a834", league: "Pulse3", sport: "Pulse3", sourceLabel: "nflrums", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "nflrums" }, embed: { provider: "article", tweetId: "pulse-submenu-3-12", tweetUrl: "https://x.com/nflrums/status/2131492901024891207", headline: "BREAKING NEWS: Sam LaPorta to sign a 4-year, $76M extension with the Detroit Lions.\u2014 @nflrums Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSVfT5WAAAefoq.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-daddae4cef40e51e74639502", league: "Pulse3", sport: "Pulse3", sourceLabel: "SInow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SInow" }, embed: { provider: "article", tweetId: "pulse-submenu-3-13", tweetUrl: "https://x.com/SInow/status/2131492872209793391", headline: "The @HeismanTrophy finalists are in NYC \u{1F64C}\u2014 @SInow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd7adcb4c8aeaadd97fafb2d", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-14", tweetUrl: "https://x.com/RotoWireNFL/status/2131492769940083097", headline: "@MaryKayCabot More Details \u{1F449} https://t.co/TmCVELyLSy\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2cba097b34794153447f2468", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuroLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuroLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/EuroLeague/status/2131492747831820683", headline: "Another milestone in an iconic career \u{1F44F}Kostas Sloukas surpasses Vassilis Spanoulis on the EuroLeague all-time scoring list! @Paobcgr @kos_slou\u2014 @EuroLeague Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSVWxlXAAAUNwe.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9409340dd8d55c7e6f4c2f12", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/GolfChannel/status/2131492678101619144", headline: "Nelly Korda/Michael Brennan close with birdie for a 59 in scramble (-13) \u{1F44F}One back heading into alternate shot on Saturday \u{1F440}\u2014 @GolfChannel Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-86287497cb126d12c2e7f980", league: "Pulse2", sport: "Pulse2", sourceLabel: "Ken_Rosenthal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ken_Rosenthal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-13", tweetUrl: "https://x.com/Ken_Rosenthal/status/2131492564859793874", headline: "RT @FoulTerritoryTV: Whit Merrifield co-hosts Foul Territory today!\u2022 Foul Territory Senior Insider @Ken_Rosenthal \u2022 @EnoSarris of @TheAthletic Hosts: @FlavaFraz21, @WhitMerrifield, @ScottBraun.Watch: https://t.co/JGyhqObO2t\u2014 @Ken_Rosenthal Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRj9OWwAEljBA.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4f6a004b64987d0a8d7f2c83", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-15", tweetUrl: "https://x.com/RotoWireCFB/status/2131492704848662752", headline: "RotoWire\u{1F3C8}CFB: Keelon Russell: Running it back in Tuscaloosa -\n\nKeelon Russell: Running it back in Tuscaloosa - https://t.co/fB5EtjeLb6\u2014 @RotoWireCFB Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ce5b9454f9e099aefb958c07", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAFNation247", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAFNation247" }, embed: { provider: "article", tweetId: "pulse-submenu-4-19", tweetUrl: "https://x.com/NCAAFNation247/status/2131492354989375538", headline: "Alabama QB Keelon Russell has Re-Signed with the Crimson Tide for 2027\u2014 @NCAAFNation247 Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSU_9hWcAAhjGy.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0fef223e8e6e6d5770a9bf42", league: "Pulse1", sport: "Pulse1", sourceLabel: "NBCSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBCSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/NBCSports/status/2131492089900970072", headline: "With the NBA Cup Final being held at Hinkle Fieldhouse, it was only right for the players to meet Butler\u2019s CUTE mascot. \u{1F979}\u{1F436}(via @NBA)\u2014 @NBCSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSUwjoWsAAQvZJ.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c0cddc9d216202f4a2ce51be", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-14", tweetUrl: "https://x.com/RapSheet/status/2131492043260129366", headline: "Gibbs is officially questionable.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f0e8ad2fa646cec212e3a0f", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/BleacherReport/status/2131491947659350157", headline: "Bleacher Report: New NBA power rankings are HERE \u{1F440}\u{1F633} 29. Hornets \u{1F41D} 23. Jazz \u{1F3B6} 17. Raptors \u{1F996} 9. Grizzlies \u{1F43B} 4. Timberwolves \u{1F43A} Full power rankings here:\n\nNew NBA power rankings are HERE \u{1F440}\u{1F633}29. Hornets \u{1F41D}23. Jazz \u{1F3B6}17. Raptors \u{1F996}9. Grizzlies \u{1F43B}4. Timberwolves \u{1F43A}Full power rankings here: https://t.co/GUC7q6OPJG\u2014 @BleacherReport Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSUlMGWYAAAgI_.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-88a501bcab8c3470aff9855c", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/RapSheet/status/2131491893523464225", headline: "It\u2019s a $12.5M signing bonus.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3f2550d3e1aefcf1e874c921", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/sportingnews/status/2131491610307203162", headline: "NBA Cup finals location: Why Celtics vs. Spurs is being played at Butler's Hinkle Fieldhouse https://t.co/4yA1Gz9oYC\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3f2550d3e1aefcf1e874c921", league: "Pulse2", sport: "Pulse2", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/sportingnews/status/2131491610307203162", headline: "NBA Cup finals location: Why Celtics vs. Spurs is being played at Butler's Hinkle Fieldhouse https://t.co/4yA1Gz9oYC\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d8295472086f83f640f0e45b", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/KalshiSports/status/2131491293163401566", headline: "Kalshi Sports:\n\nhttps://t.co/hEQQlNrO2K\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ed05ef055242db8802c3aa73", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-2-17", tweetUrl: "https://x.com/GolfChannel/status/2131491414970167395", headline: "Esther Henseleit/Jacob Bridgeman go low with a scramble 58 to tie the first-round lead (-14) \u{1F4C8}\u2014 @GolfChannel Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d8295472086f83f640f0e45b", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/KalshiSports/status/2131491293163401566", headline: "Kalshi Sports:\n\nhttps://t.co/hEQQlNrO2K\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4b2ff1a39f76adf4685ab62c", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/RotoWireNFL/status/2131490837502550256", headline: "DeVonta Smith (glute/elbow) does not have an injury designation for Week 14.Via @Eagles\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTnyWXIAAinij.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-eab64904034e0dc2d20275b2", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-17", tweetUrl: "https://x.com/RotoWireNFL/status/2131490906364624921", headline: "Dallas Goedert (shoulder) has been ruled out for Sunday's game against the Colts.Via @Eagles\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTryQXUAAlxZO.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c8e17f6518ab78e55af4ff45", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-20", tweetUrl: "https://x.com/NCAAVolleyball/status/2131490861397442825", headline: "Denied. \u{1F6AB}\u{1F645}\u200D\u2640\uFE0F #NCAAWVB x \u{1F3A5} ESPN / @KentuckyVB\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f94e2b1ed8b7388f5554b24", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/awfulannouncing/status/2131490464947716518", headline: "Emmanuel Acho wonders if Pat McAfee\u2019s emergence has made Stephen A. Smith replaceable as \u2018First Take\u2019 ratings stagnate https://t.co/YQ6YukOKAS\u2014 @awfulannouncing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1ed65dac4018379c5f38a7e0", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-18", tweetUrl: "https://x.com/RotoWireNFL/status/2131490641104232878", headline: "Josh Jacobs (finger/ankle) is listed as questionable for Sunday's matchup with the Bills.Via @packers\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTcWhWwAEVuhY.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b8b7f2b8e1fb3c0c26c0887", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/NCAAVolleyball/status/2131490616215294159", headline: "WHAT A RALLY \u203C\uFE0F #NCAAWVB x \u{1F3A5} ESPN / @PurdueVB\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ffdaac7a0d4d5233ab221d26", league: "Pulse4", sport: "Pulse4", sourceLabel: "mlbtraderumors", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mlbtraderumors" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/mlbtraderumors/status/2131490496090427839", headline: "How The MLB Minimum Salary Has Changed With Each New CBA https://t.co/DUU46xGqOV\u2014 @mlbtraderumors Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTT4wXMAAoPri.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4ec5ebf113de8c4a8fb62c30", league: "Pulse4", sport: "Pulse4", sourceLabel: "ufcontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufcontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/ufcontnt/status/2131490475685138469", headline: "The Best: with Damian Pinas \u{1F410} #UFC335 | Saturday | Stream TNT Sports on HBO Max\u2014 @ufcontnt Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-285a0ec5876ab19615ca3be7", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/YahooSports/status/2131490202950467835", headline: "BREAKING: The Lions and TE Sam LaPorta have agreed to a four-year, $76M extension with $37M guaranteed at signing and $43M guaranteed in total, per @JFowlerESPN.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTCwyXUAAsNuC.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c09d251e9d57d721bf399c3d", league: "Pulse2", sport: "Pulse2", sourceLabel: "FOXSoccer", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FOXSoccer" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/FOXSoccer/status/2131490441443062167", headline: "RT @SOTUWithAlexi: Where would you like to see Erling Haaland play if he were to leave Manchester City?\u2014 @FOXSoccer Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a3cbfb30bd0622d9e3e399c2", league: "Pulse2", sport: "Pulse2", sourceLabel: "USWNT", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "USWNT" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/USWNT/status/2131490421671084345", headline: "Coming \u{1F51C} in 2027\u{1F4FA} @netflixsports\u2014 @USWNT Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c22155dc93aa48d829d5a0fc", league: "Pulse2", sport: "Pulse2", sourceLabel: "FOXSoccer", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FOXSoccer" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/FOXSoccer/status/2131490373893828835", headline: "A look at the @USWNT's group stage schedule for the 2027 FIFA Women's World Cup \u{1F1FA}\u{1F1F8}Do you think they will win the group?\u2014 @FOXSoccer Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSSxkPaIAAsOI5.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-285a0ec5876ab19615ca3be7", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-23", tweetUrl: "https://x.com/YahooSports/status/2131490202950467835", headline: "BREAKING: The Lions and TE Sam LaPorta have agreed to a four-year, $76M extension with $37M guaranteed at signing and $43M guaranteed in total, per @JFowlerESPN.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSTCwyXUAAsNuC.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a304801e53651dc7b191499f", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-24", tweetUrl: "https://x.com/UnderdogNFL/status/2131490432253403505", headline: "Dallas Goedert (shoulder) listed out for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8cffe943a40f82fcedf66a0", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-25", tweetUrl: "https://x.com/NCAAVolleyball/status/2131490327328337939", headline: "DeLeye = HEATING UP \u{1F525}\u{1F525} #NCAAWVB x \u{1F3A5} ESPN / @KentuckyVB\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fd99b073f962ca8b5b5e5bac", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/UnderdogNFL/status/2131490203948966158", headline: "Matthew Golden (ankle), Christian Watson (rib) not listed on injury report for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6e0b94dfbf99e5b443ad2e3", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/UnderdogNFL/status/2131490141000871975", headline: "Josh Jacobs (finger, ankle) listed questionable for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:43:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2a5b754679a574df88dc8b4b", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/UnderdogNFL/status/2131489988802134193", headline: "Brenton Strange (concussion) not listed on injury report for Week 14.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:43:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ebad6a5a1b51e3705645c7c", league: "Pulse2", sport: "Pulse2", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-24", tweetUrl: "https://x.com/NFL/status/2131489930086084960", headline: "Lions, TE Sam LaPorta agree to 4-year, $76M contract extension. (via @JFowlerESPN)\u2014 @NFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSSvGfX0AA6je1.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dd6339c577b0708f459bd8a2", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-25", tweetUrl: "https://x.com/OneFootball/status/2131489873999941824", headline: "There's some partnerships in football that just become unforgettable, when two players consistently link up to do make magic \u{1F62E}\u200D\u{1F4A8}\u2728\u2014 @OneFootball Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSStPOawAEylCu.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ebad6a5a1b51e3705645c7c", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-29", tweetUrl: "https://x.com/NFL/status/2131489930086084960", headline: "Lions, TE Sam LaPorta agree to 4-year, $76M contract extension. (via @JFowlerESPN)\u2014 @NFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSSvGfX0AA6je1.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3fc94e08a9e21685d8c393ed", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/NCAAVolleyball/status/2131489876902097280", headline: "Dior Charles. That's all. \u{1F929} #NCAAWVB x \u{1F3A5} ESPN / @PurdueVB\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c85880230b59b8ceffcc59b7", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/UnderdogNFL/status/2131489824376758360", headline: "Bhayshul Tuten (ankle, foot) limited in practice again Friday.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-97d1f80771c8c4d2ab4e3d5d", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-32", tweetUrl: "https://x.com/UnderdogNFL/status/2131489786900996523", headline: "Parker Washington (shoulder) limited in practice again Friday.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-51458c2bc01b2724c1d5e728", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/RapSheet/status/2131489698086261163", headline: "The #Lions and Sam LaPorta broke off talks earlier in the season, but Detroit never stopped trying. They\u2019ve often signed their top players late in the season and here is another one.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2cff1df9e984249c7236cfa8", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/NBA/status/2131489527495815509", headline: "RT @NBAHistory: NBA legend Oscar Robertson was honored with a statue at his alma mater, Crispus Attucks High School, in Indianapolis! \u{1F44F}\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRnVVXkAANlBW.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49440ecc22e6ecc015a5609a", league: "Pulse2", sport: "Pulse2", sourceLabel: "jaysonst", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "jaysonst" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/jaysonst/status/2131489516846563440", headline: "RT @CJMooreHoops: When you have the time this weekend, read @BFQuinn on LeBron and Philadelphia. Even if you don\u2019t care about LeBron or Philly, you\u2019ll be glad you read it. https://t.co/hWEz9Empji\u2014 @jaysonst Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2cff1df9e984249c7236cfa8", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-33", tweetUrl: "https://x.com/NBA/status/2131489527495815509", headline: "RT @NBAHistory: NBA legend Oscar Robertson was honored with a statue at his alma mater, Crispus Attucks High School, in Indianapolis! \u{1F44F}\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRnVVXkAANlBW.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f80da01d0ab241d9d4f41869", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkyBetChamp", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkyBetChamp" }, embed: { provider: "article", tweetId: "pulse-submenu-4-34", tweetUrl: "https://x.com/SkyBetChamp/status/2131489514627661874", headline: "\u26BD\uFE0F @OfficialBWFC take the lead! #EFL | #SkyBetChampionship\u2014 @SkyBetChamp Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSSUAXWkAAELuv.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-36abc96f166b5ffca84132bd", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/usatodaysports/status/2131489240240329077", headline: "El Tri returns to the World Cup for the first time since 2015. Find out who will be in Mexico's group in Brazil. https://t.co/V3xxEGQalw\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1d87f04abf716f40899a20ab", league: "Pulse2", sport: "Pulse2", sourceLabel: "jaysonst", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "jaysonst" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/jaysonst/status/2131489253603586227", headline: "RT @Ken_Rosenthal: Nolan Arenado, who always turned down winter ball before, now set to play in Puerto Rico. Unlocked and free to read. https://t.co/vGx6RrbPyj\u2014 @jaysonst Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-df85b1f903887a820bcb3810", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-20", tweetUrl: "https://x.com/RotoWireNFL/status/2131489260549099720", headline: "@MaryKayCabot More Details \u{1F449} https://t.co/inP5Bq3D0P\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-137f5e0b323f97532ff92b19", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/GolfChannel/status/2131489083343983065", headline: "First-round leaders Jackson Koivun (21) and Kiara Romero (20) are playing like seasoned champs in their first pro mixed event \u{1F91D}The two longtime friends and their caddies still chirp even when they're shooting a scramble 58 \u{1F602}\u2014 @GolfChannel Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3958d88bbafe2116553fd23a", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/RapSheet/status/2131489043036754274", headline: "That\u2019s $19M average per year for Sam LaPorta.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-137f5e0b323f97532ff92b19", league: "Pulse3", sport: "Pulse3", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-3-21", tweetUrl: "https://x.com/GolfChannel/status/2131489083343983065", headline: "First-round leaders Jackson Koivun (21) and Kiara Romero (20) are playing like seasoned champs in their first pro mixed event \u{1F91D}The two longtime friends and their caddies still chirp even when they're shooting a scramble 58 \u{1F602}\u2014 @GolfChannel Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a11a076b29ec892eba6dbbae", league: "Pulse2", sport: "Pulse2", sourceLabel: "FieldYates", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FieldYates" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/FieldYates/status/2131488776631488838", headline: "Another extension for the Lions\u2019 2022 draft class. Well deserved for Sam LaPorta.\u2014 @FieldYates Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0c77d43bf309c4d4b5cdef7e", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/RapSheet/status/2131488743932796938", headline: "The #Lions and Sam LaPorta have a deal, his agent announced.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRsUGWsAEF72Q.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-294d2ae0d2d964dd519531eb", league: "Pulse4", sport: "Pulse4", sourceLabel: "boxingscene", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "boxingscene" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/boxingscene/status/2131488745224335528", headline: "Tyson Fury and Anthony Joshua finally meet tonight. #FuryJoshua\u2014 @boxingscene Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRt76XEAAKCJV.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-99b514007d08302f19aeebbc", league: "Pulse2", sport: "Pulse2", sourceLabel: "PGATour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PGATour" }, embed: { provider: "article", tweetId: "pulse-submenu-2-34", tweetUrl: "https://x.com/PGATour/status/2131488525379858700", headline: "Talk about finishing strong \u{1F4AA}Team Koivun and Romero end the opening round with a 58 and share of the lead at the @GTInvitational.\u2014 @PGATour Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRbtWXEAE7BX6.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0a2330bd229086f898d6ea89", league: "Pulse3", sport: "Pulse3", sourceLabel: "TSN_Sports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TSN_Sports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/TSN_Sports/status/2131488628199293004", headline: "TSN: Gavin McKenna was seen in a regular sweater ahead of this morning\u2019s practice. (H/T @markhmasters)\n\nGavin McKenna was seen in a regular sweater ahead of this morning\u2019s practice.(H/T @markhmasters)\u2014 @TSN_Sports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-99b514007d08302f19aeebbc", league: "Pulse3", sport: "Pulse3", sourceLabel: "PGATour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PGATour" }, embed: { provider: "article", tweetId: "pulse-submenu-3-23", tweetUrl: "https://x.com/PGATour/status/2131488525379858700", headline: "Talk about finishing strong \u{1F4AA}Team Koivun and Romero end the opening round with a 58 and share of the lead at the @GTInvitational.\u2014 @PGATour Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRbtWXEAE7BX6.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-22bf76d80397af9a6cc01661", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/ESPNNFL/status/2131488474221990204", headline: "RT @JFowlerESPN: Sources: Lions and TE Sam LaPorta have agreed to a four-year, $76M extension with $37M guaranteed at signing and $43M guar\u2026\u2014 @ESPNNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9708bf29a65cea878682cbda", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-25", tweetUrl: "https://x.com/RotoWireNFL/status/2131488470698721298", headline: "Sam LaPorta and the Lions have agreed to a four-year, $76 million contract extension.Via @JFowlerESPN\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSReADXsAAxHNI.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d3b7653e73ad61bcaeb88b64", league: "Pulse3", sport: "Pulse3", sourceLabel: "MLBONFOX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLBONFOX" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/MLBONFOX/status/2131488441263120457", headline: "Can you guess the year of this MLB postseason bracket??\u2014 @MLBONFOX Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRH92W0AAVKx9.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-99b514007d08302f19aeebbc", league: "Pulse4", sport: "Pulse4", sourceLabel: "PGATour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PGATour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-36", tweetUrl: "https://x.com/PGATour/status/2131488525379858700", headline: "Talk about finishing strong \u{1F4AA}Team Koivun and Romero end the opening round with a 58 and share of the lead at the @GTInvitational.\u2014 @PGATour Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRbtWXEAE7BX6.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-22bf76d80397af9a6cc01661", league: "Pulse4", sport: "Pulse4", sourceLabel: "ESPNNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-37", tweetUrl: "https://x.com/ESPNNFL/status/2131488474221990204", headline: "RT @JFowlerESPN: Sources: Lions and TE Sam LaPorta have agreed to a four-year, $76M extension with $37M guaranteed at signing and $43M guar\u2026\u2014 @ESPNNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d3b7653e73ad61bcaeb88b64", league: "Pulse4", sport: "Pulse4", sourceLabel: "MLBONFOX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLBONFOX" }, embed: { provider: "article", tweetId: "pulse-submenu-4-38", tweetUrl: "https://x.com/MLBONFOX/status/2131488441263120457", headline: "Can you guess the year of this MLB postseason bracket??\u2014 @MLBONFOX Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSRH92W0AAVKx9.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b434aa8650aabe38e4da34be", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/KalshiSports/status/2131488238460162189", headline: "NEW: Wake Forest's National Championship chances on Kalshi have fallen 2% since it was announced Jake Dickert was leaving for Michigan:45% \u2014 Georgia21% \u2014 Notre Dame10% \u2014 Texas8% \u2014 Miami6% \u2014 Utah5% \u2014 Wake Forest4% \u2014 Tennessee3% \u2014 Indiana2% \u2014 BYU, Iowa, Texas Tech\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQAEIXcAAUM_K.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b434aa8650aabe38e4da34be", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-35", tweetUrl: "https://x.com/KalshiSports/status/2131488238460162189", headline: "NEW: Wake Forest's National Championship chances on Kalshi have fallen 2% since it was announced Jake Dickert was leaving for Michigan:45% \u2014 Georgia21% \u2014 Notre Dame10% \u2014 Texas8% \u2014 Miami6% \u2014 Utah5% \u2014 Wake Forest4% \u2014 Tennessee3% \u2014 Indiana2% \u2014 BYU, Iowa, Texas Tech\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQAEIXcAAUM_K.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2015c974e28fc29a6b338620", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/AdamSchefter/status/2131488208118550565", headline: "A new deal for the Lions TE:\u2014 @AdamSchefter Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-39f5d5bcd931a3e0b8161b22", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-27", tweetUrl: "https://x.com/UnderdogNFL/status/2131488306080678008", headline: "Fowler: Sam LaPorta to sign a 4-year, $76M extension with the Lions.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b434aa8650aabe38e4da34be", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-28", tweetUrl: "https://x.com/KalshiSports/status/2131488238460162189", headline: "NEW: Wake Forest's National Championship chances on Kalshi have fallen 2% since it was announced Jake Dickert was leaving for Michigan:45% \u2014 Georgia21% \u2014 Notre Dame10% \u2014 Texas8% \u2014 Miami6% \u2014 Utah5% \u2014 Wake Forest4% \u2014 Tennessee3% \u2014 Indiana2% \u2014 BYU, Iowa, Texas Tech\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQAEIXcAAUM_K.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c745cc381018349fc2400da", league: "Pulse4", sport: "Pulse4", sourceLabel: "NASCAROReillyAP", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NASCAROReillyAP" }, embed: { provider: "article", tweetId: "pulse-submenu-4-39", tweetUrl: "https://x.com/NASCAROReillyAP/status/2131488348426711512", headline: "RT @SpireMotorsport: See ya on Saturdays. @CarsonHocevar will pilot the @zeigler_racing No. 9 for @JRMotorsports twice in 2027 starting in Daytona.\u2014 @NASCAROReillyAP Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZRvzNJX0AACCyd.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5a0c6d6f43adb7eb8438d89", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-29", tweetUrl: "https://x.com/CBSSportsCBB/status/2131488065776664864", headline: "RT @JonRothstein: Memphis\u2019 Luke Almodovar (knee) will be available for today\u2019s game against Grand Canyon, per Penny Hardaway.Averages 15.4 PPG.Maxim Logue (concussion) will be evaluated later today.Nemanja Popovic (achilles) is OUT at least 2-3 weeks.\u2014 @CBSSportsCBB Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5e0036223af69546d1ddc8e8", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/CBSSportsCBB/status/2131488030061949164", headline: "CBS Sports College Basketball \u{1F3C0}: RT @JonRothstein: What's the relationship like between Jai Lucas and Jim Larranaga? (Apple) (Spotify) (YouTube)\n\nRT @JonRothstein: What's the relationship like between Jai Lucas and Jim Larranaga? https://t.co/37P3IN8oeo (Apple) https://t.co/sNq3sf2nZc (Spotify) https://t.co/MN7utLLiY2 (YouTube)\u2014 @CBSSportsCBB Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-939d535e89957150110176bd", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/CBSSportsCBB/status/2131488000567910715", headline: "CBS Sports College Basketball \u{1F3C0}: RT @JonRothstein: What are Jai Lucas' emotions as he gets set to return to Houston on Saturday to play Texas? (Apple) (Spotify) (YouTube)\n\nRT @JonRothstein: What are Jai Lucas' emotions as he gets set to return to Houston on Saturday to play Texas? https://t.co/F2YLrIsddr (Apple) https://t.co/4P6GqMqKyc (Spotify) (YouTube)\u2014 @CBSSportsCBB Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3772186dc77f0822203782ec", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-32", tweetUrl: "https://x.com/CBSSportsCBB/status/2131487988224065583", headline: "CBS Sports College Basketball \u{1F3C0}: RT @JonRothstein: What are Jai Lucas' thoughts on Saturday's matchup with Texas? (Apple) (Spotify) (YouTube)\n\nRT @JonRothstein: What are Jai Lucas' thoughts on Saturday's matchup with Texas? https://t.co/37P3IN8oeo (Apple) https://t.co/sNq3sf2nZc (Spotify) https://t.co/MN7utLLiY2 (YouTube)\u2014 @CBSSportsCBB Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5a7eba4e7f99257a115bd99f", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-33", tweetUrl: "https://x.com/MMAJunkie/status/2131487987468730738", headline: "Charles Oliveira vs. Diego Lopes prediction, pick: Competitive BMF-style fight on tap? (via @DanTomMMA) #UFC335 https://t.co/GsIJwVmDkd\u2014 @MMAJunkie Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1720252e91d7a565850e781a", league: "Pulse2", sport: "Pulse2", sourceLabel: "brfootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "brfootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/brfootball/status/2131487780643418146", headline: "Hugo Lloris has announced his retirement from professional football. The 2018 World Cup-winner says goodbye after an incredible 21-year career \u{1F44F}\u{1F1EB}\u{1F1F7}\u2014 @brfootball Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQ07cWMAAqi6P.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a17d30348ff8b9d0c554597b", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/AdamSchefter/status/2131487686447792408", headline: "RT @PeteThamel: UPDATE: Spoke to Jake Dickert\u2019s attorney, Nick Meeker. He told ESPN: \u201CJohn Currie told Coach Dickert he could coach Wake Forest through the College Football Playoff. The players wanted him to do the same. And so did the coaches....1/2\u2014 @AdamSchefter Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSPMqIXkAAe2SZ.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3140e3c9c8094e1a8fca46a6", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-34", tweetUrl: "https://x.com/RotoWireNFL/status/2131487728738943162", headline: "@DavidFurones_ More Details \u{1F449} https://t.co/JgwTzNSSlq\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-826f80f49608846a8be45dbf", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-35", tweetUrl: "https://x.com/RotoWireNFL/status/2131487725328957611", headline: "@FarabaughFB More Details \u{1F449} https://t.co/6yJI9oquw1\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ed666afc2f7e2fe8cf3325ad", league: "Pulse3", sport: "Pulse3", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/MLS/status/2131487629132591222", headline: "RT @LAFC: A legend of the game.Merci, Hugo. \u{1F5A4} \u{1F49B}\u2014 @MLS Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1dd516f0e088584c29377f95", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/YahooSports/status/2131487338404458772", headline: "The Wake Forest players WANTED Jake Dickert to lead them into the CFP \u{1F440}\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSQb-QWAAEzTCi.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d1030ccf4c76db457d672531", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/PatMcAfeeShow/status/2131487091066561013", headline: "RT @will_way44: The idea that our leadership committee did not want Coach Dickert to coach our team is 100% false. I was in that meeting. We had nothing to do with this decision.Make no mistake: We are 12-1, ACC Champs and the No. 4 seed because of Coach Dickert and his staff. Go Deacs!\u2014 @PatMcAfeeShow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-99d59125f0909f9d8eede97b", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/YahooSports/status/2131487073639223320", headline: "Devon Dampier had to show off his new ice gifted by Jeremiah Smith \u{1F976}\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d22517508ec231c6f84f4cd1", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/SkySportsNews/status/2131486823549718739", headline: "Watch more here: https://t.co/beT02bvQmP\u2014 @SkySportsNews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-75354d95cdc12bf976ff1eba", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/RotoWireNFL/status/2131485812030144843", headline: "KC Concepcion (hamstring) does not have an injury designation for Week 14.Via @MaryKayCabot\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSPDREXIAALICP.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-332f2eb712395850501478fb", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-37", tweetUrl: "https://x.com/RotoWireNFL/status/2131485727556845667", headline: "Harold Fannin (groin) does not have an injury designation for Sunday's game against the Falcons.Via @MaryKayCabot\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSO-VyW0AARtcE.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9133f7a52a73f88bff4201a7", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/NBA/status/2131485604256809388", headline: "RT @nbacares: NBA Legend Oscar Robertson presents the game ball prior to his alma mater Crispus Attucks taking the Emirates NBA Cup court against George Washington at historic Hinkle Fieldhouse.\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSN11_WcAE0_Xv.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f7955e94d10a2bca3ebe0736", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/NBA/status/2131485548523159572", headline: "Pup in the Emirates NBA Cup \u{1F436}\u{1F979}Butler Blue is ready for the Championship! \u{1F3C6}It\u2019s Spurs vs. Celtics in the @emirates NBA Cup Championship tonight at Hinkle Fieldhouse in Indianapolis at 8pm/et on Prime. Who ya got?!\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNglPX0AANnlK.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9133f7a52a73f88bff4201a7", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/NBA/status/2131485604256809388", headline: "RT @nbacares: NBA Legend Oscar Robertson presents the game ball prior to his alma mater Crispus Attucks taking the Emirates NBA Cup court against George Washington at historic Hinkle Fieldhouse.\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSN11_WcAE0_Xv.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f7955e94d10a2bca3ebe0736", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/NBA/status/2131485548523159572", headline: "Pup in the Emirates NBA Cup \u{1F436}\u{1F979}Butler Blue is ready for the Championship! \u{1F3C6}It\u2019s Spurs vs. Celtics in the @emirates NBA Cup Championship tonight at Hinkle Fieldhouse in Indianapolis at 8pm/et on Prime. Who ya got?!\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNglPX0AANnlK.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5fda7630cc0ed11f4b99697b", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/NCAAVolleyball/status/2131485543116529972", headline: "And that's @KentuckyVB's 32ND SET WIN IN A ROW \u{1F92F} #NCAAWVB x \u{1F3A5} ESPN\u2014 @NCAAVolleyball Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a62a8275439426c3cbaab53f", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/awfulannouncing/status/2131485211040874776", headline: "Stephen A. Smith accuses Houston Texans head coach DeMeco Ryans of \u2018laziness\u2019 https://t.co/6gdCIc5d9d\u2014 @awfulannouncing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b11901b388643793e6eb396", league: "Pulse2", sport: "Pulse2", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/MLS/status/2131484959982727200", headline: "Thomas M\xFCller has some business to handle before taking his vacation! // @audiusa MLS Cup Playoffs\u2014 @MLS Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSOPpJWgAA7XCU.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b11901b388643793e6eb396", league: "Pulse4", sport: "Pulse4", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/MLS/status/2131484959982727200", headline: "Thomas M\xFCller has some business to handle before taking his vacation! // @audiusa MLS Cup Playoffs\u2014 @MLS Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSOPpJWgAA7XCU.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2b1d53255d3f5caa397e5df8", league: "Pulse4", sport: "Pulse4", sourceLabel: "CollegeFBonX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CollegeFBonX" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/CollegeFBonX/status/2131484942358180017", headline: "RT @Skersaholic: What the Tennessee vs Iowa Twitter war has been like this week:\u2014 @CollegeFBonX Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c855da4e88947cc7b38a6937", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuroLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuroLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/EuroLeague/status/2131484678855016791", headline: "Kyle Allman, from WAY DOWN TOWN... That is how you end the first Q! #MotorolaMagicMomet @Moto I @PartizanBC\u2014 @EuroLeague Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-879122f99d37bb12e1cc9609", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/spfl/status/2131484515969491281", headline: "SPFL: Flying at HT \u2708\uFE0F\n\nFlying at HT \u2708\uFE0F\u2014 @spfl Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSN0lGXkAAJcup.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3a900e7a826840029f3fcc20", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/usatodaysports/status/2131484180303245693", headline: "Michael Strahan chats with Chris Bumbaca about the New York Giants season and his partnership with USAA around the Army-Navy football game. https://t.co/LGeSqzNu4o\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0d065925032b927d38a940f3", league: "Pulse4", sport: "Pulse4", sourceLabel: "SerieA_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SerieA_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-47", tweetUrl: "https://x.com/SerieA_EN/status/2131484371911680069", headline: "Abankwah powers into the roof of the net! \u{1F4A5} #UdineseFrosinone 1-2\u2014 @SerieA_EN Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNmAWXMAASyMu.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dccaa319bb047d5b148252fd", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-43", tweetUrl: "https://x.com/RapSheet/status/2131484029350556020", headline: "No OLB Trey Hendrickson, no WR Rashod Bateman.\u2014 @RapSheet Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5fce9ddc453b63a81e98af97", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-44", tweetUrl: "https://x.com/NBA/status/2131483941366374522", headline: "IT ALL COMES DOWN TO THIS.ONE CHAMPIONSHIP GAME. \u{1F37F}The Spurs and Celtics meet in the @emirates NBA Cup Championship at Hinkle Fieldhouse in Indianapolis TONIGHT at 8pm/et on Prime!Who will lift the NBA Cup? \u{1F3C6} Watch here: https://t.co/F2G0nEvypI\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNEsqWQAEbaNp.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5fce9ddc453b63a81e98af97", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-38", tweetUrl: "https://x.com/NBA/status/2131483941366374522", headline: "IT ALL COMES DOWN TO THIS.ONE CHAMPIONSHIP GAME. \u{1F37F}The Spurs and Celtics meet in the @emirates NBA Cup Championship at Hinkle Fieldhouse in Indianapolis TONIGHT at 8pm/et on Prime!Who will lift the NBA Cup? \u{1F3C6} Watch here: https://t.co/F2G0nEvypI\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNEsqWQAEbaNp.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5fce9ddc453b63a81e98af97", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/NBA/status/2131483941366374522", headline: "IT ALL COMES DOWN TO THIS.ONE CHAMPIONSHIP GAME. \u{1F37F}The Spurs and Celtics meet in the @emirates NBA Cup Championship at Hinkle Fieldhouse in Indianapolis TONIGHT at 8pm/et on Prime!Who will lift the NBA Cup? \u{1F3C6} Watch here: https://t.co/F2G0nEvypI\u2014 @NBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNEsqWQAEbaNp.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f4c509cba7151a3d5efe83a9", league: "Pulse2", sport: "Pulse2", sourceLabel: "NWSL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NWSL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/NWSL/status/2131483667407192136", headline: "\u2014 @NWSL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNGL-aUAAHUBG.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f17ed73f07720a06a73d6ef2", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-49", tweetUrl: "https://x.com/SkySportsBoxing/status/2131483674440774019", headline: "Luke Littler has been backing Anthony Joshua to beat Tyson Fury since primary school \u{1F4AA}\u2014 @SkySportsBoxing Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a9d91fa0750c1b4a75441521", league: "Pulse2", sport: "Pulse2", sourceLabel: "NWSL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NWSL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/NWSL/status/2131483599614685347", headline: "New matchups and some familiar foes \u{1F440}The 2027 FIFA Women\u2019s World Cup groups are locked in!\u2014 @NWSL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNCWTbMAAgF6q.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-71fafeab526cca3902722450", league: "Pulse2", sport: "Pulse2", sourceLabel: "NWSL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NWSL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/NWSL/status/2131483657898783051", headline: "\u2014 @NWSL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSNFu-bsAAHMGy.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-abe781aa7f6b7e876eab9495", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/RapSheet/status/2131483654669189374", headline: `RT @PatMcAfeeShow: "Jayden Daniels is gonna play on Sunday..There's a pretty good chance that Brandon Aiyuk will be out there as well" ~ @RapSheet #PMSLive\u2014 @RapSheet Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8d1b96b3e284a088a322bb51", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/sportingnews/status/2131483287595970845", headline: "Why ESPN is keeping Desmond Howard 'away' from Jeremiah Smith during Heisman ceremony https://t.co/RjStmXQ6Jg\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8d1b96b3e284a088a322bb51", league: "Pulse2", sport: "Pulse2", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/sportingnews/status/2131483287595970845", headline: "Why ESPN is keeping Desmond Howard 'away' from Jeremiah Smith during Heisman ceremony https://t.co/RjStmXQ6Jg\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-036da5096ab0137604335c6e", league: "Pulse3", sport: "Pulse3", sourceLabel: "Underdog", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Underdog" }, embed: { provider: "article", tweetId: "pulse-submenu-3-39", tweetUrl: "https://x.com/Underdog/status/2131483397105299929", headline: "RT @UnderdogRips: Which player would have had the better NBA career without injuries?\u2014 @Underdog Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSL26JX0AAPTq2.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8d1b96b3e284a088a322bb51", league: "Pulse3", sport: "Pulse3", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/sportingnews/status/2131483287595970845", headline: "Why ESPN is keeping Desmond Howard 'away' from Jeremiah Smith during Heisman ceremony https://t.co/RjStmXQ6Jg\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f897a859d8e5a7f6d447e67a", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/RotoWireNFL/status/2131483030296428946", headline: "Rico Dowdle (concussion) was upgraded to a full participant on Friday's practice report.Via @FarabaughFB\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSMhWHWAAESr3a.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6bba5dd57cc26a42808e1a85", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-42", tweetUrl: "https://x.com/ESPNNBA/status/2131482982485492184", headline: `"There are real chances that there will be potential major changes to the Cavs roster." @ShamsCharania provides insight into a players-led meeting following the Cavaliers' 50-point loss to the Heat \u270D\uFE0F\u2014 @ESPNNBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-08c58e40e080506e2c307e30", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-43", tweetUrl: "https://x.com/RotoWireNBA/status/2131482902869205283", headline: "Jalen Duren (ankle) has been cleared to resume on-court activity and is day-to-day.Via @HunterPatterson\u2014 @RotoWireNBA Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSMZ7BWoAAaFvt.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e26df36892efa762cd8472f4", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-44", tweetUrl: "https://x.com/ESPNNBA/status/2131482872213037504", headline: `"There are real chances that there will be potential major changes to the Cavs roster." @ShamsCharania provides insight into a players-led meeting following the Cavaliers' 50-point loss to the Heat \u270D\uFE0F\u2014 @ESPNNBA Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-238882634a5711cc7fbc99bb", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-45", tweetUrl: "https://x.com/UnderdogNFL/status/2131482837907874291", headline: "Rico Dowdle (concussion) fully practices Friday.\u2014 @UnderdogNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-912b2bb6a7749ef814be5555", league: "Pulse3", sport: "Pulse3", sourceLabel: "MV33Racing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MV33Racing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-46", tweetUrl: "https://x.com/MV33Racing/status/2131482721767825709", headline: '"Max Verstappen is not a good role model for young drivers."The young drivers:\u2014 @MV33Racing Dec 11, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-063ac6f999c65ccc0a4d2133", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/RotoWireNFL/status/2131482702658277655", headline: "@samwarren83 More Details \u{1F449} https://t.co/m4LP8BFguq\u2014 @RotoWireNFL Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f00ee0c6fa757c194e525689", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/YahooSports/status/2131482566112788945", headline: "Wake Forest athletic director John Currie explains the decision to not allow Jake Dickert to coach the Demon Deacons in the Rose Bowl.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSMGPqXIAEHHnq.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aa867db44d55cd753966c7c7", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-48", tweetUrl: "https://x.com/UnderdogNBA/status/2131482592344240348", headline: "Jalen Duren (ankle) cleared to resume on-court activities.Considered day-to-day as his return-to-play progression moves forward.\u2014 @UnderdogNBA Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89ea474fabb0cb944d9b7e30", league: "Pulse3", sport: "Pulse3", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/GolfChannel/status/2131482580176314792", headline: "Nelly Korda makes a third straight birdie for team Korda/Brennan to go 10-under in scramble \u{1FAE1}\u2014 @GolfChannel Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a6e0af1a5e4120dcf83c74ee", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/KalshiSports/status/2131481048085418225", headline: "RT @KalshiNBA: Favorites to win NBA Cup MVP tonight, via Kalshi:55% \u2014 Victor Wembanyama41% \u2014 Jayson Tatum6% \u2014 Steph Castle3% \u2014 Payton Pritchard, Dylan HarperWho will take the crown?\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSKaArWUAEeAT9.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7dbb2aa904450b2296f99234", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/TheAthletic/status/2131480846867878127", headline: "Steve Nash and Dirk Nowitzki\u2019s relationship has gone through several chapters: young teammates in Dallas, MVPs competing against each other, retirement advisers and now television colleagues.Their friendship has lasted through it all. @curlyfro \u270D\uFE0F: https://t.co/GiJWrjr1iF\u2014 @TheAthletic Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSKWweaAAAHq2G.jpg", videoUrl: "" }, timestamp: "2026-12-11T20:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49adf9fbf1d093ff8edfeb6b", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/SkySportsNews/status/2131480731184509146", headline: "BREAKING: No 10 releases details of 54 events where Prime Minister Andy Burnham met with Man City officials while mayor of Greater Manchester \u{1F6A8}\u2014 @SkySportsNews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c0f365157a6b28b9ab07049", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/usatodaysports/status/2131479186929786939", headline: "Long before the team reached out, Paul Shelsta and Jason Walker had changed the lives of Broncos offensive linemen Quinn Meinerz and Garett Bolles. https://t.co/pRZ6re7NzO\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T20:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1899902a3b870f5a307cb7d6", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/YahooSports/status/2131479111226834995", headline: "Jake Dickert shares a message following his departure from Wake Forest to Michigan.\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSI9LxWQAEHuDv.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-943f2e207963c9328e2b0489", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/BleacherReport/status/2131477417751707757", headline: "Will Wemby become the 4th person to win MVP and DPOY in the same season? \u{1F914}Odds via @FanDuel\u2014 @BleacherReport Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSHNa6WEAAk6zV.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2255375005436623a244b987", league: "Pulse1", sport: "Pulse1", sourceLabel: "CBSSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/CBSSports/status/2131476480936845559", headline: "How will Josh Allen handle Green Bay?\u2014 @CBSSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-83b98537eab5dda9c51203be", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/sportingnews/status/2131476251713880357", headline: "The 7 most lopsided Heisman votes ever, from Ricky Williams to Joe Burrow's blowout https://t.co/M5Hc14MWKs\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c6c612f218a15ee0fb257ecc", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/TheAthletic/status/2131475925372215605", headline: "RT @TheAthletic: Future Michigan HC Jake Dickert held a digital meeting with Michigan players from the Wake Forest team facility Thursday night, a source tells The Athletic.The meeting took place without Wake Forest\u2019s permission, muddying Dickert\u2019s path forward with the school. https://t.co/g09EULqFCN\u2014 @TheAthletic Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5b6275342712b8865d2dd212", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/TheAthletic/status/2131475645985333659", headline: "RT @ChrisVannini: Wake Forest assistant coach Justin Kramer will serve as interim head coach. OC Rob Ezell and DC Scottie Hazelton will stay on through the CFP and be able to focus on their sides of the ball.\u2014 @TheAthletic Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d614a52705bb21892b566ae2", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/TheAthletic/status/2131475615593415138", headline: "RT @AndrewMarchand: FIFA was already going to take the highest bidder.As of today, they are sacrificing reach.Does it change by 2030 or 2034? Maybe, but the evidence isn't there yet.\u2014 @TheAthletic Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-236cb25ecb55bdd3dcd9b772", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/KalshiSports/status/2131475365168291894", headline: "Who Is Your 2026 NFL MVP?Brock Purdy2,932 Passing Yards | 27 TD | 5 INTJoe Burrow3,542 Passing Yards | 30 TD | 7 INTPatrick Mahomes3,198 Passing Yards | 22 TD | 6 INTJosh Allen2,825 Passing Yards | 16 TD | 12 INT | 403 Rushing Yards | 11 Rushing TDJahmyr Gibbs1,879 Total Yards | 19 Total TD | 1,337 Rushing Yards\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSFgs8W8AAK6Kv.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a067ef0d180f0ebaa1d11aa8", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/YahooSports/status/2131475359224988048", headline: "\u201CI hope the selection committee gives me credit for playing the exhibition schedule I played.\u201D @CoachVic_UT breaks down the benefits of playing a difficult non-conference schedule \u2935\uFE0F(via Hoops 360)\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-549fb3c2d6312f01b71b4543", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/TheAthletic/status/2131474622625501199", headline: "RT @TheAthleticFC: FIFA\u2019s annual ceremony to honour the best players and coaches in the world at an event in Dubai will not be taking place this year as the awards will instead be announced online.Last December, FIFA, world soccer\u2019s governing body, announced it had signed a Memorandum of Understanding (MoU) with the Dubai Sports Council (DSC) that would see a yearly gala hosted in the United Arab Emirates.However, that will not be the case for the 2026 edition, with FIFA confirming to The Athletic that the awards are to be announced online.Exclusive story from @Dan_Sheldon_ and @AdamCrafton_ \u2B07\uFE0F\u{1F517}\u2014 @TheAthletic Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZP1wx2XwAEf32s.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9341ab7fe2b23cf6b3b42ba0", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/BleacherReport/status/2131474600978510239", headline: "Bleacher Report: After the Pelicans trade, this Kyrie deal NEEDS to be next \u{1F440}\u{1F92F} Full potential trade and details here:\n\nAfter the Pelicans trade, this Kyrie deal NEEDS to be next \u{1F440}\u{1F92F}Full potential trade and details here: https://t.co/EfVPRTJWv6\u2014 @BleacherReport Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSEureWkAAf0xK.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f4f42f321874076415d790ff", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/usatodaysports/status/2131474133821145553", headline: "WWE concludes its 2026 premium live event calendar with Wrestlepalooza in Australia, making for an early morning for wrestling fans in the U.S. https://t.co/0WJqSv5o18\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8a9df6571f29a0444b07839e", league: "Pulse1", sport: "Pulse1", sourceLabel: "ESPNFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNFC" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/ESPNFC/status/2131472941296586896", headline: "RT @alexisenunes: We\u2019ve got Shaka, Ale and Nedum on today\u2019s @espnfc extra time! Send in your questions for them here \u{1F447}\u{1F3FE}\u2014 @ESPNFC Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b440a121e65fc00bd35bba46", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-35", tweetUrl: "https://x.com/SBNation/status/2131471834994680143", headline: "FIFA Women\u2019s World Cup draw: Winners, losers and group of death https://t.co/u7xtf75tj7\u2014 @SBNation Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1df540ebbd0b199527313c91", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-36", tweetUrl: "https://x.com/KalshiSports/status/2131471522309038152", headline: "\u{1F6A8} BREAKING! \u2B50\uFE0F Nico Paz\u2019s future will be a choice between two destinations next season: a return to Real Madrid or a move to the Premier League. \u{1F1E6}\u{1F1F7}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZSCCdtWYAAh2En.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-98cca40292361800fae2fc4c", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-37", tweetUrl: "https://x.com/KalshiSports/status/2131470481333055719", headline: "Kalshi Sports:\n\nhttps://t.co/hEQQlNrO2K\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-97b5cfee9c4bd90f4e0597a6", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-38", tweetUrl: "https://x.com/usatodaysports/status/2131469081123389626", headline: "Jake Dickert just learned, like Lane Kiffin before him, that you don\u2019t get to rule in two kingdoms at once. Wake Forest took back its crown. https://t.co/YFwYvRFqad\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZR_1WyW4AA2PoU.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-71a90e7ebc68bee5c36c5c47", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-39", tweetUrl: "https://x.com/YahooSports/status/2131468776931475936", headline: "Michigan releases a statement following Wake Forest\u2019s decision not to allow Jake Dickert to coach in the Rose Bowl \u{1F440}\u2014 @YahooSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZR_jopWsAA5s3h.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9aab9077e370108f501dcd61", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-40", tweetUrl: "https://x.com/KalshiSports/status/2131467083741347873", headline: "NEW: John Lynch is the favorite to win NFL Executive of the Year, via Kalshi:52% \u2014 John Lynch (SF)24% \u2014 Ryan Poles (CHI)14% \u2014 Andrew Berry (CLE)Who else should be in the race?\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZR3EkiXQAAmq5N.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6e946c7d9f3caac2da8f233", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-41", tweetUrl: "https://x.com/BleacherReport/status/2131466198093386184", headline: "Charles Oliveira was emotional while cutting weight for his upcoming bout with Diego Lopes(Via vecctor._/IG)\u2014 @BleacherReport Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-57570f4e855b869bd908674b", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-42", tweetUrl: "https://x.com/KalshiSports/status/2131466090278428904", headline: "LeBron James Is Still Doing It All At 41 \u{1F451}\u2022 17.8 Points Per Game\u2022 6.8 Rebounds Per Game\u2022 6.5 Assists Per Game\u2022 51.2% Field Goal Percentage\u2022 38.7% Three-Point PercentageYear 23. Still producing.\u2014 @KalshiSports Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZR9HC3XgAAkXdl.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-accf512ea6b10ca80db6921d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SInow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SInow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-43", tweetUrl: "https://x.com/SInow/status/2131465637625049557", headline: "Is the NBA Cup a must-win situation for the Spurs? \u{1F3C6} @Rachel__Nichols and @SIChrisMannix discuss\u2014 @SInow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a4f9aa346f6b0c38ddc5ce41", league: "Pulse1", sport: "Pulse1", sourceLabel: "SInow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SInow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-44", tweetUrl: "https://x.com/SInow/status/2131465640116404487", headline: "@Rachel__Nichols @SIChrisMannix Watch 'The Story with @Rachel__Nichols' on SI TV, streaming on The Roku Channel, Amazon Prime Video, Amazon Fire TV, DIRECTV and more\u2014 @SInow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-14b5860335cb6ef9120e1d53", league: "Pulse1", sport: "Pulse1", sourceLabel: "SNstats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SNstats" }, embed: { provider: "article", tweetId: "pulse-submenu-1-45", tweetUrl: "https://x.com/SNstats/status/2131464420345905580", headline: "Lane Hutson recorded his 150th career assist in his 199th career game, becoming the 2nd-fastest defenceman to 150 assists in NHL history (Sergei Zubov 187 games). #GoHabsGo\u2014 @SNstats Dec 11, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZR7VSGXIAEHJQa.jpg", videoUrl: "" }, timestamp: "2026-12-11T19:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6da566fc07580af7f53bed97", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-46", tweetUrl: "https://x.com/usatodaysports/status/2131464124898906594", headline: "The Warriors remain one of the NBA's toughest teams at home but continue to struggle to establish a reliable formula on the road. https://t.co/JlxWUJ9q3r\u2014 @usatodaysports Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T19:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76373a7a6e2b6be1d5fb7b7e", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-47", tweetUrl: "https://x.com/PatMcAfeeShow/status/2131463904026931507", headline: `"Jayden Daniels is gonna play on Sunday..There's a pretty good chance that Brandon Aiyuk will be out there as well" ~ @RapSheet #PMSLive\u2014 @PatMcAfeeShow Dec 11, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T18:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b3a7ba5f8751bc9c31bdeb1", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-48", tweetUrl: "https://x.com/sportingnews/status/2131462778409914822", headline: "What's wrong with Josh Allen? 4 trends that explain Bills QB's un-MVP-like 2026 slump https://t.co/8w5LRaqxCt\u2014 @sportingnews Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T18:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d6c5992395be774bc2b95e0e", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-49", tweetUrl: "https://x.com/PatMcAfeeShow/status/2131462177618031007", headline: "Pat McAfee: Let's go to Sneaky @bubbagumpino \u{1F602}\u{1F602} WOW @RapSheet is a GENUIS \u{1F44F} #PMSLive\n\nLet's go to Sneaky @bubbagumpino \u{1F602}\u{1F602}WOW @RapSheet is a GENUIS \u{1F44F} #PMSLive\u2014 @PatMcAfeeShow Dec 11, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-11T18:52:00.000Z", sortOrder: 0, momentTier: "feed" }] };
+var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-14T18:22:26.551Z", events: [{ id: "livetrack-6c5358e754317488c25f4244", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/RotoWireNBA/status/2132540738067980514", headline: "Javonte Green (adductor) is listed as out for Monday's game against the Nets.Via @NBA\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-054468d685bf2aa8e379aef2", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-1", tweetUrl: "https://x.com/RotoWireNBA/status/2132540373805228366", headline: "Jalen Duren (right hamstring strain/left ankle sprain) is listed as doubtful for Monday's game against the Nets.Via @NBA\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhOK2VWwAAegZK.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0ec61ada1ddb751afc46c018", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-2", tweetUrl: "https://x.com/YahooSports/status/2132540298261565675", headline: "Wake Forest assistants joining Jake Dickert at Michigan will return from Ann Arbor by Wednesday and continue coaching the Demon Deacons for the remainder of the season, per AD John Currie.Full story: https://t.co/FfjVLCGUin\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhOGaaXAAAjIHc.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ccad0bf6a17d4c3b96fe39b", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-3", tweetUrl: "https://x.com/KalshiSports/status/2132540150722781584", headline: "The NFL is having one of its most dramatic seasons in recent history.\u2022 56 Games Have Been Decided By A Game-Winning Score In The Final 5 Minutes Or Overtime\u2022 That Ties 2022 For The Second-Most Through Week 14 In NFL History\u2022 Only 2015 Had More, With 57\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhN7D2WoAAsNzx.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9603e2adeae4794b44c135ed", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-4", tweetUrl: "https://x.com/UnderdogNBA/status/2132540005713162604", headline: "Javonte Green (adductor) listed out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49dbe7b8db3326e73cf5412f", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-5", tweetUrl: "https://x.com/UnderdogNBA/status/2132539981105094999", headline: "Paul Reed (ankle) listed out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c21f940b942b324ead495ced", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/UnderdogNBA/status/2132539947420660144", headline: "Jalen Duren (hamstring, ankle) listed doubtful Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b3d6e81b430a9484889d1897", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/ESPNCFB/status/2132539875861618830", headline: "Breaking: Ryan Coleman-Williams is officially declaring for the 2027 NFL Draft, he announced on social media.\u2014 @ESPNCFB Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhNtytXsAA1yF8.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-885f92e6d877b1d5890ccefe", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-8", tweetUrl: "https://x.com/OneFootball/status/2132539870794948819", headline: "The five most expensive players of Manchester United's CURRENT squad \u{1F440}\u{1F4B0}\u{1F4CA}\u2014 @OneFootball Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg5zm3XEAARimb.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3720c585383f430cc3937a18", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/NBA/status/2132539474081100062", headline: "THE CELTICS TAKE THE CUP, IN PICTURES \u{1F3C6}\u{1F4F8}Relive Boston\u2019s @emirates NBA Cup Championship Game victory before they return to action tonight, seeking their 6th straight win!Watch WAS/BOS at 7:30pm/et: https://t.co/cPWSpzCHQ9\u2014 @NBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhM34hX0AAq4M2.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-676e12ed93cad7f69e39ff15", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-10", tweetUrl: "https://x.com/RotoWireNFL/status/2132539427285016688", headline: "@RapSheet More Details \u{1F449} https://t.co/lL7qoqvndE\u2014 @RotoWireNFL Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-19f0a768d9f3d2dc81c6ac1f", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-11", tweetUrl: "https://x.com/NFL/status/2132539403776283114", headline: "The eight finalists for the Art Rooney Sportsmanship Award.Presented annually to the NFL player who best exemplifies sportsmanship, integrity and respect for the game, the award winner is selected by a vote of current NFL players.\u2014 @NFL Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhNLDVXMAAywNX.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9576e4666a0fd81b30d1e6c1", league: "Pulse3", sport: "Pulse3", sourceLabel: "ufc", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufc" }, embed: { provider: "article", tweetId: "pulse-submenu-3-12", tweetUrl: "https://x.com/ufc/status/2132539139832807802", headline: "Respect earned inside the Octagon \u{1F91D} @theassassinbaby and @INNERG_UFC traded shorts after going to battle at #UFC335!\u2014 @ufc Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhM9hubQAArPir.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9576e4666a0fd81b30d1e6c1", league: "Pulse4", sport: "Pulse4", sourceLabel: "ufc", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufc" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/ufc/status/2132539139832807802", headline: "Respect earned inside the Octagon \u{1F91D} @theassassinbaby and @INNERG_UFC traded shorts after going to battle at #UFC335!\u2014 @ufc Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhM9hubQAArPir.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ba502944d94a41ddb6d38713", league: "Pulse3", sport: "Pulse3", sourceLabel: "nflnetwork", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "nflnetwork" }, embed: { provider: "article", tweetId: "pulse-submenu-3-13", tweetUrl: "https://x.com/nflnetwork/status/2132538894621311176", headline: "RT @RapSheet: Tucker Kraft is out for the season, Luke Musgrave's season was over before it began. GB will go deep on the depth chart at TE.\u2014 @nflnetwork Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-42147b23c202baaf1da3cc59", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/TheAthletic/status/2132538816330445086", headline: "RT @davidaldridgedc: The NBA took its Cup final on the road this year to Indy\u2019s storied Hinkle Fieldhouse. Where should the league go next? Our \u201826 Cup crew - @joevardon, @ByJayKing, @JaredWeissNBA, @CandaceDBuckner, @RomeovilleKid, and I - discuss. Free, in @TheAthletic: https://t.co/sj8esFwcZW\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-42147b23c202baaf1da3cc59", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-3-14", tweetUrl: "https://x.com/TheAthletic/status/2132538816330445086", headline: "RT @davidaldridgedc: The NBA took its Cup final on the road this year to Indy\u2019s storied Hinkle Fieldhouse. Where should the league go next? Our \u201826 Cup crew - @joevardon, @ByJayKing, @JaredWeissNBA, @CandaceDBuckner, @RomeovilleKid, and I - discuss. Free, in @TheAthletic: https://t.co/sj8esFwcZW\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d19683c372038bbdcbd8d201", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/RapSheet/status/2132538430840307775", headline: "Tucker Kraft is out for the season, Luke Musgrave's season was over before it began. GB will go deep on the depth chart at TE.\u2014 @RapSheet Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-54ad32e7dcff54b348d9ab3c", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/NBA/status/2132538138170110079", headline: "RT @NBAHistory: \u201CSTEPHEN CURRY, THE ALL-TIME 3-POINT KING!\u201DIt\u2019s been 5 YEARS TO THE DAY since Steph Curry became the NBA\u2019s all-time leader in made threes \u{1F4AF}\u2014 @NBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-54ad32e7dcff54b348d9ab3c", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-15", tweetUrl: "https://x.com/NBA/status/2132538138170110079", headline: "RT @NBAHistory: \u201CSTEPHEN CURRY, THE ALL-TIME 3-POINT KING!\u201DIt\u2019s been 5 YEARS TO THE DAY since Steph Curry became the NBA\u2019s all-time leader in made threes \u{1F4AF}\u2014 @NBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-54ad32e7dcff54b348d9ab3c", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-1", tweetUrl: "https://x.com/NBA/status/2132538138170110079", headline: "RT @NBAHistory: \u201CSTEPHEN CURRY, THE ALL-TIME 3-POINT KING!\u201DIt\u2019s been 5 YEARS TO THE DAY since Steph Curry became the NBA\u2019s all-time leader in made threes \u{1F4AF}\u2014 @NBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bb3ce70f90a6a8569ffc1494", league: "Pulse2", sport: "Pulse2", sourceLabel: "minakimes", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "minakimes" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/minakimes/status/2132537943512547771", headline: "Mina Kimes: Watch Zabel (#76) here\n\nWatch Zabel ( #76) here https://t.co/kjVQh0kHGd\u2014 @minakimes Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-34c892ce58d5616df74d2fec", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/RapSheet/status/2132537887497637907", headline: "Surgery to repair an MCL tear is measured in months, not weeks. Tucker Kraft appears to have played his last down in 2026.\u2014 @RapSheet Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6e8b29d8229a002f5a5afa5", league: "Pulse3", sport: "Pulse3", sourceLabel: "nflrums", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "nflrums" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/nflrums/status/2132537731263726062", headline: "\u{1F6A8}\u{1F6A8} #Jets David Bailey joins Julius Peppers as first rookie since 2000 with 12 sacks\u2014 @nflrums Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d37819a77bd027148b3e8731", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/YahooSports/status/2132537376094179802", headline: "Wemby has recorded more blocks this season than both the entire Hawks and Suns rosters \u{1F92F}\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhLcTTW8AAnD6h.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d37819a77bd027148b3e8731", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-4", tweetUrl: "https://x.com/YahooSports/status/2132537376094179802", headline: "Wemby has recorded more blocks this season than both the entire Hawks and Suns rosters \u{1F92F}\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhLcTTW8AAnD6h.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bb3f1c6210736e5929547638", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-17", tweetUrl: "https://x.com/RotoWireNFL/status/2132537352677413197", headline: 'Tucker Kraft (knee) sustained a "significant MCL tear" that likely requires surgery.Via @RapSheet\u2014 @RotoWireNFL Dec 14, 2026', previewImageUrl: "https://pbs.twimg.com/media/HZhLa-kXwAIik1B.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4874e43e6d8e8eccf0cb47d4", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-18", tweetUrl: "https://x.com/MMAJunkie/status/2132537556369604743", headline: "Ex-champ: Charles Oliveira must answer 'scary question' after #UFC335 https://t.co/b8zMxk0fXC\u2014 @MMAJunkie Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d37819a77bd027148b3e8731", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/YahooSports/status/2132537376094179802", headline: "Wemby has recorded more blocks this season than both the entire Hawks and Suns rosters \u{1F92F}\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhLcTTW8AAnD6h.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f10849e05c7bba19ea12ef56", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/RapSheet/status/2132537309765787999", headline: "Sources: #Packers TE Tucker Kraft suffered a significant MCL tear that likely requires surgery. Almost certainly, his season is over.\u2014 @RapSheet Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhLXtaW0AAX8GA.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ed5dd031ba9bb6b6cd212815", league: "Pulse2", sport: "Pulse2", sourceLabel: "CBKReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBKReport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/CBKReport/status/2132537106736033858", headline: "NEW COLLEGE BASKETBALL AP POLL \u{1F6A8} 1. Illinois (49)2. Texas (8)3. Houston4. Michigan State5. LSU (3)6. Duke7. Florida8. Vanderbilt9. UCLA10. Virginia11. Arizona12. Kansas13. Indiana14. St. John's15. USC16. UConn17. Texas Tech18. Utah State19. Miami FL20. Ole Miss21. Nebraska22. West Virginia23. Texas A&M24. BYU25. Tennessee\u2014 @CBKReport Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e139a1f1d69648c74d4556e6", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-2", tweetUrl: "https://x.com/UnderdogNFL/status/2132537190118998033", headline: 'Rap: Tucker Kraft suffered "significant" MCL tear.\u2014 @UnderdogNFL Dec 14, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ed5dd031ba9bb6b6cd212815", league: "Pulse4", sport: "Pulse4", sourceLabel: "CBKReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBKReport" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/CBKReport/status/2132537106736033858", headline: "NEW COLLEGE BASKETBALL AP POLL \u{1F6A8} 1. Illinois (49)2. Texas (8)3. Houston4. Michigan State5. LSU (3)6. Duke7. Florida8. Vanderbilt9. UCLA10. Virginia11. Arizona12. Kansas13. Indiana14. St. John's15. USC16. UConn17. Texas Tech18. Utah State19. Miami FL20. Ole Miss21. Nebraska22. West Virginia23. Texas A&M24. BYU25. Tennessee\u2014 @CBKReport Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f97be548cf2eda8c366235a7", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/CFBAlerts_/status/2132536923231252604", headline: "Jake Dickert is expected to bring a \u201Cgood chunk\u201D of his Wake Forest coaching staff with him to Michigan.\u2800That reportedly includes offensive coordinator and Broyles Award finalist Rob Ezell.\u2800(via Matt Zenitz)\u2014 @CFBAlerts_ Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhLB5NWIAAnpiD.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9581495df8f4bb664938f48e", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-7", tweetUrl: "https://x.com/awfulannouncing/status/2132536678858293343", headline: "Top 10 sports broadcasting bloopers of 2026 https://t.co/Pk4uHhnH2e\u2014 @awfulannouncing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5be330ef2a0893b1767e9cfb", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/cricbuzz/status/2132536753525596233", headline: "Two centurions in the ILT20 tonight! \u{1F4AF}Faf du Plessis - 100 (53)Finn Allen - 114 (59)\u2014 @cricbuzz Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhKmm1awAEBN55.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6cd7196864dd9544be8f9878", league: "Pulse2", sport: "Pulse2", sourceLabel: "wyshynski", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "wyshynski" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/wyshynski/status/2132536466933010823", headline: "The new #MvsW starts NOW on @thesheethockey, talking about the futures of Quinn Hughes and Nikita Kucherov and Gary Bettman. https://t.co/CYbDJPf4bb\u2014 @wyshynski Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-46c8e69da5c4d7bf3757cba7", league: "Pulse2", sport: "Pulse2", sourceLabel: "NHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NHL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/NHL/status/2132536462067556450", headline: "NHL: RT @NHLPR: Nico Hischier, Linus Ullmark and Macklin Celebrini named \u201CThree Stars\u201D for the week ending Dec. 13. 3 Stars of the Week presented by @GEICO #NHLStats:\n\nRT @NHLPR: Nico Hischier, Linus Ullmark and Macklin Celebrini named \u201CThree Stars\u201D for the week ending Dec. 13.3 Stars of the Week presented by @GEICO #NHLStats: https://t.co/UjPJkOdGua\u2014 @NHL Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhKUw_asAAGoaI.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e24dec769c5d493100f67307", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfChannel", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfChannel" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/GolfChannel/status/2132536346585579992", headline: "When Jackson Koivun and Si Woo Kim face off, expect fireworks \u{1F4A5} Catch them under the lights at the @Optum Golf Channel Games on Dec. 16 at 7 p.m. ET on Golf Channel \u{1F4FA} @GolfPass | @GolfChannelGame\u2014 @GolfChannel Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-46c8e69da5c4d7bf3757cba7", league: "Pulse4", sport: "Pulse4", sourceLabel: "NHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NHL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-6", tweetUrl: "https://x.com/NHL/status/2132536462067556450", headline: "NHL: RT @NHLPR: Nico Hischier, Linus Ullmark and Macklin Celebrini named \u201CThree Stars\u201D for the week ending Dec. 13. 3 Stars of the Week presented by @GEICO #NHLStats:\n\nRT @NHLPR: Nico Hischier, Linus Ullmark and Macklin Celebrini named \u201CThree Stars\u201D for the week ending Dec. 13.3 Stars of the Week presented by @GEICO #NHLStats: https://t.co/UjPJkOdGua\u2014 @NHL Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhKUw_asAAGoaI.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5e6bef48149becc5c02a19d", league: "Pulse4", sport: "Pulse4", sourceLabel: "SerieA_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SerieA_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-7", tweetUrl: "https://x.com/SerieA_EN/status/2132536417993572761", headline: "Elmas on the half-volley for Atalanta! \u{1F525} #AtalantaGenoa 1-0\u2014 @SerieA_EN Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-988fb801dc11aa3b655cf5fd", league: "Pulse4", sport: "Pulse4", sourceLabel: "trboxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "trboxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/trboxing/status/2132536346661282303", headline: "Who will dare to be great Saturday? \u{1F3C6}\u{1F3C6} #HaneyParo | DEC 19 | @DAZNBoxing\u2014 @trboxing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-62926f847d73fedfa2072dee", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-4-9", tweetUrl: "https://x.com/NFL_Stats/status/2132536346489028725", headline: "Quentin Johnston\u2019s week 14 stats:\u2022 8 targets\u2022 5 receptions\u2022 136 receiving yards\u2022 27.2 yards per catch\u2022 1 TD #Chargers\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgApNhXwAA26QT.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b0b63d6db74fd7758a14bdf", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132536256634421430", headline: `"We're a second half football team..There was so much excitement from Josh Allen and Joe Brady after that game..Josh Allen never left" ~ @DDawkins66 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-81d0837f6c18d34b7094a58e", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/usatodaysports/status/2132536198052610181", headline: "Manchester United manager Mauricio Pochettino said doctors cleared Ayden Heaven to continue playing after a head collision with Harry Maguire. https://t.co/9Ls4im13mw\u2014 @usatodaysports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6080a5631df52d4c84600e33", league: "Pulse2", sport: "Pulse2", sourceLabel: "BaseballAmerica", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BaseballAmerica" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/BaseballAmerica/status/2132536218231427457", headline: "BA wants to answer your Seattle Mariners prospect questions \u{1F4AC} Leave your questions at the link below. Answers beginning at 2 p.m. ET: https://t.co/y90RfkUe7r\u2014 @BaseballAmerica Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ffdea3494d211b98efd9f5e6", league: "Pulse2", sport: "Pulse2", sourceLabel: "minakimes", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "minakimes" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/minakimes/status/2132536164511093209", headline: "RT @PabloTorre: There\u2019s a lot more on Jeffrey Epstein\u2019s relationship with Steve Tisch \u2014 who remains chairman of the NY Giants, after passing his shares to his children\u2019s trusts in March \u2014 in this story:\u2014 @minakimes Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgY27VWQAAH6s4.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a3412a6345be6289b3f98c6a", league: "Pulse2", sport: "Pulse2", sourceLabel: "PGATour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PGATour" }, embed: { provider: "article", tweetId: "pulse-submenu-2-13", tweetUrl: "https://x.com/PGATour/status/2132536109209157830", headline: "A hole-in-one and dreams realized \u{1F929}The best shots from an eventful week on Tour.\u2014 @PGATour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a5512e2b39c580d60b9e9eb7", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-14", tweetUrl: "https://x.com/Motorsport/status/2132536105660481947", headline: "REPOST if Max Verstappen is your pick for Driver of the Year across all motorsports! VOTE NOW: https://t.co/TpkeUnek7h\u2014 @Motorsport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhDm3mWYAAULed.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc4c7a320143d5698c33bbd1", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/Motorsport/status/2132536105602044186", headline: "Motorsport: REPOST if Kyle Larson is your pick for driver of the year across all of motorsports! Vote for the two-time defending, and three-time overall, NASCAR champion now:\n\nREPOST if Kyle Larson is your pick for driver of the year across all of motorsports!Vote for the two-time defending, and three-time overall, NASCAR champion now: https://t.co/TpkeUneRWP\u2014 @Motorsport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhFayBXQAAAu5D.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2af4bf10d9b75876cfa91dec", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/Motorsport/status/2132536104356139300", headline: "Motorsport: REPOST if Lando Norris is your pick for driver of the year across all of motorsports! VOTE NOW:\n\nREPOST if Lando Norris is your pick for driver of the year across all of motorsports!VOTE NOW: https://t.co/TpkeUnek7h\u2014 @Motorsport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhENfSXQAAQqb7.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-765f2a3a97fcffea1ecf42fc", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-17", tweetUrl: "https://x.com/Motorsport/status/2132536103022231872", headline: "Motorsport: REPOST if Kimi Antonelli is your pick for driver of the year across all of motorsports! Vote for the youngest F1 champ now:\n\nREPOST if Kimi Antonelli is your pick for driver of the year across all of motorsports!Vote for the youngest F1 champ now: https://t.co/TpkeUnek7h\u2014 @Motorsport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhE1ZNXgAArQAd.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c9076c4db0f420ff342d210c", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/Motorsport/status/2132536102422733084", headline: "Motorsport: REPOST if Alex Palou is your pick for driver of the year across all motorsports! Vote for the four-time defending, and five-time overall, INDYCAR champ now:\n\nREPOST if Alex Palou is your pick for driver of the year across all motorsports!Vote for the four-time defending, and five-time overall, INDYCAR champ now: https://t.co/TpkeUneRWP\u2014 @Motorsport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhEXt2XcAAqK-_.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a531e4c4ab2e318832f8ae8d", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-10", tweetUrl: "https://x.com/UnderdogNBA/status/2132536293330427975", headline: "Grant Nelson (ankle) not listed on injury report Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd65eea5fc8e02922baf4b94", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/UnderdogNBA/status/2132536268861136971", headline: "Moe Wagner (injury management) listed out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dda72f0bf430ed7b92536dbf", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-12", tweetUrl: "https://x.com/UnderdogNBA/status/2132536235004678536", headline: "Trey Murphy III (injury management) listed out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a3412a6345be6289b3f98c6a", league: "Pulse4", sport: "Pulse4", sourceLabel: "PGATour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PGATour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/PGATour/status/2132536109209157830", headline: "A hole-in-one and dreams realized \u{1F929}The best shots from an eventful week on Tour.\u2014 @PGATour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-338b5cc47bffa668f2f5761c", league: "Pulse4", sport: "Pulse4", sourceLabel: "LaLigaEN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "LaLigaEN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/LaLigaEN/status/2132536105107169409", headline: "The stars of LALIGA EA SPORTS shine amongst the best of 2026 \u{1F31F}\u26BD\uFE0FOur nominees are vying for a place in @EASportsFC\u2019s Team of the Year!Who can\u2019t be left out of your starting XI? \u{1F440}Vote now! https://t.co/NIySFccG0h #TOTY #FC27\u2014 @LaLigaEN Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgmbEkWgAAJ0Qm.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aeb2a9922a226692998e4996", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-15", tweetUrl: "https://x.com/DAZNBoxing/status/2132536102670233959", headline: "DAZN Boxing: \u{1D5DB}\u{1D5D4}\u{1D5E1}\u{1D5D8}\u{1D5EC} \u{1D5E9}\u{1D5E6} \u{1D5E3}\u{1D5E5}\u{1D5E2}\u{1D5DA}\u{1D5E5}\u{1D5D4}\u{1D5DC}\u{1D5E6} - \u{1D5E5}\u{1D5E2}\u{1D5E8}\u{1D5E1}\u{1D5D7} 8\uFE0F\u20E3 \u{1F39F}\uFE0F Buy #HaneyParo NOW at | Dec 19 | Live exclusively on DAZN \u25AA\uFE0F\n\n\u{1D5DB}\u{1D5D4}\u{1D5E1}\u{1D5D8}\u{1D5EC} \u{1D5E9}\u{1D5E6} \u{1D5E3}\u{1D5E5}\u{1D5E2}\u{1D5DA}\u{1D5E5}\u{1D5D4}\u{1D5DC}\u{1D5E6} - \u{1D5E5}\u{1D5E2}\u{1D5E8}\u{1D5E1}\u{1D5D7} 8\uFE0F\u20E3\u{1F39F}\uFE0F Buy #HaneyParo NOW at https://t.co/yxybEeoyF5 | Dec 19 | Live exclusively on DAZN \u25AA\uFE0F\u2014 @DAZNBoxing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-81c1389933062860bef8d07e", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-16", tweetUrl: "https://x.com/ICC/status/2132536100858286341", headline: "ICC: Nepal and Namibia notch up wins to hold onto the top 2\uFE0F\u20E3 spots in the #CWC27 Qualifier Play-off standings after Day 9 \u{1F4F8} More \u27A1\uFE0F\n\nNepal and Namibia notch up wins to hold onto the top 2\uFE0F\u20E3 spots in the #CWC27 Qualifier Play-off standings after Day 9 \u{1F4F8}More \u27A1\uFE0F https://t.co/vYF7dMN95B\u2014 @ICC Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhCRXgaAAA_ywf.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f7aaf4a5b8b2dabcf9b50b75", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/premierleague/status/2132536100358873173", headline: "Premier League: The @EASPORTSFC #FC27 TOTY vote is live! \u{1F64C} Who stood out for you? Cast your vote now! \u27A1\uFE0F\n\nThe @EASPORTSFC #FC27 TOTY vote is live! \u{1F64C}Who stood out for you? Cast your vote now! \u27A1\uFE0F https://t.co/s1CpzNlUDV\u2014 @premierleague Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg1tUjXIAA5M1J.jpg", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1940654cda13bd18b88b6349", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/DPWorldTour/status/2132536096043012256", headline: "Five of the best shots from Mauritius last week \u{1F525} #AfrAsiaBankMauritiusOpen | @DP_World\u2014 @DPWorldTour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T18:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7e209e076683d244168c367e", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/BleacherReport/status/2132535973963862513", headline: "Did Shedeur come at the perfect time to help Cleveland make the postseason? \u{1F914}Odds via @FanDuel\u2014 @BleacherReport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhKGEzWAAA1VWR.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4235098f15f74f782f42f2d4", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/sportingnews/status/2132535926010020188", headline: "What is the Vakinator game? Everything to know about NFL mind-reading genie going viral https://t.co/sxCGnbVxNK\u2014 @sportingnews Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d037bdcb1672bb1083251218", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/TheAthletic/status/2132535913574265280", headline: "RT @TheAthleticFC: From David Beckham, to Covid, to Apple, to Lionel Messi\u2026 outgoing MLS commissioner Don Garber lived through every major development the league has gone through for more than a quarter-century, and much more.In his final exclusive interview before his long tenure ends, Garber pulls back the curtain on some of the league\u2019s most seminal moments, and how it went from near-bankruptcy to a position of stability and international recognition. @PaulTenorio https://t.co/Ln8XkA9lcG\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e51f993b523b7b1831d9eea8", league: "Pulse4", sport: "Pulse4", sourceLabel: "CollegeFBonX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CollegeFBonX" }, embed: { provider: "article", tweetId: "pulse-submenu-4-19", tweetUrl: "https://x.com/CollegeFBonX/status/2132536078200689151", headline: "Teams with at least one player in the AP first team All-American list\u2014 @CollegeFBonX Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhKQsHXYAAg9Bf.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68fc6a6493d11d8bb6f7beef", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132535645952462864", headline: '"Those fans were talking crazy \u{1F602}\u{1F602}They can take all of what Josh Allen was talking about last night" ~ @DDawkins66 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bc0cf18f468cb7d267d4ed8b", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFLonFOX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonFOX" }, embed: { provider: "article", tweetId: "pulse-submenu-3-20", tweetUrl: "https://x.com/NFLonFOX/status/2132535631305953351", headline: "RT @edubnfl22: \u{1F920}The Seahawks are most dangerous Wild Card team.\u{1F3C6}Shedeur Sanders is best QB from 2025 draft class.\u{1F914}Mike McDaniel held Justin Herbert back. \u{1F4C9}The Bills defense will keep them from a Super Bowl.We overreact to Week 14 NFL storylines @NFLonFOX https://t.co/4RaDcdwYob\u2014 @NFLonFOX Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e3febbd752b90874065d2476", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFLonFOX", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonFOX" }, embed: { provider: "article", tweetId: "pulse-submenu-3-21", tweetUrl: "https://x.com/NFLonFOX/status/2132535600431739006", headline: "RT @henrycmckenna: \u{1F92F} Sound Smart \u{1F92F}\u{1F914} Joe Burrow And I Had The Same Surprising Revelation\u{1F6A8} Are the Rams hopeless?\u{1F4CA} Did the Cheifs have a playcalling problem?\u{1F4AA} Same old Josh Allen? Same old Bills?\u2B07\uFE0F\u{1F517} For @NFLonFOX \u2B07\uFE0F\u{1F517} https://t.co/xEBsF65E6U\u2014 @NFLonFOX Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-800f5a63b0908a384cbfc50b", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132535121970708525", headline: `"Josh Allen has no fear and we're the same Buffalo Bills..We got it done last night" ~ @DDawkins66 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-39af15b91246f51168a5d78c", league: "Pulse3", sport: "Pulse3", sourceLabel: "mlbtraderumors", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mlbtraderumors" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/mlbtraderumors/status/2132534943125303738", headline: "Live Chat With Former MLB Pitcher Daniel Bard https://t.co/robVhLSHEY\u2014 @mlbtraderumors Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhJOskXQAAvCiw.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d54c02d7f7a3fef090d02cb8", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-23", tweetUrl: "https://x.com/NBA/status/2132534891107459382", headline: "NBA: RT @NBAAllStar: Something\u2019s coming to NBA House in Phoenix\u2026 Stay tuned for more info and get your tickets for All-Star Weekend now! \u{1F39F}\uFE0F:\n\nRT @NBAAllStar: Something\u2019s coming to NBA House in Phoenix\u2026Stay tuned for more info and get your tickets for All-Star Weekend now!\u{1F39F}\uFE0F: https://t.co/NAhHC0k6g2\u2014 @NBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-258e1d7625dd0889c725c071", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/RotoWireNBA/status/2132534623632539686", headline: "@JLew1050 More Details \u{1F449} https://t.co/YRG3cOJEsy\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-729032fb82ecaf0274719a04", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132534582587048068", headline: `"We're always gonna play to our strengths..We have Josh Allen and we have James Cook" @DDawkins66 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dfeb0961646a1951e3303ae5", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/KalshiSports/status/2132534528514375855", headline: "NEW: Carlos Alcaraz has a 66% chance of winning multiple Grand Slams in 2027, via Kalshi:89% \u2014 1+ Win66% \u2014 2+ Wins37% \u2014 3+ Wins12% \u2014 4 Wins\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhIkiaXYAAbYN-.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dfeb0961646a1951e3303ae5", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-25", tweetUrl: "https://x.com/KalshiSports/status/2132534528514375855", headline: "NEW: Carlos Alcaraz has a 66% chance of winning multiple Grand Slams in 2027, via Kalshi:89% \u2014 1+ Win66% \u2014 2+ Wins37% \u2014 3+ Wins12% \u2014 4 Wins\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhIkiaXYAAbYN-.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cda39cadbece19a165c707b9", league: "Pulse3", sport: "Pulse3", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/ChampionsLeague/status/2132534501805011302", headline: "Mbapp\xE9 & Goretzka brilliance in focus \u{1F440} @FedExEurope | #FPZunpacked\u2014 @ChampionsLeague Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c8035f6f0ca94a82cb7df457", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-27", tweetUrl: "https://x.com/NBA/status/2132534430719766854", headline: "\u201CWith the Cup in the books, it\u2019s time to get back to work, and Week 9 (55 games over the next seven days) will be the busiest week of the season to date. The real grind of the season (9 1/2 weeks until All-Star weekend) starts now, and it could separate the great teams from the good ones.\u201DThe Celtics soar into the top five as the Spurs hold firm at No. 1 in @johnschuhmann\u2019s latest @BetMGM Power Rankings.\u2014 @NBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhH7MiXwAAlqDU.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2d6be23b5cc1351fcb63345d", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-28", tweetUrl: "https://x.com/NBA/status/2132534434742096313", headline: "See where all 30 teams stand and get the full breakdown on the NBA App! https://t.co/Bp75jfg9wf\u2014 @NBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4dd9226442231045bd0bc533", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFLonCBS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonCBS" }, embed: { provider: "article", tweetId: "pulse-submenu-3-29", tweetUrl: "https://x.com/NFLonCBS/status/2132534182907670744", headline: "\u201CThat was bad clock management, bad game management by Matt LaFleur.\u201D @LegerDouzable on LaFleur\u2019s decision to attempt a 59-yd field goal up by 10 in the 3rd quarter. #justfootball\u2014 @NFLonCBS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ad18ad415e220ffc0bd605dc", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132533866904887586", headline: '"The Bills fans showed up last night..It felt like a home game and Josh Allen is Josh Allen" ~ @DDawkins66 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-704a531a6ecf5fa910c6af48", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/RapSheet/status/2132533846575083972", headline: "RT @nick_underhill: Jalen Kitna shares his side https://t.co/20DO6f1GQU\u2014 @RapSheet Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b0a76884d3c9fde055295960", league: "Pulse2", sport: "Pulse2", sourceLabel: "sidlowe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sidlowe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/sidlowe/status/2132533830141841788", headline: "Last night police had to wade in when there was a bust up in the tunnel between Jose Bordalas and ... his own technical secretary. This week's column is on the crisis at Getafe, who are not so much bad boys now as just bad. More news BTL as ever https://t.co/Qi02acANfQ\u2014 @sidlowe Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7483e67b425b570a94d4a04b", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/CBSSportsCBB/status/2132533996945096840", headline: "RT @GaryParrishCBS: DAILY COLLEGE BASKETBALL RANKINGS: Here is Monday morning's updated @CBSSports Top 25 And 1 -- with some thoughts on LSU upsetting Houston.1. Texas2. Illinois3. LSU4. Houston5. Michigan State https://t.co/HzYaQnHczN\u2014 @CBSSportsCBB Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ac2299dd210aad41960b77ad", league: "Pulse3", sport: "Pulse3", sourceLabel: "TSN_Sports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TSN_Sports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/TSN_Sports/status/2132533995342528718", headline: "Team USA has announced its 29-player roster for 2027 #WorldJuniors camp\u2026 what are your thoughts? \u{1F440}\u2014 @TSN_Sports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhIXU9XcAAZuCN.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7483e67b425b570a94d4a04b", league: "Pulse4", sport: "Pulse4", sourceLabel: "CBSSportsCBB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsCBB" }, embed: { provider: "article", tweetId: "pulse-submenu-4-20", tweetUrl: "https://x.com/CBSSportsCBB/status/2132533996945096840", headline: "RT @GaryParrishCBS: DAILY COLLEGE BASKETBALL RANKINGS: Here is Monday morning's updated @CBSSports Top 25 And 1 -- with some thoughts on LSU upsetting Houston.1. Texas2. Illinois3. LSU4. Houston5. Michigan State https://t.co/HzYaQnHczN\u2014 @CBSSportsCBB Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-32b30528b6a37412b7211877", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132533411189293058", headline: '"That Indianapolis Colts locker room has responded..I love what I saw from Anthony Richardson and the squad" ~ @DariusJButler #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e3cf00cfd639a585fe6d5b0", league: "Pulse3", sport: "Pulse3", sourceLabel: "TSN_Sports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TSN_Sports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-32", tweetUrl: "https://x.com/TSN_Sports/status/2132533564466151466", headline: "St. Louis\u2019 Ross Johnston has been fined $5,000, the maximum allowable under the CBA, for slashing Tampa Bay\u2019s Lucas Mercuri.\u2014 @TSN_Sports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHpkuXMAEkZia.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ce6aadb387e99800279729a2", league: "Pulse3", sport: "Pulse3", sourceLabel: "nflrums", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "nflrums" }, embed: { provider: "article", tweetId: "pulse-submenu-3-33", tweetUrl: "https://x.com/nflrums/status/2132533467413905892", headline: "\u{1F6A8}\u{1F6A8} #49ers UNC wide receiver Keenan Allen has won his FIRST division title in his 14th season in the #NFL. Allen believes this is the best opportunity he has ever had to win a Super Bowl: \u201CI\u2019ve never been 12-1. Never been a division champ.\u201D\u2014 @nflrums Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhH4TyWcAAehXW.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d99cee86c893e6a477a37ca3", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/Ligue1_ENG/status/2132533459029774821", headline: "That Vitinha celebration hits every time \u{1F1F5}\u{1F1F9}\u26A1\u2014 @Ligue1_ENG Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhH1jCWUAAmWtp.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-281ff556aa0b07e800b67e50", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132532675680342512", headline: "I'm very happy for Anthony Richardson..I was pumped to watch that yesterday #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0902475a2373d87e6f563916", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/YahooSports/status/2132532654784335983", headline: "Ryan Williams has declared for the NFL Draft after three seasons at Alabama.The 19-year-old leaves Tuscaloosa with 2,118 receiving yards, 17 TDs and a college degree.\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHJfNWMAE_fjO.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0902475a2373d87e6f563916", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/YahooSports/status/2132532654784335983", headline: "Ryan Williams has declared for the NFL Draft after three seasons at Alabama.The 19-year-old leaves Tuscaloosa with 2,118 receiving yards, 17 TDs and a college degree.\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHJfNWMAE_fjO.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-22131f8f96335532502df4d8", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-34", tweetUrl: "https://x.com/RotoWireNBA/status/2132532581816058142", headline: "RJ Barrett (hamstring injury management) is out for Monday's game against the Hornets.Via @JLew1050\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHFQfXQAAiXSL.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49369bcfdd2de71e03849565", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-35", tweetUrl: "https://x.com/RotoWireNBA/status/2132532812964106279", headline: "Collin Murray-Boyles (shin) is questionable for Monday's game against Charlotte.Via @JLew1050\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHSvVXwAAtooj.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0902475a2373d87e6f563916", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/YahooSports/status/2132532654784335983", headline: "Ryan Williams has declared for the NFL Draft after three seasons at Alabama.The 19-year-old leaves Tuscaloosa with 2,118 receiving yards, 17 TDs and a college degree.\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhHJfNWMAE_fjO.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bcdd1734ef0751938cff5e38", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFLonCBS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonCBS" }, embed: { provider: "article", tweetId: "pulse-submenu-3-37", tweetUrl: "https://x.com/NFLonCBS/status/2132532641912222074", headline: "\u201CI think [Nick Sirianni] is in trouble.\u201D \u{1F633}Former NFL GM @advancereport explains why the loss to the Colts could weigh heavy on the ownership in Philadelphia. #justfootball\u2014 @NFLonCBS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bcdd1734ef0751938cff5e38", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFLonCBS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonCBS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/NFLonCBS/status/2132532641912222074", headline: "\u201CI think [Nick Sirianni] is in trouble.\u201D \u{1F633}Former NFL GM @advancereport explains why the loss to the Colts could weigh heavy on the ownership in Philadelphia. #justfootball\u2014 @NFLonCBS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f89c69d58ebe0366ad5acbfa", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/TheAthleticFC/status/2132532383253475714", headline: "Arsenal have made Denver Summit head coach Nick Cushing a priority target for their vacant head coach role.Cushing is under contract with the NWSL side until 2028, but Arsenal are prepared to make the financial outlay required to resolve the issue.Arsenal have been processing candidates to replace Renee Slegers and are seeking to have a new head coach in place by the new year.The Women\u2019s Super League side have also held talks with former Washington Spirit head coach Adrian Gonzalez over the position.\u{1F4DD} @megan_feringa and @charlotteharpur \u{1F517}\u2014 @TheAthleticFC Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhGyqNWQAA6Bab.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3933e58d55f01f17fa3e3aad", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-23", tweetUrl: "https://x.com/premierleague/status/2132532321106505775", headline: "Premier League: Saliba or Van Dijk? \u{1F9D0} Who gets your @EASPORTSFC #FC27 Team of the Year vote? \u{1F5F3}\uFE0F\n\nSaliba or Van Dijk? \u{1F9D0}Who gets your @EASPORTSFC #FC27 Team of the Year vote? \u{1F5F3}\uFE0F https://t.co/VXumTY8r8e\u2014 @premierleague Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b090d447bf3b42234cff82ac", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-38", tweetUrl: "https://x.com/RotoWireNFL/status/2132532452652376077", headline: "RotoWire Fantasy Football: More Details \u{1F449}\n\nMore Details \u{1F449} https://t.co/hYAZ1cHpJC\u2014 @RotoWireNFL Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-599aab127dc3e35ed128d52f", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAVolleyball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAVolleyball" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/NCAAVolleyball/status/2132532348025471381", headline: "Only FOUR teams remain. Only ONE will cut down the nets. Be there in San Antonio to see the national champion crowned LIVE!\u{1F39F}\uFE0F https://t.co/YeDWiQgXqM #NCAAWVB\u2014 @NCAAVolleyball Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhG3FZXsAIUiX-.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3933e58d55f01f17fa3e3aad", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-24", tweetUrl: "https://x.com/premierleague/status/2132532321106505775", headline: "Premier League: Saliba or Van Dijk? \u{1F9D0} Who gets your @EASPORTSFC #FC27 Team of the Year vote? \u{1F5F3}\uFE0F\n\nSaliba or Van Dijk? \u{1F9D0}Who gets your @EASPORTSFC #FC27 Team of the Year vote? \u{1F5F3}\uFE0F https://t.co/VXumTY8r8e\u2014 @premierleague Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-716ce0854d040f205c9aefc6", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132532109051093454", headline: "Anthony Richardson goes into Philadelphia and dominates..He's gone to work..He's grown as a player and as a professional #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1973a629ecfb92334d694cb8", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-25", tweetUrl: "https://x.com/Conf_League/status/2132532260167463382", headline: "13 players, including Tolu, Diop and Salah, are one goal behind Niklas Castro in the #UECL goalscoring race \u{1F3AF} #UECLgoalscorers | @Swissquote\u2014 @Conf_League Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1fcb67200ecf25eab109139", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/UnderdogNBA/status/2132532245898359129", headline: "Collin Murray-Boyles (shin) questionable Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ff25c4395c726581d67fc005", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/UnderdogNBA/status/2132532168077533655", headline: "RJ Barrett (hamstring) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-da8805c7592afbb3feb48b13", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/DPWorldTour/status/2132532147533779344", headline: "Points and prize money: See what every player won at the AfrAsia Bank Mauritius Open \u{1F440} #AfrAsiaBankMauritiusOpen https://t.co/GRiBkLunSA\u2014 @DPWorldTour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1cb30420c1ebf11f5a81825f", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFLonCBS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFLonCBS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-29", tweetUrl: "https://x.com/NFLonCBS/status/2132532089455083832", headline: "\u201C[Josh Allen] is the most dangerous weapon in football once he gets outside the pocket.\u201D @LegerDouzable #justfootball\u2014 @NFLonCBS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-370602b70c198c575c6d3837", league: "Pulse4", sport: "Pulse4", sourceLabel: "PremierLacrosse", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PremierLacrosse" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/PremierLacrosse/status/2132531325035028670", headline: "Every lacrosse journey starts somewhere, but it\u2019s the people and community along the way that make it special. @MarcusHolman1 wants to know: Who\u2019s someone the game brought into your life that you\u2019re grateful to have in your corner.Power of Us with @usbank #usbankpartner\u2014 @PremierLacrosse Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7a2dea51a127671024708f96", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132531311994982682", headline: `"I love what Shedeur Sanders and the Cleveland Browns are doing..He's been acing his acing his audition" @DariusJButler #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-31a2ac7b025f3626981e7a0d", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/usatodaysports/status/2132531085200265307", headline: "Josh Allen reminded everyone why he's one of the best quarterbacks in the NFL \u2013 but he had some help from Matt LaFleur. Here's what else stood out. https://t.co/rgJWjQsFQ6\u2014 @usatodaysports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c586f0ce129ae386cbcadd13", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132530426363457571", headline: "Pat McAfee: PERFECT TIMING Shedeur Sanders was DEALIN #PMSLive\n\nPERFECT TIMINGShedeur Sanders was DEALIN #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8f38869c999c5df6bd8a84a", league: "Pulse2", sport: "Pulse2", sourceLabel: "KevinWeekes", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KevinWeekes" }, embed: { provider: "article", tweetId: "pulse-submenu-2-24", tweetUrl: "https://x.com/KevinWeekes/status/2132530441643340084", headline: "@BuffaloSabres and @Senators 2PM EDT @NHLMedia #HockeyX\u2014 @KevinWeekes Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-58bdde5d6eec6dd0b49682fb", league: "Pulse4", sport: "Pulse4", sourceLabel: "NCAAFNation247", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NCAAFNation247" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/NCAAFNation247/status/2132530521200525428", headline: "Kansas State CB JoJo Scott will enter the Transfer Portal\u2014 @NCAAFNation247 Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhFNMUXkAAHxsK.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8e25b87d38c25e19037078d0", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-25", tweetUrl: "https://x.com/awfulannouncing/status/2132530143931273223", headline: "Kansas City radio host Carrington Harrison arrested for DWI https://t.co/RGHf7d187V\u2014 @awfulannouncing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-777a37c587f6c7660f0a7319", league: "Pulse2", sport: "Pulse2", sourceLabel: "ManuelVeth", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ManuelVeth" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/ManuelVeth/status/2132530136675418538", headline: "This week, we cover Deniz Undav\u2019s fitness issues, Igor Matanovic, Leverkusen\u2019s title challenge, Bayern\u2019s three musketeers and Frankfurt\u2019s late charge at Borussia Park.With @DanielWighton , @SBienkowski for @Gegenpress_Pod https://t.co/eIL4Fr6t3g\u2014 @ManuelVeth Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4212e50c2744ed852df9ed5c", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAFighting", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAFighting" }, embed: { provider: "article", tweetId: "pulse-submenu-3-39", tweetUrl: "https://x.com/MMAFighting/status/2132530195945189700", headline: 'Is Diego Lopes really the "perfect" BMF champion? \u{1F4F0} https://t.co/WI340ENhrP\u2014 @MMAFighting Dec 14, 2026', previewImageUrl: "https://pbs.twimg.com/media/HZhE6X7a0AAb5XG.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b14f19aad369834682efe18", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/TheAthletic/status/2132529979514847548", headline: "Stevie Van Zandt, guitarist in Bruce Springsteen\u2019s E Street Band and actor known for \u201CThe Sopranos,\u201D has become one of social media\u2019s favorite NFL analysts.So who does he think are the five most important players on a football team? Read for free: https://t.co/rUXolIxkSD\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2d141b0c3d6c3310db102f23", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/YahooSports/status/2132529954797609301", headline: "Jeremiah Smith earns first team All-American honors at WR alongside Oregon State\u2019s Jesse Legree and Miami\u2019s Malachi Toney \u{1F44F}\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhEsV0WMAA4mZY.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b14f19aad369834682efe18", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/TheAthletic/status/2132529979514847548", headline: "Stevie Van Zandt, guitarist in Bruce Springsteen\u2019s E Street Band and actor known for \u201CThe Sopranos,\u201D has become one of social media\u2019s favorite NFL analysts.So who does he think are the five most important players on a football team? Read for free: https://t.co/rUXolIxkSD\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2d141b0c3d6c3310db102f23", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/YahooSports/status/2132529954797609301", headline: "Jeremiah Smith earns first team All-American honors at WR alongside Oregon State\u2019s Jesse Legree and Miami\u2019s Malachi Toney \u{1F44F}\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhEsV0WMAA4mZY.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aa304f2fee12d9006d4169b2", league: "Pulse2", sport: "Pulse2", sourceLabel: "ManuelVeth", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ManuelVeth" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/ManuelVeth/status/2132529745405604126", headline: "RT @SBienkowski: \u2022 A ray of hope for Schalke\u2022 Mikey Moore thriving in K\xF6ln\u2022 Leipzig in trouble again?\u2022 Dortmund top of the league at Christmas\u2022 Kompany in trouble at BayernAll that and more on this week\u2019s main Bundesliga podcast: https://t.co/RPOzW4zCWC\u2014 @ManuelVeth Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5911ab76a27762b68d7a0e28", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-3-42", tweetUrl: "https://x.com/NFL_Stats/status/2132529551670702476", headline: "Jaxon Smith-Njigba's week 14 stats:\u2022 9 targets\u2022 7 receptions\u2022 171 receiving yards\u2022 3 TDs\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgDbXQXUAAvLdO.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5911ab76a27762b68d7a0e28", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-4-32", tweetUrl: "https://x.com/NFL_Stats/status/2132529551670702476", headline: "Jaxon Smith-Njigba's week 14 stats:\u2022 9 targets\u2022 7 receptions\u2022 171 receiving yards\u2022 3 TDs\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgDbXQXUAAvLdO.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3bdbf7a80e3bb2ea12a443be", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-43", tweetUrl: "https://x.com/RotoWireNBA/status/2132529532208902450", headline: "Payton Pritchard (personal) is out for Monday's game against the Wizards.Via @zm_cox\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhETwUXYAA2WaV.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0a957f3edc62d36e4940163e", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWireNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWireNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-44", tweetUrl: "https://x.com/RotoWireNBA/status/2132529408380407981", headline: "Jayson Tatum (rest) is out for Monday's game against the Wizards.Via @zm_cox\u2014 @RotoWireNBA Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhEMjzXIAAFTjR.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-df430502b936ecc41cbad55e", league: "Pulse4", sport: "Pulse4", sourceLabel: "ufcontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ufcontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-33", tweetUrl: "https://x.com/ufcontnt/status/2132529458510811211", headline: "Alex Pereira took some HUGE shots from Sergei Pavlovich \u{1F633}\u{1F5FF} #UFC335 #UFC #MMA\u2014 @ufcontnt Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a5e6ce3622a0890d7d5cfe5f", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-45", tweetUrl: "https://x.com/UnderdogNBA/status/2132529134010015820", headline: "Mitchell Robinson (rest) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-05de7e5da4e137d0b3d37bfb", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-46", tweetUrl: "https://x.com/UnderdogNBA/status/2132529061004005669", headline: "Payton Pritchard (personal) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a5e6ce3622a0890d7d5cfe5f", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-34", tweetUrl: "https://x.com/UnderdogNBA/status/2132529134010015820", headline: "Mitchell Robinson (rest) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-05de7e5da4e137d0b3d37bfb", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/UnderdogNBA/status/2132529061004005669", headline: "Payton Pritchard (personal) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-93acd115b69bb17f42d37bcd", league: "Pulse2", sport: "Pulse2", sourceLabel: "Marcotti", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Marcotti" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/Marcotti/status/2132528910516814292", headline: "RT @NickyBandini: @Minarzouki @Marcotti @patrickendrick Anyway, you'll all have to make do with my column on the Rome derby for now! https://t.co/xUzqHC3NXa\u2014 @Marcotti Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-90e10933818531642862da48", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/awfulannouncing/status/2132528866224947652", headline: "Update: Dave Portnoy says Netflix\u2019s \u201Clast day to watch\u201D notices were a glitch, and Pardon My Take, Spittin\u2019 Chiclets and The Ryen Russillo Show are staying on Netflix in 2027. https://t.co/NsmoPgjyz2\u2014 @awfulannouncing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-77560aab09f6d46593f907a9", league: "Pulse3", sport: "Pulse3", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/UnderdogNBA/status/2132528916740878778", headline: "Jayson Tatum (rest) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-77560aab09f6d46593f907a9", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-36", tweetUrl: "https://x.com/UnderdogNBA/status/2132528916740878778", headline: "Jayson Tatum (rest) ruled out Monday.\u2014 @UnderdogNBA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-06f7d7bc02a10d3b400acb1d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/SBNation/status/2132528565975728266", headline: "The Jets are quietly putting the pieces together for a brighter future https://t.co/hmPJmPDO6M\u2014 @SBNation Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-12db1fcd3cb58a3cfbad6577", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/awfulannouncing/status/2132528655301779689", headline: "RT @stoolpresidente: Business Update - PMT, Chicklets and Ruessilo will continue to be available on @netflix in 2027. All the twitter finger CEO\u2019s and internet business experts who issued premature \u201CI told you so\u2019s\u201D can now issue a retraction. It was some sort of glitch in the system.\u2014 @awfulannouncing Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg5SqhWYAEVJro.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6a320a63ff4ec8296769578f", league: "Pulse2", sport: "Pulse2", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/MLS/status/2132528635089392048", headline: "RT @MLS_PR: TWO-TIME FIFA WOMEN\u2019S WORLD CUP CHAMPION ASHLYN HARRIS JOINS MLS ON APPLE TV AS STUDIO ANALYST https://t.co/DXvGGTQPoJ\u2014 @MLS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-240f737464a661524a1f655b", league: "Pulse2", sport: "Pulse2", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/F1/status/2132528550427476203", headline: "Here are the nominations for the @cryptocom Overtake of the Year! \u{1F3CE}\uFE0F\u{1F4A8}Who will take the award for the best overtake of 2026? \u{1F440} Cast your vote and make it count \u{1F449} https://t.co/njuwtChYIN #F1\u2014 @F1 Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d03df0521ebf4fa938279419", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-34", tweetUrl: "https://x.com/OneFootball/status/2132528549328462132", headline: "Barcelona not only have an EIGHT POINT gap at the top of LaLiga, but in the combined table of Europe's top five leagues too \u{1F62E}\u200D\u{1F4A8}\u{1F51D}\u{1F447}\u{1F1EA}\u{1F1F8} Real Madrid sit 2nd but still well adrift of Barcelona\u{1F1EE}\u{1F1F9} Unbeaten Lazio lead the way for Serie A\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F} \u{1F1EB}\u{1F1F7} PSG and Arsenal ride solo for France and England\u2014 @OneFootball Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg4nBhWwAAsugg.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2d860bc302f70968e2541b87", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-3-48", tweetUrl: "https://x.com/NFL_Stats/status/2132528708250398757", headline: "RT @OurSf49ers: Brock Purdy is the MVP and leader of the BEST TEAM IN THE NFL! #DKPartner\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-518b91746bd1767107305863", league: "Pulse3", sport: "Pulse3", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/NFL_Stats/status/2132528651518214561", headline: "RT @dwcprodz: So statistically this is on pace to be the best division in NFL history\u2026Bears have to likely win all of those last 3 divisional games if they want to be on top. Can\u2019t slip up once #DKPartner @DKSports\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2d860bc302f70968e2541b87", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-4-37", tweetUrl: "https://x.com/NFL_Stats/status/2132528708250398757", headline: "RT @OurSf49ers: Brock Purdy is the MVP and leader of the BEST TEAM IN THE NFL! #DKPartner\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-518b91746bd1767107305863", league: "Pulse4", sport: "Pulse4", sourceLabel: "NFL_Stats", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NFL_Stats" }, embed: { provider: "article", tweetId: "pulse-submenu-4-38", tweetUrl: "https://x.com/NFL_Stats/status/2132528651518214561", headline: "RT @dwcprodz: So statistically this is on pace to be the best division in NFL history\u2026Bears have to likely win all of those last 3 divisional games if they want to be on top. Can\u2019t slip up once #DKPartner @DKSports\u2014 @NFL_Stats Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6a320a63ff4ec8296769578f", league: "Pulse4", sport: "Pulse4", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-39", tweetUrl: "https://x.com/MLS/status/2132528635089392048", headline: "RT @MLS_PR: TWO-TIME FIFA WOMEN\u2019S WORLD CUP CHAMPION ASHLYN HARRIS JOINS MLS ON APPLE TV AS STUDIO ANALYST https://t.co/DXvGGTQPoJ\u2014 @MLS Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b95a0f9e4b5bc6ab4636880e", league: "Pulse4", sport: "Pulse4", sourceLabel: "SerieA_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SerieA_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/SerieA_EN/status/2132528315554464180", headline: "Lega Serie A: \u{1F9BE}\n\n\u{1F9BE}\u2014 @SerieA_EN Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhDBglW0AABNM1.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7272b86bcbaf73a818c9f836", league: "Pulse4", sport: "Pulse4", sourceLabel: "trboxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "trboxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/trboxing/status/2132528194297422148", headline: "One of the most BRUTAL KOs you\u2019ll ever see @OfficialBNorman \u{1FAE2} #HaneyParo | DEC 19 | @DAZNBoxing\u2014 @trboxing Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:28:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c0010cf98f4609fc82823a82", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132527815018828045", headline: "Pat McAfee: The Seattle Seahawks are ASCENDING Jaxon Smith-Njigba is UNBELIEVABLE #PMSLive\n\nThe Seattle Seahawks are ASCENDINGJaxon Smith-Njigba is UNBELIEVABLE #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fa014e65e69c3dcf04376455", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/UnderdogNFL/status/2132527799688724822", headline: "Rap: Bears TE Stephen Carlson suffered torn ACL.\u2014 @UnderdogNFL Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5161b47ca0048f834ddcbbb4", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/KalshiSports/status/2132527631044136965", headline: "When the Cavs blew a 24-point lead to the Sixers on Opening Night...They haven't recovered since.\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-87eeb0d7b9486bbdf065c5fb", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-35", tweetUrl: "https://x.com/RapSheet/status/2132527686840897730", headline: "Another TE injury for Chicago: #Bears TE Stephen Carlson suffered a torn ACL in Sunday\u2019s win, sources say.The latest Bears tight end to suffer an injury, joining Cole Kmet (ACL) and Colston Loveland (MCL).\u2014 @RapSheet Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhCoTKXUAAZwJR.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-65d1292658e1135be0f37a64", league: "Pulse2", sport: "Pulse2", sourceLabel: "atptour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "atptour" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/atptour/status/2132527671485858110", headline: "Who\u2019s taking home the top spot \u{1F947}You selected the 10 Hot Shot of the Month presented by Yokohama winners. Now it\u2019s time to crown the best of the best. \u{1F451}VOTE here \u{1F5F3}\uFE0F: https://t.co/EAQJNO8u1x #ATPHotShotOfTheMonth | #Partner | #ATPHotShotOfTheYear\u2014 @atptour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89a7192525927c61b10a7a70", league: "Pulse2", sport: "Pulse2", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/MLS/status/2132527661326946390", headline: "Who will join the Wall of Champions next? \u{1F440} @WhitecapsFC host @NERevolution this Friday (9pm ET) in MLS Cup pres. by Audi.\u2014 @MLS Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhAtFIXIAE5EXL.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5161b47ca0048f834ddcbbb4", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/KalshiSports/status/2132527631044136965", headline: "When the Cavs blew a 24-point lead to the Sixers on Opening Night...They haven't recovered since.\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-65d1292658e1135be0f37a64", league: "Pulse4", sport: "Pulse4", sourceLabel: "atptour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "atptour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/atptour/status/2132527671485858110", headline: "Who\u2019s taking home the top spot \u{1F947}You selected the 10 Hot Shot of the Month presented by Yokohama winners. Now it\u2019s time to crown the best of the best. \u{1F451}VOTE here \u{1F5F3}\uFE0F: https://t.co/EAQJNO8u1x #ATPHotShotOfTheMonth | #Partner | #ATPHotShotOfTheYear\u2014 @atptour Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89a7192525927c61b10a7a70", league: "Pulse4", sport: "Pulse4", sourceLabel: "MLS", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MLS" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/MLS/status/2132527661326946390", headline: "Who will join the Wall of Champions next? \u{1F440} @WhitecapsFC host @NERevolution this Friday (9pm ET) in MLS Cup pres. by Audi.\u2014 @MLS Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhAtFIXIAE5EXL.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-36679759d487309704bd3fa1", league: "Pulse4", sport: "Pulse4", sourceLabel: "IMSA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "IMSA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/IMSA/status/2132527434524156056", headline: "\u{1F4F0}: Daytona International Speedway Expands Admission Options for 2027 Rolex 24 At Daytona! https://t.co/WnF8aBO7wM\u2014 @IMSA Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-522efbe006397d4266da4417", league: "Pulse2", sport: "Pulse2", sourceLabel: "BaseballAmerica", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BaseballAmerica" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/BaseballAmerica/status/2132527169373188442", headline: "RT @TulsaDrillers: Baseball America has named the Tulsa Drillers the 2026 MiLB Team of the Year!A season filled with record-breaking moments, historic performances and unforgettable memories!Read more here: https://t.co/pBw5aMhFSo\u2014 @BaseballAmerica Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg_E-lXMAEde1L.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9be569874c500b3eb70697b7", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132526789570494734", headline: "I'm PUMPED for this San Francisco 49ers team #PMSLive #FTTB\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5d8dcb5648eefcc7bec9bf16", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/sportingnews/status/2132526193614135575", headline: "Jake Dickert is Sporting News College Football Coach of the Year for working wonders at Wake Forest https://t.co/wuPwQnwEZA\u2014 @sportingnews Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63d25456ff0db9d1785ac00b", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132526131618406670", headline: "12-1... THAT'S HOW THE WEST WAS WONThe San Francisco 49ers are NFC West champions #PMSLive #FTTB\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6f901f5cc6198caa33741c13", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/usatodaysports/status/2132526051511206226", headline: "St. John Bosco beat De La Salle in the California Open Division state championship. How did that impact our California rankings? https://t.co/gCZ4HnmgLv\u2014 @usatodaysports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5d8dcb5648eefcc7bec9bf16", league: "Pulse2", sport: "Pulse2", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/sportingnews/status/2132526193614135575", headline: "Jake Dickert is Sporting News College Football Coach of the Year for working wonders at Wake Forest https://t.co/wuPwQnwEZA\u2014 @sportingnews Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-08399cd4646efe7dee5ff5cd", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/premierleague/status/2132526032032837635", headline: "Off the line at one end \u{1F90F}A magnificent stop at the other \u{1F9E4}What a passage of play in @LFC v @LUFC \u{1F37F}\u2014 @premierleague Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-08399cd4646efe7dee5ff5cd", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/premierleague/status/2132526032032837635", headline: "Off the line at one end \u{1F90F}A magnificent stop at the other \u{1F9E4}What a passage of play in @LFC v @LUFC \u{1F37F}\u2014 @premierleague Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1f925962e04572d666da8f26", league: "Pulse2", sport: "Pulse2", sourceLabel: "wyshynski", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "wyshynski" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/wyshynski/status/2132525792391254520", headline: "THE LEGEND OF ZELDA, but Anya Taylor-Joy plays Link *and* Zelda. Perfection no notes make it so.\u2014 @wyshynski Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhAp8JWsAAdRqd.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f8d451a6c37eb6ea09cbefe7", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-47", tweetUrl: "https://x.com/SkySportsPL/status/2132526016774177108", headline: "Click here to watch the full interview! https://t.co/RBodk7VMBI\u2014 @SkySportsPL Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6d0f259ea7376951c33b3d11", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132525574606434654", headline: "Pat McAfee: LADIES AND GENTLEMEN.. IT IS TIME FOR THE TOP 5 #PMSLive\n\nLADIES AND GENTLEMEN..IT IS TIME FOR THE TOP 5 #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8d0aebd7a16251f45e3cadee", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132525440506159208", headline: `"I can't wait for this Iowa and Tennessee game..I'm very excited for the environment at Neyland on Saturday" ~ @tyschmit #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cc61b2d6443e749860b7fdde", league: "Pulse4", sport: "Pulse4", sourceLabel: "UnderdogNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "UnderdogNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/UnderdogNFL/status/2132525323518382108", headline: "Tight Ends who lead their team in receiving yards this season:Brock BowersGeorge KittleHarold Fannin Jr.Travis KelceTrey McBrideTyler Warren\u2014 @UnderdogNFL Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZhAPrnWsAE4DLu.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4bc2cd9cfc8dc5e02441191d", league: "Pulse2", sport: "Pulse2", sourceLabel: "spittinchiclets", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spittinchiclets" }, embed: { provider: "article", tweetId: "pulse-submenu-2-43", tweetUrl: "https://x.com/spittinchiclets/status/2132525115686395987", headline: "Ross Johnston has been fined $5,000 for lumber jacking Lucas Mercuri \u{1FA93}\u2014 @spittinchiclets Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4bc2cd9cfc8dc5e02441191d", league: "Pulse4", sport: "Pulse4", sourceLabel: "spittinchiclets", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spittinchiclets" }, embed: { provider: "article", tweetId: "pulse-submenu-4-49", tweetUrl: "https://x.com/spittinchiclets/status/2132525115686395987", headline: "Ross Johnston has been fined $5,000 for lumber jacking Lucas Mercuri \u{1FA93}\u2014 @spittinchiclets Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-38bd7debb45422b100e492dc", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/KalshiSports/status/2132524533651284181", headline: "RT @KalshiNBA: NEW: Victor Wembanyama continues to pull away in the NBA MVP Race, via Kalshi:70% \u2014 Victor Wembanyama18% \u2014 Luka Doncic3% \u2014 Giannis Antetokounmpo2% \u2014 Nikola Jokic2% \u2014 Jayson Tatum\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg-_h5W4AABJ59.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-38bd7debb45422b100e492dc", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-44", tweetUrl: "https://x.com/KalshiSports/status/2132524533651284181", headline: "RT @KalshiNBA: NEW: Victor Wembanyama continues to pull away in the NBA MVP Race, via Kalshi:70% \u2014 Victor Wembanyama18% \u2014 Luka Doncic3% \u2014 Giannis Antetokounmpo2% \u2014 Nikola Jokic2% \u2014 Jayson Tatum\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg-_h5W4AABJ59.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a20958742a0b1b96cc94a6a5", league: "Pulse2", sport: "Pulse2", sourceLabel: "frank_seravalli", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "frank_seravalli" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/frank_seravalli/status/2132524332350153147", headline: "RT @NHLPlayerSafety: St. Louis\u2019 Ross Johnston has been fined $5,000, the maximum allowable under the CBA, for slashing Tampa Bay\u2019s Lucas Mercuri.\u2014 @frank_seravalli Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0eff04a2aa08d8da0578e08e", league: "Pulse2", sport: "Pulse2", sourceLabel: "wyshynski", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "wyshynski" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/wyshynski/status/2132523986789527808", headline: "Ross Johnston of the @StLouisBlues has been fined $5,000 (the maximum allowed under the CBA!) by @NHLPlayerSafety for his two-handed slash on @TBLightning F Lucas Mercuri last night. Johnston was given a 5 min. major and a game misconduct.\u2014 @wyshynski Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f605ca9c226063537fb9d501", league: "Pulse2", sport: "Pulse2", sourceLabel: "NWSL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NWSL" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/NWSL/status/2132523897161433246", headline: "MOM-VP is back! \u{1FA75}KC Current re-sign Championship MVP Vanessa DiBernardo to a one-year deal.\u2014 @NWSL Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg-94GWQAAYUAS.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5440c8909f8a5c478ebb042e", league: "Pulse2", sport: "Pulse2", sourceLabel: "IndyCar", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "IndyCar" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/IndyCar/status/2132523646560227642", headline: "A reunion that was worth the wait \u{1F979}\u2014 @IndyCar Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg9CbyXUAAakNR.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2e6f6a94fbd4c9d57473a352", league: "Pulse2", sport: "Pulse2", sourceLabel: "Matt_Law_DT", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Matt_Law_DT" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/Matt_Law_DT/status/2132523421049512060", headline: "RT @Matt_Law_DT: Chelsea, Arsenal and Leeds among the Premier League and Championship clubs alerted to Oxford United's breakout star #cfc #afc #lufc https://t.co/O1P2oWVh20\u2014 @Matt_Law_DT Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9f8aee958ae078ba87c8ff3", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/TheAthletic/status/2132523037249733023", headline: "RT @PaulTenorio: MLS commissioner Don Garber told me \u201Cno league wants to move a team.\u201D Said they continue to seek a solution. He is \u201Chopeful\u201D but \u201Cnot optimistic\u201D that there is a path there.Asked for more corporate support and said league wants Vancouver to work. https://t.co/4p3wYQ0yGs\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0eed82a213052d22fe85ba04", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132522523086426417", headline: "We've got a BIG ONE tonight between the Pittsburgh Steelers and Jacksonville Jaguars..Monday Night Football is SPECIAL #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d7804e4f34cd1ed39230969d", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/YahooSports/status/2132522242487558273", headline: "The 49ers remain the team to beat in the latest Super Bowl odds \u{1F440}Which team are you taking over San Francisco?\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg9rTRW4AAkOfS.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d164b947a1dd281ec9a01a46", league: "Pulse1", sport: "Pulse1", sourceLabel: "PatMcAfeeShow", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PatMcAfeeShow" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/PatMcAfeeShow/status/2132521573911552301", headline: "Pat McAfee: Hello beautiful people.. IT IS OVERREACTION MONDAY #PMSLive\n\nHello beautiful people..IT IS OVERREACTION MONDAY #PMSLive\u2014 @PatMcAfeeShow Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9012f7ba5eb5117b77a4743f", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/usatodaysports/status/2132521043273068993", headline: "College football monthlong bowl season begins Dec. 15 and will run through the final week of January. What are the best games? We ranked them all. https://t.co/o8ypxuc8IV\u2014 @usatodaysports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T17:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c502dd30db527998ccda68f7", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-35", tweetUrl: "https://x.com/TheAthletic/status/2132520995340841113", headline: "Another Ferrari team principal has come and gone. That leaves Formula 1's most demanding job open again, and one big name is available: Christian Horner.But would he fit within Maranello\u2019s power structure? And would Ferrari want the baggage that comes with him?The Athletic looks at Horner and the other contenders to end a title drought that is closing in on two decades.\u{1F517}\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg34zCXsAAtQfk.jpg", videoUrl: "" }, timestamp: "2026-12-14T17:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-403a4801ef573efa1e7b24e1", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-36", tweetUrl: "https://x.com/YahooSports/status/2132519015692046805", headline: "With Troy Aikman\u2019s ESPN departure approaching, the \u201CMonday Night Football\u201D analyst has brought back his former talent agent, Josh Pyatt of WIN Sports Group, to serve as his manager as he weighs his future career prospects after the Super Bowl \u{1F4DD}For more: https://t.co/wNkFPLNe6I\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg6vmmWgAAkmz_.jpg", videoUrl: "" }, timestamp: "2026-12-14T16:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e507838afd8ebac781451597", league: "Pulse1", sport: "Pulse1", sourceLabel: "BleacherReport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BleacherReport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-37", tweetUrl: "https://x.com/BleacherReport/status/2132518206849855834", headline: "Bleacher Report: There are a few NBA teams that NEED these vets \u{1F440}\u{1F633} Full list and potential destinations here:\n\nThere are a few NBA teams that NEED these vets \u{1F440}\u{1F633}Full list and potential destinations here: https://t.co/haqEIDdgNl\u2014 @BleacherReport Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg5u5lXkAEvED4.jpg", videoUrl: "" }, timestamp: "2026-12-14T16:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ff6a6327db0d2434c563da10", league: "Pulse1", sport: "Pulse1", sourceLabel: "ESPNFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNFC" }, embed: { provider: "article", tweetId: "pulse-submenu-1-38", tweetUrl: "https://x.com/ESPNFC/status/2132517229069578630", headline: "After 27 years as MLS commissioner, Don Garber's tenure is coming to an end.Ahead of his final MLS Cup as commissioner, Garber sat down with @JeffreyCarlisle to discuss the league's growth, the state of soccer in North America, the 2026 FIFA World Cup and much more \u2B07\uFE0F https://t.co/WsZdimpLvo\u2014 @ESPNFC Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2e9d6ee7a1df2a93f3a2e8c2", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-39", tweetUrl: "https://x.com/KalshiSports/status/2132516480495317303", headline: "\u{1F6A8} \u{1D5D7}\u{1D5DC}\u{1D5D7} \u{1D5EC}\u{1D5E2}\u{1D5E8} \u{1D5DE}\u{1D5E1}\u{1D5E2}\u{1D5EA}? \u{1F914}In 2010, FIFA banned the famous \u2018paradinha\u2019 penalty technique, which Neymar helped popularise during his early days at Santos. \u{1F1E7}\u{1F1F7}Players could no longer fake a shot at the end of their run-up to deceive the goalkeeper. \u274C\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8efc072669b80d4219a70dcd", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-40", tweetUrl: "https://x.com/YahooSports/status/2132516157617795563", headline: "Bears LB Devin Bush suffered a torn ACL vs. the Dolphins, per @AdamSchefter. Bush\u2019s season ends with 71 total tackles, 7 tackles for loss and 2 sacks.\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg4JIUXkAA03L2.jpg", videoUrl: "" }, timestamp: "2026-12-14T16:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d7e124105624cb78e94467c2", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-41", tweetUrl: "https://x.com/usatodaysports/status/2132515997265375736", headline: "Collin Klein is shaking up Kansas State's defensive staff after a 4-8 season, parting ways with Jordan Peterson and Tim DeRuyter. https://t.co/9nPy2zgWGI\u2014 @usatodaysports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-727dd693fef755a69fa7e5e5", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-42", tweetUrl: "https://x.com/SBNation/status/2132515966575866317", headline: "Matt LaFleur choked away another big Packers lead, and should be on the hot seat https://t.co/d206OwWPEA\u2014 @SBNation Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8063fa56ae3f6b42c4f1f22a", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-43", tweetUrl: "https://x.com/TheAthletic/status/2132515919473893795", headline: "RT @TheAthleticFC: Cavan Sullivan became a genuine star in 2026, shining for the Philadelphia Union and establishing himself with the USMNT, either side of his 17th birthday.His plan for 2027? To become \u201Cmore of a winner.\u201DSet to join Manchester City when he turns 18, one thing is for certain \u2014 America's \u201Cnext\u201D big thing is already here. @HenryBushnell\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZgOhFIXEAEizBn.jpg", videoUrl: "" }, timestamp: "2026-12-14T16:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a829e52a001e62a45dd00c6e", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-44", tweetUrl: "https://x.com/TheAthletic/status/2132515740653936748", headline: "RT @StevieVanZandt: Good Morning my Football Twitterverse! I'll be hangin' out with two of the coolest dudes in the Universe tonight. I'll see you all there! https://t.co/lEIHfRVwIZ\u2014 @TheAthletic Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e22195fe798a2d830d40e102", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-45", tweetUrl: "https://x.com/KalshiSports/status/2132515325526565137", headline: "Calvin Johnson went for 329 receiving yards one afternoon in Detroit.Megatron is forever underrated.\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e061d8caae69a77e23b4057a", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-46", tweetUrl: "https://x.com/KalshiSports/status/2132515267737772427", headline: "\u{1F6A8} BREAKING! \u{1F92F}Newell's Old Boys are ACTIVELY working to sign Lionel Messi. \u{1F1E6}\u{1F1F7} \u2139\uFE0F @telefoot_TF1\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZg3TaJX0AAILyR.jpg", videoUrl: "" }, timestamp: "2026-12-14T16:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-84f55b75025488801726c5ba", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-47", tweetUrl: "https://x.com/KalshiSports/status/2132514334685491519", headline: "\u{1F1E6}\u{1F1F7} Will we EVER see a better footballer than Lionel Messi? \u{1F410}\u2014 @KalshiSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0632d3fa9677491ce0d0b843", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-48", tweetUrl: "https://x.com/sportingnews/status/2132514284919738706", headline: "NFL power rankings: Chiefs, Patriots stumble; Seahawks, Browns surge for Week 15 https://t.co/SELge3AuzI\u2014 @sportingnews Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c04fbc48cc3293efefbe2d1e", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-49", tweetUrl: "https://x.com/YahooSports/status/2132513655598043506", headline: "Will coaches like Jake Dickert and Lane Kiffin regret leaving their winning situations for more money? \u{1F914} @JoshPateCFB weighs in. (via Yahoo Sports Daily)\u2014 @YahooSports Dec 14, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-14T16:30:00.000Z", sortOrder: 0, momentTier: "feed" }] };
 
 // ../grarf/shared/domain/social/resolvePresentationSocialEventSourceLabel.ts
 init_define_import_meta_env();
