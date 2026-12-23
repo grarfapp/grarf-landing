@@ -50078,7 +50078,7 @@ function ensureLiveTrackTimelineInitialized() {
 ensureLiveTrackTimelineInitialized();
 
 // webapp/desktop-bootstrap.tsx
-var import_react396 = __toESM(require_react());
+var import_react398 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
 // node_modules/react-router/dist/development/index.mjs
@@ -70703,46 +70703,6 @@ function GlobalHeaderTickerFeedLabel() {
     }
   );
 }
-function formatSocialTickerTimestamp(iso) {
-  const trimmed = iso?.trim();
-  if (!trimmed) return null;
-  const ms2 = Date.parse(trimmed);
-  if (!Number.isFinite(ms2)) return null;
-  const deltaMin = Math.round((Date.now() - ms2) / 6e4);
-  if (deltaMin < 1) return "Just now";
-  if (deltaMin < 60) return `${deltaMin}m ago`;
-  const deltaHr = Math.round(deltaMin / 60);
-  if (deltaHr < 48) return `${deltaHr}h ago`;
-  return new Date(ms2).toLocaleDateString(void 0, { month: "short", day: "numeric" });
-}
-function resolveSocialTickerTypeLabel(sourceLabel) {
-  const raw = sourceLabel?.trim() || "SOCIAL";
-  const upper = raw.toUpperCase();
-  if (upper.includes("PULSE")) return "PULSE";
-  if (/^SOCIAL$/i.test(raw)) return "SOCIAL";
-  return "SOCIAL";
-}
-function resolveSocialTickerAttribution(sourceLabel) {
-  const raw = sourceLabel?.trim();
-  if (!raw) return null;
-  const upper = raw.toUpperCase();
-  if (upper.includes("PULSE") || /^SOCIAL$/i.test(raw)) return null;
-  return raw;
-}
-function resolveWrappedCompactTypeLabel(item) {
-  const fromSource = item.sourceLabel?.trim();
-  if (fromSource) return fromSource.toUpperCase().slice(0, 20);
-  switch (item.activityKind) {
-    case "newswire":
-      return "NEWS";
-    case "game_update":
-      return "GAME";
-    case "clip":
-      return "CLIP";
-    default:
-      return "FEED";
-  }
-}
 function waitUntilAdvanceAllowed(isAdvanceBlocked, isCancelled) {
   return new Promise((resolve) => {
     const tick = () => {
@@ -70819,117 +70779,6 @@ function useTickerFadeHoldCycle(onComplete, cycleKey, options) {
     showEnter: phase === "entering",
     showExit: phase === "exiting"
   };
-}
-function GlobalHeaderTickerSocialPreview({
-  item,
-  unavailable,
-  onComplete,
-  onNavigateUrl,
-  holdMs,
-  cycleAdvanceBlocked,
-  postExpanded = false
-}) {
-  const cycleKey = `${item.url}|${item.title}|${item.publishedAt ?? ""}`;
-  const { showEnter, showExit } = useTickerFadeHoldCycle(onComplete, cycleKey, {
-    holdMs,
-    isAdvanceBlocked: cycleAdvanceBlocked
-  });
-  const typeLabel = resolveSocialTickerTypeLabel(item.sourceLabel);
-  const attribution = resolveSocialTickerAttribution(item.sourceLabel);
-  const timestamp = formatSocialTickerTimestamp(item.publishedAt);
-  const metaParts = [attribution, timestamp].filter((part) => Boolean(part));
-  const metaLine = metaParts.length > 0 ? metaParts.join(" \xB7 ") : null;
-  const bodyClassName = "font-normal text-left normal-case";
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
-    "div",
-    {
-      "data-grarf-ticker-social-preview": "",
-      "data-grarf-ticker-post-expanded": postExpanded ? "" : void 0,
-      className: cn2(showEnter && "grarf-ticker-item-enter", showExit && "grarf-ticker-item-exit"),
-      children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#4bc4cc]", children: typeLabel }),
-          metaLine ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "min-w-0 truncate text-[10px] font-medium text-muted-foreground", children: metaLine }) : null
-        ] }),
-        !unavailable && item.url ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-          "a",
-          {
-            href: item.url,
-            rel: "noopener noreferrer",
-            "data-grarf-ticker-social-preview__body": "",
-            className: cn2(bodyClassName, "hover:text-foreground/80"),
-            onClick: (event) => {
-              event.preventDefault();
-              if (onNavigateUrl) {
-                onNavigateUrl(item.url, item.title);
-                return;
-              }
-              navigateToDestination({
-                intent: "NEW_SURFACE",
-                destination: { kind: "webpage", url: item.url, title: item.title },
-                metadata: { source: "global_header_ticker" }
-              });
-            },
-            children: item.title
-          }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { "data-grarf-ticker-social-preview__body": "", className: bodyClassName, children: item.title })
-      ]
-    }
-  );
-}
-function GlobalHeaderTickerWrappedCompactPreview({
-  item,
-  unavailable,
-  onComplete,
-  onNavigateUrl,
-  holdMs,
-  cycleAdvanceBlocked,
-  postExpanded = false
-}) {
-  const cycleKey = `${item.activityKind ?? "compact"}|${item.url}|${item.title}`;
-  const { showEnter, showExit } = useTickerFadeHoldCycle(onComplete, cycleKey, {
-    holdMs,
-    isAdvanceBlocked: cycleAdvanceBlocked
-  });
-  const typeLabel = resolveWrappedCompactTypeLabel(item);
-  const timestamp = formatSocialTickerTimestamp(item.publishedAt);
-  const bodyClassName = "font-normal text-left normal-case";
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
-    "div",
-    {
-      "data-grarf-ticker-wrapped-compact-preview": "",
-      "data-grarf-ticker-post-expanded": postExpanded ? "" : void 0,
-      className: cn2(showEnter && "grarf-ticker-item-enter", showExit && "grarf-ticker-item-exit"),
-      children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground", children: typeLabel }),
-          timestamp ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "min-w-0 truncate text-[10px] font-medium text-muted-foreground", children: timestamp }) : null
-        ] }),
-        !unavailable && item.url ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-          "a",
-          {
-            href: item.url,
-            rel: "noopener noreferrer",
-            "data-grarf-ticker-wrapped-compact-preview__body": "",
-            className: cn2(bodyClassName, "hover:text-foreground/80"),
-            onClick: (event) => {
-              event.preventDefault();
-              if (onNavigateUrl) {
-                onNavigateUrl(item.url, item.title);
-                return;
-              }
-              navigateToDestination({
-                intent: "NEW_SURFACE",
-                destination: { kind: "webpage", url: item.url, title: item.title },
-                metadata: { source: "global_header_ticker" }
-              });
-            },
-            children: item.title
-          }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { "data-grarf-ticker-wrapped-compact-preview__body": "", className: bodyClassName, children: item.title })
-      ]
-    }
-  );
 }
 function GlobalHeaderTickerHeadline({
   item,
@@ -71043,8 +70892,21 @@ function GlobalHeaderTickerHeadline({
     }
   ) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { ref: textRef, className: headlineClassName, children: headlineContent }) }) }) });
 }
-function isUnifiedLiveNowSocialItem(item) {
-  return item.activityKind === "social";
+function GlobalHeaderLiveNowUnifiedTimelinePost({
+  item,
+  onComplete,
+  onNavigateUrl,
+  holdMs,
+  cycleAdvanceBlocked,
+  postExpanded,
+  renderPost
+}) {
+  const cycleKey = `${item.activityId ?? ""}|${item.url}|${item.title}|${item.publishedAt ?? ""}`;
+  const { showEnter, showExit } = useTickerFadeHoldCycle(onComplete, cycleKey, {
+    holdMs,
+    isAdvanceBlocked: cycleAdvanceBlocked
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col justify-start self-stretch", children: renderPost({ item, postExpanded, showEnter, showExit, onNavigateUrl }) });
 }
 function GlobalHeaderNewsTicker({
   className,
@@ -71056,7 +70918,8 @@ function GlobalHeaderNewsTicker({
   rotationIndex,
   onRotationIndexChange,
   autoAdvance = true,
-  postExpanded = false
+  postExpanded = false,
+  renderLiveNowUnifiedPost
 }) {
   const isBottomStrip = appearance === "bottomStrip";
   const extensionBottomStrip = isBottomStrip && isGrarfExtensionRenderer();
@@ -71095,8 +70958,8 @@ function GlobalHeaderNewsTicker({
     setInternalTick((t2) => (t2 + 1) % n2);
   }, [n2, autoAdvance, controlledRotation, onRotationIndexChange, tick]);
   const current = n2 > 0 ? items[tick % n2] : null;
-  const showSocialPreview = Boolean(
-    liveNowUnifiedStrip && current && isUnifiedLiveNowSocialItem(current)
+  const showLiveNowUnifiedTimelinePost = Boolean(
+    liveNowUnifiedStrip && renderLiveNowUnifiedPost && current && !unavailable
   );
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
     "div",
@@ -71154,30 +71017,18 @@ function GlobalHeaderNewsTicker({
                       ),
                       children: "FEED \xB7 waiting for headlines\u2026"
                     }
-                  ) : showSocialPreview ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-                    GlobalHeaderTickerSocialPreview,
+                  ) : liveNowUnifiedStrip && unavailable ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "flex h-full min-h-0 items-start py-[5px] font-normal text-muted-foreground", children: "FEED \xB7 waiting for headlines\u2026" }) : showLiveNowUnifiedTimelinePost ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+                    GlobalHeaderLiveNowUnifiedTimelinePost,
                     {
                       item: current,
-                      unavailable,
                       onComplete: advanceHeadline,
                       onNavigateUrl,
                       holdMs: unifiedHoldMs,
                       cycleAdvanceBlocked: unifiedCycleAdvanceBlocked,
-                      postExpanded
+                      postExpanded,
+                      renderPost: renderLiveNowUnifiedPost
                     },
-                    `social-${tick}-${current.url || current.title}`
-                  ) : liveNowUnifiedStrip ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-                    GlobalHeaderTickerWrappedCompactPreview,
-                    {
-                      item: current,
-                      unavailable,
-                      onComplete: advanceHeadline,
-                      onNavigateUrl,
-                      holdMs: unifiedHoldMs,
-                      cycleAdvanceBlocked: unifiedCycleAdvanceBlocked,
-                      postExpanded
-                    },
-                    `wrapped-${tick}-${current.url || current.title}`
+                    `live-now-${tick}-${current.activityId ?? current.url ?? current.title}`
                   ) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "min-w-0 flex-1", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
                     GlobalHeaderTickerHeadline,
                     {
@@ -88452,7 +88303,7 @@ init_grarfExtensionPresentationClient();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-newswire.json
-var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-23T13:29:25.077Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "Trent McDuffie on Jaxon Smith-Njigba: I've seen it from a distance, excited for the challenge", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/trent-mcduffie-on-jaxon-smith-njigba-ive-seen-it-from-a-distance-excited-for-the-challenge", publishedAt: "2026-12-23T13:15:46.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "Colston Loveland on playing Friday: Could be a Christmas miracle", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/colston-loveland-on-playing-friday-could-be-a-christmas-miracle", publishedAt: "2026-12-23T13:00:12.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Rookie Report Card Dec. 23: Yaxel Landeborg gets an 'A' while AJ Dybatsa is a B+", url: "https://www.nbcsports.com/nba/news/rookie-report-card-dec-23-yaxel-landeborg-gets-an-a-while-aj-dybatsa-is-a-b", publishedAt: "2026-12-23T13:00:00.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "These are the two major ways the Protect College Sports Act will change women\u2019s basketball\u2014and not for the better", url: "https://sports.yahoo.com/womens-college-basketball/articles/two-major-ways-protect-college-130000397.html", publishedAt: "2026-12-23T13:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "What the Protect College Sports Act got right, and Steve Sarkisian's message on Arch Manning", url: "https://sports.yahoo.com/college-football/articles/protect-college-sports-act-got-130000068.html", publishedAt: "2026-12-23T13:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "Chase Young: Cam Jordan taught me to work like a pro, in Washington they just gave it to me", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chase-young-cam-jordan-taught-me-to-work-like-a-pro-in-washington-they-just-gave-it-to-me", publishedAt: "2026-12-23T12:49:17.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "College Basketball Power Rankings: Kentucky enters for the first time this season; UConn, Texas Tech drop out", url: "https://www.cbssports.com/college-basketball/news/college-basketball-power-rankings-kentucky-uconn-texas-tech-drop-out/", publishedAt: "2026-12-23T12:46:57.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "AFC playoff picture: Ranking wild card contenders in Week 16 after Patriots stun Chiefs", url: "https://www.cbssports.com/nfl/news/afc-playoff-picture-ranking-wild-card-contenders-week-16/", publishedAt: "2026-12-23T12:42:10.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Week 16 Super Bowl stock report: Lions become complete team, Bengals go cold in tight division races", url: "https://www.cbssports.com/nfl/news/nfl-week-16-super-bowl-stock-report-lions-bengals-division-races/", publishedAt: "2026-12-23T12:40:04.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Naughty or Nice? Sorting projected playoff teams by Super Bowl chances, with tough call on Chiefs and Lions", url: "https://www.cbssports.com/nfl/news/naughty-or-nice-projected-playoff-teams-super-bowl-chances/", publishedAt: "2026-12-23T12:38:11.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "No. 21 UConn men\u2019s basketball vs. Georgetown | 3:00 p.m., NBC Sports/ Peacock", url: "https://sports.yahoo.com/mens-college-basketball/articles/no-21-uconn-men-basketball-123000100.html", publishedAt: "2026-12-23T12:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "Stanford vs. Oregon State odds, prediction, time: 2026 Poinsettia Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/stanford-oregon-state-odds-prediction-time-2026-poinsettia-bowl-picks/", publishedAt: "2026-12-23T12:29:53.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "\u201CWill Not Watch Another Warriors Game That Steph Curry Isn\u2019t Playing\u201D \u2013 Warriors Fans Give Up After Loss to Mavericks Without 2x MVP", url: "https://sports.yahoo.com/nba/articles/not-watch-another-warriors-game-122101044.html", publishedAt: "2026-12-23T12:21:01.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "Louisiana vs. Jacksonville State odds, prediction, time: 2026 New Orleans Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/louisiana-jacksonville-state-odds-prediction-time-2026-new-orleans-bowl-picks/", publishedAt: "2026-12-23T12:18:31.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "NFL Insider Drops Honest Thoughts on Vikings Loss to Lions", url: "https://sports.yahoo.com/nfl/articles/nfl-insider-drops-honest-thoughts-120046069.html", publishedAt: "2026-12-23T12:00:46.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "Liberty vs. New Mexico Frisco Bowl picks: Mountain West champions face coaching overhaul Wednesday vs. Flames", url: "https://www.cbssports.com/betting/news/liberty-vs-new-mexico-frisco-bowl-picks-mountain-west-champions-face-coaching-overhaul-wednesday-vs-flames/", publishedAt: "2026-12-23T12:00:43.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "Remember a Brewer: Jim Sundberg", url: "https://sports.yahoo.com/mlb/articles/remember-brewer-jim-sundberg-120000372.html", publishedAt: "2026-12-23T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "Former Recruiting Target Back in the Portal This Offseason", url: "https://sports.yahoo.com/college-football/articles/former-recruiting-target-back-portal-115301005.html", publishedAt: "2026-12-23T11:53:01.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "Chiefs News: Andy Reid justified 68-yard field goal attempt", url: "https://sports.yahoo.com/nfl/articles/chiefs-news-andy-reid-justified-114500249.html", publishedAt: "2026-12-23T11:45:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Stanford vs. Oregon State Poinsettia Bowl picks: Old Pac-12 rivals clash in projected shootout Wednesday", url: "https://www.cbssports.com/betting/news/stanford-vs-oregon-state-poinsettia-bowl-picks-old-pac-12-rivals-clash-in-projected-shootout-wednesday/", publishedAt: "2026-12-23T11:42:31.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "Buccaneers Star LT Tristan Wirfs \u2018Strong Candidate\u2019 For Injured Reserve", url: "https://sports.yahoo.com/nfl/articles/buccaneers-star-lt-tristan-wirfs-114121337.html", publishedAt: "2026-12-23T11:41:21.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "The Biggest Sports Media Stories of 2026", url: "https://sports.yahoo.com/sports-business/articles/biggest-sports-media-stories-2026-113000400.html", publishedAt: "2026-12-23T11:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Celtics' 10 Weirdest Stats From Their 10-Game Win Streak Ahead of Blazers", url: "https://www.si.com/nba/celtics/onsi/celtics-10-weirdest-stats-from-their-10-game-win-streak-ahead-of-blazers-01magw2374zd", publishedAt: "2026-12-23T11:30:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "Kevin Durant \u2018Sonics\u2019 Reference After Nike Controversy Gets Hilarious 3-Word Reaction From Tennis Insider", url: "https://sports.yahoo.com/nba/articles/kevin-durant-sonics-reference-nike-112946152.html", publishedAt: "2026-12-23T11:29:46.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "Burnley have transfer embargo lifted", url: "https://sports.yahoo.com/sports-business/articles/burnley-transfer-embargo-lifted-111056837.html", publishedAt: "2026-12-23T11:10:56.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Kirk Cousins, Andre Cisco and Josh Downs on pace to play 18 games this season", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kirk-cousins-andre-cisco-and-josh-downs-on-pace-to-play-18-games-this-season", publishedAt: "2026-12-23T11:10:17.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "Steelers could be forced to sign another quarterback", url: "https://sports.yahoo.com/nfl/articles/steelers-could-forced-sign-another-110659665.html", publishedAt: "2026-12-23T11:06:59.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "Will MLB owners reveal profits? Congress wants answers on lockout", url: "https://sports.yahoo.com/sports-business/articles/mlb-owners-reveal-profits-congress-110348844.html", publishedAt: "2026-12-23T11:03:48.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "Raptors vs. Grizzlies: Toronto Now Has a Big Question to Answer", url: "https://www.si.com/nba/raptors/onsi/raptors-vs-grizzlies-toronto-now-has-a-big-question-to-answer", publishedAt: "2026-12-23T11:00:54.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Prisco's Week 16 NFL picks: Bears, Bills and Seahawks all win close games on Christmas", url: "https://www.cbssports.com/nfl/news/priscos-week-16-nfl-picks-odds-predictions/", publishedAt: "2026-12-23T11:00:18.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Netflix's World Cup deal stirs bipartisan anger among lawmakers", url: "https://www.latimes.com/entertainment-arts/business/story/2026-12-23/netflix-world-cup-deal-lawmakers-free-tv", publishedAt: "2026-12-23T11:00:00.000Z", source: "Latimes" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "Netflix's World Cup deal draws bipartisan fire over big sports events leaving free TV", url: "https://sports.yahoo.com/sports-business/articles/netflixs-world-cup-deal-draws-110000513.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "Bengals News: Crunch time for Dax Hill", url: "https://sports.yahoo.com/nfl/articles/bengals-news-crunch-time-dax-110000615.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "Jayson Tatum is heating up", url: "https://sports.yahoo.com/nba/articles/jayson-tatum-heating-110000109.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "Horse Tracks: Injuries abound for the Broncos", url: "https://sports.yahoo.com/nfl/articles/horse-tracks-injuries-abound-broncos-110000196.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "Avery Johnson at Notre Dame? Sam Leavitt at Ole Miss? Predicting every P4 starting QB in 2027", url: "https://www.nytimes.com/athletic/7881670/2026/12/23/college-football-starting-qb-predictions-2027/", publishedAt: "2026-12-23T10:32:45.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "The NFL\u2019s 2027 QB carousel includes dysfunction in Pittsburgh, an uncertain draft class", url: "https://www.nytimes.com/athletic/7883981/2026/12/23/nfl-qb-free-agents-2027-draft-prospects-steelers/", publishedAt: "2026-12-23T10:30:49.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "2026\u2019s most intriguing sports business storylines, hand-picked by The Athletic\u2019s reporters", url: "https://www.nytimes.com/athletic/7882322/2026/12/23/2026-sports-business-stories-best-list/", publishedAt: "2026-12-23T10:30:35.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "What\u2019s Mike Breen\u2019s \u2018BANG!\u2019 in Italian? NBA calls around the world build new traditions", url: "https://www.nytimes.com/athletic/7870245/2026/12/23/nba-international-broadcasters-catchphrases/", publishedAt: "2026-12-23T10:17:20.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "A peek at 49ers TE George Kittle\u2019s vast jersey collection (and which ones he\u2019s still missing)", url: "https://www.nytimes.com/athletic/7884652/2026/12/23/george-kittle-jersey-collection-49ers/", publishedAt: "2026-12-23T10:15:17.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "NHL trade matchmaker: Predicting where top targets go by the deadline, Part 1", url: "https://www.nytimes.com/athletic/7883750/2026/12/23/nhl-trade-board-matchmaker-nylander-karlsson-ristolainen/", publishedAt: "2026-12-23T10:06:50.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "Leadership Will Be Key In Notre Dame's Matchup With Iowa", url: "https://sports.yahoo.com/college-football/articles/leadership-key-notre-dames-matchup-100035749.html", publishedAt: "2026-12-23T10:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "Grizzlies list Cedric Coward questionable, Jaylen Wells doubtful vs. Raptors", url: "https://sports.yahoo.com/nba/articles/grizzlies-list-cedric-coward-questionable-095851081.html", publishedAt: "2026-12-23T09:58:51.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "\u201CIt\u2019s a Failure in Orchard Park, New York\u201D: Terrell Owens Addresses What Josh Allen Has to Do to Cement Bills Legacy", url: "https://sports.yahoo.com/nfl/articles/failure-orchard-park-york-terrell-093243147.html", publishedAt: "2026-12-23T09:32:43.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "Texans have lost an NFL-high eight games they were favored to win", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/texans-have-lost-an-nfl-high-eight-games-they-were-favored-to-win", publishedAt: "2026-12-23T09:16:14.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "\u201CGonna Have to Do It a Bit Differently\u201D: Jake Dickert Admits His Kid Faced \u201CDNA\u201D Setback in Early Years Playing Sports", url: "https://sports.yahoo.com/college-football/articles/gonna-bit-differently-jake-dickert-090451036.html", publishedAt: "2026-12-23T09:04:51.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "Baseball wants to be the NFL. It should be careful what it wishes for", url: "https://www.theguardian.com/sport/2026/dec/23/mlb-lockout-salary-cap-baseball-owners-nfl-labor", publishedAt: "2026-12-23T09:00:31.000Z", source: "Theguardian" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "Klopp Praises Wirtz\u2019s Surge in Form", url: "https://sports.yahoo.com/soccer/articles/klopp-praises-wirtz-surge-form-090000547.html", publishedAt: "2026-12-23T09:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "Christmas Message From Red Wings: Thanks, Dylan", url: "https://sports.yahoo.com/nhl/articles/christmas-message-red-wings-thanks-090000939.html", publishedAt: "2026-12-23T09:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "Avalanche Player Who Could Catch Connor McDavid", url: "https://sports.yahoo.com/nhl/articles/avalanche-player-could-catch-connor-082351741.html", publishedAt: "2026-12-23T08:23:51.000Z", source: "Yahoo" }] };
+var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-23T13:39:36.009Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "Trent McDuffie on Jaxon Smith-Njigba: I've seen it from a distance, excited for the challenge", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/trent-mcduffie-on-jaxon-smith-njigba-ive-seen-it-from-a-distance-excited-for-the-challenge", publishedAt: "2026-12-23T13:15:46.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "Colston Loveland on playing Friday: Could be a Christmas miracle", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/colston-loveland-on-playing-friday-could-be-a-christmas-miracle", publishedAt: "2026-12-23T13:00:12.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Rookie Report Card Dec. 23: Yaxel Landeborg gets an 'A' while AJ Dybatsa is a B+", url: "https://www.nbcsports.com/nba/news/rookie-report-card-dec-23-yaxel-landeborg-gets-an-a-while-aj-dybatsa-is-a-b", publishedAt: "2026-12-23T13:00:00.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "These are the two major ways the Protect College Sports Act will change women\u2019s basketball\u2014and not for the better", url: "https://sports.yahoo.com/womens-college-basketball/articles/two-major-ways-protect-college-130000397.html", publishedAt: "2026-12-23T13:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "What the Protect College Sports Act got right, and Steve Sarkisian's message on Arch Manning", url: "https://sports.yahoo.com/college-football/articles/protect-college-sports-act-got-130000068.html", publishedAt: "2026-12-23T13:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "Chase Young: Cam Jordan taught me to work like a pro, in Washington they just gave it to me", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chase-young-cam-jordan-taught-me-to-work-like-a-pro-in-washington-they-just-gave-it-to-me", publishedAt: "2026-12-23T12:49:17.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "College Basketball Power Rankings: Kentucky enters for the first time this season; UConn, Texas Tech drop out", url: "https://www.cbssports.com/college-basketball/news/college-basketball-power-rankings-kentucky-uconn-texas-tech-drop-out/", publishedAt: "2026-12-23T12:46:57.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "AFC playoff picture: Ranking wild card contenders in Week 16 after Patriots stun Chiefs", url: "https://www.cbssports.com/nfl/news/afc-playoff-picture-ranking-wild-card-contenders-week-16/", publishedAt: "2026-12-23T12:42:10.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Week 16 Super Bowl stock report: Lions become complete team, Bengals go cold in tight division races", url: "https://www.cbssports.com/nfl/news/nfl-week-16-super-bowl-stock-report-lions-bengals-division-races/", publishedAt: "2026-12-23T12:40:04.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Naughty or Nice? Sorting projected playoff teams by Super Bowl chances, with tough call on Chiefs and Lions", url: "https://www.cbssports.com/nfl/news/naughty-or-nice-projected-playoff-teams-super-bowl-chances/", publishedAt: "2026-12-23T12:38:11.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "No. 21 UConn men\u2019s basketball vs. Georgetown | 3:00 p.m., NBC Sports/ Peacock", url: "https://sports.yahoo.com/mens-college-basketball/articles/no-21-uconn-men-basketball-123000100.html", publishedAt: "2026-12-23T12:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "Stanford vs. Oregon State odds, prediction, time: 2026 Poinsettia Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/stanford-oregon-state-odds-prediction-time-2026-poinsettia-bowl-picks/", publishedAt: "2026-12-23T12:29:53.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "\u201CWill Not Watch Another Warriors Game That Steph Curry Isn\u2019t Playing\u201D \u2013 Warriors Fans Give Up After Loss to Mavericks Without 2x MVP", url: "https://sports.yahoo.com/nba/articles/not-watch-another-warriors-game-122101044.html", publishedAt: "2026-12-23T12:21:01.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "Louisiana vs. Jacksonville State odds, prediction, time: 2026 New Orleans Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/louisiana-jacksonville-state-odds-prediction-time-2026-new-orleans-bowl-picks/", publishedAt: "2026-12-23T12:18:31.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "NFL Insider Drops Honest Thoughts on Vikings Loss to Lions", url: "https://sports.yahoo.com/nfl/articles/nfl-insider-drops-honest-thoughts-120046069.html", publishedAt: "2026-12-23T12:00:46.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "Liberty vs. New Mexico Frisco Bowl picks: Mountain West champions face coaching overhaul Wednesday vs. Flames", url: "https://www.cbssports.com/betting/news/liberty-vs-new-mexico-frisco-bowl-picks-mountain-west-champions-face-coaching-overhaul-wednesday-vs-flames/", publishedAt: "2026-12-23T12:00:43.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "Remember a Brewer: Jim Sundberg", url: "https://sports.yahoo.com/mlb/articles/remember-brewer-jim-sundberg-120000372.html", publishedAt: "2026-12-23T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "Former Recruiting Target Back in the Portal This Offseason", url: "https://sports.yahoo.com/college-football/articles/former-recruiting-target-back-portal-115301005.html", publishedAt: "2026-12-23T11:53:01.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "Chiefs News: Andy Reid justified 68-yard field goal attempt", url: "https://sports.yahoo.com/nfl/articles/chiefs-news-andy-reid-justified-114500249.html", publishedAt: "2026-12-23T11:45:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Stanford vs. Oregon State Poinsettia Bowl picks: Old Pac-12 rivals clash in projected shootout Wednesday", url: "https://www.cbssports.com/betting/news/stanford-vs-oregon-state-poinsettia-bowl-picks-old-pac-12-rivals-clash-in-projected-shootout-wednesday/", publishedAt: "2026-12-23T11:42:31.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "Buccaneers Star LT Tristan Wirfs \u2018Strong Candidate\u2019 For Injured Reserve", url: "https://sports.yahoo.com/nfl/articles/buccaneers-star-lt-tristan-wirfs-114121337.html", publishedAt: "2026-12-23T11:41:21.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "The Biggest Sports Media Stories of 2026", url: "https://sports.yahoo.com/sports-business/articles/biggest-sports-media-stories-2026-113000400.html", publishedAt: "2026-12-23T11:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Celtics' 10 Weirdest Stats From Their 10-Game Win Streak Ahead of Blazers", url: "https://www.si.com/nba/celtics/onsi/celtics-10-weirdest-stats-from-their-10-game-win-streak-ahead-of-blazers-01magw2374zd", publishedAt: "2026-12-23T11:30:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "Kevin Durant \u2018Sonics\u2019 Reference After Nike Controversy Gets Hilarious 3-Word Reaction From Tennis Insider", url: "https://sports.yahoo.com/nba/articles/kevin-durant-sonics-reference-nike-112946152.html", publishedAt: "2026-12-23T11:29:46.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "Burnley have transfer embargo lifted", url: "https://sports.yahoo.com/sports-business/articles/burnley-transfer-embargo-lifted-111056837.html", publishedAt: "2026-12-23T11:10:56.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Kirk Cousins, Andre Cisco and Josh Downs on pace to play 18 games this season", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kirk-cousins-andre-cisco-and-josh-downs-on-pace-to-play-18-games-this-season", publishedAt: "2026-12-23T11:10:17.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "Steelers could be forced to sign another quarterback", url: "https://sports.yahoo.com/nfl/articles/steelers-could-forced-sign-another-110659665.html", publishedAt: "2026-12-23T11:06:59.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "Will MLB owners reveal profits? Congress wants answers on lockout", url: "https://sports.yahoo.com/sports-business/articles/mlb-owners-reveal-profits-congress-110348844.html", publishedAt: "2026-12-23T11:03:48.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "Raptors vs. Grizzlies: Toronto Now Has a Big Question to Answer", url: "https://www.si.com/nba/raptors/onsi/raptors-vs-grizzlies-toronto-now-has-a-big-question-to-answer", publishedAt: "2026-12-23T11:00:54.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Prisco's Week 16 NFL picks: Bears, Bills and Seahawks all win close games on Christmas", url: "https://www.cbssports.com/nfl/news/priscos-week-16-nfl-picks-odds-predictions/", publishedAt: "2026-12-23T11:00:18.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Netflix's World Cup deal stirs bipartisan anger among lawmakers", url: "https://www.latimes.com/entertainment-arts/business/story/2026-12-23/netflix-world-cup-deal-lawmakers-free-tv", publishedAt: "2026-12-23T11:00:00.000Z", source: "Latimes" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "Netflix's World Cup deal draws bipartisan fire over big sports events leaving free TV", url: "https://sports.yahoo.com/sports-business/articles/netflixs-world-cup-deal-draws-110000513.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "Bengals News: Crunch time for Dax Hill", url: "https://sports.yahoo.com/nfl/articles/bengals-news-crunch-time-dax-110000615.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "Jayson Tatum is heating up", url: "https://sports.yahoo.com/nba/articles/jayson-tatum-heating-110000109.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "Horse Tracks: Injuries abound for the Broncos", url: "https://sports.yahoo.com/nfl/articles/horse-tracks-injuries-abound-broncos-110000196.html", publishedAt: "2026-12-23T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "Avery Johnson at Notre Dame? Sam Leavitt at Ole Miss? Predicting every P4 starting QB in 2027", url: "https://www.nytimes.com/athletic/7881670/2026/12/23/college-football-starting-qb-predictions-2027/", publishedAt: "2026-12-23T10:32:45.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "The NFL\u2019s 2027 QB carousel includes dysfunction in Pittsburgh, an uncertain draft class", url: "https://www.nytimes.com/athletic/7883981/2026/12/23/nfl-qb-free-agents-2027-draft-prospects-steelers/", publishedAt: "2026-12-23T10:30:49.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "2026\u2019s most intriguing sports business storylines, hand-picked by The Athletic\u2019s reporters", url: "https://www.nytimes.com/athletic/7882322/2026/12/23/2026-sports-business-stories-best-list/", publishedAt: "2026-12-23T10:30:35.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "What\u2019s Mike Breen\u2019s \u2018BANG!\u2019 in Italian? NBA calls around the world build new traditions", url: "https://www.nytimes.com/athletic/7870245/2026/12/23/nba-international-broadcasters-catchphrases/", publishedAt: "2026-12-23T10:17:20.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "A peek at 49ers TE George Kittle\u2019s vast jersey collection (and which ones he\u2019s still missing)", url: "https://www.nytimes.com/athletic/7884652/2026/12/23/george-kittle-jersey-collection-49ers/", publishedAt: "2026-12-23T10:15:17.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "NHL trade matchmaker: Predicting where top targets go by the deadline, Part 1", url: "https://www.nytimes.com/athletic/7883750/2026/12/23/nhl-trade-board-matchmaker-nylander-karlsson-ristolainen/", publishedAt: "2026-12-23T10:06:50.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "Leadership Will Be Key In Notre Dame's Matchup With Iowa", url: "https://sports.yahoo.com/college-football/articles/leadership-key-notre-dames-matchup-100035749.html", publishedAt: "2026-12-23T10:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "Grizzlies list Cedric Coward questionable, Jaylen Wells doubtful vs. Raptors", url: "https://sports.yahoo.com/nba/articles/grizzlies-list-cedric-coward-questionable-095851081.html", publishedAt: "2026-12-23T09:58:51.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "\u201CIt\u2019s a Failure in Orchard Park, New York\u201D: Terrell Owens Addresses What Josh Allen Has to Do to Cement Bills Legacy", url: "https://sports.yahoo.com/nfl/articles/failure-orchard-park-york-terrell-093243147.html", publishedAt: "2026-12-23T09:32:43.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "Texans have lost an NFL-high eight games they were favored to win", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/texans-have-lost-an-nfl-high-eight-games-they-were-favored-to-win", publishedAt: "2026-12-23T09:16:14.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "\u201CGonna Have to Do It a Bit Differently\u201D: Jake Dickert Admits His Kid Faced \u201CDNA\u201D Setback in Early Years Playing Sports", url: "https://sports.yahoo.com/college-football/articles/gonna-bit-differently-jake-dickert-090451036.html", publishedAt: "2026-12-23T09:04:51.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "Baseball wants to be the NFL. It should be careful what it wishes for", url: "https://www.theguardian.com/sport/2026/dec/23/mlb-lockout-salary-cap-baseball-owners-nfl-labor", publishedAt: "2026-12-23T09:00:31.000Z", source: "Theguardian" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "Klopp Praises Wirtz\u2019s Surge in Form", url: "https://sports.yahoo.com/soccer/articles/klopp-praises-wirtz-surge-form-090000547.html", publishedAt: "2026-12-23T09:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "Christmas Message From Red Wings: Thanks, Dylan", url: "https://sports.yahoo.com/nhl/articles/christmas-message-red-wings-thanks-090000939.html", publishedAt: "2026-12-23T09:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "Avalanche Player Who Could Catch Connor McDavid", url: "https://sports.yahoo.com/nhl/articles/avalanche-player-could-catch-connor-082351741.html", publishedAt: "2026-12-23T08:23:51.000Z", source: "Yahoo" }] };
 
 // ../grarf/desktop/src/lib/newswire/feed/mapPublishedNewswireFeedItem.ts
 init_define_import_meta_env();
@@ -100120,7 +99971,7 @@ function AppShellLayout() {
 
 // ../grarf/desktop/src/pages/HomePage.tsx
 init_define_import_meta_env();
-var import_react364 = __toESM(require_react(), 1);
+var import_react366 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/homeMvp/HomeCenterPanePrimaryNav.tsx
 init_define_import_meta_env();
@@ -107976,9 +107827,9 @@ init_define_import_meta_env();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-timeline-social.json
-var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-23T13:26:24.967Z", events: [{ id: "livetrack-1d91f870c915cca7953e0306", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/FabrizioRomano/status/2135726944603734477", headline: "\u{1F535}\u{1F534} Joan Laporta: \u201CThis team is destined to write the present and future of Bar\xE7a. We\u2019re very proud of Hansi Flick and his staff, who are managing this team masterfully\u201D.\u201CWe have an exciting team with a magnificent combination of experience, youth and talent, with significant involvement from players developed at La Masia\u201D, told Mundo Deportivo.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgVc5XAAAx7A3.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-055e13e6775152ad8246ed7b", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/FabrizioRomano/status/2135726902438494321", headline: "\u{1F535}\u{1F534} Luis Enrique when asked about a possible return to Barcelona: \u201CI really think it\u2019s very difficult, just as I see Guardiola\u2019s return as very difficult. I think the years have passed\u201D.\u201CHansi Flick is doing amazingly. There are also \u2018culer\u2019 coaches, names that appear, such as Cesc F\xE0bregas, Sergio Busquets, and more\u201D, told SER.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgTBoWEAAcgYd.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b4bab12298f518188340314c", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/FabrizioRomano/status/2135726788399530374", headline: "\u{1F534} Senne Lammens on what\u2019s changed under Mauricio Pochettino: \u201CThe training sessions are very different. We also sometimes have double sessions\u201D.\u201CBefore, the gym work was a bit more individual, and everyone did what they wanted to prepare for the match\u201D.\u201CNow, it\u2019s a bit more collective to try to build that chemistry, not only on the pitch but also off it\u201D, told Sky.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgMYKXwAAeT8R.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9dff12aa2610d845cf644e6", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/FabrizioRomano/status/2135726663287574933", headline: "\u{1FA75} Enzo Maresca on Nico O\u2019Reilly signing a new contract at Manchester City: \u201CI think he\u2019s the perfect match between the club and the player!\u201D.\u201CHe\u2019s from the house, from the academy, he loves Man City, and the club loves him, we love him, the supporters love him\u201D.\u201CHe\u2019s a top player, he showed it last season, he\u2019s showing it this season. He managed some injuries at the beginning of the season, now he\u2019s back 100%, you can see how good he is\u201D.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgFC0XcAAV6kY.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-959bc204da1b3d657626f683", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAFighting", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAFighting" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/MMAFighting/status/2135726691096101155", headline: "Jake Paui and Cedric Doumbe are ON POINT for their Christmas Eve boxing clashWho takes it?\u2014 @MMAFighting Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgG4ebYAAV-yV.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fceea2fff2e7ca9d59034ac8", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-4", tweetUrl: "https://x.com/BussinWTB/status/2135726474095132691", headline: "Bussin' With The Boys:\n\nhttps://t.co/fHPAAVyA72\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ebd22f8c2f0206e6fa53db80", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/BussinWTB/status/2135726299910172908", headline: "The Locker Room NFL Predictions Week 16 is LIVE EVERYWHERE \u{1F3A7}\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOfwBZWkAAcCE1.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-560761dc14e26a7c73ea5754", league: "Pulse2", sport: "Pulse2", sourceLabel: "brfootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "brfootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/brfootball/status/2135725974209909228", headline: "Piero Hincapi\xE9 has signed a contract extension with Arsenal through 2032 \u270D\uFE0F\u{1F1EA}\u{1F1E8}\u2014 @brfootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOfcblXIAA76Ck.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b36934bee8b8778d8ff8c3a", league: "Pulse2", sport: "Pulse2", sourceLabel: "espn", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "espn" }, embed: { provider: "article", tweetId: "pulse-submenu-2-7", tweetUrl: "https://x.com/espn/status/2135725781561332030", headline: "RT @ESPNNBA: Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @espn Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c1f4c65a00a30c67978f2f2", league: "Pulse2", sport: "Pulse2", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/sportingnews/status/2135725735612481600", headline: "Most QB losses in NFL history: Where Matthew Stafford, others rank among NFL's biggest losers all time https://t.co/OYA3BwNgNV\u2014 @sportingnews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c1f4c65a00a30c67978f2f2", league: "Pulse3", sport: "Pulse3", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-3-1", tweetUrl: "https://x.com/sportingnews/status/2135725735612481600", headline: "Most QB losses in NFL history: Where Matthew Stafford, others rank among NFL's biggest losers all time https://t.co/OYA3BwNgNV\u2014 @sportingnews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5da36bea6a8dbf697f355eec", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/janufooty/status/2135725084694462518", headline: "Okay my dumb ass said not the Big 3 and left Grimaldo in there\u{1F602}Let's leave him out for Carlos Romero\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3cbf574489f4c57287c5db6", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-2", tweetUrl: "https://x.com/MMAJunkie/status/2135724699241894202", headline: "Henry Cejudo takes umbrage with several UFC champions averaging one fight a year https://t.co/2MyCXNBs3v\u2014 @MMAJunkie Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-994a4aa67a310597c9b79a11", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/premierleague/status/2135724492924362923", headline: "Premier League: Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C} \u{1F517}\n\nTwo goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u{1F517} https://t.co/E0jgjx9pE6\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-994a4aa67a310597c9b79a11", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-1", tweetUrl: "https://x.com/premierleague/status/2135724492924362923", headline: "Premier League: Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C} \u{1F517}\n\nTwo goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u{1F517} https://t.co/E0jgjx9pE6\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-3", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b44c0ab452b5ce1f54d11b0", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-2", tweetUrl: "https://x.com/cricbuzz/status/2135724185356062995", headline: "Who's struck the fastest century in each T20 league?Find out below \u23EC Images are representative\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOdkX_a0AEJmFc.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a321fc0be2e70bdca1de7eba", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAFighting", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAFighting" }, embed: { provider: "article", tweetId: "pulse-submenu-3-4", tweetUrl: "https://x.com/MMAFighting/status/2135723350945313268", headline: "Morning Report | Marc Goddard explains \u2018more affirmative action\u2019 in punishing fouls in MMA https://t.co/1hb0u3CU9W\u2014 @MMAFighting Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4a084c7b8f8043643b204994", league: "Pulse3", sport: "Pulse3", sourceLabel: "mmamania", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mmamania" }, embed: { provider: "article", tweetId: "pulse-submenu-3-5", tweetUrl: "https://x.com/mmamania/status/2135723350555246914", headline: "Dustin Poirier opens up on brain damage, mood swings, and the cost of a 20 year MMA career https://t.co/MjwGk1r1ZV\u2014 @mmamania Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse2", sport: "Pulse2", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse3", sport: "Pulse3", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e09701f112ebb099b7b06891", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/Ligue1_ENG/status/2135722865534349671", headline: "\u{1F381} GIVEAWAY TIME \u{1F6A8} Here's your chance to win a signed Ayase Ueda shirt! \u{1F60D} To enter \u{1F447} \u{1F44B} Follow @Ligue1_ENG \u2764\uFE0F Like and RT this post \u{1F4AC} Reply with \u2018UEDA\u2019 Good luck! \u{1F4AF}\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOcbi2WQAAAdlM.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d305d9353c837c9ee94eb08a", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/Ligue1_ENG/status/2135722982148551052", headline: "@losclive @LOSC_EN @jfa_samuraiblue The winner will be announced on December 30th. Stay tuned! \u{1F440}\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse4", sport: "Pulse4", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9673d4159d052ba04ad67728", league: "Pulse2", sport: "Pulse2", sourceLabel: "MiguelDelaney", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MiguelDelaney" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/MiguelDelaney/status/2135722664589467974", headline: "Latest Copa Independent podcast on how football changed in 2026 https://t.co/dtdQmwcuLa\u2014 @MiguelDelaney Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f08486b7648a1d8bb0504ee", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-13", tweetUrl: "https://x.com/OneFootball/status/2135722592271278317", headline: "Gennaro Gattuso just continues to prove the doubters wrong \u{1F90C}\u{1F5E3}\uFE0F \u201CThey said I wasn\u2019t capable of wearing the Milan shirt. I wrote important pages with Milan, I became, I think, one of the best ball-winning midfielders in the world.\u201D He said after winning the Supercoppa Italiana with Lazio \u{1F3C6}\u201CAnd then as a coach I\u2019ve carried that label with me, but it\u2019s fine \u2014 there\u2019s time. I hope God gives me the strength and the health, and then the rest we\u2019ll go and conquer.\u201CHard work has never scared me; I have passion and we move forward.\u201D \u{1F624}\u{1F976}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN3RV5WMAAU5xr.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f08486b7648a1d8bb0504ee", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/OneFootball/status/2135722592271278317", headline: "Gennaro Gattuso just continues to prove the doubters wrong \u{1F90C}\u{1F5E3}\uFE0F \u201CThey said I wasn\u2019t capable of wearing the Milan shirt. I wrote important pages with Milan, I became, I think, one of the best ball-winning midfielders in the world.\u201D He said after winning the Supercoppa Italiana with Lazio \u{1F3C6}\u201CAnd then as a coach I\u2019ve carried that label with me, but it\u2019s fine \u2014 there\u2019s time. I hope God gives me the strength and the health, and then the rest we\u2019ll go and conquer.\u201CHard work has never scared me; I have passion and we move forward.\u201D \u{1F624}\u{1F976}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN3RV5WMAAU5xr.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-646a6e6286c5ca9b17b6d0a7", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-14", tweetUrl: "https://x.com/awfulannouncing/status/2135722569915416870", headline: "CBS Sports Golazo Network is building a home for U.S. soccer fans https://t.co/bKdfxXqeq0\u2014 @awfulannouncing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c21d73a07cd4031ffc77d07", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/TheAthleticFC/status/2135722466727051773", headline: "A few days before October\u2019s La Liga Clasico between Barcelona and Real Madrid, a spray painted mural appeared in the Catalan capital.It showed Lamine Yamal and Kylian Mbappe kissing.TVBoy, the street artist behind the work, told @Laia_Cervello about his aims for the piece \u2014 and his previous works featuring Cristiano Ronaldo and Lionel Messi.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNiurtWIAAzv5m.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c21d73a07cd4031ffc77d07", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-8", tweetUrl: "https://x.com/TheAthleticFC/status/2135722466727051773", headline: "A few days before October\u2019s La Liga Clasico between Barcelona and Real Madrid, a spray painted mural appeared in the Catalan capital.It showed Lamine Yamal and Kylian Mbappe kissing.TVBoy, the street artist behind the work, told @Laia_Cervello about his aims for the piece \u2014 and his previous works featuring Cristiano Ronaldo and Lionel Messi.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNiurtWIAAzv5m.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7b377f29bb7cee92b88cf50a", league: "Pulse4", sport: "Pulse4", sourceLabel: "SerieA_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SerieA_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-6", tweetUrl: "https://x.com/SerieA_EN/status/2135722401979929076", headline: "Rino masterclass \u{1F3C6} #EASPORTSFCSupercup #InterLazio\u2014 @SerieA_EN Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaObOBZW8AARMcU.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0374655c8c29cb08db1ea571", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/usatodaysports/status/2135722231586001406", headline: "Jake Paul wants the big fights and s world title, but those options are on hold as he returns from a broken jaw to face French kickboxer Cedric Doumbe. https://t.co/DumfhmVX5M\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6b8991e4b6bb81a66055368c", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/premierleague/status/2135722096399397120", headline: "Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3bbeb35bf46f3bb96abe123", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-2-17", tweetUrl: "https://x.com/GolfDigest/status/2135722088162087079", headline: "Players-Distance irons might offer the perfect combination of distance, forgiveness, control, and feel every golfer wants. https://t.co/OQB6JgewBy\u2014 @GolfDigest Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fefd1aa17f94105510c004e1", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/DAZNBoxing/status/2135722102120726925", headline: `"He lost his pen!" Kell Brook explains his 'bad blood' with Chris Eubank Jr \u{1FA78}\u{1F4A5} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8ddfd2efb15b62bc5f487de", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-10", tweetUrl: "https://x.com/ESPNNBA/status/2135722092523868263", headline: "Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @ESPNNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3bbeb35bf46f3bb96abe123", league: "Pulse3", sport: "Pulse3", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-3-11", tweetUrl: "https://x.com/GolfDigest/status/2135722088162087079", headline: "Players-Distance irons might offer the perfect combination of distance, forgiveness, control, and feel every golfer wants. https://t.co/OQB6JgewBy\u2014 @GolfDigest Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-12", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8477ec66983c36839631763a", league: "Pulse4", sport: "Pulse4", sourceLabel: "SixNationsRugby", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SixNationsRugby" }, embed: { provider: "article", tweetId: "pulse-submenu-4-7", tweetUrl: "https://x.com/SixNationsRugby/status/2135722274208547155", headline: "POV: Arguing with the family over Christmas over the laws of rugby #GuinnessM6N #Since1883\u2014 @SixNationsRugby Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-861b7f53a1195ac1cdb80305", league: "Pulse4", sport: "Pulse4", sourceLabel: "SixNationsRugby", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SixNationsRugby" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/SixNationsRugby/status/2135722211679830211", headline: "POV: Arguing with the family over Christmas over the laws of rugby #GuinnessM6N #Since1883\u2014 @SixNationsRugby Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fefd1aa17f94105510c004e1", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-9", tweetUrl: "https://x.com/DAZNBoxing/status/2135722102120726925", headline: `"He lost his pen!" Kell Brook explains his 'bad blood' with Chris Eubank Jr \u{1FA78}\u{1F4A5} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8ddfd2efb15b62bc5f487de", league: "Pulse4", sport: "Pulse4", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-10", tweetUrl: "https://x.com/ESPNNBA/status/2135722092523868263", headline: "Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @ESPNNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-975fd783bf7f1d416c9745ae", league: "Pulse2", sport: "Pulse2", sourceLabel: "ManuelVeth", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ManuelVeth" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/ManuelVeth/status/2135721846972817758", headline: "Manuel Veth: Who Ruled the Bundesliga? @Gegenpress_Pod\u2019s Year-End Awards With @DanielWighton and @SBienkowski\n\nWho Ruled the Bundesliga? @Gegenpress_Pod\u2019s Year-End AwardsWith @DanielWighton and @SBienkowski https://t.co/XuBnwV9JtE\u2014 @ManuelVeth Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-272e384b71eee82879b62bbd", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-13", tweetUrl: "https://x.com/CFBAlerts_/status/2135722040501883144", headline: "Polar Express x CFP Quarterfinals \u2744\uFE0F\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-272e384b71eee82879b62bbd", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-12", tweetUrl: "https://x.com/CFBAlerts_/status/2135722040501883144", headline: "Polar Express x CFP Quarterfinals \u2744\uFE0F\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-14", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-15", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a23950531782d85ef1b0e7b0", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/janufooty/status/2135720372402282919", headline: "Zabiri and Vicente have no peers in my eyes so they don't get alternates\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a44f65aed900470ccc11c235", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/janufooty/status/2135720300654575920", headline: "Heavily biased to my viewing/but it is what it isMany names miss out/but it is what it is\u2014 @janufooty Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaSWqa8AA5uXN.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-de754cbe04736b0917b5f2de", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/tntsports/status/2135719879915241516", headline: "Toughest opponent \u{1F4AA} Best match ever played? \u{1F3C6} Dream Celebrity partner \u{1F929} Carlos Alcaraz reveals all \u{1F440}\u2014 @tntsports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d0bbc48be0499b0a4b653be5", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-15", tweetUrl: "https://x.com/cricbuzz/status/2135719914749194433", headline: "An early Christmas present for Indian fans? \u{1F381}\u{1F1EE}\u{1F1F3}India eye a series-clinching win!Catch @bhogleharsha, @imohitsharma18 & @gauravkapur on Cricbuzz Live!\u23F0 Tomorrow, 6:25 PM IST #INDvSL\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOZ3MdbcAAHLAH.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-03406422c886c76082fb17b4", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/premierleague/status/2135719627783090372", headline: "Premier League: White \u{1F91D} Hincapie In perfect harmony \u{1F3B6} @arsenal\n\nWhite \u{1F91D} HincapieIn perfect harmony \u{1F3B6} @arsenal\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-03406422c886c76082fb17b4", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-16", tweetUrl: "https://x.com/premierleague/status/2135719627783090372", headline: "Premier League: White \u{1F91D} Hincapie In perfect harmony \u{1F3B6} @arsenal\n\nWhite \u{1F91D} HincapieIn perfect harmony \u{1F3B6} @arsenal\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6a0afa89390b958d8cb6c1b5", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAUNCENSORED1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAUNCENSORED1" }, embed: { provider: "article", tweetId: "pulse-submenu-3-17", tweetUrl: "https://x.com/MMAUNCENSORED1/status/2135718439931310485", headline: "Shara Magomedov after he pulled out against Israel Adesanya \u{1F440}\u{1F4AA}\u{1F3FE}\u2014 @MMAUNCENSORED1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63b4e39330171b8ca918ca60", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/TheAthletic/status/2135717643407577422", headline: "Jake Paul has more than 70 million social media followers, funds around 70 companies and has a team of AI bots - his \u201Cninjas\u201D - who are tracking every minute of his business life.When it comes to describing exactly what he does, he prefers to keep it broad. \u201CThere are so many things on the list. But I would say overall it\u2019s entertainment business entrepreneur... Like an enter-preneur, something like that.\u201DBefore Paul steps into the ring for what could be the final time in his boxing career, he spoke with @SarahShepSport:\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOX2yGXQAAYvLL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d631a09d785308dfdf747807", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-23", tweetUrl: "https://x.com/RapSheet/status/2135717631512502456", headline: "From The Insiders on @nflnetwork: Once again, the #49ers face injury questions at the WR position.\u2014 @RapSheet Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c9111704ef3a5debc3f3fc05", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-18", tweetUrl: "https://x.com/CFBAlerts_/status/2135717684016767407", headline: "That sophomore finished the season as Washington's leading receiver with 1,123 yards, on 72 catches and 6 TDs.He made this one while falling to the ground in double coverage, and it gave him more receiving yards than any other Husky this year.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63b4e39330171b8ca918ca60", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/TheAthletic/status/2135717643407577422", headline: "Jake Paul has more than 70 million social media followers, funds around 70 companies and has a team of AI bots - his \u201Cninjas\u201D - who are tracking every minute of his business life.When it comes to describing exactly what he does, he prefers to keep it broad. \u201CThere are so many things on the list. But I would say overall it\u2019s entertainment business entrepreneur... Like an enter-preneur, something like that.\u201DBefore Paul steps into the ring for what could be the final time in his boxing career, he spoke with @SarahShepSport:\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOX2yGXQAAYvLL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aea901b94c86553d4c5dd4fc", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-20", tweetUrl: "https://x.com/CFBAlerts_/status/2135717633915846744", headline: "That's AP second-team All-American safety Alex McLaughlin, who was named the Independence Bowl's Most Outstanding Defensive Player.He finished the season with 97 tackles, 11 tackles for loss, 4 sacks and 3 interceptions. He's the first Washington defender named an AP All-American since 2018.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a89fe38d503bbefd7bcb4b27", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-21", tweetUrl: "https://x.com/TheAthleticNFL/status/2135717560549318663", headline: "The Colts might have the worst QB situation in the NFL ahead of an offseason with fewer answers at the position than questions. https://t.co/zpUbHXdSSG\u2014 @TheAthleticNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c9111704ef3a5debc3f3fc05", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/CFBAlerts_/status/2135717684016767407", headline: "That sophomore finished the season as Washington's leading receiver with 1,123 yards, on 72 catches and 6 TDs.He made this one while falling to the ground in double coverage, and it gave him more receiving yards than any other Husky this year.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aea901b94c86553d4c5dd4fc", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/CFBAlerts_/status/2135717633915846744", headline: "That's AP second-team All-American safety Alex McLaughlin, who was named the Independence Bowl's Most Outstanding Defensive Player.He finished the season with 97 tackles, 11 tackles for loss, 4 sacks and 3 interceptions. He's the first Washington defender named an AP All-American since 2018.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-179a12d51b972c67fa78e8c8", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/CFBAlerts_/status/2135717540869313008", headline: "He was a first-team All-Ivy pick who led the Ivy League in receiving yards, and his 12 TD catches ranked third in the FCS.He set Columbia freshman records for catches, yards and TD catches, and those 12 scores already rank eighth on the program's career list.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dfde5fe99cb6ff0264b4e86d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-23", tweetUrl: "https://x.com/TheAthleticNHL/status/2135717308501049732", headline: "How did the NHL miss the star Hutson brothers? The short answer is size, but maybe that way of thinking is going away now. https://t.co/kL0GJPsU86\u2014 @TheAthleticNHL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-225fdbf70cb0e9e19acd4a8d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/TheAthleticNBA/status/2135717308421333236", headline: "On Tuesday, the Philadelphia 76ers forward posted his latest thoughts about Nike on X. Brown has a tense history with the shoe company. https://t.co/AwVkk9Nwbo\u2014 @TheAthleticNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-179a12d51b972c67fa78e8c8", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-19", tweetUrl: "https://x.com/CFBAlerts_/status/2135717540869313008", headline: "He was a first-team All-Ivy pick who led the Ivy League in receiving yards, and his 12 TD catches ranked third in the FCS.He set Columbia freshman records for catches, yards and TD catches, and those 12 scores already rank eighth on the program's career list.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-225fdbf70cb0e9e19acd4a8d", league: "Pulse4", sport: "Pulse4", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-20", tweetUrl: "https://x.com/TheAthleticNBA/status/2135717308421333236", headline: "On Tuesday, the Philadelphia 76ers forward posted his latest thoughts about Nike on X. Brown has a tense history with the shoe company. https://t.co/AwVkk9Nwbo\u2014 @TheAthleticNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c1feb30e318d54722efdc19b", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/usatodaysports/status/2135717089386144230", headline: "A Lions fan is having some fun with a campaign to get rival Bears' QB Caleb Williams a Pro Bowl honor that could affect Chicago's salary cap next season. https://t.co/cvcExR7tr1\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f04d2ad9cd8addd9ad1bf7ae", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-24", tweetUrl: "https://x.com/RapSheet/status/2135717166385086766", headline: "From The Insiders on @nflnetwork: Will Howard makes his first start for the #Steelers on Sunday.\u2014 @RapSheet Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f761d6b39352dc95af605768", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-25", tweetUrl: "https://x.com/premierleague/status/2135716822234304839", headline: "RT @Arsenal: Finding his home at Arsenal \u2764\uFE0F Piero Hincapie has signed a new deal with the club \u{1F1EA}\u{1F1E8}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f761d6b39352dc95af605768", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/premierleague/status/2135716822234304839", headline: "RT @Arsenal: Finding his home at Arsenal \u2764\uFE0F Piero Hincapie has signed a new deal with the club \u{1F1EA}\u{1F1E8}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-50cc6bc613eb4c92d2efa64d", league: "Pulse2", sport: "Pulse2", sourceLabel: "FieldYates", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FieldYates" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/FieldYates/status/2135716553165566135", headline: "It's the holiday season, so on a new First Draft @MelKiperESPN and I talked through some of the items on our football wishlist: https://t.co/EKEVr5Y7TJ\u2014 @FieldYates Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOW4PyXUAENMz6.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e14146d531beb489d90dbd80", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/SBNation/status/2135716051270897824", headline: "What\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/cWayz1Kdv5\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e14146d531beb489d90dbd80", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-25", tweetUrl: "https://x.com/SBNation/status/2135716051270897824", headline: "What\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/cWayz1Kdv5\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6d82325d745a3a193384b060", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/SBNationNFL/status/2135716050931269987", headline: "SB Nation NFL \u{1F3C8}: What\u2019s the Vikings\u2019 ceiling with Kirk Cousins?\n\nWhat\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/c7cPnP5Aej\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-433ce6091eb4d1a6ecf8a2b5", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/OneFootball/status/2135715293565428180", headline: "17 major honours and counting for Lazio \u{1F3C6}\u{1FA75}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN25lrW4AAoJat.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-433ce6091eb4d1a6ecf8a2b5", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-27", tweetUrl: "https://x.com/OneFootball/status/2135715293565428180", headline: "17 major honours and counting for Lazio \u{1F3C6}\u{1FA75}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN25lrW4AAoJat.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e7936325af5824ee32eda073", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/TheAthleticFC/status/2135714916275290542", headline: "What will Roberto Martinez give the USMNT that Mauricio Pochettino didn't? @HenryBushnell\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e7936325af5824ee32eda073", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-28", tweetUrl: "https://x.com/TheAthleticFC/status/2135714916275290542", headline: "What will Roberto Martinez give the USMNT that Mauricio Pochettino didn't? @HenryBushnell\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a582a9d14b2344fa889d5a8b", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/Conf_League/status/2135715031866032342", headline: "Daniel Adjessa dropping the golf celebration \u{1F3CC}\uFE0F #UECL\u2014 @Conf_League Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7613baea6cb0b458663581af", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/premierleague/status/2135714539677106444", headline: "Premier League: The Flo show \u{1F3AC} \u{1F534} @LFC\n\nThe Flo show \u{1F3AC}\u{1F534} @LFC\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6e14954f7ffa393148f64563", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-29", tweetUrl: "https://x.com/MMAJunkie/status/2135714716387340488", headline: "Jake Paul weighs in at 200 pounds, erupts on scale https://t.co/B1mQPeWC2C\u2014 @MMAJunkie Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a680f524c1d28d38304eaed9", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/ICC/status/2135714564679647469", headline: "Recalled spinner Todd Murphy thinks he can make an immediate impact should he win selection for the crucial Boxing Day #WTC27 Test against New Zealand \u{1F4AA} https://t.co/1JhW7Fg7Ak\u2014 @ICC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7613baea6cb0b458663581af", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-24", tweetUrl: "https://x.com/premierleague/status/2135714539677106444", headline: "Premier League: The Flo show \u{1F3AC} \u{1F534} @LFC\n\nThe Flo show \u{1F3AC}\u{1F534} @LFC\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7a991e7299aaca315095f8b9", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/premierleague/status/2135712565309460684", headline: "Premier League: RT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605} Get all the GW17 team news with Matchday Live \u{1F449}\n\nRT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605}Get all the GW17 team news with Matchday Live \u{1F449} https://t.co/uoTUB2HdLK\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORvPFWcAAXZCE.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7a991e7299aaca315095f8b9", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-25", tweetUrl: "https://x.com/premierleague/status/2135712565309460684", headline: "Premier League: RT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605} Get all the GW17 team news with Matchday Live \u{1F449}\n\nRT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605}Get all the GW17 team news with Matchday Live \u{1F449} https://t.co/uoTUB2HdLK\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORvPFWcAAXZCE.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-da3c41759b41ef81db1f34de", league: "Pulse4", sport: "Pulse4", sourceLabel: "Bundesliga_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Bundesliga_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/Bundesliga_EN/status/2135712483197493282", headline: "Today's Bundesliga advent calender giveway \u{1F384}\u{1F60D} https://t.co/VjBRDUx2h3\u2014 @Bundesliga_EN Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOSZIrWUAAgHCL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-572d5054a9f05b2c3c95f170", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/usatodaysports/status/2135712065771675823", headline: "The New York Knicks have lost eight of their past 11 games. Has the championship window already closed? https://t.co/2s867SzQNo\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-37451bb6c253bb65907992c8", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/AdamSchefter/status/2135712222198305068", headline: `Adam Schefter: RT @Schwarzenegger: Before I ever set foot in America, I knew Clint Eastwood. I was a teenager in Austria, lifting weights and dreaming, and there he was on the screen in those westerns. The poncho. The cigar. The squint. He barely said a word, and you couldn't look at anybody else. When I moved to America and wore cowboy boots everywhere, I was thinking of Clint. When I made my move into movies, people asked me what I wanted to be. I told them I wanted to be another Clint Eastwood. Of course, they thought I was crazy. This Austrian accent would never work. There was no other Clint Eastwood. They were wrong about the accent, but they were right about that. And I chased him any
+var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-23T13:37:18.219Z", events: [{ id: "livetrack-4a1f7fb6ed30620b88d490a6", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/YahooSports/status/2135728386630713510", headline: "Six years ago today, Anthony Edwards, Tyrese Haliburton and LaMelo Ball made their NBA debuts after the pandemic pushed opening week to December.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOhplMXMAAS6H5.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0d17064f2b52988972a69367", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/TheAthletic/status/2135728330242445667", headline: "The sneaker wars used to be about who could sign the next superstar.One of the most fascinating and troubling revelations from this Nike drama is that now, the battle is waged over youth basketball, the ecosystem that produces these stars. @ThompsonScribe on the divorce between Kevin Durant and Nike, and the sport\u2019s lucrative new reality:\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOg2hWWUAAKl7I.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bef9a7bed7217eb42dfdf835", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/usatodaysports/status/2135727145112527219", headline: "The G6 bid for the CFP felt like Boise State's to lose all season, but New Mexico was able to make it competitive with a strong Mountain West showing. https://t.co/Z5CM9dh2tb\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1d91f870c915cca7953e0306", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/FabrizioRomano/status/2135726944603734477", headline: "\u{1F535}\u{1F534} Joan Laporta: \u201CThis team is destined to write the present and future of Bar\xE7a. We\u2019re very proud of Hansi Flick and his staff, who are managing this team masterfully\u201D.\u201CWe have an exciting team with a magnificent combination of experience, youth and talent, with significant involvement from players developed at La Masia\u201D, told Mundo Deportivo.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgVc5XAAAx7A3.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-055e13e6775152ad8246ed7b", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/FabrizioRomano/status/2135726902438494321", headline: "\u{1F535}\u{1F534} Luis Enrique when asked about a possible return to Barcelona: \u201CI really think it\u2019s very difficult, just as I see Guardiola\u2019s return as very difficult. I think the years have passed\u201D.\u201CHansi Flick is doing amazingly. There are also \u2018culer\u2019 coaches, names that appear, such as Cesc F\xE0bregas, Sergio Busquets, and more\u201D, told SER.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgTBoWEAAcgYd.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b4bab12298f518188340314c", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/FabrizioRomano/status/2135726788399530374", headline: "\u{1F534} Senne Lammens on what\u2019s changed under Mauricio Pochettino: \u201CThe training sessions are very different. We also sometimes have double sessions\u201D.\u201CBefore, the gym work was a bit more individual, and everyone did what they wanted to prepare for the match\u201D.\u201CNow, it\u2019s a bit more collective to try to build that chemistry, not only on the pitch but also off it\u201D, told Sky.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgMYKXwAAeT8R.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9dff12aa2610d845cf644e6", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/FabrizioRomano/status/2135726663287574933", headline: "\u{1FA75} Enzo Maresca on Nico O\u2019Reilly signing a new contract at Manchester City: \u201CI think he\u2019s the perfect match between the club and the player!\u201D.\u201CHe\u2019s from the house, from the academy, he loves Man City, and the club loves him, we love him, the supporters love him\u201D.\u201CHe\u2019s a top player, he showed it last season, he\u2019s showing it this season. He managed some injuries at the beginning of the season, now he\u2019s back 100%, you can see how good he is\u201D.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgFC0XcAAV6kY.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-959bc204da1b3d657626f683", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAFighting", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAFighting" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/MMAFighting/status/2135726691096101155", headline: "Jake Paui and Cedric Doumbe are ON POINT for their Christmas Eve boxing clashWho takes it?\u2014 @MMAFighting Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOgG4ebYAAV-yV.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fceea2fff2e7ca9d59034ac8", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-4", tweetUrl: "https://x.com/BussinWTB/status/2135726474095132691", headline: "Bussin' With The Boys:\n\nhttps://t.co/fHPAAVyA72\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ebd22f8c2f0206e6fa53db80", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/BussinWTB/status/2135726299910172908", headline: "The Locker Room NFL Predictions Week 16 is LIVE EVERYWHERE \u{1F3A7}\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOfwBZWkAAcCE1.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-560761dc14e26a7c73ea5754", league: "Pulse2", sport: "Pulse2", sourceLabel: "brfootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "brfootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/brfootball/status/2135725974209909228", headline: "Piero Hincapi\xE9 has signed a contract extension with Arsenal through 2032 \u270D\uFE0F\u{1F1EA}\u{1F1E8}\u2014 @brfootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOfcblXIAA76Ck.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b36934bee8b8778d8ff8c3a", league: "Pulse1", sport: "Pulse1", sourceLabel: "espn", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "espn" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/espn/status/2135725781561332030", headline: "RT @ESPNNBA: Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @espn Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c1f4c65a00a30c67978f2f2", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/sportingnews/status/2135725735612481600", headline: "Most QB losses in NFL history: Where Matthew Stafford, others rank among NFL's biggest losers all time https://t.co/OYA3BwNgNV\u2014 @sportingnews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b36934bee8b8778d8ff8c3a", league: "Pulse2", sport: "Pulse2", sourceLabel: "espn", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "espn" }, embed: { provider: "article", tweetId: "pulse-submenu-2-7", tweetUrl: "https://x.com/espn/status/2135725781561332030", headline: "RT @ESPNNBA: Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @espn Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c1f4c65a00a30c67978f2f2", league: "Pulse2", sport: "Pulse2", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/sportingnews/status/2135725735612481600", headline: "Most QB losses in NFL history: Where Matthew Stafford, others rank among NFL's biggest losers all time https://t.co/OYA3BwNgNV\u2014 @sportingnews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c1f4c65a00a30c67978f2f2", league: "Pulse3", sport: "Pulse3", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-3-1", tweetUrl: "https://x.com/sportingnews/status/2135725735612481600", headline: "Most QB losses in NFL history: Where Matthew Stafford, others rank among NFL's biggest losers all time https://t.co/OYA3BwNgNV\u2014 @sportingnews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5da36bea6a8dbf697f355eec", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/janufooty/status/2135725084694462518", headline: "Okay my dumb ass said not the Big 3 and left Grimaldo in there\u{1F602}Let's leave him out for Carlos Romero\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3cbf574489f4c57287c5db6", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-2", tweetUrl: "https://x.com/MMAJunkie/status/2135724699241894202", headline: "Henry Cejudo takes umbrage with several UFC champions averaging one fight a year https://t.co/2MyCXNBs3v\u2014 @MMAJunkie Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-994a4aa67a310597c9b79a11", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/premierleague/status/2135724492924362923", headline: "Premier League: Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C} \u{1F517}\n\nTwo goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u{1F517} https://t.co/E0jgjx9pE6\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-994a4aa67a310597c9b79a11", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-1", tweetUrl: "https://x.com/premierleague/status/2135724492924362923", headline: "Premier League: Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C} \u{1F517}\n\nTwo goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u{1F517} https://t.co/E0jgjx9pE6\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e61845bf8a570914d6f5cb0", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-3", tweetUrl: "https://x.com/YahooSports/status/2135724270407798955", headline: "LeBron isn\u2019t buying into the idea that it\u2019s been a down year for former MVPs SGA and Jokic.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOd55XWwAA6ooW.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8b44c0ab452b5ce1f54d11b0", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-2", tweetUrl: "https://x.com/cricbuzz/status/2135724185356062995", headline: "Who's struck the fastest century in each T20 league?Find out below \u23EC Images are representative\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOdkX_a0AEJmFc.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a321fc0be2e70bdca1de7eba", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAFighting", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAFighting" }, embed: { provider: "article", tweetId: "pulse-submenu-3-4", tweetUrl: "https://x.com/MMAFighting/status/2135723350945313268", headline: "Morning Report | Marc Goddard explains \u2018more affirmative action\u2019 in punishing fouls in MMA https://t.co/1hb0u3CU9W\u2014 @MMAFighting Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4a084c7b8f8043643b204994", league: "Pulse3", sport: "Pulse3", sourceLabel: "mmamania", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mmamania" }, embed: { provider: "article", tweetId: "pulse-submenu-3-5", tweetUrl: "https://x.com/mmamania/status/2135723350555246914", headline: "Dustin Poirier opens up on brain damage, mood swings, and the cost of a 20 year MMA career https://t.co/MjwGk1r1ZV\u2014 @mmamania Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse2", sport: "Pulse2", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse3", sport: "Pulse3", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e09701f112ebb099b7b06891", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/Ligue1_ENG/status/2135722865534349671", headline: "\u{1F381} GIVEAWAY TIME \u{1F6A8} Here's your chance to win a signed Ayase Ueda shirt! \u{1F60D} To enter \u{1F447} \u{1F44B} Follow @Ligue1_ENG \u2764\uFE0F Like and RT this post \u{1F4AC} Reply with \u2018UEDA\u2019 Good luck! \u{1F4AF}\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOcbi2WQAAAdlM.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d305d9353c837c9ee94eb08a", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/Ligue1_ENG/status/2135722982148551052", headline: "@losclive @LOSC_EN @jfa_samuraiblue The winner will be announced on December 30th. Stay tuned! \u{1F440}\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9638fa96f2c04e849b966044", league: "Pulse4", sport: "Pulse4", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/ChampionsLeague/status/2135722843857924534", headline: "Sadio Man\xE9 \u{1F32A}\uFE0F #UCL\u2014 @ChampionsLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9673d4159d052ba04ad67728", league: "Pulse2", sport: "Pulse2", sourceLabel: "MiguelDelaney", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MiguelDelaney" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/MiguelDelaney/status/2135722664589467974", headline: "Latest Copa Independent podcast on how football changed in 2026 https://t.co/dtdQmwcuLa\u2014 @MiguelDelaney Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f08486b7648a1d8bb0504ee", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-13", tweetUrl: "https://x.com/OneFootball/status/2135722592271278317", headline: "Gennaro Gattuso just continues to prove the doubters wrong \u{1F90C}\u{1F5E3}\uFE0F \u201CThey said I wasn\u2019t capable of wearing the Milan shirt. I wrote important pages with Milan, I became, I think, one of the best ball-winning midfielders in the world.\u201D He said after winning the Supercoppa Italiana with Lazio \u{1F3C6}\u201CAnd then as a coach I\u2019ve carried that label with me, but it\u2019s fine \u2014 there\u2019s time. I hope God gives me the strength and the health, and then the rest we\u2019ll go and conquer.\u201CHard work has never scared me; I have passion and we move forward.\u201D \u{1F624}\u{1F976}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN3RV5WMAAU5xr.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2f08486b7648a1d8bb0504ee", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/OneFootball/status/2135722592271278317", headline: "Gennaro Gattuso just continues to prove the doubters wrong \u{1F90C}\u{1F5E3}\uFE0F \u201CThey said I wasn\u2019t capable of wearing the Milan shirt. I wrote important pages with Milan, I became, I think, one of the best ball-winning midfielders in the world.\u201D He said after winning the Supercoppa Italiana with Lazio \u{1F3C6}\u201CAnd then as a coach I\u2019ve carried that label with me, but it\u2019s fine \u2014 there\u2019s time. I hope God gives me the strength and the health, and then the rest we\u2019ll go and conquer.\u201CHard work has never scared me; I have passion and we move forward.\u201D \u{1F624}\u{1F976}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN3RV5WMAAU5xr.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-646a6e6286c5ca9b17b6d0a7", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-14", tweetUrl: "https://x.com/awfulannouncing/status/2135722569915416870", headline: "CBS Sports Golazo Network is building a home for U.S. soccer fans https://t.co/bKdfxXqeq0\u2014 @awfulannouncing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c21d73a07cd4031ffc77d07", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/TheAthleticFC/status/2135722466727051773", headline: "A few days before October\u2019s La Liga Clasico between Barcelona and Real Madrid, a spray painted mural appeared in the Catalan capital.It showed Lamine Yamal and Kylian Mbappe kissing.TVBoy, the street artist behind the work, told @Laia_Cervello about his aims for the piece \u2014 and his previous works featuring Cristiano Ronaldo and Lionel Messi.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNiurtWIAAzv5m.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c21d73a07cd4031ffc77d07", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-8", tweetUrl: "https://x.com/TheAthleticFC/status/2135722466727051773", headline: "A few days before October\u2019s La Liga Clasico between Barcelona and Real Madrid, a spray painted mural appeared in the Catalan capital.It showed Lamine Yamal and Kylian Mbappe kissing.TVBoy, the street artist behind the work, told @Laia_Cervello about his aims for the piece \u2014 and his previous works featuring Cristiano Ronaldo and Lionel Messi.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNiurtWIAAzv5m.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7b377f29bb7cee92b88cf50a", league: "Pulse4", sport: "Pulse4", sourceLabel: "SerieA_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SerieA_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-6", tweetUrl: "https://x.com/SerieA_EN/status/2135722401979929076", headline: "Rino masterclass \u{1F3C6} #EASPORTSFCSupercup #InterLazio\u2014 @SerieA_EN Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaObOBZW8AARMcU.jpg", videoUrl: "" }, timestamp: "2026-12-23T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0374655c8c29cb08db1ea571", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/usatodaysports/status/2135722231586001406", headline: "Jake Paul wants the big fights and s world title, but those options are on hold as he returns from a broken jaw to face French kickboxer Cedric Doumbe. https://t.co/DumfhmVX5M\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6b8991e4b6bb81a66055368c", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/premierleague/status/2135722096399397120", headline: "Two goals. One big performance \u{1F44F} @LFC's Cody Gakpo is your Player of the Matchweek \u{1F64C}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3bbeb35bf46f3bb96abe123", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-2-17", tweetUrl: "https://x.com/GolfDigest/status/2135722088162087079", headline: "Players-Distance irons might offer the perfect combination of distance, forgiveness, control, and feel every golfer wants. https://t.co/OQB6JgewBy\u2014 @GolfDigest Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fefd1aa17f94105510c004e1", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/DAZNBoxing/status/2135722102120726925", headline: `"He lost his pen!" Kell Brook explains his 'bad blood' with Chris Eubank Jr \u{1FA78}\u{1F4A5} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8ddfd2efb15b62bc5f487de", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-10", tweetUrl: "https://x.com/ESPNNBA/status/2135722092523868263", headline: "Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @ESPNNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3bbeb35bf46f3bb96abe123", league: "Pulse3", sport: "Pulse3", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-3-11", tweetUrl: "https://x.com/GolfDigest/status/2135722088162087079", headline: "Players-Distance irons might offer the perfect combination of distance, forgiveness, control, and feel every golfer wants. https://t.co/OQB6JgewBy\u2014 @GolfDigest Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-12", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8477ec66983c36839631763a", league: "Pulse4", sport: "Pulse4", sourceLabel: "SixNationsRugby", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SixNationsRugby" }, embed: { provider: "article", tweetId: "pulse-submenu-4-7", tweetUrl: "https://x.com/SixNationsRugby/status/2135722274208547155", headline: "POV: Arguing with the family over Christmas over the laws of rugby #GuinnessM6N #Since1883\u2014 @SixNationsRugby Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-861b7f53a1195ac1cdb80305", league: "Pulse4", sport: "Pulse4", sourceLabel: "SixNationsRugby", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SixNationsRugby" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/SixNationsRugby/status/2135722211679830211", headline: "POV: Arguing with the family over Christmas over the laws of rugby #GuinnessM6N #Since1883\u2014 @SixNationsRugby Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fefd1aa17f94105510c004e1", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-9", tweetUrl: "https://x.com/DAZNBoxing/status/2135722102120726925", headline: `"He lost his pen!" Kell Brook explains his 'bad blood' with Chris Eubank Jr \u{1FA78}\u{1F4A5} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8ddfd2efb15b62bc5f487de", league: "Pulse4", sport: "Pulse4", sourceLabel: "ESPNNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-10", tweetUrl: "https://x.com/ESPNNBA/status/2135722092523868263", headline: "Will the Spurs steal Christmas at MSG, or will OG save the day in New York once again? \u{1F384}Watch Spurs-Knicks this Christmas Day at 12 PM ET on ABC, ESPN and the ESPN App \u{1F3C0}\u2014 @ESPNNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2aef65c7f6ab018a25219ca1", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/NBA/status/2135722088048758826", headline: "In case you missed it yesterday... A FULL TEAM EFFORT road W for Detroit \u{1F4AA}Robinson: 22p, 5r, 5 threesJenkins: 21p, 6a, 5 threesCollins: 17p, 5r, 2b, 3 threesJoe: 14p, 8a, 4 threes Reed: 12p, 8r, 2sAu. Thompson: 12p, 5r, 13a (career-high)\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-975fd783bf7f1d416c9745ae", league: "Pulse2", sport: "Pulse2", sourceLabel: "ManuelVeth", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ManuelVeth" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/ManuelVeth/status/2135721846972817758", headline: "Manuel Veth: Who Ruled the Bundesliga? @Gegenpress_Pod\u2019s Year-End Awards With @DanielWighton and @SBienkowski\n\nWho Ruled the Bundesliga? @Gegenpress_Pod\u2019s Year-End AwardsWith @DanielWighton and @SBienkowski https://t.co/XuBnwV9JtE\u2014 @ManuelVeth Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-272e384b71eee82879b62bbd", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-13", tweetUrl: "https://x.com/CFBAlerts_/status/2135722040501883144", headline: "Polar Express x CFP Quarterfinals \u2744\uFE0F\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-272e384b71eee82879b62bbd", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-12", tweetUrl: "https://x.com/CFBAlerts_/status/2135722040501883144", headline: "Polar Express x CFP Quarterfinals \u2744\uFE0F\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse2", sport: "Pulse2", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f1525a207af92e25b4df1a08", league: "Pulse3", sport: "Pulse3", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-14", tweetUrl: "https://x.com/YahooSports/status/2135721059529769410", headline: "Phil Jackson would finish his career with 1,384 wins (regular season and playoffs combined), marking the 4th-most in NBA history.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOa_BjXoAAejeI.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:55:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4110b00df5a42ee613107259", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-15", tweetUrl: "https://x.com/KalshiSports/status/2135720398817747181", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are looking for a versatile forward and have checked on Kenan Y\u0131ld\u0131z\u2019s recovery. \u{1F1F9}\u{1F1F7}Other clubs are interested too, but no talks are under way. \u{1F440}\u2139\uFE0F @MatteMoretto\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaX4CXwAAhSn-.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a23950531782d85ef1b0e7b0", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/janufooty/status/2135720372402282919", headline: "Zabiri and Vicente have no peers in my eyes so they don't get alternates\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a44f65aed900470ccc11c235", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/janufooty/status/2135720300654575920", headline: "Heavily biased to my viewing/but it is what it isMany names miss out/but it is what it is\u2014 @janufooty Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOaSWqa8AA5uXN.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-de754cbe04736b0917b5f2de", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/tntsports/status/2135719879915241516", headline: "Toughest opponent \u{1F4AA} Best match ever played? \u{1F3C6} Dream Celebrity partner \u{1F929} Carlos Alcaraz reveals all \u{1F440}\u2014 @tntsports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d0bbc48be0499b0a4b653be5", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-15", tweetUrl: "https://x.com/cricbuzz/status/2135719914749194433", headline: "An early Christmas present for Indian fans? \u{1F381}\u{1F1EE}\u{1F1F3}India eye a series-clinching win!Catch @bhogleharsha, @imohitsharma18 & @gauravkapur on Cricbuzz Live!\u23F0 Tomorrow, 6:25 PM IST #INDvSL\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOZ3MdbcAAHLAH.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-03406422c886c76082fb17b4", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/premierleague/status/2135719627783090372", headline: "Premier League: White \u{1F91D} Hincapie In perfect harmony \u{1F3B6} @arsenal\n\nWhite \u{1F91D} HincapieIn perfect harmony \u{1F3B6} @arsenal\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-03406422c886c76082fb17b4", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-16", tweetUrl: "https://x.com/premierleague/status/2135719627783090372", headline: "Premier League: White \u{1F91D} Hincapie In perfect harmony \u{1F3B6} @arsenal\n\nWhite \u{1F91D} HincapieIn perfect harmony \u{1F3B6} @arsenal\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6a0afa89390b958d8cb6c1b5", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAUNCENSORED1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAUNCENSORED1" }, embed: { provider: "article", tweetId: "pulse-submenu-3-17", tweetUrl: "https://x.com/MMAUNCENSORED1/status/2135718439931310485", headline: "Shara Magomedov after he pulled out against Israel Adesanya \u{1F440}\u{1F4AA}\u{1F3FE}\u2014 @MMAUNCENSORED1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63b4e39330171b8ca918ca60", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/TheAthletic/status/2135717643407577422", headline: "Jake Paul has more than 70 million social media followers, funds around 70 companies and has a team of AI bots - his \u201Cninjas\u201D - who are tracking every minute of his business life.When it comes to describing exactly what he does, he prefers to keep it broad. \u201CThere are so many things on the list. But I would say overall it\u2019s entertainment business entrepreneur... Like an enter-preneur, something like that.\u201DBefore Paul steps into the ring for what could be the final time in his boxing career, he spoke with @SarahShepSport:\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOX2yGXQAAYvLL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d631a09d785308dfdf747807", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-23", tweetUrl: "https://x.com/RapSheet/status/2135717631512502456", headline: "From The Insiders on @nflnetwork: Once again, the #49ers face injury questions at the WR position.\u2014 @RapSheet Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c9111704ef3a5debc3f3fc05", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-18", tweetUrl: "https://x.com/CFBAlerts_/status/2135717684016767407", headline: "That sophomore finished the season as Washington's leading receiver with 1,123 yards, on 72 catches and 6 TDs.He made this one while falling to the ground in double coverage, and it gave him more receiving yards than any other Husky this year.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63b4e39330171b8ca918ca60", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/TheAthletic/status/2135717643407577422", headline: "Jake Paul has more than 70 million social media followers, funds around 70 companies and has a team of AI bots - his \u201Cninjas\u201D - who are tracking every minute of his business life.When it comes to describing exactly what he does, he prefers to keep it broad. \u201CThere are so many things on the list. But I would say overall it\u2019s entertainment business entrepreneur... Like an enter-preneur, something like that.\u201DBefore Paul steps into the ring for what could be the final time in his boxing career, he spoke with @SarahShepSport:\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOX2yGXQAAYvLL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aea901b94c86553d4c5dd4fc", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-20", tweetUrl: "https://x.com/CFBAlerts_/status/2135717633915846744", headline: "That's AP second-team All-American safety Alex McLaughlin, who was named the Independence Bowl's Most Outstanding Defensive Player.He finished the season with 97 tackles, 11 tackles for loss, 4 sacks and 3 interceptions. He's the first Washington defender named an AP All-American since 2018.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a89fe38d503bbefd7bcb4b27", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-21", tweetUrl: "https://x.com/TheAthleticNFL/status/2135717560549318663", headline: "The Colts might have the worst QB situation in the NFL ahead of an offseason with fewer answers at the position than questions. https://t.co/zpUbHXdSSG\u2014 @TheAthleticNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c9111704ef3a5debc3f3fc05", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/CFBAlerts_/status/2135717684016767407", headline: "That sophomore finished the season as Washington's leading receiver with 1,123 yards, on 72 catches and 6 TDs.He made this one while falling to the ground in double coverage, and it gave him more receiving yards than any other Husky this year.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aea901b94c86553d4c5dd4fc", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/CFBAlerts_/status/2135717633915846744", headline: "That's AP second-team All-American safety Alex McLaughlin, who was named the Independence Bowl's Most Outstanding Defensive Player.He finished the season with 97 tackles, 11 tackles for loss, 4 sacks and 3 interceptions. He's the first Washington defender named an AP All-American since 2018.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-179a12d51b972c67fa78e8c8", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/CFBAlerts_/status/2135717540869313008", headline: "He was a first-team All-Ivy pick who led the Ivy League in receiving yards, and his 12 TD catches ranked third in the FCS.He set Columbia freshman records for catches, yards and TD catches, and those 12 scores already rank eighth on the program's career list.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dfde5fe99cb6ff0264b4e86d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-23", tweetUrl: "https://x.com/TheAthleticNHL/status/2135717308501049732", headline: "How did the NHL miss the star Hutson brothers? The short answer is size, but maybe that way of thinking is going away now. https://t.co/kL0GJPsU86\u2014 @TheAthleticNHL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-225fdbf70cb0e9e19acd4a8d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/TheAthleticNBA/status/2135717308421333236", headline: "On Tuesday, the Philadelphia 76ers forward posted his latest thoughts about Nike on X. Brown has a tense history with the shoe company. https://t.co/AwVkk9Nwbo\u2014 @TheAthleticNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-179a12d51b972c67fa78e8c8", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-19", tweetUrl: "https://x.com/CFBAlerts_/status/2135717540869313008", headline: "He was a first-team All-Ivy pick who led the Ivy League in receiving yards, and his 12 TD catches ranked third in the FCS.He set Columbia freshman records for catches, yards and TD catches, and those 12 scores already rank eighth on the program's career list.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-225fdbf70cb0e9e19acd4a8d", league: "Pulse4", sport: "Pulse4", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-20", tweetUrl: "https://x.com/TheAthleticNBA/status/2135717308421333236", headline: "On Tuesday, the Philadelphia 76ers forward posted his latest thoughts about Nike on X. Brown has a tense history with the shoe company. https://t.co/AwVkk9Nwbo\u2014 @TheAthleticNBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c1feb30e318d54722efdc19b", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/usatodaysports/status/2135717089386144230", headline: "A Lions fan is having some fun with a campaign to get rival Bears' QB Caleb Williams a Pro Bowl honor that could affect Chicago's salary cap next season. https://t.co/cvcExR7tr1\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f04d2ad9cd8addd9ad1bf7ae", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-24", tweetUrl: "https://x.com/RapSheet/status/2135717166385086766", headline: "From The Insiders on @nflnetwork: Will Howard makes his first start for the #Steelers on Sunday.\u2014 @RapSheet Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f761d6b39352dc95af605768", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-25", tweetUrl: "https://x.com/premierleague/status/2135716822234304839", headline: "RT @Arsenal: Finding his home at Arsenal \u2764\uFE0F Piero Hincapie has signed a new deal with the club \u{1F1EA}\u{1F1E8}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f761d6b39352dc95af605768", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/premierleague/status/2135716822234304839", headline: "RT @Arsenal: Finding his home at Arsenal \u2764\uFE0F Piero Hincapie has signed a new deal with the club \u{1F1EA}\u{1F1E8}\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-50cc6bc613eb4c92d2efa64d", league: "Pulse2", sport: "Pulse2", sourceLabel: "FieldYates", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FieldYates" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/FieldYates/status/2135716553165566135", headline: "It's the holiday season, so on a new First Draft @MelKiperESPN and I talked through some of the items on our football wishlist: https://t.co/EKEVr5Y7TJ\u2014 @FieldYates Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOW4PyXUAENMz6.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e14146d531beb489d90dbd80", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/SBNation/status/2135716051270897824", headline: "What\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/cWayz1Kdv5\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e14146d531beb489d90dbd80", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-25", tweetUrl: "https://x.com/SBNation/status/2135716051270897824", headline: "What\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/cWayz1Kdv5\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6d82325d745a3a193384b060", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/SBNationNFL/status/2135716050931269987", headline: "SB Nation NFL \u{1F3C8}: What\u2019s the Vikings\u2019 ceiling with Kirk Cousins?\n\nWhat\u2019s the Vikings\u2019 ceiling with Kirk Cousins? https://t.co/c7cPnP5Aej\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-433ce6091eb4d1a6ecf8a2b5", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/OneFootball/status/2135715293565428180", headline: "17 major honours and counting for Lazio \u{1F3C6}\u{1FA75}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN25lrW4AAoJat.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-433ce6091eb4d1a6ecf8a2b5", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-27", tweetUrl: "https://x.com/OneFootball/status/2135715293565428180", headline: "17 major honours and counting for Lazio \u{1F3C6}\u{1FA75}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN25lrW4AAoJat.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e7936325af5824ee32eda073", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/TheAthleticFC/status/2135714916275290542", headline: "What will Roberto Martinez give the USMNT that Mauricio Pochettino didn't? @HenryBushnell\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e7936325af5824ee32eda073", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-28", tweetUrl: "https://x.com/TheAthleticFC/status/2135714916275290542", headline: "What will Roberto Martinez give the USMNT that Mauricio Pochettino didn't? @HenryBushnell\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a582a9d14b2344fa889d5a8b", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/Conf_League/status/2135715031866032342", headline: "Daniel Adjessa dropping the golf celebration \u{1F3CC}\uFE0F #UECL\u2014 @Conf_League Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7613baea6cb0b458663581af", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/premierleague/status/2135714539677106444", headline: "Premier League: The Flo show \u{1F3AC} \u{1F534} @LFC\n\nThe Flo show \u{1F3AC}\u{1F534} @LFC\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6e14954f7ffa393148f64563", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-29", tweetUrl: "https://x.com/MMAJunkie/status/2135714716387340488", headline: "Jake Paul weighs in at 200 pounds, erupts on scale https://t.co/B1mQPeWC2C\u2014 @MMAJunkie Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a680f524c1d28d38304eaed9", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/ICC/status/2135714564679647469", headline: "Recalled spinner Todd Murphy thinks he can make an immediate impact should he win selection for the crucial Boxing Day #WTC27 Test against New Zealand \u{1F4AA} https://t.co/1JhW7Fg7Ak\u2014 @ICC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7613baea6cb0b458663581af", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-24", tweetUrl: "https://x.com/premierleague/status/2135714539677106444", headline: "Premier League: The Flo show \u{1F3AC} \u{1F534} @LFC\n\nThe Flo show \u{1F3AC}\u{1F534} @LFC\u2014 @premierleague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7a991e7299aaca315095f8b9", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/premierleague/status/2135712565309460684", headline: "Premier League: RT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605} Get all the GW17 team news with Matchday Live \u{1F449}\n\nRT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605}Get all the GW17 team news with Matchday Live \u{1F449} https://t.co/uoTUB2HdLK\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORvPFWcAAXZCE.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7a991e7299aaca315095f8b9", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-25", tweetUrl: "https://x.com/premierleague/status/2135712565309460684", headline: "Premier League: RT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605} Get all the GW17 team news with Matchday Live \u{1F449}\n\nRT @OfficialFPL: Enzo Maresca is going to keep 9,037,882 managers guessing over the next few Gameweeks \u{1F605}Get all the GW17 team news with Matchday Live \u{1F449} https://t.co/uoTUB2HdLK\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORvPFWcAAXZCE.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-da3c41759b41ef81db1f34de", league: "Pulse4", sport: "Pulse4", sourceLabel: "Bundesliga_EN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Bundesliga_EN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/Bundesliga_EN/status/2135712483197493282", headline: "Today's Bundesliga advent calender giveway \u{1F384}\u{1F60D} https://t.co/VjBRDUx2h3\u2014 @Bundesliga_EN Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOSZIrWUAAgHCL.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-572d5054a9f05b2c3c95f170", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/usatodaysports/status/2135712065771675823", headline: "The New York Knicks have lost eight of their past 11 games. Has the championship window already closed? https://t.co/2s867SzQNo\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-37451bb6c253bb65907992c8", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/AdamSchefter/status/2135712222198305068", headline: `Adam Schefter: RT @Schwarzenegger: Before I ever set foot in America, I knew Clint Eastwood. I was a teenager in Austria, lifting weights and dreaming, and there he was on the screen in those westerns. The poncho. The cigar. The squint. He barely said a word, and you couldn't look at anybody else. When I moved to America and wore cowboy boots everywhere, I was thinking of Clint. When I made my move into movies, people asked me what I wanted to be. I told them I wanted to be another Clint Eastwood. Of course, they thought I was crazy. This Austrian accent would never work. There was no other Clint Eastwood. They were wrong about the accent, but they were right about that. And I chased him any
 
-RT @Schwarzenegger: Before I ever set foot in America, I knew Clint Eastwood.I was a teenager in Austria, lifting weights and dreaming, and there he was on the screen in those westerns. The poncho. The cigar. The squint. He barely said a word, and you couldn't look at anybody else.When I moved to America and wore cowboy boots everywhere, I was thinking of Clint. When I made my move into movies, people asked me what I wanted to be. I told them I wanted to be another Clint Eastwood.Of course, they thought I was crazy. This Austrian accent would never work. There was no other Clint Eastwood. They were wrong about the accent, but they were right about that.And I chased him anyway. He had "make my day," so I had to go out and find my own one-liners.Then the craziest thing happened. The man on the screen became my friend. My teacher. I could ask him anything, and he never held back. He gave the best advice in the world.I know how lucky I am. As kids, we all dream about meeting our idols. Somehow, I turned mine into my buddy.We skied together in Sun Valley for years, right up until he was 90. He was always finding another way to inspire me. Every time we were on that ski lift or at dinner together, I looked over at him and I was that kid in Austria again.They say you should never meet your heroes. They never met Clint.I could go on and on about what he meant to me and the world, and fill page after page with stories. But Clint was famously impatient, and I know what he\u2019d say: \u201CArnold, cut the crap and let\u2019s get going.\u201DThank you for everything, my friend. I'll miss you.\u2014 @AdamSchefter Dec 23, 2026`, previewImageUrl: "https://pbs.twimg.com/media/HaMLrJga4AAao2l.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4866c13f4176e5703fb06c9c", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/cricbuzz/status/2135711479940960390", headline: "Naman Dhir has been fined 15% of his match fees for a Level 1 breech of the ICC Code of Conduct during the 1st T20I between India and Sri LankaThe offence relates to \u201Cusing language, actions or gestures which disparage, or which could provoke an aggressive reaction from a batter upon his/her dismissal during an International Match.\u201D\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOSAYWb0AAsdp1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-959afa94d69a309607fda63f", league: "Pulse2", sport: "Pulse2", sourceLabel: "Marcotti", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Marcotti" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/Marcotti/status/2135709351637831784", headline: "RT @MarkOgden_: Is the Premier League stuck in a rut of mediocrity or are we expecting too much from the \u2018best league in the world\u2026?\u2019 Me and @marcotti argue about it\u2026 https://t.co/uvqGta2R7V\u2014 @Marcotti Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8480e39484cd0b83a7f51cc0", league: "Pulse4", sport: "Pulse4", sourceLabel: "cyclingontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cyclingontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/cyclingontnt/status/2135709181294391409", headline: "All round to Matt Brennan\u2019s new pizza restaurant! \u{1F602}\u{1F355}The young Brit has been sharing his Christmas wish list! \u{1F384}\u2014 @cyclingontnt Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-45dddd912fbc1f3f82b0b83c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/SkySportsNews/status/2135708343314305340", headline: "BREAKING: Piero Hincapie signs new long-term contract at Arsenal until 2032 \u{1F6A8}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9c496c354a09dc25a073b35", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/SBNation/status/2135708251677413416", headline: "Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/xNI3HpqCAo\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cfc817db8e2d8bdf78a3bfb0", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/SBNation/status/2135708251581038931", headline: "Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/dgRMB0qb6O\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-34", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89e2cc268e129dacc7aa42ba", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/CFBAlerts_/status/2135708362939498698", headline: "Washington's first Independence Bowl win since Don James and the 1987 Huskies beat Tulane 24-12 in Shreveport.Jedd Fisch is now 2-1 in bowl games at Washington and has won two straight, after last year's LA Bowl win over Boise State.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-32", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9c496c354a09dc25a073b35", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-33", tweetUrl: "https://x.com/SBNation/status/2135708251677413416", headline: "Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/xNI3HpqCAo\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c39376700c225fa448afe3a3", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-34", tweetUrl: "https://x.com/SBNationNFL/status/2135708251660693588", headline: "SB Nation NFL \u{1F3C8}: Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars\n\nKhalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/in8WJYsqCF\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cfc817db8e2d8bdf78a3bfb0", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-35", tweetUrl: "https://x.com/SBNation/status/2135708251581038931", headline: "Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/dgRMB0qb6O\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-18589e6cce019aee1d48eadc", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/SBNationNFL/status/2135708251572629805", headline: "SB Nation NFL \u{1F3C8}: Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars\n\nAndy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/hUWJMz3JmM\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89e2cc268e129dacc7aa42ba", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-29", tweetUrl: "https://x.com/CFBAlerts_/status/2135708362939498698", headline: "Washington's first Independence Bowl win since Don James and the 1987 Huskies beat Tulane 24-12 in Shreveport.Jedd Fisch is now 2-1 in bowl games at Washington and has won two straight, after last year's LA Bowl win over Boise State.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c0e4c7e50cc206ca5500213", league: "Pulse3", sport: "Pulse3", sourceLabel: "BoxingNewsED", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BoxingNewsED" }, embed: { provider: "article", tweetId: "pulse-submenu-3-37", tweetUrl: "https://x.com/BoxingNewsED/status/2135708026304667679", headline: "Our final pound-for-pound rankings of 2026 \u{1F4CA}What would you change?\u2014 @BoxingNewsED Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPIbiW4AAMVW2.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c0e4c7e50cc206ca5500213", league: "Pulse4", sport: "Pulse4", sourceLabel: "BoxingNewsED", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BoxingNewsED" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/BoxingNewsED/status/2135708026304667679", headline: "Our final pound-for-pound rankings of 2026 \u{1F4CA}What would you change?\u2014 @BoxingNewsED Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPIbiW4AAMVW2.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6872df08c5cda68db7222c9", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-35", tweetUrl: "https://x.com/awfulannouncing/status/2135707805835284603", headline: "TV and streaming viewing picks for December 23, 2026: How to watch Poinsettia and Frisco Bowls https://t.co/UD5d4zxiH3\u2014 @awfulannouncing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8411653aef4a150dfef171a6", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/OneFootball/status/2135707744409878590", headline: "There really is no place like home \u{1F979}\u{1F3E0}Before all is said and done, Vin\xEDcius Jr. would like to represent Flamengo once more in his career \u{1F64F}\u{1F5E3}\uFE0F \u201CMy biggest dream of all is to return to Flamengo and bring joy to the fans who helped me to get this point\u201D. Vin\xED told the ABtalks Podcast.\u201CI love Flamengo.\u201D \u2764\uFE0F\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2miKWoAAORM1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8411653aef4a150dfef171a6", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-38", tweetUrl: "https://x.com/OneFootball/status/2135707744409878590", headline: "There really is no place like home \u{1F979}\u{1F3E0}Before all is said and done, Vin\xEDcius Jr. would like to represent Flamengo once more in his career \u{1F64F}\u{1F5E3}\uFE0F \u201CMy biggest dream of all is to return to Flamengo and bring joy to the fans who helped me to get this point\u201D. Vin\xED told the ABtalks Podcast.\u201CI love Flamengo.\u201D \u2764\uFE0F\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2miKWoAAORM1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b08795d068104f51b450567", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/TheAthleticFC/status/2135707367060771231", headline: "High-profile sports figures are opening up trading card businesses in the U.S. Legendary quarterback Tom Brady is aiming to have 100 stores.And in the UK, a growing obsession with player cards among Premier League footballers has led to the launch of a shop in London by a group of players.Why have footballers become obsessed with the hobby? @SJohnsonSport went to find out.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNeuBHXMAAMpMi.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b08795d068104f51b450567", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-39", tweetUrl: "https://x.com/TheAthleticFC/status/2135707367060771231", headline: "High-profile sports figures are opening up trading card businesses in the U.S. Legendary quarterback Tom Brady is aiming to have 100 stores.And in the UK, a growing obsession with player cards among Premier League footballers has led to the launch of a shop in London by a group of players.Why have footballers become obsessed with the hobby? @SJohnsonSport went to find out.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNeuBHXMAAMpMi.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c40ca83c4b47f693b22c2f", league: "Pulse3", sport: "Pulse3", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/EuropaLeague/status/2135707241051537893", headline: "Rui Patr\xEDcio's reactions to make the recovery \u{1F631} #UEL | @Wolves\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c40ca83c4b47f693b22c2f", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/EuropaLeague/status/2135707241051537893", headline: "Rui Patr\xEDcio's reactions to make the recovery \u{1F631} #UEL | @Wolves\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68fb444bb569a4b67ec102d1", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/usatodaysports/status/2135707085450969182", headline: "New Mexico defensive coordinator Spence Nowinsky will coach the Frisco Bowl after Jason Eck's departure for TCU. Here's what to know of the interim: https://t.co/nOKKSucZI7\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-761d83406588c65d52f498db", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/BussinWTB/status/2135707006677709159", headline: "NFL Week 16 Picks: Can Chiefs UPSET 49ers? Will Shedeur Sanders Bounce Back? + Christmas Day Picks0:00 Jingle Toy Drive1:01 Open + FanDuel Holiday Giveaway4:38 Is New Year\u2019s Overrated?13:11 Clay\u2019s Netflix Christmas Gig23:27 Ford Leaderboard26:52 Commanders vs Vikings30:56 Panthers vs Steelers38:08 Browns vs Ravens41:00 Ariens Game Of The Week: 49ers vs Chiefs57:09 Jaguars vs Cowboys58:51 Giants vs Lions1:01:53 Christmas Day Rapid Fire1:05:20 Jack Daniel's \u2018Go For It\u20191:06:51 Parlays\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bfe12a1c911fe270a544a61a", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/premierleague/status/2135706991087501721", headline: "First to double figures \u{1F9E4}Bart Verbruggen tops the Coca-Cola Golden Glove standings!\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNuQE9XkAErGdC.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c5d16ad1c2f96c6695b15a", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/DAZNBoxing/status/2135707003947544627", headline: "Ben Shalom is Team Brook & Team Eubank \u{1F602} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-42", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c5d16ad1c2f96c6695b15a", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-32", tweetUrl: "https://x.com/DAZNBoxing/status/2135707003947544627", headline: "Ben Shalom is Team Brook & Team Eubank \u{1F602} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bfe12a1c911fe270a544a61a", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-33", tweetUrl: "https://x.com/premierleague/status/2135706991087501721", headline: "First to double figures \u{1F9E4}Bart Verbruggen tops the Coca-Cola Golden Glove standings!\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNuQE9XkAErGdC.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-34", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e0f1fb2c75fabddf18966df9", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/Ligue1_ENG/status/2135706961278615862", headline: "In 2009, Clint Eastwood took the ceremonial kick-off for Lyon vs Sochaux at Gerland.Rest in peace, legend. \u{1F54A}\uFE0F\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOOILlWwAEVnIu.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-344bac2aee14f27ef7c3168b", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/GuillemBalague/status/2135706621049225470", headline: "Lots of messages telling me the Nations League doesn't count, now that I've pointed out Roberto Mart\xEDnez won it with PortugalTwo seasons ago Biggleswade United won the Spartan South Midlands League Premier Division Cup. For me, it's the biggest title of my life. Just fantastic!!!Try telling your 12-year-old son or sister that the tiny cup they've just won doesn't count. Professionals play to win titles, and all of them countCuriously, the idea that some don't seems to travel best in England. First it was the Europa League, then the Conference League, now the Nations League. I'll let you work out why. Look at the pictures of Portugal celebrating. And watch England when they win it. Then tell me it doesn't matter.\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaON2D-XwAAuprw.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5635b6ffa93f0075257392c", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-43", tweetUrl: "https://x.com/CFBAlerts_/status/2135706480405852618", headline: "Chris Parson might be one of the most underrated QBs in the transfer portal \u{1F440}\u2800The Austin Peay standout accounted for 7,880 total yards and 78 touchdowns over the past two seasons.\u2800Who should pick him up?\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaONuakWQAAOmrS.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-27c4b5f1d5dfebac2b773cfb", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-44", tweetUrl: "https://x.com/TheAthleticNFL/status/2135706235630739903", headline: "The machines believe quarterback Patrick Mahomes and the Chiefs deserve the benefit of the doubt ... but do they really? https://t.co/2w5gOoB9KD\u2014 @TheAthleticNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5635b6ffa93f0075257392c", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-36", tweetUrl: "https://x.com/CFBAlerts_/status/2135706480405852618", headline: "Chris Parson might be one of the most underrated QBs in the transfer portal \u{1F440}\u2800The Austin Peay standout accounted for 7,880 total yards and 78 touchdowns over the past two seasons.\u2800Who should pick him up?\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaONuakWQAAOmrS.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5f4ef45794e13c06fcaa971d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-45", tweetUrl: "https://x.com/TheAthleticNHL/status/2135705983670469056", headline: "Corey Pronman evaluates the prospects who will play at the upcoming World Juniors based on their NHL upside. https://t.co/fN00yeRXB5\u2014 @TheAthleticNHL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ff89fca0a4a77a4f68f7aac", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-46", tweetUrl: "https://x.com/TheAthleticNBA/status/2135705983544643772", headline: 'After 29 games, the Knicks have been, as Josh Hart said, "underachieving." What needs to be done to get the team in the right direction? https://t.co/vfPwPOGEhU\u2014 @TheAthleticNBA Dec 23, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ff89fca0a4a77a4f68f7aac", league: "Pulse4", sport: "Pulse4", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-37", tweetUrl: "https://x.com/TheAthleticNBA/status/2135705983544643772", headline: 'After 29 games, the Knicks have been, as Josh Hart said, "underachieving." What needs to be done to get the team in the right direction? https://t.co/vfPwPOGEhU\u2014 @TheAthleticNBA Dec 23, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d6ebae92d318bd5064c69c6c", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/tntsports/status/2135703949197836497", headline: "For the first time since 2011, Grigor Dimitrov will be in the qualifying draw at the Australian Open, where the top-3 seeds were:1\uFE0F\u20E3 Rafael Nadal2\uFE0F\u20E3 Roger Federer3\uFE0F\u20E3 Novak Djokovic\u2014 @tntsports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOLbBaXIAAxZM0.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9bec6df9776698856bb5984d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticMLB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticMLB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-48", tweetUrl: "https://x.com/TheAthleticMLB/status/2135702208973013012", headline: "From World Baseball Classic history to World Series history and everything in between, we have the top moments from 2026. https://t.co/X0pfbqEnUm\u2014 @TheAthleticMLB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5e0b679bc2beaa912d6148c8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/usatodaysports/status/2135701971021558264", headline: "Rob Manfred and MLB owners face a deadline Dec. 23 to answer 12 House Democrats about team profits, revenue and the lockout. Here's what the books could show. https://t.co/ubwn20hrCO\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-62c369985518589606af32db", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-38", tweetUrl: "https://x.com/cricbuzz/status/2135701534986162678", headline: "Ollie Pope has been added to England squad as cover for the Boxing Day Test Pope had been due to fly home from South Africa with the England Lions on Tuesday but the team management decided to hold on to him as insurance against any more illness or injury\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIy-YaAAAc3kK.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-350d61c8170efb3069ebb275", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/GuillemBalague/status/2135700735840887270", headline: "RT @thejournospod: The risk if Newcastle DON\u2019T move!In the latest episode of The Journos, @GuillemBalague @honigstein and @LaurensJulien debate Newcastle\u2019s decision to leave St James\u2019 Park and build a new stadium #football #transfers #NUFC #Newcastle #newcastleunited #epl #premierleague #ucl\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9ce5d13c4806bb64112e1f4e", league: "Pulse3", sport: "Pulse3", sourceLabel: "WorldAthletics", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "WorldAthletics" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/WorldAthletics/status/2135700839171870883", headline: "No one but Marileidy \u{1F451}The previous record of 6 sub-49-second 400m performances in a single season has been shattered by @Marileidy_P, who clocked 8 in 2026 \u{1F975}\u2014 @WorldAthletics Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIi4sWIAA5spP.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9ce5d13c4806bb64112e1f4e", league: "Pulse4", sport: "Pulse4", sourceLabel: "WorldAthletics", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "WorldAthletics" }, embed: { provider: "article", tweetId: "pulse-submenu-4-39", tweetUrl: "https://x.com/WorldAthletics/status/2135700839171870883", headline: "No one but Marileidy \u{1F451}The previous record of 6 sub-49-second 400m performances in a single season has been shattered by @Marileidy_P, who clocked 8 in 2026 \u{1F975}\u2014 @WorldAthletics Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIi4sWIAA5spP.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63dfa6aafac456b2149ae69b", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-43", tweetUrl: "https://x.com/FabrizioRomano/status/2135700194234650858", headline: "\u{1F6A8} Vin\xEDcius J\xFAnior: \u201CWhen I joined Real Madrid at 18, I was just a kid. I was under so much pressure. Many people laughed at me, but that gave me strength\u201D.\u201CI had to work so hard to prove I was worth the money the club paid for me\u201D, told AB Talks.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMn8iyXAAA88_f.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b877fe65758fa2350ae71ae8", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-44", tweetUrl: "https://x.com/GuillemBalague/status/2135699827807723774", headline: "RT @JohnBennettBBC: Manchester United\u2019s 35 mill target from La Liga.The Spanish coach who\u2019s taken Bayer Leverkusen to top spot.& the Xmas European football quiz. \u{1F384}Join @GuillemBalague, @LaurensJulien, @JamesHorncastle and me on the Euro Leagues pod from @5liveSport. https://t.co/wlb85LNppJ\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e5e8ba46677483f2e9f8453d", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/goal/status/2135699759885140317", headline: "Manchester United are reportedly prepared to offload Amad Diallo and Noussair Mazraoui in January to finance Mauricio Pochettino's desperate Premier League survival push \u{1F44B}\u{1F92F}\u2014 @goal Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOHnCKaIAA-Cso.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-360d81dbbeac2b597e0b2d86", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/premierleague/status/2135699447325856127", headline: "Premier League: Any surprises in store this Boxing Day? \u{1F440} Get all the latest team news LIVE in one place \u{1F449}\n\nAny surprises in store this Boxing Day? \u{1F440}Get all the latest team news LIVE in one place \u{1F449} https://t.co/U4KYFwrfaz\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN4MkKW4AEKyRx.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-360d81dbbeac2b597e0b2d86", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/premierleague/status/2135699447325856127", headline: "Premier League: Any surprises in store this Boxing Day? \u{1F440} Get all the latest team news LIVE in one place \u{1F449}\n\nAny surprises in store this Boxing Day? \u{1F440}Get all the latest team news LIVE in one place \u{1F449} https://t.co/U4KYFwrfaz\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN4MkKW4AEKyRx.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f88cbe763806b58a98f783d2", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/cricbuzz/status/2135699443798192589", headline: "Can India clinch the series in Cuttack\u2753Or will Sri Lanka force a decider \u{1F914} @bhogleharsha, @imohitsharma18 & @gauravkapur preview the 2nd #INDvSL T20I \u{1F447}\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-44a205548786163f81c22302", league: "Pulse4", sport: "Pulse4", sourceLabel: "HorseRacing_Net", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "HorseRacing_Net" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/HorseRacing_Net/status/2135699439796859190", headline: "\u{1F384} Christmas 2016 was a dream for Colin Tizzard...\u{1F451}\u{1F3C6} 26th December: Thistlecrack wins the King George on just his fourth start over fences.\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}\u{1F3C6} 27th December: Native River wins the Welsh National carrying 11st 12lb as a six-year-old.Some 24 hours. \u{1F92F}\u2014 @HorseRacing_Net Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaLWkkUWoAA6Z38.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ec1266bd4c601ed188998c50", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/OneFootball/status/2135699187299697133", headline: "Lazio have officially over taken their bitter rivals Roma to become the outright fourth most-successful Italian side in history \u{1FA75}\u{1F3C6}\u{1F1EE}\u{1F1F9}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2LhHXwAAzMnF.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fd28b4758facd54abde34769", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/ICC/status/2135699383429800253", headline: "ICC: BACK AT THE HELM \u{1FAE1} Joe Root returns to the No.1 spot in the ICC Men\u2019s Test Batting Rankings \u{1F929} More \u27A1\uFE0F\n\nBACK AT THE HELM \u{1FAE1}Joe Root returns to the No.1 spot in the ICC Men\u2019s Test Batting Rankings \u{1F929} More \u27A1\uFE0F https://t.co/5aNONyeyQ6\u2014 @ICC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOEMKnawAAfRUm.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-57b138b9c3ebd7684a306ae1", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/janufooty/status/2135698921657717023", headline: "Fortuno, Valles, and of course Tibo Joan and OblakNot to forget Simon, Sivera, Soria, Vlachodimos, Radu, Dimitrievski, RomanBut this is one part of La Liga that has unfairly gotten no love this decade. The fucking GKs. Tanks everywhere\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d391c19c103433e7e48c38be", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/cricbuzz/status/2135698871162671440", headline: "Tom Rogers trapped Ben Stokes LBW off his very first ball!\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-52681a343ca2f977faa5f1fb", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/janufooty/status/2135698010990694795", headline: "RT @andersabater_:\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b447ee5ace5c9c107390f88", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-47", tweetUrl: "https://x.com/EuropaLeague/status/2135697762851438698", headline: "RT @UEFA: \u{1F64C} Forging his own path through the beautiful game.\u{1F1EE}\u{1F1EA} Diagnosed with cerebral palsy at two months old, Gary Messett went on to enjoy a distinguished football career, captaining the Republic of Ireland's cerebral palsy national team. #FootbALL #WelcomeAll\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5cebff79fc1a2a314bbc3d38", league: "Pulse2", sport: "Pulse2", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/F1/status/2135697173962703170", headline: "The stars that shine behind the scenes \u{1F31F}The names and roles of all 23 team members who joined winning drivers on the podium in 2026 \u{1F3C6} #F1\u2014 @F1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6b8061b006d475af824665a4", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/cricbuzz/status/2135697403370188809", headline: "As Ben Stokes takes the reins at KKR, here's looking back at all the men that have led them over the years \u{1F570}\uFE0F\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOEciDagAAgOck.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5cebff79fc1a2a314bbc3d38", league: "Pulse4", sport: "Pulse4", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-4-49", tweetUrl: "https://x.com/F1/status/2135697173962703170", headline: "The stars that shine behind the scenes \u{1F31F}The names and roles of all 23 team members who joined winning drivers on the podium in 2026 \u{1F3C6} #F1\u2014 @F1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49a5abd79e20290b08b8a6c8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/usatodaysports/status/2135696940662690288", headline: "Where is the Frisco Bowl between New Mexico and Liberty taking place on Wednesday night? Here's what to know. https://t.co/QXKsl8qikN\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fe01a3e7044b935a550911ac", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/TheAthleticFC/status/2135694988545507440", headline: "Burnley have had their transfer embargo lifted by the English Football League (EFL).The club, who currently sit 23rd in the Championship, were sanctioned earlier this week but expected the issue to be resolved swiftly and the outstanding accounts for Velocity Capital (UK) Holdings have now been filed.More from @adjones_journo \u2B07\uFE0F https://t.co/O0Uc0GsLFb\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5b91e5cfe28346ff2eb3afa6", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/KalshiSports/status/2135693203932127399", headline: "\u{1F6A8} CHRISTOS MANDAS IS HAVING AN UNBELIEVABLE SEASON! \u{1F1EC}\u{1F1F7}This save in the 82nd minute against Inter last night helped secure the Italian Super Cup for Lazio. \u{1F9E4} A trophy-winning save. \u{1F92F}\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c8e1bc8c223e57839b337b83", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/BBCSport/status/2135692377595748799", headline: "The home of Chelsea star Cole Palmer was broken into while he was playing a match, with jewellery and a watch reported stolen. Surrey Police said it was investigating reports of a burglary at a property in Cobham at about 20:30 GMT on Monday, with the midfielder featuring as a substitute in Chelsea's 2-0 loss to Aston Villa at Stamford Bridge on the same day.\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOAvSwaQAAJ2lM.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a16afdba48170c41b0736259", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/BBCSport/status/2135692391298503091", headline: "Read more on the @BBCNews website and app: https://t.co/afvTINt45f\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68bb19e2d5761917919ad912", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/usatodaysports/status/2135691934303699091", headline: "Four matchups are on tap Wednesday as the pre-Christmas bowl schedule continues in college football. Previewing the games. https://t.co/pW7OLHPQtY\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-533cd0b3c9f955145dbe3e82", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/SkySportsNews/status/2135691141341180170", headline: "\u201CHe\u2019s doing better in terms of leadership and how he\u2019s growing\u201D \u{1F5E3}\uFE0FEnzo Maresca says that they need to think about giving Erling Haaland rest and notes his personal growth \u2935\uFE0F\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b32e465e7abc405998404bee", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/usatodaysports/status/2135686882537226575", headline: "The former Cy Young award winner was unquestionably worse than usual in 2026, but the Pirates were a flawed team that would have missed October regardless. https://t.co/VjwQS9m5Gd\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc3d93dcc7290cbf5279a9e5", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/SkySportsNews/status/2135686853755899908", headline: "\u201CIt was his first mistake in five months \u201D Enzo Maresca reflects on Manchester City goalkeeper Gianluigi Donnarumma\u2019s costly error against Hull City, which gifted the opposition a goal in the 86th minute \u{1F440}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76a32505cee0364aac1ec40e", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/BBCSport/status/2135686826224386420", headline: "RT @bbctms: Christmas number one! For the first time since 1959 @englandcricket have the number one ranked men\u2019s players in both @ICC batting & bowling lists. Ollie Robinson replaces Mitchell Starc & @root66 is back as number one in the batting list. #bbccricket\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNp4ChWcAAzD7i.jpg", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aa9326fea42494cb74e88e58", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/BBCSport/status/2135686812370956789", headline: "RT @BBCMOTD: Johan Manzambi is attracting interest from three of the biggest clubs in Europe \u{1F440}\u2B07\uFE0F https://t.co/AEQqN0tmTH\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNXRrrbEAA4n5h.jpg", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f7aac6b2470e1b1663c118ea", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/SkySportsNews/status/2135672059946479869", headline: "\u201CWe can\u2019t talk about dreams and things in the future, we have to focus on the here and now\u201D \u{1F5E3}\uFE0FBrighton boss Fabian Hurzeler insists his side must remain focused on the present when asked about their Champions League ambitions \u{1F3C6}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T09:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a0a79b744d2f0cc22dc462db", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/KalshiSports/status/2135663431722401870", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Liverpool are closely monitoring Lamine Camara after the deal with Chelsea collapsed on the summer transfer window\u2019s Deadline Day. \u{1F1F8}\u{1F1F3} Now, it remains to be seen if the Reds move in January or the summer. \u{1F534}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNmjYeWEAAP9ak.jpg", videoUrl: "" }, timestamp: "2026-12-23T09:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e059d175d9d9f127bccb8824", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/KalshiSports/status/2135662247141884386", headline: "\u{1F6A8} Jude Bellingham: \u201CMy favorite player? I\u2019d say Jobe Bellingham right now!\u201D \u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\u{1F91D}\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNleL-W8AASwgu.jpg", videoUrl: "" }, timestamp: "2026-12-23T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a19be3485d938c019a16708c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/SkySportsNews/status/2135652617573335493", headline: "Sky Sports has secured the rights to the historic first Howden British & Irish Lions Women's tour of New Zealand in 2027, as well as the Men's tour to New Zealand in 2029.\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T08:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-357f2d67a4608d1929ccdb8a", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/SkySportsNews/status/2135649711633637838", headline: "On today's #SkySportsFC\u{1F914} Is Ivan Toney the answer for Man Utd?\u{1F534} Should Man Utd\u2019s focus be on defenders?\u{1F440} Enzo Maresca LIVE\u23F0 Is it time for Trent Alexander-Arnold to return to the Premier League?\u27A1\uFE0F 11 Messi's v 11 Ronaldo's - who wins?Get Involved:\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNaEH9WwAAwAIy.jpg", videoUrl: "" }, timestamp: "2026-12-23T08:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-be940bca38020f556ea5f7e3", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/usatodaysports/status/2135636554471121185", headline: "One of Long Beach (California) Poly\u2019s most notable alumni has continued to express his full support for the football team. https://t.co/fOozHd0atG\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T07:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0fd59d69398c91b19a2dcdf0", league: "Pulse1", sport: "Pulse1", sourceLabel: "NBCSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBCSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/NBCSports/status/2135630895982006522", headline: "Tracy McGrady (Mac\u2019N\u2019Claus) was feeling the Christmas spirit and helped out behind the camera! \u{1F385}\u{1F3A5}\u2014 @NBCSports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b21c6243999f2ee624377115", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/usatodaysports/status/2135626482399469844", headline: "Keaton Wagler\u2019s career start with the Los Angeles Clippers didn\u2019t come with the result he would\u2019ve wanted. https://t.co/2A8nQ8GNOm\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f68173c8e92b4aa3e1384855", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/usatodaysports/status/2135621447057916093", headline: "UConn and UCLA both fell in the USA TODAY Sports Coaches Poll for women's basketball this week, while Arizona State entered at No. 25. https://t.co/mj5D5kc19c\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d0dfab8676d3913ecdbc9ac5", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/YahooSports/status/2135620786467529134", headline: "Steph Curry and Gary Payton II wouldn\u2019t let Andre Iguodala hide from the Jumbotron\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaM_yLJWIAAQvTE.jpg", videoUrl: "" }, timestamp: "2026-12-23T06:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a694a24feda22cec4a984994", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-35", tweetUrl: "https://x.com/YahooSports/status/2135618538136019312", headline: "Cooper Flagg stuffed the stat sheet in Golden State tonight.The Mavs move to 17-11 with the win over the Warriors.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaM9vg8XwAAAVJq.jpg", videoUrl: "" }, timestamp: "2026-12-23T06:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9697613f79489ab87e5e2ed6", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-36", tweetUrl: "https://x.com/usatodaysports/status/2135616435518845224", headline: "After returning to Brazil in 2025, the former Barcelona and PSG forward has committed to another season with the club where his career began. https://t.co/lxQqXxvWEh\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7e32f60c7c49421af4c7ded2", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-37", tweetUrl: "https://x.com/usatodaysports/status/2135611392551985372", headline: "From Hail Raiser uniforms to spear-themed traditions, the Washington Commanders are revisiting their past. See the imagery on and off the field. https://t.co/kn1vRoGC3M\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc43cc461a44cf63d4020745", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-38", tweetUrl: "https://x.com/usatodaysports/status/2135606349069156839", headline: "Madison Tenenbaum explains how the Commanders' revival of Native American imagery and gameday traditions is drawing mixed reactions. https://t.co/GTOZNQEP2h\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-028edcb84231fcc2419d618d", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-39", tweetUrl: "https://x.com/YahooSports/status/2135604862016516245", headline: "Demond Williams Jr. put on a show to close out Washington\u2019s season\uFE0F with an Independence Bowl win\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMxTYoXUAABaiL.jpg", videoUrl: "" }, timestamp: "2026-12-23T05:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b39b89185a5ba351684185a", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-40", tweetUrl: "https://x.com/YahooSports/status/2135603279857856746", headline: "No. 22 Washington takes the Independence Bowl 41-23 over Arizona State to close the season on a four-game win streak\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMv3RQWwAAueMg.jpg", videoUrl: "" }, timestamp: "2026-12-23T05:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a79aab2e4b00c2d1dad417d8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-41", tweetUrl: "https://x.com/usatodaysports/status/2135601417171730914", headline: "A new Bucknell University scholarship will honor Rachel Apa, the 24-year-old runner who died after collapsing during the New York City Marathon. https://t.co/I8RzCJBfBn\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-832dc55fdc3ce48e5037c3f4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-42", tweetUrl: "https://x.com/usatodaysports/status/2135596289182011631", headline: "Cristiano Ronaldo and Al-Nassr face Al-Ahli in the Saudi Super Cup final Wednesday. Here's the kickoff time, TV channel and streaming information. https://t.co/vcx2y1DazD\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8ecf2328126703cdd2c56413", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-43", tweetUrl: "https://x.com/YahooSports/status/2135593833480032747", headline: "Shai Gilgeous-Alexander logged his 239th 30-point game on Tuesday, matching Kevin Durant for the MOST in OKC Thunder history(h/t @ESPNInsights)\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMnRd_XMAA7pxh.jpg", videoUrl: "" }, timestamp: "2026-12-23T04:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-25fc697c9e51f38444675bf4", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-44", tweetUrl: "https://x.com/TheAthletic/status/2135593242133504239", headline: "RT @TheAthleticLIVE: \u201CYou know, even [Derrick Rose\u2019s] MVP is debatable. I think Dwight Howard should have won that year.\u201D @DaveDuFourNBA on whether Derrick Rose deserves to be in the Hall of Fame.\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:28:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c4013b2e17400e961f43952e", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-45", tweetUrl: "https://x.com/usatodaysports/status/2135591258328383854", headline: "Katia Tlatelpa Becerra, known as Centella, died following a car accident in Michoac\xE1n, Mexico. She competed for Lucha Libre AAA Worldwide. https://t.co/ig7yxgpNKu\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-876435eebb825345bd0a3449", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-46", tweetUrl: "https://x.com/YahooSports/status/2135589789667577961", headline: "OKC HC Mark Daigneault doesn\u2019t want to see players begging for calls.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMjmHIW8AAceLy.jpg", videoUrl: "" }, timestamp: "2026-12-23T04:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-38c897765f74def1960a913e", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-47", tweetUrl: "https://x.com/usatodaysports/status/2135586284424798227", headline: "The Carolina Panthers and Jacksonville Jaguars clinched division titles last week. Multiple teams could book playoff spots this week. https://t.co/yYNEXomT9o\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c4b95569744df49a739cce51", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-48", tweetUrl: "https://x.com/TheAthletic/status/2135585427536892178", headline: "RT @LawMurrayTheNU: \u{1F5DE}\uFE0F @TheAthletic 2027 @Hoophall of Fame announcement https://t.co/EFwAFTTTDV\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T03:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0d19ad207839b39f6bd91d8f", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-49", tweetUrl: "https://x.com/TheAthletic/status/2135583600909410439", headline: "RT @TheAthleticLIVE: Thunder vs. Pistons POSTGAME REACTIONS on The Athletic LIVE! https://t.co/ugJSTgX1yP\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T03:49:00.000Z", sortOrder: 0, momentTier: "feed" }] };
+RT @Schwarzenegger: Before I ever set foot in America, I knew Clint Eastwood.I was a teenager in Austria, lifting weights and dreaming, and there he was on the screen in those westerns. The poncho. The cigar. The squint. He barely said a word, and you couldn't look at anybody else.When I moved to America and wore cowboy boots everywhere, I was thinking of Clint. When I made my move into movies, people asked me what I wanted to be. I told them I wanted to be another Clint Eastwood.Of course, they thought I was crazy. This Austrian accent would never work. There was no other Clint Eastwood. They were wrong about the accent, but they were right about that.And I chased him anyway. He had "make my day," so I had to go out and find my own one-liners.Then the craziest thing happened. The man on the screen became my friend. My teacher. I could ask him anything, and he never held back. He gave the best advice in the world.I know how lucky I am. As kids, we all dream about meeting our idols. Somehow, I turned mine into my buddy.We skied together in Sun Valley for years, right up until he was 90. He was always finding another way to inspire me. Every time we were on that ski lift or at dinner together, I looked over at him and I was that kid in Austria again.They say you should never meet your heroes. They never met Clint.I could go on and on about what he meant to me and the world, and fill page after page with stories. But Clint was famously impatient, and I know what he\u2019d say: \u201CArnold, cut the crap and let\u2019s get going.\u201DThank you for everything, my friend. I'll miss you.\u2014 @AdamSchefter Dec 23, 2026`, previewImageUrl: "https://pbs.twimg.com/media/HaMLrJga4AAao2l.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4866c13f4176e5703fb06c9c", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/cricbuzz/status/2135711479940960390", headline: "Naman Dhir has been fined 15% of his match fees for a Level 1 breech of the ICC Code of Conduct during the 1st T20I between India and Sri LankaThe offence relates to \u201Cusing language, actions or gestures which disparage, or which could provoke an aggressive reaction from a batter upon his/her dismissal during an International Match.\u201D\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOSAYWb0AAsdp1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3516f60188f6881ba236fa59", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/KalshiSports/status/2135710522662437301", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Manchester City are expected to be active in the upcoming January transfer market, despite the possibility of Premier League sanctions. \u{1F633}\u2139\uFE0F @hirstclass\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaORZOcXsAAjLeu.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-959afa94d69a309607fda63f", league: "Pulse2", sport: "Pulse2", sourceLabel: "Marcotti", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Marcotti" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/Marcotti/status/2135709351637831784", headline: "RT @MarkOgden_: Is the Premier League stuck in a rut of mediocrity or are we expecting too much from the \u2018best league in the world\u2026?\u2019 Me and @marcotti argue about it\u2026 https://t.co/uvqGta2R7V\u2014 @Marcotti Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8480e39484cd0b83a7f51cc0", league: "Pulse4", sport: "Pulse4", sourceLabel: "cyclingontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cyclingontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/cyclingontnt/status/2135709181294391409", headline: "All round to Matt Brennan\u2019s new pizza restaurant! \u{1F602}\u{1F355}The young Brit has been sharing his Christmas wish list! \u{1F384}\u2014 @cyclingontnt Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-45dddd912fbc1f3f82b0b83c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/SkySportsNews/status/2135708343314305340", headline: "BREAKING: Piero Hincapie signs new long-term contract at Arsenal until 2032 \u{1F6A8}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9c496c354a09dc25a073b35", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/SBNation/status/2135708251677413416", headline: "Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/xNI3HpqCAo\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cfc817db8e2d8bdf78a3bfb0", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/SBNation/status/2135708251581038931", headline: "Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/dgRMB0qb6O\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse2", sport: "Pulse2", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-2-34", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89e2cc268e129dacc7aa42ba", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/CFBAlerts_/status/2135708362939498698", headline: "Washington's first Independence Bowl win since Don James and the 1987 Huskies beat Tulane 24-12 in Shreveport.Jedd Fisch is now 2-1 in bowl games at Washington and has won two straight, after last year's LA Bowl win over Boise State.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5be6cb9a2ed2e0a4544e85e", league: "Pulse3", sport: "Pulse3", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-32", tweetUrl: "https://x.com/KalshiSports/status/2135708327388856463", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}RB Leipzig will NOT be able to reject a \u20AC120 million offer if it comes in for Antonio Nusa next month. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @kicker\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPYHIXcAAV_XQ.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9c496c354a09dc25a073b35", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-33", tweetUrl: "https://x.com/SBNation/status/2135708251677413416", headline: "Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/xNI3HpqCAo\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c39376700c225fa448afe3a3", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-34", tweetUrl: "https://x.com/SBNationNFL/status/2135708251660693588", headline: "SB Nation NFL \u{1F3C8}: Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars\n\nKhalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/in8WJYsqCF\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cfc817db8e2d8bdf78a3bfb0", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-3-35", tweetUrl: "https://x.com/SBNation/status/2135708251581038931", headline: "Khalil Shakir, Jonah Monheim, and Jermod McCoy are Week 15\u2019s AFC Secret Superstars https://t.co/dgRMB0qb6O\u2014 @SBNation Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-18589e6cce019aee1d48eadc", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/SBNationNFL/status/2135708251572629805", headline: "SB Nation NFL \u{1F3C8}: Andy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars\n\nAndy Dalton, Osa Odighizuwa, and Derrick Barnes are Week 15\u2019s NFC Secret Superstars https://t.co/hUWJMz3JmM\u2014 @SBNationNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89e2cc268e129dacc7aa42ba", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-29", tweetUrl: "https://x.com/CFBAlerts_/status/2135708362939498698", headline: "Washington's first Independence Bowl win since Don James and the 1987 Huskies beat Tulane 24-12 in Shreveport.Jedd Fisch is now 2-1 in bowl games at Washington and has won two straight, after last year's LA Bowl win over Boise State.\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c0e4c7e50cc206ca5500213", league: "Pulse3", sport: "Pulse3", sourceLabel: "BoxingNewsED", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BoxingNewsED" }, embed: { provider: "article", tweetId: "pulse-submenu-3-37", tweetUrl: "https://x.com/BoxingNewsED/status/2135708026304667679", headline: "Our final pound-for-pound rankings of 2026 \u{1F4CA}What would you change?\u2014 @BoxingNewsED Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPIbiW4AAMVW2.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c0e4c7e50cc206ca5500213", league: "Pulse4", sport: "Pulse4", sourceLabel: "BoxingNewsED", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BoxingNewsED" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/BoxingNewsED/status/2135708026304667679", headline: "Our final pound-for-pound rankings of 2026 \u{1F4CA}What would you change?\u2014 @BoxingNewsED Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOPIbiW4AAMVW2.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6872df08c5cda68db7222c9", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-35", tweetUrl: "https://x.com/awfulannouncing/status/2135707805835284603", headline: "TV and streaming viewing picks for December 23, 2026: How to watch Poinsettia and Frisco Bowls https://t.co/UD5d4zxiH3\u2014 @awfulannouncing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8411653aef4a150dfef171a6", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/OneFootball/status/2135707744409878590", headline: "There really is no place like home \u{1F979}\u{1F3E0}Before all is said and done, Vin\xEDcius Jr. would like to represent Flamengo once more in his career \u{1F64F}\u{1F5E3}\uFE0F \u201CMy biggest dream of all is to return to Flamengo and bring joy to the fans who helped me to get this point\u201D. Vin\xED told the ABtalks Podcast.\u201CI love Flamengo.\u201D \u2764\uFE0F\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2miKWoAAORM1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8411653aef4a150dfef171a6", league: "Pulse3", sport: "Pulse3", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-3-38", tweetUrl: "https://x.com/OneFootball/status/2135707744409878590", headline: "There really is no place like home \u{1F979}\u{1F3E0}Before all is said and done, Vin\xEDcius Jr. would like to represent Flamengo once more in his career \u{1F64F}\u{1F5E3}\uFE0F \u201CMy biggest dream of all is to return to Flamengo and bring joy to the fans who helped me to get this point\u201D. Vin\xED told the ABtalks Podcast.\u201CI love Flamengo.\u201D \u2764\uFE0F\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2miKWoAAORM1.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b08795d068104f51b450567", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/TheAthleticFC/status/2135707367060771231", headline: "High-profile sports figures are opening up trading card businesses in the U.S. Legendary quarterback Tom Brady is aiming to have 100 stores.And in the UK, a growing obsession with player cards among Premier League footballers has led to the launch of a shop in London by a group of players.Why have footballers become obsessed with the hobby? @SJohnsonSport went to find out.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNeuBHXMAAMpMi.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b08795d068104f51b450567", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-3-39", tweetUrl: "https://x.com/TheAthleticFC/status/2135707367060771231", headline: "High-profile sports figures are opening up trading card businesses in the U.S. Legendary quarterback Tom Brady is aiming to have 100 stores.And in the UK, a growing obsession with player cards among Premier League footballers has led to the launch of a shop in London by a group of players.Why have footballers become obsessed with the hobby? @SJohnsonSport went to find out.\u{1F517}\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNeuBHXMAAMpMi.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c40ca83c4b47f693b22c2f", league: "Pulse3", sport: "Pulse3", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/EuropaLeague/status/2135707241051537893", headline: "Rui Patr\xEDcio's reactions to make the recovery \u{1F631} #UEL | @Wolves\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c40ca83c4b47f693b22c2f", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/EuropaLeague/status/2135707241051537893", headline: "Rui Patr\xEDcio's reactions to make the recovery \u{1F631} #UEL | @Wolves\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68fb444bb569a4b67ec102d1", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/usatodaysports/status/2135707085450969182", headline: "New Mexico defensive coordinator Spence Nowinsky will coach the Frisco Bowl after Jason Eck's departure for TCU. Here's what to know of the interim: https://t.co/nOKKSucZI7\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-761d83406588c65d52f498db", league: "Pulse2", sport: "Pulse2", sourceLabel: "BussinWTB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BussinWTB" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/BussinWTB/status/2135707006677709159", headline: "NFL Week 16 Picks: Can Chiefs UPSET 49ers? Will Shedeur Sanders Bounce Back? + Christmas Day Picks0:00 Jingle Toy Drive1:01 Open + FanDuel Holiday Giveaway4:38 Is New Year\u2019s Overrated?13:11 Clay\u2019s Netflix Christmas Gig23:27 Ford Leaderboard26:52 Commanders vs Vikings30:56 Panthers vs Steelers38:08 Browns vs Ravens41:00 Ariens Game Of The Week: 49ers vs Chiefs57:09 Jaguars vs Cowboys58:51 Giants vs Lions1:01:53 Christmas Day Rapid Fire1:05:20 Jack Daniel's \u2018Go For It\u20191:06:51 Parlays\u2014 @BussinWTB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bfe12a1c911fe270a544a61a", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/premierleague/status/2135706991087501721", headline: "First to double figures \u{1F9E4}Bart Verbruggen tops the Coca-Cola Golden Glove standings!\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNuQE9XkAErGdC.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c5d16ad1c2f96c6695b15a", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/DAZNBoxing/status/2135707003947544627", headline: "Ben Shalom is Team Brook & Team Eubank \u{1F602} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse3", sport: "Pulse3", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-42", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e9c5d16ad1c2f96c6695b15a", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-32", tweetUrl: "https://x.com/DAZNBoxing/status/2135707003947544627", headline: "Ben Shalom is Team Brook & Team Eubank \u{1F602} #EubankBrook | Mar 6 | Live exclusively on DAZN | #DAZNReporter \u{1F933}\u2014 @DAZNBoxing Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bfe12a1c911fe270a544a61a", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-33", tweetUrl: "https://x.com/premierleague/status/2135706991087501721", headline: "First to double figures \u{1F9E4}Bart Verbruggen tops the Coca-Cola Golden Glove standings!\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNuQE9XkAErGdC.jpg", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875c90a58911013ef8f62bf8", league: "Pulse4", sport: "Pulse4", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-34", tweetUrl: "https://x.com/NBA/status/2135706990559244674", headline: "Raptors/Wizards came DOWN TO THE WIRE.The @WashWizards strung together clutch buckets down the stretch to claim the win at home \u{1F37F}\u2014 @NBA Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e0f1fb2c75fabddf18966df9", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/Ligue1_ENG/status/2135706961278615862", headline: "In 2009, Clint Eastwood took the ceremonial kick-off for Lyon vs Sochaux at Gerland.Rest in peace, legend. \u{1F54A}\uFE0F\u2014 @Ligue1_ENG Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOOILlWwAEVnIu.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-344bac2aee14f27ef7c3168b", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/GuillemBalague/status/2135706621049225470", headline: "Lots of messages telling me the Nations League doesn't count, now that I've pointed out Roberto Mart\xEDnez won it with PortugalTwo seasons ago Biggleswade United won the Spartan South Midlands League Premier Division Cup. For me, it's the biggest title of my life. Just fantastic!!!Try telling your 12-year-old son or sister that the tiny cup they've just won doesn't count. Professionals play to win titles, and all of them countCuriously, the idea that some don't seems to travel best in England. First it was the Europa League, then the Conference League, now the Nations League. I'll let you work out why. Look at the pictures of Portugal celebrating. And watch England when they win it. Then tell me it doesn't matter.\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaON2D-XwAAuprw.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5635b6ffa93f0075257392c", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-43", tweetUrl: "https://x.com/CFBAlerts_/status/2135706480405852618", headline: "Chris Parson might be one of the most underrated QBs in the transfer portal \u{1F440}\u2800The Austin Peay standout accounted for 7,880 total yards and 78 touchdowns over the past two seasons.\u2800Who should pick him up?\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaONuakWQAAOmrS.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-27c4b5f1d5dfebac2b773cfb", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-44", tweetUrl: "https://x.com/TheAthleticNFL/status/2135706235630739903", headline: "The machines believe quarterback Patrick Mahomes and the Chiefs deserve the benefit of the doubt ... but do they really? https://t.co/2w5gOoB9KD\u2014 @TheAthleticNFL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5635b6ffa93f0075257392c", league: "Pulse4", sport: "Pulse4", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-4-36", tweetUrl: "https://x.com/CFBAlerts_/status/2135706480405852618", headline: "Chris Parson might be one of the most underrated QBs in the transfer portal \u{1F440}\u2800The Austin Peay standout accounted for 7,880 total yards and 78 touchdowns over the past two seasons.\u2800Who should pick him up?\u2014 @CFBAlerts_ Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaONuakWQAAOmrS.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5f4ef45794e13c06fcaa971d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-45", tweetUrl: "https://x.com/TheAthleticNHL/status/2135705983670469056", headline: "Corey Pronman evaluates the prospects who will play at the upcoming World Juniors based on their NHL upside. https://t.co/fN00yeRXB5\u2014 @TheAthleticNHL Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ff89fca0a4a77a4f68f7aac", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-46", tweetUrl: "https://x.com/TheAthleticNBA/status/2135705983544643772", headline: 'After 29 games, the Knicks have been, as Josh Hart said, "underachieving." What needs to be done to get the team in the right direction? https://t.co/vfPwPOGEhU\u2014 @TheAthleticNBA Dec 23, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ff89fca0a4a77a4f68f7aac", league: "Pulse4", sport: "Pulse4", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-37", tweetUrl: "https://x.com/TheAthleticNBA/status/2135705983544643772", headline: 'After 29 games, the Knicks have been, as Josh Hart said, "underachieving." What needs to be done to get the team in the right direction? https://t.co/vfPwPOGEhU\u2014 @TheAthleticNBA Dec 23, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:56:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d6ebae92d318bd5064c69c6c", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/tntsports/status/2135703949197836497", headline: "For the first time since 2011, Grigor Dimitrov will be in the qualifying draw at the Australian Open, where the top-3 seeds were:1\uFE0F\u20E3 Rafael Nadal2\uFE0F\u20E3 Roger Federer3\uFE0F\u20E3 Novak Djokovic\u2014 @tntsports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOLbBaXIAAxZM0.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9bec6df9776698856bb5984d", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticMLB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticMLB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-48", tweetUrl: "https://x.com/TheAthleticMLB/status/2135702208973013012", headline: "From World Baseball Classic history to World Series history and everything in between, we have the top moments from 2026. https://t.co/X0pfbqEnUm\u2014 @TheAthleticMLB Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5e0b679bc2beaa912d6148c8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/usatodaysports/status/2135701971021558264", headline: "Rob Manfred and MLB owners face a deadline Dec. 23 to answer 12 House Democrats about team profits, revenue and the lockout. Here's what the books could show. https://t.co/ubwn20hrCO\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-62c369985518589606af32db", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-38", tweetUrl: "https://x.com/cricbuzz/status/2135701534986162678", headline: "Ollie Pope has been added to England squad as cover for the Boxing Day Test Pope had been due to fly home from South Africa with the England Lions on Tuesday but the team management decided to hold on to him as insurance against any more illness or injury\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIy-YaAAAc3kK.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:38:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-350d61c8170efb3069ebb275", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/GuillemBalague/status/2135700735840887270", headline: "RT @thejournospod: The risk if Newcastle DON\u2019T move!In the latest episode of The Journos, @GuillemBalague @honigstein and @LaurensJulien debate Newcastle\u2019s decision to leave St James\u2019 Park and build a new stadium #football #transfers #NUFC #Newcastle #newcastleunited #epl #premierleague #ucl\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9ce5d13c4806bb64112e1f4e", league: "Pulse3", sport: "Pulse3", sourceLabel: "WorldAthletics", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "WorldAthletics" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/WorldAthletics/status/2135700839171870883", headline: "No one but Marileidy \u{1F451}The previous record of 6 sub-49-second 400m performances in a single season has been shattered by @Marileidy_P, who clocked 8 in 2026 \u{1F975}\u2014 @WorldAthletics Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIi4sWIAA5spP.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9ce5d13c4806bb64112e1f4e", league: "Pulse4", sport: "Pulse4", sourceLabel: "WorldAthletics", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "WorldAthletics" }, embed: { provider: "article", tweetId: "pulse-submenu-4-39", tweetUrl: "https://x.com/WorldAthletics/status/2135700839171870883", headline: "No one but Marileidy \u{1F451}The previous record of 6 sub-49-second 400m performances in a single season has been shattered by @Marileidy_P, who clocked 8 in 2026 \u{1F975}\u2014 @WorldAthletics Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOIi4sWIAA5spP.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:35:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-63dfa6aafac456b2149ae69b", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-43", tweetUrl: "https://x.com/FabrizioRomano/status/2135700194234650858", headline: "\u{1F6A8} Vin\xEDcius J\xFAnior: \u201CWhen I joined Real Madrid at 18, I was just a kid. I was under so much pressure. Many people laughed at me, but that gave me strength\u201D.\u201CI had to work so hard to prove I was worth the money the club paid for me\u201D, told AB Talks.\u2014 @FabrizioRomano Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMn8iyXAAA88_f.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:33:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b877fe65758fa2350ae71ae8", league: "Pulse2", sport: "Pulse2", sourceLabel: "GuillemBalague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GuillemBalague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-44", tweetUrl: "https://x.com/GuillemBalague/status/2135699827807723774", headline: "RT @JohnBennettBBC: Manchester United\u2019s 35 mill target from La Liga.The Spanish coach who\u2019s taken Bayer Leverkusen to top spot.& the Xmas European football quiz. \u{1F384}Join @GuillemBalague, @LaurensJulien, @JamesHorncastle and me on the Euro Leagues pod from @5liveSport. https://t.co/wlb85LNppJ\u2014 @GuillemBalague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e5e8ba46677483f2e9f8453d", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/goal/status/2135699759885140317", headline: "Manchester United are reportedly prepared to offload Amad Diallo and Noussair Mazraoui in January to finance Mauricio Pochettino's desperate Premier League survival push \u{1F44B}\u{1F92F}\u2014 @goal Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOHnCKaIAA-Cso.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-360d81dbbeac2b597e0b2d86", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/premierleague/status/2135699447325856127", headline: "Premier League: Any surprises in store this Boxing Day? \u{1F440} Get all the latest team news LIVE in one place \u{1F449}\n\nAny surprises in store this Boxing Day? \u{1F440}Get all the latest team news LIVE in one place \u{1F449} https://t.co/U4KYFwrfaz\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN4MkKW4AEKyRx.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-360d81dbbeac2b597e0b2d86", league: "Pulse4", sport: "Pulse4", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/premierleague/status/2135699447325856127", headline: "Premier League: Any surprises in store this Boxing Day? \u{1F440} Get all the latest team news LIVE in one place \u{1F449}\n\nAny surprises in store this Boxing Day? \u{1F440}Get all the latest team news LIVE in one place \u{1F449} https://t.co/U4KYFwrfaz\u2014 @premierleague Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN4MkKW4AEKyRx.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f88cbe763806b58a98f783d2", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/cricbuzz/status/2135699443798192589", headline: "Can India clinch the series in Cuttack\u2753Or will Sri Lanka force a decider \u{1F914} @bhogleharsha, @imohitsharma18 & @gauravkapur preview the 2nd #INDvSL T20I \u{1F447}\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-44a205548786163f81c22302", league: "Pulse4", sport: "Pulse4", sourceLabel: "HorseRacing_Net", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "HorseRacing_Net" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/HorseRacing_Net/status/2135699439796859190", headline: "\u{1F384} Christmas 2016 was a dream for Colin Tizzard...\u{1F451}\u{1F3C6} 26th December: Thistlecrack wins the King George on just his fourth start over fences.\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}\u{1F3C6} 27th December: Native River wins the Welsh National carrying 11st 12lb as a six-year-old.Some 24 hours. \u{1F92F}\u2014 @HorseRacing_Net Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaLWkkUWoAA6Z38.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ec1266bd4c601ed188998c50", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/OneFootball/status/2135699187299697133", headline: "Lazio have officially over taken their bitter rivals Roma to become the outright fourth most-successful Italian side in history \u{1FA75}\u{1F3C6}\u{1F1EE}\u{1F1F9}\u2014 @OneFootball Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaN2LhHXwAAzMnF.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fd28b4758facd54abde34769", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/ICC/status/2135699383429800253", headline: "ICC: BACK AT THE HELM \u{1FAE1} Joe Root returns to the No.1 spot in the ICC Men\u2019s Test Batting Rankings \u{1F929} More \u27A1\uFE0F\n\nBACK AT THE HELM \u{1FAE1}Joe Root returns to the No.1 spot in the ICC Men\u2019s Test Batting Rankings \u{1F929} More \u27A1\uFE0F https://t.co/5aNONyeyQ6\u2014 @ICC Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOEMKnawAAfRUm.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-57b138b9c3ebd7684a306ae1", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/janufooty/status/2135698921657717023", headline: "Fortuno, Valles, and of course Tibo Joan and OblakNot to forget Simon, Sivera, Soria, Vlachodimos, Radu, Dimitrievski, RomanBut this is one part of La Liga that has unfairly gotten no love this decade. The fucking GKs. Tanks everywhere\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d391c19c103433e7e48c38be", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/cricbuzz/status/2135698871162671440", headline: "Tom Rogers trapped Ben Stokes LBW off his very first ball!\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-52681a343ca2f977faa5f1fb", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/janufooty/status/2135698010990694795", headline: "RT @andersabater_:\u2014 @janufooty Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b447ee5ace5c9c107390f88", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-47", tweetUrl: "https://x.com/EuropaLeague/status/2135697762851438698", headline: "RT @UEFA: \u{1F64C} Forging his own path through the beautiful game.\u{1F1EE}\u{1F1EA} Diagnosed with cerebral palsy at two months old, Gary Messett went on to enjoy a distinguished football career, captaining the Republic of Ireland's cerebral palsy national team. #FootbALL #WelcomeAll\u2014 @EuropaLeague Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5cebff79fc1a2a314bbc3d38", league: "Pulse2", sport: "Pulse2", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/F1/status/2135697173962703170", headline: "The stars that shine behind the scenes \u{1F31F}The names and roles of all 23 team members who joined winning drivers on the podium in 2026 \u{1F3C6} #F1\u2014 @F1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6b8061b006d475af824665a4", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/cricbuzz/status/2135697403370188809", headline: "As Ben Stokes takes the reins at KKR, here's looking back at all the men that have led them over the years \u{1F570}\uFE0F\u2014 @cricbuzz Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOEciDagAAgOck.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5cebff79fc1a2a314bbc3d38", league: "Pulse4", sport: "Pulse4", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-4-49", tweetUrl: "https://x.com/F1/status/2135697173962703170", headline: "The stars that shine behind the scenes \u{1F31F}The names and roles of all 23 team members who joined winning drivers on the podium in 2026 \u{1F3C6} #F1\u2014 @F1 Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49a5abd79e20290b08b8a6c8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/usatodaysports/status/2135696940662690288", headline: "Where is the Frisco Bowl between New Mexico and Liberty taking place on Wednesday night? Here's what to know. https://t.co/QXKsl8qikN\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fe01a3e7044b935a550911ac", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/TheAthleticFC/status/2135694988545507440", headline: "Burnley have had their transfer embargo lifted by the English Football League (EFL).The club, who currently sit 23rd in the Championship, were sanctioned earlier this week but expected the issue to be resolved swiftly and the outstanding accounts for Velocity Capital (UK) Holdings have now been filed.More from @adjones_journo \u2B07\uFE0F https://t.co/O0Uc0GsLFb\u2014 @TheAthleticFC Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5b91e5cfe28346ff2eb3afa6", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/KalshiSports/status/2135693203932127399", headline: "\u{1F6A8} CHRISTOS MANDAS IS HAVING AN UNBELIEVABLE SEASON! \u{1F1EC}\u{1F1F7}This save in the 82nd minute against Inter last night helped secure the Italian Super Cup for Lazio. \u{1F9E4} A trophy-winning save. \u{1F92F}\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c8e1bc8c223e57839b337b83", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/BBCSport/status/2135692377595748799", headline: "The home of Chelsea star Cole Palmer was broken into while he was playing a match, with jewellery and a watch reported stolen. Surrey Police said it was investigating reports of a burglary at a property in Cobham at about 20:30 GMT on Monday, with the midfielder featuring as a substitute in Chelsea's 2-0 loss to Aston Villa at Stamford Bridge on the same day.\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaOAvSwaQAAJ2lM.jpg", videoUrl: "" }, timestamp: "2026-12-23T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a16afdba48170c41b0736259", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/BBCSport/status/2135692391298503091", headline: "Read more on the @BBCNews website and app: https://t.co/afvTINt45f\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68bb19e2d5761917919ad912", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/usatodaysports/status/2135691934303699091", headline: "Four matchups are on tap Wednesday as the pre-Christmas bowl schedule continues in college football. Previewing the games. https://t.co/pW7OLHPQtY\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-533cd0b3c9f955145dbe3e82", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/SkySportsNews/status/2135691141341180170", headline: "\u201CHe\u2019s doing better in terms of leadership and how he\u2019s growing\u201D \u{1F5E3}\uFE0FEnzo Maresca says that they need to think about giving Erling Haaland rest and notes his personal growth \u2935\uFE0F\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b32e465e7abc405998404bee", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/usatodaysports/status/2135686882537226575", headline: "The former Cy Young award winner was unquestionably worse than usual in 2026, but the Pirates were a flawed team that would have missed October regardless. https://t.co/VjwQS9m5Gd\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc3d93dcc7290cbf5279a9e5", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/SkySportsNews/status/2135686853755899908", headline: "\u201CIt was his first mistake in five months \u201D Enzo Maresca reflects on Manchester City goalkeeper Gianluigi Donnarumma\u2019s costly error against Hull City, which gifted the opposition a goal in the 86th minute \u{1F440}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76a32505cee0364aac1ec40e", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/BBCSport/status/2135686826224386420", headline: "RT @bbctms: Christmas number one! For the first time since 1959 @englandcricket have the number one ranked men\u2019s players in both @ICC batting & bowling lists. Ollie Robinson replaces Mitchell Starc & @root66 is back as number one in the batting list. #bbccricket\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNp4ChWcAAzD7i.jpg", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-aa9326fea42494cb74e88e58", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/BBCSport/status/2135686812370956789", headline: "RT @BBCMOTD: Johan Manzambi is attracting interest from three of the biggest clubs in Europe \u{1F440}\u2B07\uFE0F https://t.co/AEQqN0tmTH\u2014 @BBCSport Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNXRrrbEAA4n5h.jpg", videoUrl: "" }, timestamp: "2026-12-23T10:39:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f7aac6b2470e1b1663c118ea", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/SkySportsNews/status/2135672059946479869", headline: "\u201CWe can\u2019t talk about dreams and things in the future, we have to focus on the here and now\u201D \u{1F5E3}\uFE0FBrighton boss Fabian Hurzeler insists his side must remain focused on the present when asked about their Champions League ambitions \u{1F3C6}\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T09:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a0a79b744d2f0cc22dc462db", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/KalshiSports/status/2135663431722401870", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Liverpool are closely monitoring Lamine Camara after the deal with Chelsea collapsed on the summer transfer window\u2019s Deadline Day. \u{1F1F8}\u{1F1F3} Now, it remains to be seen if the Reds move in January or the summer. \u{1F534}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNmjYeWEAAP9ak.jpg", videoUrl: "" }, timestamp: "2026-12-23T09:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e059d175d9d9f127bccb8824", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/KalshiSports/status/2135662247141884386", headline: "\u{1F6A8} Jude Bellingham: \u201CMy favorite player? I\u2019d say Jobe Bellingham right now!\u201D \u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\u{1F91D}\u2014 @KalshiSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNleL-W8AASwgu.jpg", videoUrl: "" }, timestamp: "2026-12-23T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a19be3485d938c019a16708c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/SkySportsNews/status/2135652617573335493", headline: "Sky Sports has secured the rights to the historic first Howden British & Irish Lions Women's tour of New Zealand in 2027, as well as the Men's tour to New Zealand in 2029.\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T08:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-357f2d67a4608d1929ccdb8a", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/SkySportsNews/status/2135649711633637838", headline: "On today's #SkySportsFC\u{1F914} Is Ivan Toney the answer for Man Utd?\u{1F534} Should Man Utd\u2019s focus be on defenders?\u{1F440} Enzo Maresca LIVE\u23F0 Is it time for Trent Alexander-Arnold to return to the Premier League?\u27A1\uFE0F 11 Messi's v 11 Ronaldo's - who wins?Get Involved:\u2014 @SkySportsNews Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaNaEH9WwAAwAIy.jpg", videoUrl: "" }, timestamp: "2026-12-23T08:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-be940bca38020f556ea5f7e3", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-35", tweetUrl: "https://x.com/usatodaysports/status/2135636554471121185", headline: "One of Long Beach (California) Poly\u2019s most notable alumni has continued to express his full support for the football team. https://t.co/fOozHd0atG\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T07:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0fd59d69398c91b19a2dcdf0", league: "Pulse1", sport: "Pulse1", sourceLabel: "NBCSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBCSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-36", tweetUrl: "https://x.com/NBCSports/status/2135630895982006522", headline: "Tracy McGrady (Mac\u2019N\u2019Claus) was feeling the Christmas spirit and helped out behind the camera! \u{1F385}\u{1F3A5}\u2014 @NBCSports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:57:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b21c6243999f2ee624377115", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-37", tweetUrl: "https://x.com/usatodaysports/status/2135626482399469844", headline: "Keaton Wagler\u2019s career start with the Los Angeles Clippers didn\u2019t come with the result he would\u2019ve wanted. https://t.co/2A8nQ8GNOm\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f68173c8e92b4aa3e1384855", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-38", tweetUrl: "https://x.com/usatodaysports/status/2135621447057916093", headline: "UConn and UCLA both fell in the USA TODAY Sports Coaches Poll for women's basketball this week, while Arizona State entered at No. 25. https://t.co/mj5D5kc19c\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d0dfab8676d3913ecdbc9ac5", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-39", tweetUrl: "https://x.com/YahooSports/status/2135620786467529134", headline: "Steph Curry and Gary Payton II wouldn\u2019t let Andre Iguodala hide from the Jumbotron\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaM_yLJWIAAQvTE.jpg", videoUrl: "" }, timestamp: "2026-12-23T06:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a694a24feda22cec4a984994", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-40", tweetUrl: "https://x.com/YahooSports/status/2135618538136019312", headline: "Cooper Flagg stuffed the stat sheet in Golden State tonight.The Mavs move to 17-11 with the win over the Warriors.\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaM9vg8XwAAAVJq.jpg", videoUrl: "" }, timestamp: "2026-12-23T06:08:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9697613f79489ab87e5e2ed6", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-41", tweetUrl: "https://x.com/usatodaysports/status/2135616435518845224", headline: "After returning to Brazil in 2025, the former Barcelona and PSG forward has committed to another season with the club where his career began. https://t.co/lxQqXxvWEh\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T06:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7e32f60c7c49421af4c7ded2", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-42", tweetUrl: "https://x.com/usatodaysports/status/2135611392551985372", headline: "From Hail Raiser uniforms to spear-themed traditions, the Washington Commanders are revisiting their past. See the imagery on and off the field. https://t.co/kn1vRoGC3M\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc43cc461a44cf63d4020745", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-43", tweetUrl: "https://x.com/usatodaysports/status/2135606349069156839", headline: "Madison Tenenbaum explains how the Commanders' revival of Native American imagery and gameday traditions is drawing mixed reactions. https://t.co/GTOZNQEP2h\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-028edcb84231fcc2419d618d", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-44", tweetUrl: "https://x.com/YahooSports/status/2135604862016516245", headline: "Demond Williams Jr. put on a show to close out Washington\u2019s season\uFE0F with an Independence Bowl win\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMxTYoXUAABaiL.jpg", videoUrl: "" }, timestamp: "2026-12-23T05:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b39b89185a5ba351684185a", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-45", tweetUrl: "https://x.com/YahooSports/status/2135603279857856746", headline: "No. 22 Washington takes the Independence Bowl 41-23 over Arizona State to close the season on a four-game win streak\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMv3RQWwAAueMg.jpg", videoUrl: "" }, timestamp: "2026-12-23T05:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a79aab2e4b00c2d1dad417d8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-46", tweetUrl: "https://x.com/usatodaysports/status/2135601417171730914", headline: "A new Bucknell University scholarship will honor Rachel Apa, the 24-year-old runner who died after collapsing during the New York City Marathon. https://t.co/I8RzCJBfBn\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T05:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-832dc55fdc3ce48e5037c3f4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-47", tweetUrl: "https://x.com/usatodaysports/status/2135596289182011631", headline: "Cristiano Ronaldo and Al-Nassr face Al-Ahli in the Saudi Super Cup final Wednesday. Here's the kickoff time, TV channel and streaming information. https://t.co/vcx2y1DazD\u2014 @usatodaysports Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8ecf2328126703cdd2c56413", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-48", tweetUrl: "https://x.com/YahooSports/status/2135593833480032747", headline: "Shai Gilgeous-Alexander logged his 239th 30-point game on Tuesday, matching Kevin Durant for the MOST in OKC Thunder history(h/t @ESPNInsights)\u2014 @YahooSports Dec 23, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaMnRd_XMAA7pxh.jpg", videoUrl: "" }, timestamp: "2026-12-23T04:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-25fc697c9e51f38444675bf4", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-49", tweetUrl: "https://x.com/TheAthletic/status/2135593242133504239", headline: "RT @TheAthleticLIVE: \u201CYou know, even [Derrick Rose\u2019s] MVP is debatable. I think Dwight Howard should have won that year.\u201D @DaveDuFourNBA on whether Derrick Rose deserves to be in the Hall of Fame.\u2014 @TheAthletic Dec 23, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-23T04:28:00.000Z", sortOrder: 0, momentTier: "feed" }] };
 
 // ../grarf/shared/domain/social/resolvePresentationSocialEventSourceLabel.ts
 init_define_import_meta_env();
@@ -110049,19 +109900,20 @@ function ensureSportsBrowserPrototypeTemporalHorseRacingSlate(slates) {
 }
 
 // ../grarf/desktop/src/lib/gamesSpine/sportsBrowserPrototypeTemporalHorseRacingWebsites.ts
+var SPORTS_BROWSER_PROTOTYPE_HORSE_RACING_FANDUEL_TRACKS_URL = "https://racing.fanduel.com/tracks";
 var SPORTS_BROWSER_PROTOTYPE_TEMPORAL_HORSE_RACING_WEBSITES = {
   yesterday: [
     { label: "Equibase", url: "https://www.equibase.com/static/chart/pdf/index.html" },
     { label: "OffTrackBetting Results", url: "https://www.offtrackbetting.com/results/" }
   ],
-  today: [{ label: "FanDuel Racing Tracks", url: "https://racing.fanduel.com/tracks" }],
+  today: [{ label: "FanDuel Racing Tracks", url: SPORTS_BROWSER_PROTOTYPE_HORSE_RACING_FANDUEL_TRACKS_URL }],
   final: [
     { label: "FanDuel Racing Results", url: "https://racing.fanduel.com/tracks/results" },
     { label: "OffTrackBetting Results", url: "https://www.offtrackbetting.com/results/" },
     { label: "Racing and Sports Results", url: "https://www.racingandsports.com.au/horse-racing-results" }
   ],
   now: [{ label: "FanDuel Racing", url: "https://racing.fanduel.com/" }],
-  next: [{ label: "FanDuel Racing Tracks", url: "https://racing.fanduel.com/tracks" }]
+  next: [{ label: "FanDuel Racing Tracks", url: SPORTS_BROWSER_PROTOTYPE_HORSE_RACING_FANDUEL_TRACKS_URL }]
 };
 function normalizeSportsBrowserPrototypeSidebarHorseRacingTemporalView(temporalView) {
   if (!temporalView) return void 0;
@@ -177953,7 +177805,7 @@ function SportsBrowserPrototypeCommandCenterWorkspace({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeLeftNav.tsx
 init_define_import_meta_env();
-var import_react361 = __toESM(require_react(), 1);
+var import_react363 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/applyGrarfExtensionAiSearchNavigationScope.ts
 init_define_import_meta_env();
@@ -214876,7 +214728,7 @@ function useGrarfExtensionSidebarLeagueExpandScrollHold() {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchHomeSection.tsx
 init_define_import_meta_env();
-var import_react356 = __toESM(require_react(), 1);
+var import_react358 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchHomeFollowExploreSuggestions.tsx
 init_define_import_meta_env();
@@ -215921,7 +215773,7 @@ function GrarfExtensionAiSearchEntityLogoMark({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeYesterdayTodayLayout.tsx
 init_define_import_meta_env();
-var import_react355 = __toESM(require_react(), 1);
+var import_react357 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionRemoteDailyEditorialPackage.ts
 init_define_import_meta_env();
@@ -216868,7 +216720,7 @@ function GrarfExtensionDailySummaryPanel({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryStructuredHome.tsx
 init_define_import_meta_env();
-var import_react353 = __toESM(require_react(), 1);
+var import_react355 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryPackageLeagueCard.tsx
 init_define_import_meta_env();
@@ -220925,7 +220777,7 @@ function GrarfExtensionDailySummaryCatchUpSection({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
 init_define_import_meta_env();
-var import_react349 = __toESM(require_react(), 1);
+var import_react351 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLiveNowInlineFeedPanel.tsx
 init_define_import_meta_env();
@@ -221206,7 +221058,8 @@ function mapLiveActivityItemToTickerItem(item) {
     url,
     publishedAt: item.occurredAt?.trim() || void 0,
     sourceLabel: item.sourceLabel?.trim() || void 0,
-    activityKind: item.sourceKind
+    activityKind: item.sourceKind,
+    activityId: item.id?.trim() || void 0
   };
 }
 function mapPublishedLiveActivityTickerToGlobalHeaderItems(artifact) {
@@ -221497,6 +221350,14 @@ function buildGrarfExtensionDailySummaryLiveNowSlates(input) {
   const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
   return { leagues, leagueCount, gameCount };
 }
+function formatGrarfExtensionDailySummaryLiveNowSectionSummary(leagues) {
+  const leagueCount = leagues.length;
+  const gameCount = leagues.reduce((sum, slate) => sum + slate.games.length, 0);
+  const leagueLabel = `${leagueCount} ${leagueCount === 1 ? "league" : "leagues"}`;
+  const horseRacingOnly = leagueCount === 1 && leagues[0]?.key === SPORTS_BROWSER_PROTOTYPE_TEMPORAL_HORSE_RACING_LEAGUE_KEY;
+  if (horseRacingOnly) return leagueLabel;
+  return `${leagueLabel} \u2022 ${gameCount} ${gameCount === 1 ? "game" : "games"}`;
+}
 function useGrarfExtensionDailySummaryLiveNowSlates() {
   const liveLeagues = useOperationalSlateLeagues();
   const editorialPkg = useGrarfExtensionRemoteDailyEditorialPackage();
@@ -221517,23 +221378,157 @@ function useGrarfExtensionDailySummaryLiveNowSlates() {
 // ../grarf/desktop/public/league-logos/cbs-golazo-show-live-now.png?url
 var cbs_golazo_show_live_now_default = "./cbs-golazo-show-live-now-UTGEBWL7.png?url";
 
-// ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
+// ../grarf/desktop/src/extensionHost/GrarfExtensionLiveNowTickerUnifiedPost.tsx
+init_define_import_meta_env();
+var import_react350 = __toESM(require_react(), 1);
+
+// ../grarf/desktop/src/extensionHost/GrarfExtensionLiveNowActivityPost.tsx
+init_define_import_meta_env();
+var import_react349 = __toESM(require_react(), 1);
 var import_jsx_runtime331 = __toESM(require_jsx_runtime(), 1);
+function GrarfExtensionLiveNowActivityPost({
+  timelineItem,
+  clipped,
+  showEnter = false,
+  showExit = false,
+  onNavigateUrl
+}) {
+  const itemUrl = (0, import_react349.useMemo)(() => resolveTimelineItemUrl(timelineItem), [timelineItem]);
+  const handleOpen = (0, import_react349.useCallback)(() => {
+    if (!itemUrl) return;
+    const headline = timelineItem.newswireStory?.headline ?? timelineItem.socialEvent?.embed.headline ?? timelineItem.liveTrackerPost?.title ?? timelineItem.clip?.title ?? "";
+    if (onNavigateUrl) {
+      onNavigateUrl(itemUrl, headline);
+      return;
+    }
+    void navigateToDestination({
+      intent: "NEW_SURFACE",
+      destination: { kind: "webpage", url: itemUrl, title: headline || itemUrl },
+      metadata: { source: "global_header_ticker" }
+    });
+  }, [itemUrl, onNavigateUrl, timelineItem]);
+  return /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+    "div",
+    {
+      "data-grarf-live-now-activity-post": "",
+      "data-grarf-live-now-activity-post-clipped": clipped ? "" : void 0,
+      className: cn2(
+        "grarf-extension-live-now-activity-post",
+        showEnter && "grarf-ticker-item-enter",
+        showExit && "grarf-ticker-item-exit"
+      ),
+      children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(GrarfExtensionTimelineRow, { item: timelineItem, onOpen: itemUrl ? handleOpen : void 0 })
+    }
+  );
+}
+
+// ../grarf/desktop/src/extensionHost/resolveCenterPaneTimelineItemForGlobalHeaderTickerItem.ts
+init_define_import_meta_env();
+function buildFallbackTimelineItemFromTicker(tickerItem) {
+  const title = tickerItem.title?.trim();
+  if (!title) return null;
+  const url = tickerItem.url?.trim() ?? "";
+  const timestamp = tickerItem.publishedAt?.trim() || (/* @__PURE__ */ new Date()).toISOString();
+  const timestampMs = Date.parse(timestamp);
+  if (!Number.isFinite(timestampMs)) return null;
+  const activityId = tickerItem.activityId?.trim() || `ticker-fallback:${url || title}`;
+  if (tickerItem.activityKind === "newswire" || !tickerItem.activityKind) {
+    const story = {
+      id: activityId,
+      headline: title,
+      url,
+      source: tickerItem.sourceLabel?.trim() || "NEWS",
+      timestamp
+    };
+    return {
+      id: `newswire:${story.id}`,
+      timestamp,
+      timestampMs,
+      sourceKind: "newswire",
+      newswireStory: story
+    };
+  }
+  const source = tickerItem.sourceLabel?.trim() || "FEED";
+  return {
+    id: activityId,
+    timestamp,
+    timestampMs,
+    sourceKind: "livetracker",
+    liveTrackerPost: {
+      kind: "rss",
+      league: "UCL",
+      leagueLabel: source,
+      source,
+      title,
+      description: title,
+      publishedAt: timestamp,
+      url,
+      imageUrl: void 0
+    }
+  };
+}
+function resolveCenterPaneTimelineItemForGlobalHeaderTickerItem(tickerItem, timelineItems) {
+  const activityId = tickerItem.activityId?.trim();
+  if (activityId) {
+    const match = timelineItems.find((item) => item.id === activityId);
+    if (match) return match;
+  }
+  const tickerUrl = tickerItem.url?.trim();
+  if (tickerUrl) {
+    for (const item of timelineItems) {
+      const itemUrl = resolveTimelineItemUrl(item)?.trim();
+      if (itemUrl && itemUrl === tickerUrl) return item;
+    }
+  }
+  return buildFallbackTimelineItemFromTicker(tickerItem);
+}
+
+// ../grarf/desktop/src/extensionHost/GrarfExtensionLiveNowTickerUnifiedPost.tsx
+var import_jsx_runtime332 = __toESM(require_jsx_runtime(), 1);
+function GrarfExtensionLiveNowTickerUnifiedPost({
+  item,
+  postExpanded,
+  showEnter,
+  showExit,
+  onNavigateUrl
+}) {
+  const timelineItems = useCenterPaneTimelineItems();
+  const timelineItem = (0, import_react350.useMemo)(
+    () => resolveCenterPaneTimelineItemForGlobalHeaderTickerItem(item, timelineItems),
+    [item, timelineItems]
+  );
+  if (!timelineItem) {
+    return /* @__PURE__ */ (0, import_jsx_runtime332.jsx)("span", { className: "flex h-full min-h-0 items-start px-0 py-[5px] text-muted-foreground", children: "FEED \xB7 waiting for headlines\u2026" });
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+    GrarfExtensionLiveNowActivityPost,
+    {
+      timelineItem,
+      clipped: !postExpanded,
+      showEnter,
+      showExit,
+      onNavigateUrl
+    }
+  );
+}
+
+// ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLiveNowSection.tsx
+var import_jsx_runtime333 = __toESM(require_jsx_runtime(), 1);
 var GOLAZO_SHOW_LIVE_NOW_STREAM_URL = "https://www.cbs.com/live-tv/stream/golazo/";
 var GOLAZO_SHOW_LIVE_NOW_PILL_TITLE = "Watch The Golazo Show free";
 var GOLAZO_SHOW_LIVE_NOW_PILL_SUBTITLE = "Every goal. All in one place";
 var LIVE_NOW_GOLAZO_SHOW_LEAGUE_KEYS = /* @__PURE__ */ new Set(["UCL", "UEL", "UECL"]);
 function LiveNowNewsTickerStrip() {
   const tickerItems = useGrarfExtensionLiveNowUnifiedActivityTickerItems();
-  const unavailable = (0, import_react349.useMemo)(() => isGlobalHeaderTickerUnavailable(tickerItems), [tickerItems]);
+  const unavailable = (0, import_react351.useMemo)(() => isGlobalHeaderTickerUnavailable(tickerItems), [tickerItems]);
   const navigableCount = unavailable ? 0 : tickerItems.length;
-  const [rotationIndex, setRotationIndex] = (0, import_react349.useState)(0);
-  const [postExpanded, setPostExpanded] = (0, import_react349.useState)(false);
-  const [fullFeedExpanded, setFullFeedExpanded] = (0, import_react349.useState)(false);
-  const onTickerNavigateUrl = (0, import_react349.useCallback)((url) => {
+  const [rotationIndex, setRotationIndex] = (0, import_react351.useState)(0);
+  const [postExpanded, setPostExpanded] = (0, import_react351.useState)(false);
+  const [fullFeedExpanded, setFullFeedExpanded] = (0, import_react351.useState)(false);
+  const onTickerNavigateUrl = (0, import_react351.useCallback)((url) => {
     void maybeDelegateGrarfExtensionHostExternalDestination(url);
   }, []);
-  (0, import_react349.useEffect)(() => {
+  (0, import_react351.useEffect)(() => {
     if (navigableCount === 0) {
       setRotationIndex(0);
       return;
@@ -221544,28 +221539,28 @@ function LiveNowNewsTickerStrip() {
   const canGoNext = navigableCount > 1 && rotationIndex < navigableCount - 1;
   const autoAdvance = !postExpanded && !fullFeedExpanded && navigableCount > 0;
   const controlsDisabled = navigableCount === 0 || fullFeedExpanded;
-  const goToPreviousPost = (0, import_react349.useCallback)(() => {
+  const goToPreviousPost = (0, import_react351.useCallback)(() => {
     if (!canGoPrevious) return;
     setRotationIndex((index2) => Math.max(0, index2 - 1));
     setPostExpanded(false);
   }, [canGoPrevious]);
-  const goToNextPost = (0, import_react349.useCallback)(() => {
+  const goToNextPost = (0, import_react351.useCallback)(() => {
     if (!canGoNext) return;
     setRotationIndex((index2) => Math.min(navigableCount - 1, index2 + 1));
     setPostExpanded(false);
   }, [canGoNext, navigableCount]);
-  const togglePostExpanded = (0, import_react349.useCallback)(() => {
+  const togglePostExpanded = (0, import_react351.useCallback)(() => {
     if (fullFeedExpanded || navigableCount === 0) return;
     setPostExpanded((expanded) => !expanded);
   }, [fullFeedExpanded, navigableCount]);
-  const toggleFullFeedExpanded = (0, import_react349.useCallback)(() => {
+  const toggleFullFeedExpanded = (0, import_react351.useCallback)(() => {
     setFullFeedExpanded((expanded) => {
       const next = !expanded;
       if (next) setPostExpanded(false);
       return next;
     });
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
     "div",
     {
       className: "flex w-full shrink-0 flex-col border-t border-border bg-card",
@@ -221573,13 +221568,13 @@ function LiveNowNewsTickerStrip() {
       "data-post-expanded": postExpanded ? "" : void 0,
       "data-full-feed-expanded": fullFeedExpanded ? "" : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
           "div",
           {
             className: "flex shrink-0 items-center gap-1 border-b border-border/60 px-2 py-1",
             "data-grarf-daily-summary-live-now-ticker-controls": "",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                 "button",
                 {
                   type: "button",
@@ -221587,10 +221582,10 @@ function LiveNowNewsTickerStrip() {
                   "aria-label": "Previous post",
                   disabled: controlsDisabled || !canGoPrevious,
                   onClick: goToPreviousPost,
-                  children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronLeft, { className: "h-3.5 w-3.5", "aria-hidden": true })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronLeft, { className: "h-3.5 w-3.5", "aria-hidden": true })
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                 "button",
                 {
                   type: "button",
@@ -221598,11 +221593,11 @@ function LiveNowNewsTickerStrip() {
                   "aria-label": "Next post",
                   disabled: controlsDisabled || !canGoNext,
                   onClick: goToNextPost,
-                  children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronRight, { className: "h-3.5 w-3.5", "aria-hidden": true })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronRight, { className: "h-3.5 w-3.5", "aria-hidden": true })
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "min-w-0 flex-1", "aria-hidden": true }),
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "min-w-0 flex-1", "aria-hidden": true }),
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -221612,12 +221607,12 @@ function LiveNowNewsTickerStrip() {
                   disabled: controlsDisabled,
                   onClick: togglePostExpanded,
                   children: [
-                    postExpanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(Minimize2, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(Maximize2, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }),
-                    /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { children: postExpanded ? "Collapse" : "Expand" })
+                    postExpanded ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(Minimize2, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(Maximize2, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }),
+                    /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { children: postExpanded ? "Collapse" : "Expand" })
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -221626,20 +221621,20 @@ function LiveNowNewsTickerStrip() {
                   "aria-expanded": fullFeedExpanded,
                   onClick: toggleFullFeedExpanded,
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(List, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }),
-                    /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { children: fullFeedExpanded ? "Single" : "All" })
+                    /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(List, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": true }),
+                    /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { children: fullFeedExpanded ? "Single" : "All" })
                   ]
                 }
               )
             ]
           }
         ),
-        fullFeedExpanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(GrarfExtensionLiveNowInlineFeedPanel, {}) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+        fullFeedExpanded ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(GrarfExtensionLiveNowInlineFeedPanel, {}) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
           "div",
           {
             className: "flex min-h-0 min-w-0 flex-1 items-stretch justify-start",
             "data-grarf-daily-summary-live-now-ticker-rotator": "",
-            children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("div", { className: "flex h-full min-h-0 min-w-0 flex-1 flex-col justify-start", children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("div", { className: "flex h-full min-h-0 min-w-0 flex-1 flex-col justify-start", children: /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
               GlobalHeaderNewsTicker,
               {
                 appearance: "bottomStrip",
@@ -221651,7 +221646,8 @@ function LiveNowNewsTickerStrip() {
                 rotationIndex,
                 onRotationIndexChange: setRotationIndex,
                 autoAdvance,
-                postExpanded
+                postExpanded,
+                renderLiveNowUnifiedPost: (props) => /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(GrarfExtensionLiveNowTickerUnifiedPost, { ...props })
               }
             ) })
           }
@@ -221663,13 +221659,16 @@ function LiveNowNewsTickerStrip() {
 function isLiveNowGolazoShowLeagueSlate(slate) {
   return LIVE_NOW_GOLAZO_SHOW_LEAGUE_KEYS.has(slate.key.trim().toUpperCase());
 }
+function isLiveNowHorseRacingLeagueSlate(slate) {
+  return slate.key === SPORTS_BROWSER_PROTOTYPE_TEMPORAL_HORSE_RACING_LEAGUE_KEY;
+}
 function LiveNowGolazoShowPill() {
-  return /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
     "div",
     {
       className: "grarf-extension-daily-summary-live-now__ucl-golazo-slot",
       "data-grarf-daily-summary-live-now-golazo-show": "",
-      children: /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
         "a",
         {
           href: GOLAZO_SHOW_LIVE_NOW_STREAM_URL,
@@ -221680,7 +221679,7 @@ function LiveNowGolazoShowPill() {
             navigateGrarfExtensionHostExternalUrl(GOLAZO_SHOW_LIVE_NOW_STREAM_URL);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
               "img",
               {
                 src: cbs_golazo_show_live_now_default,
@@ -221692,9 +221691,9 @@ function LiveNowGolazoShowPill() {
                 decoding: "async"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-copy", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-title", children: GOLAZO_SHOW_LIVE_NOW_PILL_TITLE }),
-              /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-subtitle", children: GOLAZO_SHOW_LIVE_NOW_PILL_SUBTITLE })
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-copy", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-title", children: GOLAZO_SHOW_LIVE_NOW_PILL_TITLE }),
+              /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__ucl-golazo-pill-subtitle", children: GOLAZO_SHOW_LIVE_NOW_PILL_SUBTITLE })
             ] })
           ]
         }
@@ -221709,7 +221708,7 @@ function LiveNowGameCompactRow({
 }) {
   const model = resolveGamesSpineCompactMatchupModel(game);
   const timingLabel = resolveCommandCenterTopRowTimingLabel(game);
-  return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
     "button",
     {
       type: "button",
@@ -221722,20 +221721,20 @@ function LiveNowGameCompactRow({
       "aria-expanded": expanded,
       onClick: onToggle,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-matchup", children: model.kind === "event" ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-event", children: resolveGamesSpineCompactEventDisplayLine(model.event) }) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(import_jsx_runtime331.Fragment, { children: [model.left, model.right].map((side) => {
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-matchup", children: model.kind === "event" ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-event", children: resolveGamesSpineCompactEventDisplayLine(model.event) }) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(import_jsx_runtime333.Fragment, { children: [model.left, model.right].map((side) => {
           const presentation = resolveSportsBrowserLeftNavTeamNamePresentation(game, side);
           const logoUrl = resolveNewsSportsBrowserTeamLogoUrl(game, side.side);
-          return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
             "span",
             {
               className: "grarf-extension-daily-summary-live-now__team-row",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                   "span",
                   {
                     className: "grarf-extension-daily-summary-live-now__team-logo-slot",
                     "aria-hidden": true,
-                    children: logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                    children: logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                       "img",
                       {
                         src: logoUrl,
@@ -221750,22 +221749,22 @@ function LiveNowGameCompactRow({
                     ) : null
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__team-name", children: [
-                  presentation.pollRank != null ? /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(import_jsx_runtime331.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "tabular-nums text-muted-foreground", children: presentation.pollRank }),
+                /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__team-name", children: [
+                  presentation.pollRank != null ? /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(import_jsx_runtime333.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "tabular-nums text-muted-foreground", children: presentation.pollRank }),
                     " "
                   ] }) : null,
                   presentation.teamName
                 ] }),
-                model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__team-score tabular-nums", children: side.score ?? "\u2013" }) : null
+                model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__team-score tabular-nums", children: side.score ?? "\u2013" }) : null
               ]
             },
             side.side
           );
         }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__game-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-clock", children: timingLabel }),
-          expanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__game-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__game-clock", children: timingLabel }),
+          expanded ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
         ] })
       ]
     }
@@ -221779,7 +221778,15 @@ function LiveNowLeagueBlock({
   onGameToggle
 }) {
   const gameCount = slate.games.length;
-  return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+  const horseRacingSlate = isLiveNowHorseRacingLeagueSlate(slate);
+  const onLeagueHeaderClick = (0, import_react351.useCallback)(() => {
+    if (horseRacingSlate) {
+      navigateGrarfExtensionHostExternalUrl(SPORTS_BROWSER_PROTOTYPE_HORSE_RACING_FANDUEL_TRACKS_URL);
+      return;
+    }
+    onLeagueToggle();
+  }, [horseRacingSlate, onLeagueToggle]);
+  return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
     "section",
     {
       className: "grarf-extension-daily-summary-live-now__league",
@@ -221787,34 +221794,35 @@ function LiveNowLeagueBlock({
       "data-league-key": slate.key,
       "data-expanded": leagueExpanded ? "" : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
           "div",
           {
             className: "grarf-extension-daily-summary-live-now__league-sticky-chrome",
             "data-grarf-daily-summary-live-now-league-sticky": "",
-            children: /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
               "button",
               {
                 type: "button",
                 className: "grarf-extension-daily-summary-live-now__league-row",
-                "aria-expanded": leagueExpanded,
-                onClick: onLeagueToggle,
+                "aria-expanded": horseRacingSlate ? void 0 : leagueExpanded,
+                onClick: onLeagueHeaderClick,
                 children: [
-                  slate.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                  slate.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                     "img",
                     {
                       src: slate.logoUrl.startsWith("http") ? slate.logoUrl : publicAssetUrl(slate.logoUrl),
                       alt: "",
                       className: cn2(
                         "grarf-extension-daily-summary-live-now__league-logo",
+                        horseRacingSlate && "grarf-extension-daily-summary-live-now__horse-racing-league-logo",
                         resolveGamesSpineLeagueLogoImgClassName(slate.key, slate.logoUrl)
                       ),
                       loading: "lazy",
                       decoding: "async"
                     }
                   ) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__league-name", children: slate.label }),
-                  /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__league-name", children: slate.label }),
+                  /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                     "span",
                     {
                       className: "grarf-extension-daily-summary-live-now__live-badge tabular-nums",
@@ -221822,27 +221830,27 @@ function LiveNowLeagueBlock({
                       children: gameCount
                     }
                   ),
-                  leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
+                  horseRacingSlate ? null : leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronUp, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(ChevronDown, { className: "grarf-extension-daily-summary-live-now__chevron", "aria-hidden": true })
                 ]
               }
             )
           }
         ),
-        leagueExpanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(import_jsx_runtime331.Fragment, { children: [
-          isLiveNowGolazoShowLeagueSlate(slate) ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(LiveNowGolazoShowPill, {}) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("div", { className: "grarf-extension-daily-summary-live-now__games", children: slate.games.map((game) => {
+        leagueExpanded && !horseRacingSlate ? /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(import_jsx_runtime333.Fragment, { children: [
+          isLiveNowGolazoShowLeagueSlate(slate) ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(LiveNowGolazoShowPill, {}) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("div", { className: "grarf-extension-daily-summary-live-now__games", children: slate.games.map((game) => {
             const gameExpanded = expandedGameId === game.id;
-            return /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
               "div",
               {
                 className: "grarf-extension-daily-summary-live-now__game-block",
                 "data-grarf-daily-summary-live-now-game-block": "",
-                children: gameExpanded ? /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                children: gameExpanded ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                   "div",
                   {
                     className: "grarf-extension-daily-summary-live-now__game-detail",
                     "data-grarf-daily-summary-live-now-game-detail": "",
-                    children: /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                    children: /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                       GrarfExtensionSidebarTemporalCollapsedGameCard,
                       {
                         game,
@@ -221851,7 +221859,7 @@ function LiveNowLeagueBlock({
                       }
                     )
                   }
-                ) : /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+                ) : /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
                   LiveNowGameCompactRow,
                   {
                     game,
@@ -221869,11 +221877,15 @@ function LiveNowLeagueBlock({
   );
 }
 function GrarfExtensionDailySummaryLiveNowSection() {
-  const { leagues, leagueCount, gameCount } = useGrarfExtensionDailySummaryLiveNowSlates();
-  const [expandedLeagueKeys, setExpandedLeagueKeys] = (0, import_react349.useState)(() => /* @__PURE__ */ new Set());
-  const [expandedGameByLeague, setExpandedGameByLeague] = (0, import_react349.useState)({});
-  const leagueKeys = (0, import_react349.useMemo)(() => leagues.map((slate) => slate.key), [leagues]);
-  (0, import_react349.useEffect)(() => {
+  const { leagues } = useGrarfExtensionDailySummaryLiveNowSlates();
+  const liveNowSummaryLabel = (0, import_react351.useMemo)(
+    () => formatGrarfExtensionDailySummaryLiveNowSectionSummary(leagues),
+    [leagues]
+  );
+  const [expandedLeagueKeys, setExpandedLeagueKeys] = (0, import_react351.useState)(() => /* @__PURE__ */ new Set());
+  const [expandedGameByLeague, setExpandedGameByLeague] = (0, import_react351.useState)({});
+  const leagueKeys = (0, import_react351.useMemo)(() => leagues.map((slate) => slate.key), [leagues]);
+  (0, import_react351.useEffect)(() => {
     const validLeague = new Set(leagueKeys);
     setExpandedLeagueKeys((prev) => {
       const next = new Set([...prev].filter((key2) => validLeague.has(key2)));
@@ -221895,7 +221907,7 @@ function GrarfExtensionDailySummaryLiveNowSection() {
       return next;
     });
   }, [leagues, leagueKeys]);
-  const toggleLeague = (0, import_react349.useCallback)((key2) => {
+  const toggleLeague = (0, import_react351.useCallback)((key2) => {
     setExpandedLeagueKeys((prev) => {
       const next = new Set(prev);
       if (next.has(key2)) next.delete(key2);
@@ -221903,7 +221915,7 @@ function GrarfExtensionDailySummaryLiveNowSection() {
       return next;
     });
   }, []);
-  const toggleGame = (0, import_react349.useCallback)((leagueKey, gameId) => {
+  const toggleGame = (0, import_react351.useCallback)((leagueKey, gameId) => {
     setExpandedGameByLeague((prev) => {
       if (prev[leagueKey] === gameId) {
         const { [leagueKey]: _removed, ...rest } = prev;
@@ -221913,47 +221925,39 @@ function GrarfExtensionDailySummaryLiveNowSection() {
     });
   }, []);
   if (leagues.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
       "section",
       {
         className: "grarf-extension-daily-summary-live-now grarf-extension-daily-summary-live-now--empty",
         "data-grarf-daily-summary-live-now": "",
         "aria-label": "Live Now",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("header", { className: "grarf-extension-daily-summary-live-now__header", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__live-dot", "aria-hidden": true }),
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("h2", { className: "grarf-extension-daily-summary-live-now__title", children: "Live Now" })
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("header", { className: "grarf-extension-daily-summary-live-now__header", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__live-dot", "aria-hidden": true }),
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("h2", { className: "grarf-extension-daily-summary-live-now__title", children: "Live Now" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(LiveNowNewsTickerStrip, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("p", { className: "grarf-extension-daily-summary-live-now__empty", children: "No games live right now." })
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(LiveNowNewsTickerStrip, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("p", { className: "grarf-extension-daily-summary-live-now__empty", children: "No games live right now." })
         ]
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
     "section",
     {
       className: "grarf-extension-daily-summary-live-now",
       "data-grarf-daily-summary-live-now": "",
       "aria-label": "Live Now",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("header", { className: "grarf-extension-daily-summary-live-now__header", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__header-main", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("span", { className: "grarf-extension-daily-summary-live-now__live-dot", "aria-hidden": true }),
-            /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("h2", { className: "grarf-extension-daily-summary-live-now__title", children: "Live Now" })
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("header", { className: "grarf-extension-daily-summary-live-now__header", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)("span", { className: "grarf-extension-daily-summary-live-now__header-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("span", { className: "grarf-extension-daily-summary-live-now__live-dot", "aria-hidden": true }),
+            /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("h2", { className: "grarf-extension-daily-summary-live-now__title", children: "Live Now" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime331.jsxs)("p", { className: "grarf-extension-daily-summary-live-now__summary", children: [
-            leagueCount,
-            " ",
-            leagueCount === 1 ? "league" : "leagues",
-            " \u2022 ",
-            gameCount,
-            " ",
-            gameCount === 1 ? "game" : "games"
-          ] })
+          /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("p", { className: "grarf-extension-daily-summary-live-now__summary", children: liveNowSummaryLabel })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(LiveNowNewsTickerStrip, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime331.jsx)("div", { className: "grarf-extension-daily-summary-live-now__body", children: leagues.map((slate) => /* @__PURE__ */ (0, import_jsx_runtime331.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(LiveNowNewsTickerStrip, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime333.jsx)("div", { className: "grarf-extension-daily-summary-live-now__body", children: leagues.map((slate) => /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
           LiveNowLeagueBlock,
           {
             slate,
@@ -221974,7 +221978,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionHomeInlineLeagueExploreStore.ts
 init_define_import_meta_env();
-var import_react350 = __toESM(require_react(), 1);
+var import_react352 = __toESM(require_react(), 1);
 var focus2 = null;
 var listeners16 = /* @__PURE__ */ new Set();
 function emit3() {
@@ -221999,7 +222003,7 @@ function subscribeGrarfExtensionHomeInlineLeagueExploreFocus(listener) {
   return () => listeners16.delete(listener);
 }
 function useGrarfExtensionHomeInlineLeagueExploreFocus() {
-  return (0, import_react350.useSyncExternalStore)(
+  return (0, import_react352.useSyncExternalStore)(
     subscribeGrarfExtensionHomeInlineLeagueExploreFocus,
     getGrarfExtensionHomeInlineLeagueExploreFocus,
     () => null
@@ -222011,7 +222015,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchInlineLeagueExplorePanel.tsx
 init_define_import_meta_env();
-var import_react351 = __toESM(require_react(), 1);
+var import_react353 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionAiSearchInlineLeagueExplore.ts
 init_define_import_meta_env();
@@ -222043,7 +222047,7 @@ function buildGrarfExtensionAiSearchInlineLeagueExploreFocus(action) {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreSortFilterRow.tsx
 init_define_import_meta_env();
-var import_jsx_runtime332 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime334 = __toESM(require_jsx_runtime(), 1);
 var HOME_INLINE_LEAGUE_EXPLORE_SORT_OPTIONS = [
   { mode: "on-today", label: "Leagues On Today" },
   { mode: "group", label: "By Sport" },
@@ -222057,14 +222061,14 @@ function GrarfExtensionHomeInlineLeagueExploreSortFilterRow({
   onFilterQueryChange
 }) {
   const searchActive = filterQuery.trim().length > 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime332.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime334.jsxs)(
     "div",
     {
       className: "grarf-extension-home-inline-league-explore-sort-filter",
       "data-grarf-extension-home-inline-league-explore-sort-filter": "",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime332.jsxs)(DropdownMenu2, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(DropdownMenuTrigger3, { asChild: true, children: /* @__PURE__ */ (0, import_jsx_runtime332.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime334.jsxs)(DropdownMenu2, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(DropdownMenuTrigger3, { asChild: true, children: /* @__PURE__ */ (0, import_jsx_runtime334.jsxs)(
             Button,
             {
               type: "button",
@@ -222075,12 +222079,12 @@ function GrarfExtensionHomeInlineLeagueExploreSortFilterRow({
                 "rounded-md border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
               ),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime332.jsx)("span", { children: "Sort" }),
-                /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(ChevronDown, { className: "size-3.5 shrink-0", strokeWidth: 1.75, "aria-hidden": true })
+                /* @__PURE__ */ (0, import_jsx_runtime334.jsx)("span", { children: "Sort" }),
+                /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(ChevronDown, { className: "size-3.5 shrink-0", strokeWidth: 1.75, "aria-hidden": true })
               ]
             }
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(DropdownMenuContent3, { align: "start", className: "min-w-[11rem]", children: HOME_INLINE_LEAGUE_EXPLORE_SORT_OPTIONS.map(({ mode, label }) => /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(DropdownMenuContent3, { align: "start", className: "min-w-[11rem]", children: HOME_INLINE_LEAGUE_EXPLORE_SORT_OPTIONS.map(({ mode, label }) => /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(
             DropdownMenuItem3,
             {
               onSelect: () => onSortModeChange(mode),
@@ -222092,8 +222096,8 @@ function GrarfExtensionHomeInlineLeagueExploreSortFilterRow({
             mode
           )) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime332.jsxs)("div", { className: "grarf-extension-home-inline-league-explore-sort-filter__filter", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime334.jsxs)("div", { className: "grarf-extension-home-inline-league-explore-sort-filter__filter", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(
             "span",
             {
               className: "grarf-extension-home-inline-league-explore-sort-filter__filter-label",
@@ -222101,15 +222105,15 @@ function GrarfExtensionHomeInlineLeagueExploreSortFilterRow({
               children: "Filter"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime332.jsxs)("div", { className: "relative min-w-0 flex-1", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime334.jsxs)("div", { className: "relative min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(
               Search,
               {
                 className: "pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground",
                 "aria-hidden": true
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime332.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(
               Input,
               {
                 type: "search",
@@ -222131,7 +222135,7 @@ function GrarfExtensionHomeInlineLeagueExploreSortFilterRow({
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchInlineLeagueExplorePanel.tsx
-var import_jsx_runtime333 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime335 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionAiSearchInlineLeagueExplorePanel({
   focus: focus3,
   todayCompleteLeagues,
@@ -222153,19 +222157,19 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
   const everyLeague = isGrarfExtensionAiSearchInlineEveryLeagueExploreFocus(focus3);
   const allSportsNews = isGrarfExtensionAiSearchInlineAllSportsNewsExploreFocus(focus3);
   const showLeaguesSortFilter = (everyLeague || allSportsNews) && onLeaguesSortModeChange != null && onLeaguesFilterQueryChange != null;
-  const leagueSlates = (0, import_react351.useMemo)(() => {
+  const leagueSlates = (0, import_react353.useMemo)(() => {
     if (everyLeague || allSportsNews) return todayCompleteLeagues;
     const key2 = focus3.leagueKey?.trim();
     if (!key2) return [];
     return todayCompleteLeagues.filter((slate) => slateKeyMatchesAiSearchFocusLeague(slate.key, key2));
   }, [allSportsNews, everyLeague, focus3.leagueKey, todayCompleteLeagues]);
-  (0, import_react351.useEffect)(() => {
+  (0, import_react353.useEffect)(() => {
     if (focus3.leagueKey) {
       setGrarfExtensionSidebarExclusiveExpandedLeagueKey(focus3.leagueKey);
     }
   }, [focus3.leagueKey]);
   if (leagueSlates.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(
       "div",
       {
         className: "px-3 py-4 text-sm text-muted-foreground",
@@ -222175,7 +222179,7 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime333.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime335.jsxs)(
     "div",
     {
       className: cn2(
@@ -222188,7 +222192,7 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
       "data-grarf-extension-ai-search-inline-explore-every-league": everyLeague ? "" : void 0,
       "data-grarf-extension-ai-search-inline-explore-all-sports": allSportsNews ? "" : void 0,
       children: [
-        showLeaguesSortFilter ? /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
+        showLeaguesSortFilter ? /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(
           GrarfExtensionHomeInlineLeagueExploreSortFilterRow,
           {
             sortMode: leaguesSortMode,
@@ -222197,7 +222201,7 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
             onFilterQueryChange: onLeaguesFilterQueryChange
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime333.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(
           SportsBrowserPrototypeTemporaryNavLeaguesInlineTree,
           {
             leaguesSortMode,
@@ -222224,31 +222228,31 @@ function GrarfExtensionAiSearchInlineLeagueExplorePanel({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreContext.tsx
 init_define_import_meta_env();
-var import_react352 = __toESM(require_react(), 1);
-var import_jsx_runtime334 = __toESM(require_jsx_runtime(), 1);
-var GrarfExtensionHomeInlineLeagueExploreHostContext = (0, import_react352.createContext)(null);
+var import_react354 = __toESM(require_react(), 1);
+var import_jsx_runtime336 = __toESM(require_jsx_runtime(), 1);
+var GrarfExtensionHomeInlineLeagueExploreHostContext = (0, import_react354.createContext)(null);
 function GrarfExtensionHomeInlineLeagueExploreHostProvider({
   value,
   children
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime334.jsx)(GrarfExtensionHomeInlineLeagueExploreHostContext.Provider, { value, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionHomeInlineLeagueExploreHostContext.Provider, { value, children });
 }
 function useGrarfExtensionHomeInlineLeagueExploreHost() {
-  return (0, import_react352.useContext)(GrarfExtensionHomeInlineLeagueExploreHostContext);
+  return (0, import_react354.useContext)(GrarfExtensionHomeInlineLeagueExploreHostContext);
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeInlineLeagueExploreBrowseSlot.tsx
-var import_jsx_runtime335 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime337 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionHomeInlineLeagueExploreBrowseSlot() {
   const focus3 = useGrarfExtensionHomeInlineLeagueExploreFocus();
   const host = useGrarfExtensionHomeInlineLeagueExploreHost();
   if (!focus3 || !host) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime337.jsx)(
     "div",
     {
       className: "grarf-extension-home-inline-league-explore-browse-slot",
       "data-grarf-extension-home-inline-league-explore-browse": "",
-      children: /* @__PURE__ */ (0, import_jsx_runtime335.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime337.jsx)(
         GrarfExtensionAiSearchInlineLeagueExplorePanel,
         {
           focus: focus3,
@@ -222261,13 +222265,13 @@ function GrarfExtensionHomeInlineLeagueExploreBrowseSlot() {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryHomeBrowseNest.tsx
-var import_jsx_runtime336 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime338 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryHomeBrowseNest({
   masthead = null
 }) {
   const exploreActive = useGrarfExtensionHomeInlineLeagueExploreFocus() != null;
   if (!masthead && !exploreActive) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime336.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)(
     "div",
     {
       className: cn2(
@@ -222278,7 +222282,7 @@ function GrarfExtensionDailySummaryHomeBrowseNest({
       "data-grarf-daily-summary-home-browse-nest-expanded": exploreActive ? "" : void 0,
       "data-grarf-extension-home-inline-league-explore-browse": exploreActive ? "" : void 0,
       children: [
-        masthead ? /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(
+        masthead ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
           "header",
           {
             className: "grarf-extension-daily-summary__masthead-slot grarf-extension-daily-summary__masthead-slot--home-browse",
@@ -222286,7 +222290,7 @@ function GrarfExtensionDailySummaryHomeBrowseNest({
             children: masthead
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime336.jsx)(GrarfExtensionHomeInlineLeagueExploreBrowseSlot, {})
+        /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(GrarfExtensionHomeInlineLeagueExploreBrowseSlot, {})
       ]
     }
   );
@@ -222294,30 +222298,30 @@ function GrarfExtensionDailySummaryHomeBrowseNest({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryOtherLeaguesOnToday.tsx
 init_define_import_meta_env();
-var import_jsx_runtime337 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime339 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryOtherLeaguesOnToday({
   leagues
 }) {
   if (!leagues.length) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime337.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime339.jsxs)(
     "section",
     {
       className: "grarf-extension-daily-summary__other-leagues",
       "data-grarf-extension-daily-summary-other-leagues": "",
       "aria-label": "Other leagues on today",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime337.jsx)("h3", { className: "grarf-extension-daily-summary__other-leagues-title", children: "Other Leagues on Today" }),
-        /* @__PURE__ */ (0, import_jsx_runtime337.jsx)("ul", { className: "grarf-extension-daily-summary__other-leagues-list", children: leagues.map((league2) => {
+        /* @__PURE__ */ (0, import_jsx_runtime339.jsx)("h3", { className: "grarf-extension-daily-summary__other-leagues-title", children: "Other Leagues on Today" }),
+        /* @__PURE__ */ (0, import_jsx_runtime339.jsx)("ul", { className: "grarf-extension-daily-summary__other-leagues-list", children: leagues.map((league2) => {
           const key2 = league2.leagueKey.trim();
           const logoUrl = resolveGamesSpineLeagueLogoUrl(key2);
-          return /* @__PURE__ */ (0, import_jsx_runtime337.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime337.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime339.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime339.jsxs)(
             "button",
             {
               type: "button",
               className: "grarf-extension-daily-summary__other-league-row",
               onClick: () => navigateGrarfExtensionSidebarToExploreFromAiSearch(key2),
               children: [
-                logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime337.jsx)(
+                logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
                   "img",
                   {
                     className: "grarf-extension-daily-summary__other-league-logo",
@@ -222325,7 +222329,7 @@ function GrarfExtensionDailySummaryOtherLeaguesOnToday({
                     alt: ""
                   }
                 ) : null,
-                /* @__PURE__ */ (0, import_jsx_runtime337.jsx)("span", { className: "grarf-extension-daily-summary__other-league-label", children: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
+                /* @__PURE__ */ (0, import_jsx_runtime339.jsx)("span", { className: "grarf-extension-daily-summary__other-league-label", children: resolveGrarfExtensionDailySummaryLeagueDisplayLabel(key2, {
                   fallbackLabel: league2.leagueLabel
                 }) })
               ]
@@ -222344,28 +222348,28 @@ function filterGrarfExtensionDailySummaryStructuredLeaguesForHome(leagues) {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryStructuredHome.tsx
-var import_jsx_runtime338 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime340 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryStructuredHome({
   pkg,
   masthead = null,
   showHomeBrowseAndLiveNow = false
 }) {
   const remotePkg = useGrarfExtensionRemoteDailyEditorialPackage();
-  const yesterdayKey2 = (0, import_react353.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
-  const yesterdayPkg = (0, import_react353.useMemo)(
+  const yesterdayKey2 = (0, import_react355.useMemo)(() => getOperationalSportsDayYesterdayDateKey(), []);
+  const yesterdayPkg = (0, import_react355.useMemo)(
     () => resolveGrarfExtensionHomeYesterdayBriefingPackage(remotePkg, yesterdayKey2),
     [remotePkg, yesterdayKey2]
   );
-  const [catchUpDay, setCatchUpDay] = (0, import_react353.useState)("today");
+  const [catchUpDay, setCatchUpDay] = (0, import_react355.useState)("today");
   const showYesterdayCatchUpBriefing = showHomeBrowseAndLiveNow && catchUpDay === "yesterday";
   const structured = pkg.dailySummary?.structured;
-  const leagues = (0, import_react353.useMemo)(
+  const leagues = (0, import_react355.useMemo)(
     () => filterGrarfExtensionDailySummaryStructuredLeaguesForHome(structured?.leagues ?? []),
     [structured?.leagues]
   );
   const title = (showYesterdayCatchUpBriefing ? yesterdayPkg?.dailySummary?.title?.trim() : pkg.dailySummary?.title?.trim()) ?? "GRARF Daily";
   const leagueFocusActive = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
-  return /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime340.jsxs)(
     "article",
     {
       className: "grarf-extension-daily-summary grarf-extension-daily-summary--structured",
@@ -222373,23 +222377,23 @@ function GrarfExtensionDailySummaryStructuredHome({
       "data-grarf-daily-summary-catch-up-day": showHomeBrowseAndLiveNow ? catchUpDay : void 0,
       "aria-label": title,
       children: [
-        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }) : null,
-        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(GrarfExtensionDailySummaryHomeBrowseNest, { masthead }) : null,
+        showHomeBrowseAndLiveNow ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
           GrarfExtensionDailySummaryCatchUpSection,
           {
             catchUpDay,
             onCatchUpDayChange: setCatchUpDay
           }
         ) : null,
-        showYesterdayCatchUpBriefing && yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing, { pkg: yesterdayPkg }) : null,
-        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}) : null,
-        !showYesterdayCatchUpBriefing && leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        showYesterdayCatchUpBriefing && yesterdayPkg ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing, { pkg: yesterdayPkg }) : null,
+        showHomeBrowseAndLiveNow && !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(GrarfExtensionDailySummaryLiveNowSection, {}) : null,
+        !showYesterdayCatchUpBriefing && leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
           "div",
           {
             className: "grarf-extension-daily-summary-league__board",
             "data-grarf-daily-summary-league-board": "",
             "data-grarf-daily-summary-league-focus": leagueFocusActive ? "" : void 0,
-            children: leagues.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+            children: leagues.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
               GrarfExtensionDailySummaryPackageLeagueCard,
               {
                 league: league2,
@@ -222399,7 +222403,7 @@ function GrarfExtensionDailySummaryStructuredHome({
             ))
           }
         ) : null,
-        !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        !showYesterdayCatchUpBriefing ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
           GrarfExtensionDailySummaryOtherLeaguesOnToday,
           {
             leagues: structured?.otherLeaguesOnToday ?? []
@@ -222413,24 +222417,24 @@ function GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing({
   pkg
 }) {
   const structured = pkg.dailySummary?.structured;
-  const leagues = (0, import_react353.useMemo)(
+  const leagues = (0, import_react355.useMemo)(
     () => filterGrarfExtensionDailySummaryStructuredLeaguesForHome(structured?.leagues ?? []),
     [structured?.leagues]
   );
   const leagueFocusActive = useGrarfExtensionDailySummaryLeagueChromeHasFocus();
-  return /* @__PURE__ */ (0, import_jsx_runtime338.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime340.jsxs)(
     "div",
     {
       className: "grarf-extension-daily-summary__yesterday-catch-up-briefing",
       "data-grarf-daily-summary-yesterday-catch-up-briefing": "",
       children: [
-        leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        leagues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
           "div",
           {
             className: "grarf-extension-daily-summary-league__board",
             "data-grarf-daily-summary-league-board": "",
             "data-grarf-daily-summary-league-focus": leagueFocusActive ? "" : void 0,
-            children: leagues.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+            children: leagues.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
               GrarfExtensionDailySummaryPackageLeagueCard,
               {
                 league: league2,
@@ -222440,7 +222444,7 @@ function GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing({
             ))
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime338.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
           GrarfExtensionDailySummaryOtherLeaguesOnToday,
           {
             leagues: structured?.otherLeaguesOnToday ?? []
@@ -222471,7 +222475,7 @@ function buildGrarfExtensionHomeTodayDailySummaryShell(sportsDayKey) {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryBriefing.tsx
-var import_jsx_runtime339 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime341 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionDailySummaryBriefing({
   pkg: pkgOverride = null,
   variant = "standalone",
@@ -222488,7 +222492,7 @@ function GrarfExtensionDailySummaryBriefing({
   if (useStructuredHome) {
     const shellPkg = pkg ?? (includeHomeBrowseAndLiveNow ? buildGrarfExtensionHomeTodayDailySummaryShell(getOperationalSportsDayDateKey()) : null);
     if (shellPkg) {
-      return /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(GrarfExtensionDailySummaryLeagueExpansionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(GrarfExtensionDailySummaryLeagueExpansionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
         "div",
         {
           className: cn2(
@@ -222496,7 +222500,7 @@ function GrarfExtensionDailySummaryBriefing({
             variant === "embedded" && "grarf-extension-daily-summary__comparison-stack--embedded"
           ),
           "data-grarf-extension-daily-summary-comparison": "",
-          children: /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
             GrarfExtensionDailySummaryStructuredHome,
             {
               pkg: shellPkg,
@@ -222509,7 +222513,7 @@ function GrarfExtensionDailySummaryBriefing({
     }
   }
   if (!summary?.bodyMarkdown?.trim()) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime339.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
     GrarfExtensionDailySummaryPanel,
     {
       sportsDayKey: pkg.sportsDayKey,
@@ -222524,7 +222528,7 @@ function GrarfExtensionDailySummaryBriefing({
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionHomeTodayBrowseExpandedMaxHeight.ts
 init_define_import_meta_env();
-var import_react354 = __toESM(require_react(), 1);
+var import_react356 = __toESM(require_react(), 1);
 var GRARF_EXTENSION_HOME_TODAY_PANEL_HEIGHT_VAR = "--grarf-extension-home-today-panel-height";
 var GRARF_EXTENSION_HOME_BROWSE_EXPANDED_MAX_HEIGHT_VAR = "--grarf-extension-home-browse-expanded-max-height";
 var GRARF_EXTENSION_HOME_NEWS_TICKER_SELECTOR = "[data-sports-browser-prototype-left-nav-ticker]";
@@ -222558,7 +222562,7 @@ function resolveGrarfExtensionHomeTodayBrowseScrollportHeightPx(todayPanelScroll
 }
 function useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(todayPanelBodyRef, todayPanelScrollRef) {
   const exploreActive = useGrarfExtensionHomeInlineLeagueExploreFocus() != null;
-  (0, import_react354.useEffect)(() => {
+  (0, import_react356.useEffect)(() => {
     const bodyEl = todayPanelBodyRef.current;
     const scrollEl = todayPanelScrollRef.current;
     if (!bodyEl || !scrollEl) return;
@@ -222603,48 +222607,48 @@ function useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(todayPanelBodyRef, to
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionHomeYesterdayTodayLayout.tsx
-var import_jsx_runtime340 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime342 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionHomeYesterdayTodayLayout({
   todayBriefingMasthead = null
 } = {}) {
   const pkg = useGrarfExtensionRemoteDailyEditorialPackage();
-  const todayKey = (0, import_react355.useMemo)(() => getOperationalSportsDayDateKey(), []);
-  const todayPkg = (0, import_react355.useMemo)(
+  const todayKey = (0, import_react357.useMemo)(() => getOperationalSportsDayDateKey(), []);
+  const todayPkg = (0, import_react357.useMemo)(
     () => resolveGrarfExtensionHomeTodayBriefingPackage(pkg, todayKey),
     [pkg, todayKey]
   );
-  const dailySummaryBodyRef = (0, import_react355.useRef)(null);
-  const dailySummaryScrollRef = (0, import_react355.useRef)(null);
+  const dailySummaryBodyRef = (0, import_react357.useRef)(null);
+  const dailySummaryScrollRef = (0, import_react357.useRef)(null);
   useGrarfExtensionHomeTodayBrowseExpandedMaxHeight(
     dailySummaryBodyRef,
     dailySummaryScrollRef
   );
-  (0, import_react355.useEffect)(() => {
+  (0, import_react357.useEffect)(() => {
     const scrollDailySummaryIntoView = () => {
       dailySummaryScrollRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     window.addEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, scrollDailySummaryIntoView);
     return () => window.removeEventListener(GRARF_EXTENSION_HOME_EXPAND_TODAY_EVENT, scrollDailySummaryIntoView);
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime342.jsx)(
     "div",
     {
       className: "grarf-extension-home-today-daily-summary",
       "data-grarf-extension-home-today-daily-summary": "",
       "data-grarf-extension-home-yesterday-today": "",
-      children: /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime342.jsx)(
         "div",
         {
           ref: dailySummaryBodyRef,
           className: "grarf-extension-home-today-daily-summary__body",
           "data-grarf-extension-home-today-daily-summary-body": "",
-          children: /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime342.jsx)(
             "div",
             {
               ref: dailySummaryScrollRef,
               className: "grarf-extension-home-today-daily-summary__scroll grarf-extension-home-day-panel__scroll--today",
               "data-grarf-extension-home-today-panel-scroll": "",
-              children: /* @__PURE__ */ (0, import_jsx_runtime340.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime342.jsx)(
                 GrarfExtensionDailySummaryBriefing,
                 {
                   pkg: todayPkg,
@@ -222662,7 +222666,7 @@ function GrarfExtensionHomeYesterdayTodayLayout({
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionAiSearchHomeSection.tsx
-var import_jsx_runtime341 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime343 = __toESM(require_jsx_runtime(), 1);
 var CATCH_UP_DAY_OPTIONS = [
   { label: "yesterday", day: "yesterday" },
   { label: "today", day: "today" }
@@ -222686,12 +222690,12 @@ function GrarfExtensionAiSearchHomeSection({
   onClearInlineSearchResult,
   onExecuteAction
 }) {
-  const [searchQuery, setSearchQuery] = (0, import_react356.useState)("");
-  const [selectedEntity, setSelectedEntity] = (0, import_react356.useState)(null);
-  const [catchUpDay, setCatchUpDay] = (0, import_react356.useState)("yesterday");
-  const [exploreContentKind, setExploreContentKind] = (0, import_react356.useState)("news");
-  const [exploreScope, setExploreScope] = (0, import_react356.useState)("all-sports");
-  const entitySuggestions = (0, import_react356.useMemo)(
+  const [searchQuery, setSearchQuery] = (0, import_react358.useState)("");
+  const [selectedEntity, setSelectedEntity] = (0, import_react358.useState)(null);
+  const [catchUpDay, setCatchUpDay] = (0, import_react358.useState)("yesterday");
+  const [exploreContentKind, setExploreContentKind] = (0, import_react358.useState)("news");
+  const [exploreScope, setExploreScope] = (0, import_react358.useState)("all-sports");
+  const entitySuggestions = (0, import_react358.useMemo)(
     () => selectedEntity ? [] : searchGrarfExtensionAiSearchEntities({
       query: searchQuery,
       leagues: leagueOptions,
@@ -222702,7 +222706,7 @@ function GrarfExtensionAiSearchHomeSection({
   const activeEntity = selectedEntity ?? focusedGameEntity ?? null;
   const entitySubject = activeEntity ? resolveGrarfExtensionAiSearchEntitySubjectLabel(activeEntity) : null;
   const suggestionScopeEntity = activeEntity;
-  const entitySuggestionAvailability = (0, import_react356.useMemo)(() => {
+  const entitySuggestionAvailability = (0, import_react358.useMemo)(() => {
     if (!suggestionScopeEntity) return null;
     return resolveGrarfExtensionAiSearchEntitySuggestionAvailability(
       suggestionScopeEntity,
@@ -222714,44 +222718,44 @@ function GrarfExtensionAiSearchHomeSection({
   const showPrepare = !suggestionScopeEntity || entitySuggestionAvailability?.showPrepare;
   const showFollow = !suggestionScopeEntity || entitySuggestionAvailability?.showFollow;
   const showExplore = !suggestionScopeEntity || entitySuggestionAvailability?.showExplore;
-  const catchUpDayOptionsForUi = (0, import_react356.useMemo)(() => {
+  const catchUpDayOptionsForUi = (0, import_react358.useMemo)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return CATCH_UP_DAY_OPTIONS;
     return CATCH_UP_DAY_OPTIONS.filter(
       (option) => entitySuggestionAvailability.catchUpDayOptions.includes(option.day)
     );
   }, [entitySuggestionAvailability, suggestionScopeEntity]);
-  const exploreContentOptionsForUi = (0, import_react356.useMemo)(() => {
+  const exploreContentOptionsForUi = (0, import_react358.useMemo)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return EXPLORE_CONTENT_OPTIONS;
     const allowed = new Set(EXPLORE_CONTENT_OPTIONS);
     return entitySuggestionAvailability.exploreContentKinds.filter((kind) => allowed.has(kind));
   }, [entitySuggestionAvailability, suggestionScopeEntity]);
-  (0, import_react356.useEffect)(() => {
+  (0, import_react358.useEffect)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return;
     if (!entitySuggestionAvailability.catchUpDayOptions.includes(catchUpDay)) {
       const nextDay = entitySuggestionAvailability.catchUpDayOptions[0];
       if (nextDay) setCatchUpDay(nextDay);
     }
   }, [catchUpDay, entitySuggestionAvailability, suggestionScopeEntity]);
-  (0, import_react356.useEffect)(() => {
+  (0, import_react358.useEffect)(() => {
     if (!suggestionScopeEntity || !entitySuggestionAvailability) return;
     if (entitySuggestionAvailability.exploreContentKinds.length > 0 && !entitySuggestionAvailability.exploreContentKinds.includes(exploreContentKind)) {
       setExploreContentKind(entitySuggestionAvailability.exploreContentKinds[0]);
     }
   }, [entitySuggestionAvailability, exploreContentKind, suggestionScopeEntity]);
-  (0, import_react356.useEffect)(() => {
+  (0, import_react358.useEffect)(() => {
     if (!suggestionScopeEntity && isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(exploreContentKind) && exploreScope !== "league") {
       setExploreScope("league");
     }
   }, [exploreContentKind, exploreScope, suggestionScopeEntity]);
   const effectiveExploreScope = resolveGrarfExtensionAiSearchEntityExploreScope(suggestionScopeEntity);
   const displayedExploreScope = suggestionScopeEntity ? effectiveExploreScope : isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(exploreContentKind) ? "league" : exploreScope;
-  const catchUpContentAction = (0, import_react356.useMemo)(() => {
+  const catchUpContentAction = (0, import_react358.useMemo)(() => {
     if (suggestionScopeEntity) {
       return resolveGrarfExtensionAiSearchEntityCatchUpAction(suggestionScopeEntity, catchUpDay);
     }
     return resolveGrarfExtensionAiSearchCatchUpAction(catchUpDay);
   }, [catchUpDay, suggestionScopeEntity]);
-  const resolveHomeExploreContentAction = (0, import_react356.useCallback)(
+  const resolveHomeExploreContentAction = (0, import_react358.useCallback)(
     (kind, scope) => {
       if (suggestionScopeEntity) {
         return resolveGrarfExtensionAiSearchEntityExploreAction(
@@ -222769,7 +222773,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [selectedLeagueKey, suggestionScopeEntity]
   );
-  const exploreContentAction = (0, import_react356.useMemo)(
+  const exploreContentAction = (0, import_react358.useMemo)(
     () => resolveHomeExploreContentAction(
       exploreContentKind,
       suggestionScopeEntity ? effectiveExploreScope : exploreScope
@@ -222783,7 +222787,7 @@ function GrarfExtensionAiSearchHomeSection({
     ]
   );
   const homeInlineLeagueExploreFocus = useGrarfExtensionHomeInlineLeagueExploreFocus();
-  const homeBrowseExploreExpanded = (0, import_react356.useMemo)(() => {
+  const homeBrowseExploreExpanded = (0, import_react358.useMemo)(() => {
     if (!homeInlineLeagueExploreFocus || exploreContentAction.kind !== "content") return false;
     const contentAction = exploreContentAction;
     if (!shouldUseGrarfExtensionAiSearchInlineLeagueExplore(contentAction)) return false;
@@ -222792,7 +222796,7 @@ function GrarfExtensionAiSearchHomeSection({
       contentAction
     );
   }, [exploreContentAction, homeInlineLeagueExploreFocus]);
-  const activateExploreContent = (0, import_react356.useCallback)(
+  const activateExploreContent = (0, import_react358.useCallback)(
     (overrides) => {
       const kind = overrides?.contentKind ?? exploreContentKind;
       const scope = overrides?.scope ?? (suggestionScopeEntity ? effectiveExploreScope : isGrarfExtensionAiSearchLeagueOnlyExploreContentKind(kind) ? "league" : exploreScope);
@@ -222816,7 +222820,7 @@ function GrarfExtensionAiSearchHomeSection({
       suggestionScopeEntity
     ]
   );
-  const focusGameEntity = (0, import_react356.useCallback)(
+  const focusGameEntity = (0, import_react358.useCallback)(
     (entity) => {
       const game = games.find((row) => row.id === entity.gameId);
       onExecuteAction(
@@ -222826,7 +222830,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [games, onExecuteAction, temporalGameContext]
   );
-  const onSearchSubmit = (0, import_react356.useCallback)(
+  const onSearchSubmit = (0, import_react358.useCallback)(
     (event) => {
       event.preventDefault();
       const gameSuggestions = entitySuggestions.filter((row) => row.kind === "game");
@@ -222847,7 +222851,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [entitySuggestions, focusGameEntity, games, leagueLabels, onExecuteAction, searchQuery]
   );
-  const onSearchQueryChange = (0, import_react356.useCallback)(
+  const onSearchQueryChange = (0, import_react358.useCallback)(
     (value) => {
       setSearchQuery(value);
       if (focusedGameEntity && value.trim().length > 0) {
@@ -222860,7 +222864,7 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [focusedGameEntity, onClearFocusedGameEntity, selectedEntity]
   );
-  const onSelectEntity = (0, import_react356.useCallback)(
+  const onSelectEntity = (0, import_react358.useCallback)(
     (entity) => {
       if (entity.kind === "game") {
         focusGameEntity(entity);
@@ -222874,12 +222878,12 @@ function GrarfExtensionAiSearchHomeSection({
     },
     [focusGameEntity]
   );
-  const clearEntity = (0, import_react356.useCallback)(() => {
+  const clearEntity = (0, import_react358.useCallback)(() => {
     setSelectedEntity(null);
     setExploreScope("all-sports");
     onClearInlineSearchResult?.();
   }, [onClearInlineSearchResult]);
-  const todayBrowseSuggestion = !suggestionScopeEntity && showExplore && exploreContentOptionsForUi.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
+  const todayBrowseSuggestion = !suggestionScopeEntity && showExplore && exploreContentOptionsForUi.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
     GrarfExtensionAiSearchHomeFollowExploreSuggestions,
     {
       showFollow: false,
@@ -222895,7 +222899,7 @@ function GrarfExtensionAiSearchHomeSection({
     }
   ) : null;
   void (showWatch, showCatchUp, showPrepare, showFollow, catchUpContentAction, hasUpcomingGames);
-  return /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)(
     "section",
     {
       className: cn2(
@@ -222907,15 +222911,15 @@ function GrarfExtensionAiSearchHomeSection({
       "data-grarf-extension-ai-search-home-inline-result-active": inlineSearchResultActive ? "" : void 0,
       "aria-label": "AI Search",
       children: [
-        focusedGameEntity || selectedEntity ? /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)("div", { className: "grarf-extension-ai-search-home__entity-chip", "data-grarf-extension-ai-search-entity": "", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-chip-label", children: [
+        focusedGameEntity || selectedEntity ? /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)("div", { className: "grarf-extension-ai-search-home__entity-chip", "data-grarf-extension-ai-search-entity": "", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-chip-label", children: [
             (focusedGameEntity ?? selectedEntity).label,
-            /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-chip-type", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-chip-type", children: [
               "\u2014 ",
               (focusedGameEntity ?? selectedEntity).typeLabel
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
             "button",
             {
               type: "button",
@@ -222929,28 +222933,28 @@ function GrarfExtensionAiSearchHomeSection({
                 }
                 onClearInlineSearchResult?.();
               },
-              children: /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(X2, { className: "h-3.5 w-3.5", "aria-hidden": true })
+              children: /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(X2, { className: "h-3.5 w-3.5", "aria-hidden": true })
             }
           )
         ] }) : null,
-        entitySuggestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
+        entitySuggestions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
           "ul",
           {
             id: "grarf-extension-ai-search-entity-suggestions",
             className: "grarf-extension-ai-search-home__entity-suggestions",
             "aria-label": "Entity suggestions",
-            children: entitySuggestions.map((suggestion) => /* @__PURE__ */ (0, import_jsx_runtime341.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)(
+            children: entitySuggestions.map((suggestion) => /* @__PURE__ */ (0, import_jsx_runtime343.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)(
               "button",
               {
                 type: "button",
                 className: "grarf-extension-ai-search-home__entity-suggestion",
                 onClick: () => onSelectEntity(suggestion),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-suggestion-label", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(GrarfExtensionAiSearchEntityLogoMark, { suggestion, games }),
+                  /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-suggestion-label", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(GrarfExtensionAiSearchEntityLogoMark, { suggestion, games }),
                     suggestion.label
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime341.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-suggestion-type", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime343.jsxs)("span", { className: "grarf-extension-ai-search-home__entity-suggestion-type", children: [
                     "\u2014 ",
                     suggestion.typeLabel
                   ] })
@@ -222959,13 +222963,13 @@ function GrarfExtensionAiSearchHomeSection({
             ) }, suggestion.id))
           }
         ) : null,
-        !inlineSearchResultActive ? /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
+        !inlineSearchResultActive ? /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
           "div",
           {
             className: "grarf-extension-ai-search-home__daily-summary-slot",
             "data-grarf-extension-home-daily-summary-slot": "",
             "aria-label": "Daily summary",
-            children: /* @__PURE__ */ (0, import_jsx_runtime341.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
               GrarfExtensionHomeYesterdayTodayLayout,
               {
                 todayBriefingMasthead: todayBrowseSuggestion
@@ -223217,17 +223221,17 @@ function buildGrarfExtensionGamesTodayByTimeSlots(todayCompleteLeagues, nowMs3 =
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeLiveClock.tsx
 init_define_import_meta_env();
-var import_react357 = __toESM(require_react(), 1);
+var import_react359 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeSlotHeader.tsx
 init_define_import_meta_env();
-var import_jsx_runtime342 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime344 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionGamesTodayByTimeSlotHeader({
   label,
   tone,
   dataGrarfExtensionGamesTodayByTimeLiveClock = false
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime342.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime344.jsxs)(
     "div",
     {
       className: "grarf-extension-games-today-by-time-slot-header",
@@ -223235,24 +223239,24 @@ function GrarfExtensionGamesTodayByTimeSlotHeader({
       "data-grarf-extension-games-today-by-time-slot-tone": tone,
       ...dataGrarfExtensionGamesTodayByTimeLiveClock ? { "data-grarf-extension-games-today-by-time-live-clock": "" } : {},
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime342.jsx)("span", { className: "grarf-extension-games-today-by-time-slot-header-label", children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime342.jsx)("span", { className: "grarf-extension-games-today-by-time-slot-header-line", "aria-hidden": true })
+        /* @__PURE__ */ (0, import_jsx_runtime344.jsx)("span", { className: "grarf-extension-games-today-by-time-slot-header-label", children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime344.jsx)("span", { className: "grarf-extension-games-today-by-time-slot-header-line", "aria-hidden": true })
       ]
     }
   );
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionGamesTodayByTimeLiveClock.tsx
-var import_jsx_runtime343 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime345 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionGamesTodayByTimeLiveClock() {
-  const [label, setLabel] = (0, import_react357.useState)(() => formatGrarfExtensionGamesTodayLiveClockLabel());
-  (0, import_react357.useEffect)(() => {
+  const [label, setLabel] = (0, import_react359.useState)(() => formatGrarfExtensionGamesTodayLiveClockLabel());
+  (0, import_react359.useEffect)(() => {
     const tick = () => setLabel(formatGrarfExtensionGamesTodayLiveClockLabel());
     tick();
     const id = window.setInterval(tick, 6e4);
     return () => window.clearInterval(id);
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime343.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime345.jsx)(
     GrarfExtensionGamesTodayByTimeSlotHeader,
     {
       label,
@@ -223264,10 +223268,10 @@ function GrarfExtensionGamesTodayByTimeLiveClock() {
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionTemporalLeagueInlineNewsPanel.tsx
 init_define_import_meta_env();
-var import_jsx_runtime344 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime346 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionTemporalLeagueInlineNewsPanel({ leagueKey }) {
   const subheaderActions = useGrarfExtensionTemporalLeagueSubheaderActions();
-  return /* @__PURE__ */ (0, import_jsx_runtime344.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
     GrarfExtensionLeagueNewsSourceList,
     {
       leagueKey,
@@ -223297,7 +223301,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueSubheader.tsx
 init_define_import_meta_env();
-var import_react358 = __toESM(require_react(), 1);
+var import_react360 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionLeagueSubheaderQuickLinksCollapsedStorage.ts
 init_define_import_meta_env();
@@ -223360,17 +223364,17 @@ function setGrarfExtensionLeagueSubheaderQuickLinksMinimized(leagueKey, minimize
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueSubheader.tsx
-var import_jsx_runtime345 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime347 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionLeagueSubheader({
   leagueKey,
   children
 }) {
-  const quickLinksMinimized = (0, import_react358.useSyncExternalStore)(
+  const quickLinksMinimized = (0, import_react360.useSyncExternalStore)(
     subscribeGrarfExtensionLeagueSubheaderQuickLinksCollapsed,
     () => isGrarfExtensionLeagueSubheaderQuickLinksMinimized(leagueKey),
     () => false
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime345.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime347.jsxs)(
     "div",
     {
       className: cn2(
@@ -223380,13 +223384,13 @@ function GrarfExtensionLeagueSubheader({
       "data-grarf-extension-league-subheader": "",
       "data-grarf-extension-league-subheader-quick-links-minimized": quickLinksMinimized ? "" : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime345.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime347.jsxs)(
           "div",
           {
             className: "grarf-extension-league-subheader-quick-links-heading-row",
             "data-grarf-extension-league-subheader-quick-links-heading-row": "",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime345.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
                 "span",
                 {
                   className: "grarf-extension-league-subheader-quick-links-heading",
@@ -223394,7 +223398,7 @@ function GrarfExtensionLeagueSubheader({
                   children: "QUICK LINKS"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime345.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
                 "button",
                 {
                   type: "button",
@@ -223407,7 +223411,7 @@ function GrarfExtensionLeagueSubheader({
                     setGrarfExtensionLeagueSubheaderQuickLinksMinimized(leagueKey, !quickLinksMinimized);
                   },
                   onPointerDown: (event) => event.stopPropagation(),
-                  children: /* @__PURE__ */ (0, import_jsx_runtime345.jsx)(
+                  children: /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
                     ChevronDown,
                     {
                       className: "grarf-extension-league-subheader-quick-links-toggle-icon",
@@ -223422,7 +223426,7 @@ function GrarfExtensionLeagueSubheader({
             ]
           }
         ),
-        quickLinksMinimized ? null : /* @__PURE__ */ (0, import_jsx_runtime345.jsx)(
+        quickLinksMinimized ? null : /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
           "div",
           {
             className: "grarf-extension-league-subheader-quick-links",
@@ -223437,7 +223441,7 @@ function GrarfExtensionLeagueSubheader({
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueSubheaderPill.tsx
 init_define_import_meta_env();
-var import_jsx_runtime346 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime348 = __toESM(require_jsx_runtime(), 1);
 function resolveGrarfExtensionLeagueSubheaderQuickLinkLucideIcon(categoryLabel) {
   switch (categoryLabel.trim().toUpperCase()) {
     case "HEADLINES":
@@ -223480,22 +223484,22 @@ function GrarfExtensionLeagueSubheaderQuickLinkIcon({
 }) {
   const brandLogoUrl = iconImageUrl?.trim() || resolveGrarfExtensionLeagueSubheaderQuickLinkBrandLogoUrl(categoryLabel);
   if (brandLogoUrl) {
-    return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
       "span",
       {
         className: "grarf-extension-league-subheader-quick-link-icon grarf-extension-league-subheader-quick-link-icon--brand",
         "aria-hidden": true,
-        children: /* @__PURE__ */ (0, import_jsx_runtime346.jsx)("img", { src: brandLogoUrl, alt: "", loading: "lazy", decoding: "async" })
+        children: /* @__PURE__ */ (0, import_jsx_runtime348.jsx)("img", { src: brandLogoUrl, alt: "", loading: "lazy", decoding: "async" })
       }
     );
   }
   const Icon2 = resolveGrarfExtensionLeagueSubheaderQuickLinkLucideIcon(categoryLabel);
-  return /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
     "span",
     {
       className: "grarf-extension-league-subheader-quick-link-icon grarf-extension-league-subheader-quick-link-icon--category",
       "aria-hidden": true,
-      children: /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(Icon2, { strokeWidth: 2 })
+      children: /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(Icon2, { strokeWidth: 2 })
     }
   );
 }
@@ -223510,7 +223514,7 @@ function GrarfExtensionLeagueSubheaderQuickLink({
   onClick
 }) {
   const brandStackLayout = titleLayout === "brand-stack";
-  return /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime348.jsxs)(
     "button",
     {
       type: "button",
@@ -223523,32 +223527,32 @@ function GrarfExtensionLeagueSubheaderQuickLink({
         onClick();
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
           GrarfExtensionLeagueSubheaderQuickLinkIcon,
           {
             categoryLabel,
             iconImageUrl
           }
         ),
-        brandStackLayout ? null : /* @__PURE__ */ (0, import_jsx_runtime346.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-category", children: categoryLabel }),
-        brandStackLayout ? null : /* @__PURE__ */ (0, import_jsx_runtime346.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-inline-sep", "aria-hidden": true }),
-        /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(
+        brandStackLayout ? null : /* @__PURE__ */ (0, import_jsx_runtime348.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-category", children: categoryLabel }),
+        brandStackLayout ? null : /* @__PURE__ */ (0, import_jsx_runtime348.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-inline-sep", "aria-hidden": true }),
+        /* @__PURE__ */ (0, import_jsx_runtime348.jsxs)(
           "span",
           {
             className: subText || brandStackLayout ? "grarf-extension-league-subheader-quick-link-main-text grarf-extension-league-subheader-quick-link-main-text--stacked" : "grarf-extension-league-subheader-quick-link-main-text",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime346.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-main-text-primary", children: mainText }),
-              subText ? /* @__PURE__ */ (0, import_jsx_runtime346.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-main-text-sub", children: subText }) : null
+              /* @__PURE__ */ (0, import_jsx_runtime348.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-main-text-primary", children: mainText }),
+              subText ? /* @__PURE__ */ (0, import_jsx_runtime348.jsx)("span", { className: "grarf-extension-league-subheader-quick-link-main-text-sub", children: subText }) : null
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime346.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime348.jsxs)(
           "span",
           {
             className: "grarf-extension-league-subheader-quick-link-trailing",
             "data-grarf-extension-league-subheader-quick-link-trailing": "",
             children: [
-              showLivePulseIndicator ? /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+              showLivePulseIndicator ? /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
                 "span",
                 {
                   className: "grarf-extension-league-subheader-quick-link-live-pulse",
@@ -223556,7 +223560,7 @@ function GrarfExtensionLeagueSubheaderQuickLink({
                   "aria-hidden": true
                 }
               ) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime346.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
                 ChevronRight,
                 {
                   className: "grarf-extension-league-subheader-quick-link-chevron",
@@ -223606,7 +223610,7 @@ function shouldShowGrarfExtensionNbaLeagueSubheaderRecapPillsForLeague(leagueKey
 
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionNbaNightlyRecapVideoUrl.ts
 init_define_import_meta_env();
-var import_react359 = __toESM(require_react(), 1);
+var import_react361 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionNbaNightlyRecapVideo.ts
 init_define_import_meta_env();
@@ -223816,12 +223820,12 @@ function ensureGrarfExtensionNbaNightlyRecapVideoLoaded(dateKey = resolveGrarfEx
 // ../grarf/desktop/src/extensionHost/useGrarfExtensionNbaNightlyRecapVideoUrl.ts
 function useGrarfExtensionNbaNightlyRecapVideoUrl() {
   const targetDateKey = resolveGrarfExtensionNbaNightlyRecapTargetDateKey();
-  const entry4 = (0, import_react359.useSyncExternalStore)(
+  const entry4 = (0, import_react361.useSyncExternalStore)(
     subscribeGrarfExtensionNbaNightlyRecapVideo,
     () => getGrarfExtensionNbaNightlyRecapVideoEntry(targetDateKey),
     () => GRARF_EXTENSION_NBA_NIGHTLY_RECAP_VIDEO_IDLE_ENTRY
   );
-  (0, import_react359.useLayoutEffect)(() => {
+  (0, import_react361.useLayoutEffect)(() => {
     ensureGrarfExtensionNbaNightlyRecapVideoLoaded(targetDateKey);
   }, [targetDateKey]);
   if (entry4.status === "ready") {
@@ -223831,14 +223835,14 @@ function useGrarfExtensionNbaNightlyRecapVideoUrl() {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionNbaLeagueSubheaderRecapPills.tsx
-var import_jsx_runtime347 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime349 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionNbaLeagueSubheaderRecapPills() {
   const nightlyRecapWatchUrl = useGrarfExtensionNbaNightlyRecapVideoUrl();
   const openUrl = (url) => {
     navigateGrarfExtensionHostExternalUrl(url);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime347.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NBA", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime349.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NBA", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "RECAP",
@@ -223847,7 +223851,7 @@ function GrarfExtensionNbaLeagueSubheaderRecapPills() {
         onClick: () => openUrl(nightlyRecapWatchUrl ?? GRARF_EXTENSION_NBA_YOUTUBE_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "HEADLINES",
@@ -223857,7 +223861,7 @@ function GrarfExtensionNbaLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NBA_ESPN_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "STORIES",
@@ -223867,7 +223871,7 @@ function GrarfExtensionNbaLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NBA_STORIES_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "SOCIAL",
@@ -223876,7 +223880,7 @@ function GrarfExtensionNbaLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NBA_SOCIAL_X_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime347.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "VIDEOS",
@@ -223921,13 +223925,13 @@ function shouldShowGrarfExtensionNcaafLeagueSubheaderTodayQuickLinksForLeague(le
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionNcaafLeagueSubheaderRecapPills.tsx
-var import_jsx_runtime348 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime350 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionNcaafLeagueSubheaderRecapPills() {
   const openUrl = (url) => {
     navigateGrarfExtensionHostExternalUrl(url);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime348.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NCAAF", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime350.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NCAAF", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "HEADLINES",
@@ -223937,7 +223941,7 @@ function GrarfExtensionNcaafLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_CBS_SPORTS_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "SOCIAL",
@@ -223946,7 +223950,7 @@ function GrarfExtensionNcaafLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_CFB_SOCIAL_LIST_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "VIDEOS",
@@ -223955,7 +223959,7 @@ function GrarfExtensionNcaafLeagueSubheaderRecapPills() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_ESPNCFB_YOUTUBE_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime348.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "NEWSLETTER",
@@ -223983,15 +223987,15 @@ function useGrarfExtensionNcaafHasLiveOperationalGames() {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks.tsx
-var import_jsx_runtime349 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime351 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks() {
   const hasLiveNcaafGames = useGrarfExtensionNcaafHasLiveOperationalGames();
   const yahooSportsIconUrl = resolveWebsiteFaviconUrl("https://sports.yahoo.com/");
   const openUrl = (url) => {
     navigateGrarfExtensionHostExternalUrl(url);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime349.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NCAAF", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime351.jsxs)(GrarfExtensionLeagueSubheader, { leagueKey: "NCAAF", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime351.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "",
@@ -224004,7 +224008,7 @@ function GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_YAHOO_GAMECHANNEL_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime351.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "SOCIAL",
@@ -224013,7 +224017,7 @@ function GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_CFB_SOCIAL_LIST_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime351.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "VIDEOS",
@@ -224022,7 +224026,7 @@ function GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks() {
         onClick: () => openUrl(GRARF_EXTENSION_NCAAF_ESPNCFB_YOUTUBE_URL)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime349.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime351.jsx)(
       GrarfExtensionLeagueSubheaderQuickLink,
       {
         categoryLabel: "HEADLINES",
@@ -224036,16 +224040,16 @@ function GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks() {
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionLeagueSubheaderRecapPills.tsx
-var import_jsx_runtime350 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime352 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionLeagueSubheaderRecapPills({ leagueKey }) {
   if (shouldShowGrarfExtensionNcaafLeagueSubheaderTodayQuickLinksForLeague(leagueKey)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks, {});
+    return /* @__PURE__ */ (0, import_jsx_runtime352.jsx)(GrarfExtensionNcaafLeagueSubheaderTodayQuickLinks, {});
   }
   if (shouldShowGrarfExtensionNcaafLeagueSubheaderRecapPillsForLeague(leagueKey)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(GrarfExtensionNcaafLeagueSubheaderRecapPills, {});
+    return /* @__PURE__ */ (0, import_jsx_runtime352.jsx)(GrarfExtensionNcaafLeagueSubheaderRecapPills, {});
   }
   if (shouldShowGrarfExtensionNbaLeagueSubheaderRecapPillsForLeague(leagueKey)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime350.jsx)(GrarfExtensionNbaLeagueSubheaderRecapPills, {});
+    return /* @__PURE__ */ (0, import_jsx_runtime352.jsx)(GrarfExtensionNbaLeagueSubheaderRecapPills, {});
   }
   return null;
 }
@@ -224172,12 +224176,12 @@ function navigateGrarfExtensionGamesYesterdayBoxingHighlightPromotion(promotionI
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionYesterdayHighlightsBoxingPromotionCard.tsx
 init_define_import_meta_env();
-var import_jsx_runtime351 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime353 = __toESM(require_jsx_runtime(), 1);
 function GrarfExtensionYesterdayHighlightsBoxingPromotionCard({
   promotion,
   isSelected = false
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime351.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
     "button",
     {
       type: "button",
@@ -224189,8 +224193,8 @@ function GrarfExtensionYesterdayHighlightsBoxingPromotionCard({
       "aria-current": isSelected ? "true" : void 0,
       onClick: () => navigateGrarfExtensionGamesYesterdayBoxingHighlightPromotion(promotion.id),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime351.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-matchup", children: /* @__PURE__ */ (0, import_jsx_runtime351.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-event-line", children: promotion.label }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime351.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-divider", "aria-hidden": true })
+        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-matchup", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-event-line", children: promotion.label }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "grarf-extension-yesterday-highlights-minimized-divider", "aria-hidden": true })
       ]
     }
   );
@@ -224960,7 +224964,7 @@ async function stepGrarfExtensionGamesYesterdayCatchUpSequentialNav(input) {
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeCommandCenterDestinationCard.tsx
 init_define_import_meta_env();
-var import_jsx_runtime352 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime354 = __toESM(require_jsx_runtime(), 1);
 var CARD_SURFACE_CLASS = "border border-[#c8c4bc] bg-[#f3f0ea] text-[#1a1a1a]";
 var CARD_INTERACTIVE_CLASS = "cursor-pointer transition-colors hover:border-[#1a1a1a]/35 hover:bg-[#ece9e2] active:bg-[#e9e4db] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#1a1a1a]";
 function SportsBrowserPrototypeCommandCenterDestinationCard({
@@ -224970,7 +224974,7 @@ function SportsBrowserPrototypeCommandCenterDestinationCard({
   className
 }) {
   const isInteractive = Boolean(destination && onSelect);
-  return /* @__PURE__ */ (0, import_jsx_runtime352.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime354.jsxs)(
     "button",
     {
       type: "button",
@@ -224989,14 +224993,14 @@ function SportsBrowserPrototypeCommandCenterDestinationCard({
       "data-sports-browser-prototype-command-center-card-active": destination ? "true" : "false",
       "aria-label": destination ? `Command Center card ${slot}: ${destination.cardLabel}, ${destination.cardDetail}` : `Command Center card ${slot}`,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime352.jsxs)("div", { className: "shrink-0 text-center text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[#6f6a62]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime354.jsxs)("div", { className: "shrink-0 text-center text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-[#6f6a62]", children: [
           "#",
           slot
         ] }),
-        destination ? /* @__PURE__ */ (0, import_jsx_runtime352.jsxs)(import_jsx_runtime352.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime352.jsx)("div", { className: "truncate text-[13px] font-semibold leading-snug text-[#1a1a1a]", children: destination.cardLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime352.jsx)("div", { className: "truncate text-[11px] leading-snug text-[#6f6a62]", children: destination.cardDetail })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime352.jsx)("div", { className: "truncate text-[11px] leading-snug text-[#8a857d]", children: "No destination" })
+        destination ? /* @__PURE__ */ (0, import_jsx_runtime354.jsxs)(import_jsx_runtime354.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime354.jsx)("div", { className: "truncate text-[13px] font-semibold leading-snug text-[#1a1a1a]", children: destination.cardLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime354.jsx)("div", { className: "truncate text-[11px] leading-snug text-[#6f6a62]", children: destination.cardDetail })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime354.jsx)("div", { className: "truncate text-[11px] leading-snug text-[#8a857d]", children: "No destination" })
       ]
     }
   );
@@ -225004,7 +225008,7 @@ function SportsBrowserPrototypeCommandCenterDestinationCard({
 
 // ../grarf/desktop/src/hooks/useSportsBrowserPrototypeTodayTemporalSlate.ts
 init_define_import_meta_env();
-var import_react360 = __toESM(require_react(), 1);
+var import_react362 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/home/buildSportsBrowserPrototypeYesterdayTemporalLeagueSlates.ts
 init_define_import_meta_env();
@@ -225303,7 +225307,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
   const manualTourDeFranceRefreshMs = useManualTourDeFranceLiveRefreshMs();
   const operationsFieldsByGameId = useAdminOperationsCardStore((s2) => s2.fieldsByGameId);
   const retainedFinalsById = useRecentFinalizedGamesStore((s2) => s2.byId);
-  const retainedFinalsByLeague = (0, import_react360.useMemo)(() => {
+  const retainedFinalsByLeague = (0, import_react362.useMemo)(() => {
     const byLeague = {};
     for (const entry4 of Object.values(retainedFinalsById)) {
       const league2 = entry4.game.league ?? "MLB";
@@ -225312,27 +225316,27 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
     }
     return byLeague;
   }, [retainedFinalsById]);
-  const mergedLeagues = (0, import_react360.useMemo)(
+  const mergedLeagues = (0, import_react362.useMemo)(
     () => resolveCanonicalOperationalMergedLeagues(liveLeagues),
     [liveLeagues]
   );
-  const spineLeagueOrder = (0, import_react360.useMemo)(
+  const spineLeagueOrder = (0, import_react362.useMemo)(
     () => resolveSportsBrowserPrototypeTodayTemporalSpineLeagueOrder(mergedLeagues),
     [mergedLeagues]
   );
-  const manualSections = (0, import_react360.useMemo)(
+  const manualSections = (0, import_react362.useMemo)(
     () => convertManualGamesSpineDocument(manualDocument, new Date(manualRefreshMs)),
     [manualDocument, manualRefreshMs]
   );
-  const spineSections = (0, import_react360.useMemo)(
+  const spineSections = (0, import_react362.useMemo)(
     () => mergeGamesSpineSectionsByPriority(spineLeagueOrder, mergedLeagues, manualSections),
     [spineLeagueOrder, mergedLeagues, manualSections]
   );
-  const liveLeagueKeys = (0, import_react360.useMemo)(() => {
+  const liveLeagueKeys = (0, import_react362.useMemo)(() => {
     const snapshot2 = resolveCanonicalNowOperationalSnapshot(liveLeagues);
     return new Set(snapshot2.liveLeagueKeys);
   }, [liveLeagues]);
-  const sharedOperationalInput = (0, import_react360.useMemo)(
+  const sharedOperationalInput = (0, import_react362.useMemo)(
     () => ({
       liveLeagues,
       mergedLeagues,
@@ -225358,7 +225362,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       manualTourDeFranceRefreshMs
     ]
   );
-  const nowLeagues = (0, import_react360.useMemo)(
+  const nowLeagues = (0, import_react362.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "now", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -225381,7 +225385,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const upcomingLeagues = (0, import_react360.useMemo)(
+  const upcomingLeagues = (0, import_react362.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "upcoming", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -225409,7 +225413,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const catchUpLeagues = (0, import_react360.useMemo)(
+  const catchUpLeagues = (0, import_react362.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayTemporalLeagueSlates(spineSections, mergedLeagues, "catchUp", liveLeagueKeys, (section) => {
         if (section.kind === "operational") {
@@ -225431,7 +225435,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
       operationsFieldsByGameId
     ]
   );
-  const yesterdayLeagues = (0, import_react360.useMemo)(
+  const yesterdayLeagues = (0, import_react362.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeYesterdayTemporalLeagueSlates({
         spineSections,
@@ -225442,7 +225446,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
     ),
     [spineSections, mergedLeagues, scheduleByDate, retainedFinalsByLeague]
   );
-  (0, import_react360.useEffect)(() => {
+  (0, import_react362.useEffect)(() => {
     traceGrarfLiveTemporalNav({
       liveLeagues,
       mergedLeagues,
@@ -225466,7 +225470,7 @@ function useSportsBrowserPrototypeTodayTemporalSlate() {
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeLeftNav.tsx
 init_isGrarfWebRenderer();
-var import_jsx_runtime353 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime355 = __toESM(require_jsx_runtime(), 1);
 var MENU_SURFACE2 = "bg-[#f3f0ea] text-[#1a1a1a]";
 var RULE4 = "border-[#d5d0c6]";
 var SIDEBAR_MINIMIZE_CONTROL_CLASS = "flex h-7 w-7 shrink-0 items-center justify-center border border-[#c8c4bc] bg-[#f8f6f1] text-[#1a1a1a] transition-colors hover:bg-[#ece9e2]";
@@ -225495,7 +225499,7 @@ function SidebarLeaguesTabTeamsIconMark() {
   const dividerY1 = innerTop + innerHeight / 3;
   const dividerY2 = innerTop + 2 * innerHeight / 3;
   const strokeProps = { strokeWidth: 1, vectorEffect: "nonScalingStroke" };
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "svg",
     {
       width: 10,
@@ -225505,7 +225509,7 @@ function SidebarLeaguesTabTeamsIconMark() {
       "aria-hidden": true,
       "data-sports-browser-prototype-sidebar-leagues-teams-icon": "",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "rect",
           {
             x: "0.5",
@@ -225518,7 +225522,7 @@ function SidebarLeaguesTabTeamsIconMark() {
             ...strokeProps
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "line",
           {
             x1: innerLeft,
@@ -225529,7 +225533,7 @@ function SidebarLeaguesTabTeamsIconMark() {
             ...strokeProps
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "line",
           {
             x1: innerLeft,
@@ -225549,11 +225553,11 @@ function SidebarLeagueNavLogoMark({
   games,
   logoUrl: logoUrlOverride
 }) {
-  const [failed, setFailed] = (0, import_react361.useState)(false);
+  const [failed, setFailed] = (0, import_react363.useState)(false);
   const rawLogoUrl = logoUrlOverride ?? resolveSportsBrowserPrototypeHorseRacingLeagueLogoPath(leagueKey) ?? (leagueKey ? resolveGamesSpineLeagueHeaderLogoUrl(leagueKey, games) : null);
   const logoUrl = rawLogoUrl ? publicAssetUrl(rawLogoUrl) : null;
   if (!logoUrl || failed) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[1lh] w-[12px] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[1lh] w-[12px] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "img",
     {
       src: logoUrl,
@@ -225607,9 +225611,9 @@ function NavRow({
   hideTrailingChevron = false
 }) {
   const indentClass = resolveNavRowIndentClass(indent, soccerArchChildLeague);
-  const trailingChevron = expanded ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(ChevronDown, { size: 12, strokeWidth: 2, className: "shrink-0 rotate-180", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(ChevronRight, { size: 12, strokeWidth: 2, className: "shrink-0 text-foreground", "aria-hidden": true });
+  const trailingChevron = expanded ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(ChevronDown, { size: 12, strokeWidth: 2, className: "shrink-0 rotate-180", "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(ChevronRight, { size: 12, strokeWidth: 2, className: "shrink-0 text-foreground", "aria-hidden": true });
   const extensionNavRow = isGrarfExtensionRenderer();
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "button",
     {
       type: "button",
@@ -225640,19 +225644,19 @@ function NavRow({
         ...isSelected ? { "data-grarf-extension-sequential-nav-current": "" } : {}
       } : {},
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "flex min-w-0 flex-1 items-start gap-1", children: [
-          temporalAllSection ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeagueNavLogoMark, { logoUrl: SPORTS_BROWSER_PROTOTYPE_TEMPORAL_ALL_LOGO_URL }) : soccerArchLeague ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeagueNavLogoMark, { logoUrl: SOCCER_SIDEBAR_ARCH_LEAGUE_LOGO_URL }) : leagueKey ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeagueNavLogoMark, { leagueKey, games: leagueGames }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 flex-1 break-words whitespace-normal", children: label })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "flex min-w-0 flex-1 items-start gap-1", children: [
+          temporalAllSection ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeagueNavLogoMark, { logoUrl: SPORTS_BROWSER_PROTOTYPE_TEMPORAL_ALL_LOGO_URL }) : soccerArchLeague ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeagueNavLogoMark, { logoUrl: SOCCER_SIDEBAR_ARCH_LEAGUE_LOGO_URL }) : leagueKey ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeagueNavLogoMark, { leagueKey, games: leagueGames }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 flex-1 break-words whitespace-normal", children: label })
         ] }),
-        onClick ? leagueNowLiveCount != null && leagueNowLiveCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+        onClick ? leagueNowLiveCount != null && leagueNowLiveCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
           "span",
           {
             className: "inline-grid h-[1lh] shrink-0 grid-cols-[minmax(0,1fr)_0.75rem] items-center gap-x-0",
             "data-sports-browser-prototype-now-league-live-count": true,
             "aria-hidden": true,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(LeagueNavNowLiveCountValue, { count: leagueNowLiveCount }),
-              expanded ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(LeagueNavNowLiveCountValue, { count: leagueNowLiveCount }),
+              expanded ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 ChevronDown,
                 {
                   size: 12,
@@ -225660,7 +225664,7 @@ function NavRow({
                   className: "col-start-2 shrink-0 justify-self-end rotate-180",
                   "aria-hidden": true
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 ChevronRight,
                 {
                   size: 12,
@@ -225671,10 +225675,10 @@ function NavRow({
               )
             ]
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "inline-flex h-[1lh] min-w-0 max-w-[5.5rem] shrink items-center justify-end gap-1 overflow-hidden", children: [
-          leagueActivityStatuses && leagueActivityStatuses.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(LeagueNavActivityTallyMarks, { statuses: [...leagueActivityStatuses], clipOverflow: true }) : null,
-          leaguesTabTeamsIcon ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "inline-flex shrink-0 items-center gap-2", children: [
-            onLeaguesTabTeamsIconClick ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex h-[1lh] min-w-0 max-w-[5.5rem] shrink items-center justify-end gap-1 overflow-hidden", children: [
+          leagueActivityStatuses && leagueActivityStatuses.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(LeagueNavActivityTallyMarks, { statuses: [...leagueActivityStatuses], clipOverflow: true }) : null,
+          leaguesTabTeamsIcon ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex shrink-0 items-center gap-2", children: [
+            onLeaguesTabTeamsIconClick ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               "span",
               {
                 role: "button",
@@ -225693,12 +225697,12 @@ function NavRow({
                   event.stopPropagation();
                   onLeaguesTabTeamsIconClick();
                 },
-                children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabTeamsIconMark, {})
+                children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabTeamsIconMark, {})
               }
-            ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabTeamsIconMark, {}),
+            ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabTeamsIconMark, {}),
             !leaguesTabLeagueRow && !hideTrailingChevron ? trailingChevron : null
           ] }) : leaguesTabLeagueRow || hideTrailingChevron ? null : trailingChevron
-        ] }) : trailing === "expand" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[1lh] shrink-0 items-center", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(ChevronDown, { size: 12, strokeWidth: 2, className: "shrink-0 rotate-180", "aria-hidden": true }) }) : null
+        ] }) : trailing === "expand" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[1lh] shrink-0 items-center", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(ChevronDown, { size: 12, strokeWidth: 2, className: "shrink-0 rotate-180", "aria-hidden": true }) }) : null
       ]
     }
   );
@@ -225733,7 +225737,7 @@ function SidebarTemporalGameRowContainer({
 }) {
   const extensionGameRow = isGrarfExtensionRenderer();
   const rowClickHandler = onExploreToggle ? () => onExploreToggle(game) : onSelect ? () => onSelect(game) : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: cn2(
@@ -225812,7 +225816,7 @@ function SidebarCompetitorMark({
     "min-w-0 break-words whitespace-normal normal-case",
     rowUi.primaryTextClass
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "span",
     {
       className: cn2(
@@ -225827,7 +225831,7 @@ function SidebarCompetitorMark({
         onTeamClick();
       } : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "span",
           {
             className: cn2(
@@ -225836,7 +225840,7 @@ function SidebarCompetitorMark({
               hasSubLines && flagLogoUrls.length <= 1 && "mt-0.5"
             ),
             ...flagLogoUrls.length > 1 ? { "data-grarf-tennis-doubles-flag-stack": "" } : {},
-            children: (flagLogoUrls.length > 0 ? flagLogoUrls : logoUrl ? [logoUrl] : []).map((url, index2) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            children: (flagLogoUrls.length > 0 ? flagLogoUrls : logoUrl ? [logoUrl] : []).map((url, index2) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               "img",
               {
                 src: url,
@@ -225852,7 +225856,7 @@ function SidebarCompetitorMark({
             ))
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           NewsSportsBrowserCompetitorNameStack,
           {
             name,
@@ -225874,7 +225878,7 @@ function SidebarGameRowScore({
   winnerBoldClass
 }) {
   const rowUi = sidebarGameRowPresentation();
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "span",
     {
       className: cn2(
@@ -225899,7 +225903,7 @@ function SidebarGameRowStatus({
   if (!displayLabel) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "span",
     {
       className: cn2(rowUi.statusBaseClass, isLive && rowUi.liveStatusClass),
@@ -225911,7 +225915,7 @@ function SidebarGameRowStatus({
 function SidebarGameRowBroadcast({ game, colStart = 4 }) {
   const channel = resolveNewsSportsBrowserChannelPresentation(game);
   const showChannelLogo = shouldShowSidebarGameRowChannelLogo(game);
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("div", { className: SIDEBAR_GAME_ROW_BROADCAST_BASE_CLASS, style: { gridColumnStart: colStart }, children: showChannelLogo && channel.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("div", { className: SIDEBAR_GAME_ROW_BROADCAST_BASE_CLASS, style: { gridColumnStart: colStart }, children: showChannelLogo && channel.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     BroadcastChannelLogo,
     {
       logoUrl: channel.logoUrl,
@@ -225924,12 +225928,12 @@ function SidebarGameRowBroadcast({ game, colStart = 4 }) {
       }),
       fallbackClassName: "hidden"
     }
-  ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { "aria-hidden": true, className: "block w-full" }) });
+  ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { "aria-hidden": true, className: "block w-full" }) });
 }
 function SidebarTemporalGameRowTennisMetaHeader({ game }) {
   const labels = resolveSportsBrowserTennisGameCardMetaHeaderLabels(game);
   if (!labels) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     SportsBrowserTennisGameCardMetaHeader,
     {
       labels,
@@ -225970,8 +225974,8 @@ function SidebarTemporalGameRow({
   const rowExploreToggle = exploreMode && onExploreToggle && !isGrarfExtensionRenderer() ? onExploreToggle : void 0;
   const rowSelect = exploreMode ? void 0 : onSelect;
   if (isGrarfExtensionRenderer() && extensionYesterdayHighlightsMinimizedCard) {
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
         GrarfExtensionYesterdayHighlightsMinimizedGameCard,
         {
           game,
@@ -225980,11 +225984,11 @@ function SidebarTemporalGameRow({
           onClick: rowExploreToggle
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
     ] });
   }
   if (isGrarfExtensionRenderer()) {
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
       SidebarTemporalGameRowContainer,
       {
         onSelect: void 0,
@@ -225995,7 +225999,7 @@ function SidebarTemporalGameRow({
         extensionScorecardPresentation: true,
         className: "min-w-0 w-full border-0 bg-transparent",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             GrarfExtensionSidebarTemporalCollapsedGameCard,
             {
               game,
@@ -226005,7 +226009,7 @@ function SidebarTemporalGameRow({
               hideExploreChevron
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
         ]
       }
     );
@@ -226015,7 +226019,7 @@ function SidebarTemporalGameRow({
     const eventName = model.event.eventName.trim();
     const eventDetail = model.event.eventDetail.trim();
     const hasDetail = Boolean(eventName && eventDetail);
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
       SidebarTemporalGameRowContainer,
       {
         onSelect: rowSelect,
@@ -226026,9 +226030,9 @@ function SidebarTemporalGameRow({
         windframeListGameState: extensionWindframeListGameState,
         className: rowUi.rowSurfaceClass,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: cn2(SIDEBAR_GAME_ROW_TWO_LINE_GRID_CLASS, "w-full min-w-0"), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: cn2(SIDEBAR_GAME_ROW_TWO_LINE_GRID_CLASS, "w-full min-w-0"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
               "span",
               {
                 className: cn2(
@@ -226036,7 +226040,7 @@ function SidebarTemporalGameRow({
                   hasDetail ? "row-start-1" : "row-span-2 row-start-1"
                 ),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                     "img",
                     {
                       src: logoUrl,
@@ -226049,12 +226053,12 @@ function SidebarTemporalGameRow({
                       decoding: "async"
                     }
                   ) : null }),
-                  /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: cn2("min-w-0 break-words whitespace-normal normal-case", rowUi.primaryTextClass), children: hasDetail ? eventName : resolveGamesSpineCompactEventDisplayLine(model.event) })
+                  /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("min-w-0 break-words whitespace-normal normal-case", rowUi.primaryTextClass), children: hasDetail ? eventName : resolveGamesSpineCompactEventDisplayLine(model.event) })
                 ]
               }
             ),
-            hasDetail ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: cn2("col-span-2 row-start-2 min-w-0 break-words whitespace-normal normal-case pl-[calc(12px+0.6ch)]", rowUi.primaryTextClass), children: eventDetail }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            hasDetail ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("col-span-2 row-start-2 min-w-0 break-words whitespace-normal normal-case pl-[calc(12px+0.6ch)]", rowUi.primaryTextClass), children: eventDetail }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarGameRowStatus,
               {
                 game,
@@ -226062,9 +226066,9 @@ function SidebarTemporalGameRow({
                 statusLabelOverride: tennisMatchCardStatusLabel
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarGameRowBroadcast, { game })
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarGameRowBroadcast, { game })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
         ]
       }
     );
@@ -226090,7 +226094,7 @@ function SidebarTemporalGameRow({
   } : void 0;
   const finalWinnerSide = variant === "catchUp" ? resolveGamesSpineCompactMatchupFinalWinnerSide(game, firstLine, secondLine) : null;
   if (secondIsTbd) {
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
       SidebarTemporalGameRowContainer,
       {
         onSelect: rowSelect,
@@ -226101,9 +226105,9 @@ function SidebarTemporalGameRow({
         windframeListGameState: extensionWindframeListGameState,
         className: rowUi.rowSurfaceClass,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: cn2(rowGridClass, "w-full min-w-0"), style: rowGridStyle, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: cn2(rowGridClass, "w-full min-w-0"), style: rowGridStyle, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarCompetitorMark,
               {
                 game,
@@ -226117,7 +226121,7 @@ function SidebarTemporalGameRow({
                 onTeamClick: teamWorkspaceEnabled && onGameTeamSelect ? () => handleTeamSideClick(firstLine.side) : void 0
               }
             ),
-            showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               NewsSportsBrowserTennisSetScoreCells,
               {
                 columns: tennisSetColumns,
@@ -226130,8 +226134,8 @@ function SidebarTemporalGameRow({
                   resolveGamesSpineFinalWinnerBoldClass(firstLine.side, finalWinnerSide)
                 )
               }
-            ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "col-start-2 row-start-1", "aria-hidden": true }),
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "col-start-2 row-start-1", "aria-hidden": true }),
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarGameRowStatus,
               {
                 game,
@@ -226140,14 +226144,14 @@ function SidebarTemporalGameRow({
                 statusLabelOverride: tennisMatchCardStatusLabel
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarGameRowBroadcast, { game, colStart: broadcastColStart })
+            /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarGameRowBroadcast, { game, colStart: broadcastColStart })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
         ]
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     SidebarTemporalGameRowContainer,
     {
       onSelect: rowSelect,
@@ -226158,9 +226162,9 @@ function SidebarTemporalGameRow({
       windframeListGameState: extensionWindframeListGameState,
       className: rowUi.rowSurfaceClass,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: cn2(rowGridClass, "w-full min-w-0"), style: rowGridStyle, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarTemporalGameRowTennisMetaHeader, { game }),
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: cn2(rowGridClass, "w-full min-w-0"), style: rowGridStyle, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             SidebarCompetitorMark,
             {
               game,
@@ -226174,7 +226178,7 @@ function SidebarTemporalGameRow({
               onTeamClick: teamWorkspaceEnabled && onGameTeamSelect ? () => handleTeamSideClick(firstLine.side) : void 0
             }
           ),
-          showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             NewsSportsBrowserTennisSetScoreCells,
             {
               columns: tennisSetColumns,
@@ -226187,7 +226191,7 @@ function SidebarTemporalGameRow({
                 resolveGamesSpineFinalWinnerBoldClass(firstLine.side, finalWinnerSide)
               )
             }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             SidebarGameRowScore,
             {
               score: firstLine.score,
@@ -226196,7 +226200,7 @@ function SidebarTemporalGameRow({
               winnerBoldClass: resolveGamesSpineFinalWinnerBoldClass(firstLine.side, finalWinnerSide)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             SidebarCompetitorMark,
             {
               game,
@@ -226210,7 +226214,7 @@ function SidebarTemporalGameRow({
               onTeamClick: teamWorkspaceEnabled && onGameTeamSelect ? () => handleTeamSideClick(secondLine.side) : void 0
             }
           ),
-          showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          showTennisSetScores ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             NewsSportsBrowserTennisSetScoreCells,
             {
               columns: tennisSetColumns,
@@ -226223,7 +226227,7 @@ function SidebarTemporalGameRow({
                 resolveGamesSpineFinalWinnerBoldClass(secondLine.side, finalWinnerSide)
               )
             }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             SidebarGameRowScore,
             {
               score: secondLine.score,
@@ -226232,7 +226236,7 @@ function SidebarTemporalGameRow({
               winnerBoldClass: resolveGamesSpineFinalWinnerBoldClass(secondLine.side, finalWinnerSide)
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             SidebarGameRowStatus,
             {
               game,
@@ -226241,15 +226245,15 @@ function SidebarTemporalGameRow({
               statusLabelOverride: tennisMatchCardStatusLabel
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarGameRowBroadcast, { game, colStart: broadcastColStart })
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarGameRowBroadcast, { game, colStart: broadcastColStart })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(NewsSportsBrowserGameCardViewerMessage, { message: game.viewerMessage })
       ]
     }
   );
 }
 function SidebarTemporalGamesBox({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: cn2("mb-2.5 min-w-0 w-full overflow-hidden border bg-[#f8f6f1]", RULE4),
@@ -226264,7 +226268,7 @@ function SidebarSoccerMoreNavRow({
 }) {
   const indentClass = resolveNavRowIndentClass(indent, true);
   const extensionMoreRow = isGrarfExtensionRenderer();
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "button",
     {
       type: "button",
@@ -226276,11 +226280,11 @@ function SidebarSoccerMoreNavRow({
         indentClass
       ),
       "data-sports-browser-prototype-sidebar-soccer-more-row": "",
-      children: extensionMoreRow ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "shrink-0", children: SOCCER_SIDEBAR_MORE_LABEL }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(ExternalLink, { size: 12, strokeWidth: 2, className: "shrink-0 text-current", "aria-hidden": true })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "flex min-w-0 flex-1 items-start gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[1lh] w-[12px] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      children: extensionMoreRow ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "shrink-0", children: SOCCER_SIDEBAR_MORE_LABEL }),
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(ExternalLink, { size: 12, strokeWidth: 2, className: "shrink-0 text-current", "aria-hidden": true })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "flex min-w-0 flex-1 items-start gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[1lh] w-[12px] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           Plus,
           {
             size: 10,
@@ -226291,7 +226295,7 @@ function SidebarSoccerMoreNavRow({
             "aria-hidden": true
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 flex-1 break-words whitespace-normal", children: SOCCER_SIDEBAR_MORE_LABEL })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 flex-1 break-words whitespace-normal", children: SOCCER_SIDEBAR_MORE_LABEL })
       ] })
     }
   );
@@ -226322,34 +226326,34 @@ function SidebarTemporalLeagueBlock({
   horseRacingSidebarTemporalView,
   onLeagueSelect
 }) {
-  const teamScopeInput = (0, import_react361.useMemo)(
+  const teamScopeInput = (0, import_react363.useMemo)(
     () => selectedGameId ? resolveSportsBrowserPrototypeLeaguesTabTeamSelectInputFromGameId(selectedGameId) : null,
     [selectedGameId]
   );
-  const scopedGames = (0, import_react361.useMemo)(
+  const scopedGames = (0, import_react363.useMemo)(
     () => teamScopeInput ? filterOperationalGamesForSportsBrowserPrototypeLeaguesTabTeam(slate.games, teamScopeInput) : slate.games,
     [slate.games, teamScopeInput]
   );
-  const temporalLeagueNavLabel = (0, import_react361.useMemo)(
+  const temporalLeagueNavLabel = (0, import_react363.useMemo)(
     () => resolveGamesSpineLeagueSectionHeaderLabel(slate.key, scopedGames),
     [scopedGames, slate.key]
   );
   const hideForTeamScope = teamScopeInput != null && teamScopeInput.leagueKey.trim().toUpperCase() !== slate.key.trim().toUpperCase();
   const usesTennisTournamentGrouping = shouldGroupSportsBrowserSidebarLeagueByTournament(slate.key);
-  const tournamentGroups = (0, import_react361.useMemo)(
+  const tournamentGroups = (0, import_react363.useMemo)(
     () => usesTennisTournamentGrouping ? groupSportsBrowserSidebarTennisGamesByTournament(scopedGames) : [],
     [scopedGames, usesTennisTournamentGrouping]
   );
   const tournamentIndent = Math.min(indent + 1, 3);
-  const [gameExploreExpandedIds, setGameExploreExpandedIds] = (0, import_react361.useState)(
+  const [gameExploreExpandedIds, setGameExploreExpandedIds] = (0, import_react363.useState)(
     () => /* @__PURE__ */ new Set()
   );
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
@@ -226361,38 +226365,38 @@ function SidebarTemporalLeagueBlock({
   const extensionGamesYesterdayDirectLeagueRowCatchUp = extensionGamesYesterdayDirectLeagueRowHighlights || extensionGamesYesterdayDirectLeagueRowRecaps;
   const extensionGamesYesterdayBoxingHighlights = extensionGamesYesterdayHighlightsDirectNavigation && grarfExtensionLeagueUsesGamesYesterdayBoxingHighlights(slate.key);
   const extensionGamesYesterdayHighlightsUnsupported = extensionGamesYesterdayHighlightsDirectNavigation && !grarfExtensionLeagueHasGamesYesterdayHighlightsSupport(slate.key);
-  const extensionYesterdayHighlightsActiveGameId = (0, import_react361.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveGameId = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     getGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     () => null
   );
-  const extensionYesterdayHighlightsActiveLeagueKey = (0, import_react361.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveLeagueKey = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveLeagueKey,
     getGrarfExtensionGamesYesterdayHighlightsActiveLeagueKey,
     () => null
   );
-  const extensionYesterdayHighlightsActiveBoxingPromotionId = (0, import_react361.useSyncExternalStore)(
+  const extensionYesterdayHighlightsActiveBoxingPromotionId = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveBoxingPromotionId,
     getGrarfExtensionGamesYesterdayHighlightsActiveBoxingPromotionId,
     () => null
   );
-  const extensionLeaguesLensSection = (0, import_react361.useSyncExternalStore)(
+  const extensionLeaguesLensSection = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     () => getGrarfExtensionGamesYesterdayHighlightsNavSnapshot().leaguesLensSection,
     () => null
   );
-  const extensionGamesExplorerTopLevelActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesExplorerTopLevelActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     () => getGrarfExtensionGamesYesterdayHighlightsNavSnapshot().temporaryNavTopLevel.trim().toUpperCase() === "GAMES",
     () => false
   );
   const extensionSidebarExclusiveLeagueHeaderActive = isGrarfExtensionRenderer();
   const isLeagueSelected = extensionGamesYesterdayDirectLeagueRowCatchUp ? extensionYesterdayHighlightsActiveLeagueKey === slate.key.trim().toUpperCase() : extensionSidebarExclusiveLeagueHeaderActive ? expanded : extensionGamesYesterdayBoxingHighlights ? expanded || extensionYesterdayHighlightsActiveBoxingPromotionId != null : selectedLeagueKey === slate.key || expanded || selectedGameId != null && slate.games.some((game) => game.id === selectedGameId);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!extensionGamesYesterdayHighlightsDirectNavigation) return;
     setGameExploreExpandedIds(/* @__PURE__ */ new Set());
   }, [extensionGamesYesterdayHighlightsDirectNavigation]);
-  const toggleGameExplore = (0, import_react361.useCallback)((game) => {
+  const toggleGameExplore = (0, import_react363.useCallback)((game) => {
     setGameExploreExpandedIds((previous) => {
       const next = new Set(previous);
       if (next.has(game.id)) next.delete(game.id);
@@ -226400,13 +226404,13 @@ function SidebarTemporalLeagueBlock({
       return next;
     });
   }, []);
-  const openGameTeamExplore = (0, import_react361.useCallback)((game, side) => {
+  const openGameTeamExplore = (0, import_react363.useCallback)((game, side) => {
     setGameExploreExpandedIds(
       () => syncGrarfExtensionGameCardTeamExploreExpandedGameIds(game.id)
     );
     scheduleGrarfExtensionSidebarActiveSelectionVisible();
   }, []);
-  const handleGameExploreToggle = (0, import_react361.useCallback)(
+  const handleGameExploreToggle = (0, import_react363.useCallback)(
     (game) => {
       if (isGrarfExtensionRenderer() && isGrarfExtensionGamesTodayTemporalFinalSidebarRecapCardContext() && (game.status === "final" || isSpineFinalizedGame(game))) {
         void navigateGrarfExtensionGameYesterdayRecap(game);
@@ -226436,12 +226440,12 @@ function SidebarTemporalLeagueBlock({
     },
     [extensionGamesYesterdayHighlightsNavigation, toggleGameExplore]
   );
-  const followLiveActive = (0, import_react361.useCallback)(
+  const followLiveActive = (0, import_react363.useCallback)(
     (game) => selectedGameId === game.id && Boolean(onCommandCenterFollowLiveToggle || onGameSelect),
     [selectedGameId, onCommandCenterFollowLiveToggle, onGameSelect]
   );
-  const renderGameRow = (game, rowOptions) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: "min-w-0", "data-grarf-temporary-nav-nested-game": "", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  const renderGameRow = (game, rowOptions) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: "min-w-0", "data-grarf-temporary-nav-nested-game": "", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
       SidebarTemporalGameRow,
       {
         game,
@@ -226462,8 +226466,8 @@ function SidebarTemporalLeagueBlock({
         onFollowLiveAction: onCommandCenterFollowLiveToggle ? () => onCommandCenterFollowLiveToggle(game) : onGameSelect ? () => onGameSelect(game) : void 0
       }
     ),
-    showGameInlineMenuUnderCards && !extensionGamesYesterdayHighlightsDirectNavigation && gameExploreExpandedIds.has(game.id) && !isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionCommandCenterFollowLiveExpandedPanel, { className: "mt-1 min-w-0 w-full", children: onGameInlineNavigate ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+    showGameInlineMenuUnderCards && !extensionGamesYesterdayHighlightsDirectNavigation && gameExploreExpandedIds.has(game.id) && !isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionCommandCenterFollowLiveExpandedPanel, { className: "mt-1 min-w-0 w-full", children: onGameInlineNavigate ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
         GrarfExtensionGameExplorePanelActions,
         {
           game,
@@ -226475,7 +226479,7 @@ function SidebarTemporalLeagueBlock({
           followExpanded: followLiveActive(game)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
         SportsBrowserPrototypeTemporaryNavSingleGameInlineMenu,
         {
           game,
@@ -226491,7 +226495,7 @@ function SidebarTemporalLeagueBlock({
   const extensionLeagueExpandedCardHidesGameAndNewsBody = extensionLeaguesLensSection === "standings" || extensionLeaguesLensSection === "stats";
   const extensionTodayGameStatusSections = isGrarfExtensionRenderer() && temporalSectionPrefix === "today" && Boolean(resolveVariant) && !extensionGamesYesterdayHighlightsDirectNavigation;
   const extensionCompactTimeBlockListing = isGrarfExtensionRenderer() && !extensionGamesYesterdayDirectLeagueRowCatchUp && !extensionGamesYesterdayHighlightsUnsupported;
-  const renderExtensionCompactTimeBlockedGames = (games) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  const renderExtensionCompactTimeBlockedGames = (games) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     GrarfExtensionNcaaWvbTimeBlockList,
     {
       games,
@@ -226517,8 +226521,8 @@ function SidebarTemporalLeagueBlock({
     if (finalGames.length > 0) {
       sections.push({ id: "final", label: `FINAL (${finalGames.length})`, games: finalGames });
     }
-    return sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+    return sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
         "div",
         {
           className: "grarf-extension-yesterday-highlights-league-section-label",
@@ -226527,14 +226531,14 @@ function SidebarTemporalLeagueBlock({
           children: section.label
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarTemporalGamesBox, { children: extensionCompactTimeBlockListing ? renderExtensionCompactTimeBlockedGames(section.games) : section.games.map((game) => renderGameRow(game)) })
+      /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarTemporalGamesBox, { children: extensionCompactTimeBlockListing ? renderExtensionCompactTimeBlockedGames(section.games) : section.games.map((game) => renderGameRow(game)) })
     ] }, section.id));
   };
   const temporalHorseRacingLeague = isSportsBrowserPrototypeTemporalHorseRacingLeagueKey(slate.key);
   if (hideForTeamScope) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "div",
     {
       ...extensionTemporalNestedLeagueShell ? {
@@ -226547,7 +226551,7 @@ function SidebarTemporalLeagueBlock({
       ...extensionGamesYesterdayDirectLeagueRowCatchUp ? { "data-grarf-extension-yesterday-highlights-league-level": "" } : {},
       ...extensionGamesYesterdayHighlightsUnsupported ? { "data-grarf-extension-yesterday-highlights-unsupported-league": "" } : {},
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           NavRow,
           {
             label: temporalLeagueNavLabel,
@@ -226567,9 +226571,9 @@ function SidebarTemporalLeagueBlock({
             leagueNowLiveCount
           }
         ),
-        isGrarfExtensionRenderer() && expanded && isGrarfExtensionLeagueSubheaderQuickLinksNavActive() ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionLeagueSubheaderRecapPills, { leagueKey: slate.key }) : null,
-        expanded && !extensionGamesYesterdayDirectLeagueRowCatchUp && !extensionGamesYesterdayHighlightsUnsupported ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: "min-w-0", "data-grarf-temporary-nav-nested-league-children": "", children: [
-          extensionLeagueSubheaderToolbarVisible ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        isGrarfExtensionRenderer() && expanded && isGrarfExtensionLeagueSubheaderQuickLinksNavActive() ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionLeagueSubheaderRecapPills, { leagueKey: slate.key }) : null,
+        expanded && !extensionGamesYesterdayDirectLeagueRowCatchUp && !extensionGamesYesterdayHighlightsUnsupported ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: "min-w-0", "data-grarf-temporary-nav-nested-league-children": "", children: [
+          extensionLeagueSubheaderToolbarVisible ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             GrarfExtensionTemporalLeagueCatchUpContentRow,
             {
               visible: true,
@@ -226578,12 +226582,12 @@ function SidebarTemporalLeagueBlock({
               slateGames: slate.games
             }
           ) : null,
-          extensionLeagueExpandedCardHidesGameAndNewsBody ? null : extensionShowInlineLeagueNewsPanel ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionTemporalLeagueInlineNewsPanel, { leagueKey: slate.key }) : extensionTodayGameStatusSections && !extensionGamesYesterdayBoxingHighlights && !usesTennisTournamentGrouping ? renderTodayGameStatusSectionedGames() : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarTemporalGamesBox, { children: extensionGamesYesterdayBoxingHighlights ? GRARF_EXTENSION_GAMES_YESTERDAY_BOXING_HIGHLIGHT_PROMOTIONS.map((promotion) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+          extensionLeagueExpandedCardHidesGameAndNewsBody ? null : extensionShowInlineLeagueNewsPanel ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionTemporalLeagueInlineNewsPanel, { leagueKey: slate.key }) : extensionTodayGameStatusSections && !extensionGamesYesterdayBoxingHighlights && !usesTennisTournamentGrouping ? renderTodayGameStatusSectionedGames() : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarTemporalGamesBox, { children: extensionGamesYesterdayBoxingHighlights ? GRARF_EXTENSION_GAMES_YESTERDAY_BOXING_HIGHLIGHT_PROMOTIONS.map((promotion) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "min-w-0",
               "data-grarf-extension-yesterday-highlights-boxing-promotion": "",
-              children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 GrarfExtensionYesterdayHighlightsBoxingPromotionCard,
                 {
                   promotion,
@@ -226598,8 +226602,8 @@ function SidebarTemporalLeagueBlock({
               group.key
             );
             const tournamentExpanded = leagueOpen[tournamentExpansionKey] ?? false;
-            return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 NavRow,
                 {
                   label: group.label,
@@ -226654,29 +226658,29 @@ function SidebarGroupedTemporalLeagueEntries({
   leagueExpansionScopeId,
   horseRacingSidebarTemporalView
 }) {
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayScoresNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayScoresNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayScoresNavSnapshotActive,
     () => false
   );
-  const resolveLeagueExpansionKey = (0, import_react361.useCallback)(
+  const resolveLeagueExpansionKey = (0, import_react363.useCallback)(
     (leagueKey) => leagueExpansionScopeId ? resolveGrarfExtensionGamesTodayByTimeLeagueExpansionKey(
       leagueExpansionScopeId,
       leagueKey
     ) : leagueKey,
     [leagueExpansionScopeId]
   );
-  const toggleExpansionKey = (0, import_react361.useCallback)(
+  const toggleExpansionKey = (0, import_react363.useCallback)(
     (expansionKey) => {
       if (expansionKey.includes("::")) {
         if (onTennisTournamentExpansionToggle) {
@@ -226697,7 +226701,7 @@ function SidebarGroupedTemporalLeagueEntries({
   const extensionGamesCatchUpRecapsSoccerPlainLabel = isGrarfExtensionRenderer() && extensionGamesYesterdayRecapsNavActive && (sectionPrefix === "yesterday" || sectionPrefix === "catch-up");
   const extensionGamesTodayTemporalSoccerSectionLabel = isGrarfExtensionRenderer() && (sectionPrefix === "today" || sectionPrefix === "now" || sectionPrefix === "upcoming");
   const extensionSoccerArchPlainSectionLabel = extensionGamesTodayTemporalSoccerSectionLabel || extensionGamesYesterdayHighlightsSoccerSectionLabel || extensionGamesCatchUpRecapsSoccerPlainLabel;
-  const toggleSoccerArchLeague = (0, import_react361.useCallback)(
+  const toggleSoccerArchLeague = (0, import_react363.useCallback)(
     (children) => {
       const childKeys = children.map((slate) => slate.key);
       const soccerGamesOpen = areSoccerSidebarChildLeaguesExpanded(children, leagueOpen);
@@ -226719,11 +226723,11 @@ function SidebarGroupedTemporalLeagueEntries({
     },
     [leagueOpen, onLeagueOpenChange, onSoccerArchLeagueSelect]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_jsx_runtime353.Fragment, { children: entries.map((entry4) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_jsx_runtime355.Fragment, { children: entries.map((entry4) => {
     if (entry4.kind === "soccer") {
       const soccerGamesOpen = areSoccerSidebarChildLeaguesExpanded(entry4.children, leagueOpen);
-      return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-        !suppressSoccerArchSectionLabel ? extensionSoccerArchPlainSectionLabel ? extensionGamesTodayTemporalSoccerSectionLabel ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+        !suppressSoccerArchSectionLabel ? extensionSoccerArchPlainSectionLabel ? extensionGamesTodayTemporalSoccerSectionLabel ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "div",
           {
             className: "grarf-extension-yesterday-highlights-league-section-label grarf-extension-yesterday-highlights-soccer-arch-section-label",
@@ -226731,7 +226735,7 @@ function SidebarGroupedTemporalLeagueEntries({
             "data-grarf-extension-yesterday-highlights-soccer-arch-section-label": "",
             children: entry4.label
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "button",
           {
             type: "button",
@@ -226742,7 +226746,7 @@ function SidebarGroupedTemporalLeagueEntries({
             onClick: () => toggleSoccerArchLeague(entry4.children),
             children: entry4.label
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           NavRow,
           {
             label: entry4.label,
@@ -226754,7 +226758,7 @@ function SidebarGroupedTemporalLeagueEntries({
             isSelected: selectedSidebarArchLeagueKey === SOCCER_SIDEBAR_ARCH_LEAGUE_KEY
           }
         ) : null,
-        entry4.children.map((slate) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        entry4.children.map((slate) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarTemporalLeagueBlock,
           {
             slate,
@@ -226785,10 +226789,10 @@ function SidebarGroupedTemporalLeagueEntries({
           },
           `${sectionPrefix}-${slate.key}`
         )),
-        onOpenUrl ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarSoccerMoreNavRow, { indent: allOpen ? 1 : 0, onOpenUrl }) : null
+        onOpenUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarSoccerMoreNavRow, { indent: allOpen ? 1 : 0, onOpenUrl }) : null
       ] }, `${sectionPrefix}-soccer-arch`);
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
       SidebarTemporalLeagueBlock,
       {
         slate: entry4.slate,
@@ -226845,16 +226849,16 @@ function SidebarTemporalSectionLeagues({
   leagueExpansionScopeId,
   horseRacingSidebarTemporalView
 }) {
-  const groupedEntries = (0, import_react361.useMemo)(
+  const groupedEntries = (0, import_react363.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(slates),
     [slates]
   );
-  const leafSlates = (0, import_react361.useMemo)(
+  const leafSlates = (0, import_react363.useMemo)(
     () => flattenSportsBrowserPrototypeSidebarLeagueEntries(groupedEntries),
     [groupedEntries]
   );
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const resolveLeagueExpansionKey = (0, import_react361.useCallback)(
+  const resolveLeagueExpansionKey = (0, import_react363.useCallback)(
     (leagueKey) => leagueExpansionScopeId ? resolveGrarfExtensionGamesTodayByTimeLeagueExpansionKey(
       leagueExpansionScopeId,
       leagueKey
@@ -226864,7 +226868,7 @@ function SidebarTemporalSectionLeagues({
   const allOpen = leafSlates.length > 0 && leafSlates.every(
     (slate) => leagueExpansionScopeId && extensionSidebarExclusiveLeagueExpansion ? isGrarfExtensionSidebarExclusiveLeagueExpanded(resolveLeagueExpansionKey(slate.key)) : leagueOpen[slate.key] ?? false
   );
-  const toggleAll = (0, import_react361.useCallback)(() => {
+  const toggleAll = (0, import_react363.useCallback)(() => {
     if (extensionSidebarExclusiveLeagueExpansion) {
       if (allOpen) {
         setGrarfExtensionSidebarExclusiveExpandedLeagueKey(null);
@@ -226893,7 +226897,7 @@ function SidebarTemporalSectionLeagues({
     onSelectGlobalWebsites,
     resolveLeagueExpansionKey
   ]);
-  const toggleLeague = (0, import_react361.useCallback)(
+  const toggleLeague = (0, import_react363.useCallback)(
     (leagueKey) => {
       if (extensionSidebarExclusiveLeagueExpansion) {
         toggleGrarfExtensionSidebarExclusiveExpandedLeagueKey(
@@ -226908,7 +226912,7 @@ function SidebarTemporalSectionLeagues({
     },
     [extensionSidebarExclusiveLeagueExpansion, onLeagueOpenChange, resolveLeagueExpansionKey]
   );
-  const onTemporalSectionLeagueSelect = (0, import_react361.useCallback)(
+  const onTemporalSectionLeagueSelect = (0, import_react363.useCallback)(
     (leagueKey, context2) => {
       onLeagueSelect?.(leagueKey, {
         ...context2,
@@ -226917,7 +226921,7 @@ function SidebarTemporalSectionLeagues({
     },
     [onLeagueSelect, sectionId]
   );
-  const todayLeagueActivityByKey = (0, import_react361.useMemo)(() => {
+  const todayLeagueActivityByKey = (0, import_react363.useMemo)(() => {
     if (sectionId !== "today") return null;
     const mergedLeagues = {};
     for (const slate of slates) {
@@ -226925,7 +226929,7 @@ function SidebarTemporalSectionLeagues({
     }
     return resolveLeagueNavActivityStatusesByLeague(mergedLeagues);
   }, [sectionId, slates]);
-  const nowLeagueLiveCountByKey = (0, import_react361.useMemo)(() => {
+  const nowLeagueLiveCountByKey = (0, import_react363.useMemo)(() => {
     if (sectionId !== "now") return null;
     const out = /* @__PURE__ */ new Map();
     for (const slate of slates) {
@@ -226936,7 +226940,7 @@ function SidebarTemporalSectionLeagues({
     }
     return out;
   }, [sectionId, slates]);
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_jsx_runtime353.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_jsx_runtime355.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     SidebarGroupedTemporalLeagueEntries,
     {
       entries: groupedEntries,
@@ -226987,17 +226991,17 @@ function SidebarYesterdaySectionLeagues({
   extensionGamesYesterdayHighlightsNavigation = null,
   onTennisTournamentExpansionToggle
 }) {
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionGamesYesterdayRecapsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionGamesYesterdayRecapsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const onYesterdayTemporalLeagueSelect = (0, import_react361.useCallback)(
+  const onYesterdayTemporalLeagueSelect = (0, import_react363.useCallback)(
     (leagueKey, context2) => {
       onLeagueSelect?.(leagueKey, {
         ...context2,
@@ -227008,7 +227012,7 @@ function SidebarYesterdaySectionLeagues({
   );
   const extensionGamesYesterdayCatchUpMinimizedNavActive = extensionGamesYesterdayHighlightsNavActive || extensionGamesYesterdayRecapsNavActive;
   const extensionGamesYesterdayHighlightsAccordionLeagues = isGrarfExtensionRenderer() && extensionGamesYesterdayCatchUpMinimizedNavActive;
-  const displaySlates = (0, import_react361.useMemo)(() => {
+  const displaySlates = (0, import_react363.useMemo)(() => {
     if (!extensionGamesYesterdayHighlightsAccordionLeagues) {
       return slates;
     }
@@ -227025,7 +227029,7 @@ function SidebarYesterdaySectionLeagues({
     extensionGamesYesterdayRecapsNavActive,
     slates
   ]);
-  const groupedEntries = (0, import_react361.useMemo)(() => {
+  const groupedEntries = (0, import_react363.useMemo)(() => {
     if (extensionGamesYesterdayHighlightsAccordionLeagues) {
       if (extensionGamesYesterdayRecapsNavActive) {
         return groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(displaySlates);
@@ -227038,11 +227042,11 @@ function SidebarYesterdaySectionLeagues({
     extensionGamesYesterdayHighlightsAccordionLeagues,
     extensionGamesYesterdayRecapsNavActive
   ]);
-  const leafSlates = (0, import_react361.useMemo)(
+  const leafSlates = (0, import_react363.useMemo)(
     () => flattenSportsBrowserPrototypeSidebarLeagueEntries(groupedEntries),
     [groupedEntries]
   );
-  const expandableSlates = (0, import_react361.useMemo)(() => {
+  const expandableSlates = (0, import_react363.useMemo)(() => {
     if (!extensionGamesYesterdayHighlightsAccordionLeagues) {
       return leafSlates;
     }
@@ -227061,7 +227065,7 @@ function SidebarYesterdaySectionLeagues({
   ]);
   const allOpen = expandableSlates.length > 0 && expandableSlates.every((slate) => leagueOpen[slate.key] ?? false);
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const toggleAll = (0, import_react361.useCallback)(() => {
+  const toggleAll = (0, import_react363.useCallback)(() => {
     if (allOpen) {
       if (extensionSidebarExclusiveLeagueExpansion) {
         setGrarfExtensionSidebarExclusiveExpandedLeagueKey(null);
@@ -227087,7 +227091,7 @@ function SidebarYesterdaySectionLeagues({
     extensionSidebarExclusiveLeagueExpansion,
     onLeagueOpenChange
   ]);
-  const toggleLeague = (0, import_react361.useCallback)(
+  const toggleLeague = (0, import_react363.useCallback)(
     (leagueKey) => {
       if (isGrarfExtensionGamesCatchUpDirectLeagueRowRecapsLeague(leagueKey)) {
         navigateGrarfExtensionGamesYesterdayDirectLeagueRowRecaps(leagueKey);
@@ -227133,7 +227137,7 @@ function SidebarYesterdaySectionLeagues({
       onLeagueOpenChange
     ]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_jsx_runtime353.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_jsx_runtime355.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     SidebarGroupedTemporalLeagueEntries,
     {
       entries: groupedEntries,
@@ -227193,43 +227197,43 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
   onSelectGlobalWebsites,
   resolveSidebarGameVariant: resolveSidebarGameVariant2
 }) {
-  const filteredCatchUpLeagues = (0, import_react361.useMemo)(
+  const filteredCatchUpLeagues = (0, import_react363.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(catchUpLeagues, focus3),
     [catchUpLeagues, focus3]
   );
-  const filteredYesterdayLeagues = (0, import_react361.useMemo)(
+  const filteredYesterdayLeagues = (0, import_react363.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(yesterdayLeagues, focus3),
     [focus3, yesterdayLeagues]
   );
-  const filteredTodayLeagues = (0, import_react361.useMemo)(
+  const filteredTodayLeagues = (0, import_react363.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(todayCompleteLeagues, focus3),
     [focus3, todayCompleteLeagues]
   );
-  const filteredNowLeagues = (0, import_react361.useMemo)(
+  const filteredNowLeagues = (0, import_react363.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(nowLeagues, focus3),
     [focus3, nowLeagues]
   );
-  const filteredUpcomingLeagues = (0, import_react361.useMemo)(
+  const filteredUpcomingLeagues = (0, import_react363.useMemo)(
     () => filterTemporalSlatesForAiSearchInlineFocus(upcomingLeagues, focus3),
     [focus3, upcomingLeagues]
   );
-  const groupedCatchUpLeagues = (0, import_react361.useMemo)(
+  const groupedCatchUpLeagues = (0, import_react363.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(filteredCatchUpLeagues),
     [filteredCatchUpLeagues]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     const leagueKey = focus3.focusLeagueKey?.trim();
     if (!leagueKey) return;
     setGrarfExtensionSidebarExclusiveExpandedLeagueKey(leagueKey);
   }, [focus3.focusLeagueKey]);
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "div",
     {
       className: "min-h-0 flex-1 overflow-y-auto border-t border-border",
       "data-grarf-extension-ai-search-inline-temporal": "",
       "data-grarf-extension-ai-search-inline-temporal-view": focus3.view,
       children: [
-        focus3.view === "final" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        focus3.view === "final" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarGroupedTemporalLeagueEntries,
           {
             entries: groupedCatchUpLeagues,
@@ -227264,7 +227268,7 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
             onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
           }
         ) : null,
-        focus3.view === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        focus3.view === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarYesterdaySectionLeagues,
           {
             slates: filteredYesterdayLeagues,
@@ -227287,7 +227291,7 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
             onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
           }
         ) : null,
-        focus3.view === "today" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        focus3.view === "today" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarTemporalSectionLeagues,
           {
             sectionId: "today",
@@ -227312,7 +227316,7 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
             onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
           }
         ) : null,
-        focus3.view === "now" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        focus3.view === "now" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarTemporalSectionLeagues,
           {
             sectionId: "now",
@@ -227337,7 +227341,7 @@ function ExtensionAiSearchInlineTemporalGamesPanel({
             onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
           }
         ) : null,
-        focus3.view === "next" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        focus3.view === "next" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           SidebarTemporalSectionLeagues,
           {
             sectionId: "upcoming",
@@ -227371,10 +227375,10 @@ function SidebarLeaguesTabClickableTeamName({
   onTeamSelect
 }) {
   if (!onTeamSelect) {
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: label });
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: label });
   }
   const rowUi = sidebarGameRowPresentation();
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "span",
     {
       className: cn2("min-w-0 break-words whitespace-normal", rowUi.teamClickableClass),
@@ -227401,13 +227405,13 @@ function SidebarLeaguesTabPlainTeamListRow({
   label,
   onTeamSelect
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: isGrarfExtensionRenderer() ? "py-0.5 pl-2 text-sm font-normal normal-case leading-normal text-foreground" : "py-0 pl-2 text-[13px] font-normal normal-case leading-normal tracking-[0.04em] text-[#1a1a1a]",
       "data-sports-browser-prototype-sidebar-leagues-team-row": "",
       "data-sports-browser-prototype-sidebar-leagues-team-key": teamKey,
-      children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect })
+      children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect })
     }
   );
 }
@@ -227418,18 +227422,18 @@ function SidebarLeaguesTabProTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react361.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react363.useState)(false);
   const rawLogoUrl = buildLeaguesTabProTeamLogoUrl(league2, teamAbbrev3);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: isGrarfExtensionRenderer() ? "py-0.5 pl-2 text-sm font-normal normal-case leading-normal text-foreground" : "py-0 pl-2 text-[13px] font-normal normal-case leading-normal tracking-[0.04em] text-[#1a1a1a]",
       "data-sports-browser-prototype-sidebar-leagues-team-row": "",
       "data-sports-browser-prototype-sidebar-leagues-team-key": teamKey,
       "data-sports-browser-prototype-sidebar-leagues-team-abbrev": teamAbbrev3,
-      children: /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "img",
           {
             src: logoUrl,
@@ -227440,7 +227444,7 @@ function SidebarLeaguesTabProTeamListRow({
             onError: () => setLogoFailed(true)
           }
         ) : null }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
       ] })
     }
   );
@@ -227452,18 +227456,18 @@ function SidebarLeaguesTabMlsTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react361.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react363.useState)(false);
   const rawLogoUrl = buildLeaguesTabMlsTeamLogoUrl(teamEspnId);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: isGrarfExtensionRenderer() ? "py-0.5 pl-2 text-sm font-normal normal-case leading-normal text-foreground" : "py-0 pl-2 text-[13px] font-normal normal-case leading-normal tracking-[0.04em] text-[#1a1a1a]",
       "data-sports-browser-prototype-sidebar-leagues-team-row": "",
       "data-sports-browser-prototype-sidebar-leagues-team-key": teamKey,
       "data-sports-browser-prototype-sidebar-leagues-team-abbrev": teamAbbrev3,
-      children: /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "img",
           {
             src: logoUrl,
@@ -227474,7 +227478,7 @@ function SidebarLeaguesTabMlsTeamListRow({
             onError: () => setLogoFailed(true)
           }
         ) : null }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
       ] })
     }
   );
@@ -227485,18 +227489,18 @@ function SidebarLeaguesTabMlbTeamListRow({
   label,
   onTeamSelect
 }) {
-  const [logoFailed, setLogoFailed] = (0, import_react361.useState)(false);
+  const [logoFailed, setLogoFailed] = (0, import_react363.useState)(false);
   const rawLogoUrl = buildMlbEspnScoreboardLogoUrl(teamAbbrev3);
   const logoUrl = rawLogoUrl ? rawLogoUrl.startsWith("/") ? publicAssetUrl(rawLogoUrl) : rawLogoUrl : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
     "div",
     {
       className: isGrarfExtensionRenderer() ? "py-0.5 pl-2 text-sm font-normal normal-case leading-normal text-foreground" : "py-0 pl-2 text-[13px] font-normal normal-case leading-normal tracking-[0.04em] text-[#1a1a1a]",
       "data-sports-browser-prototype-sidebar-leagues-team-row": "",
       "data-sports-browser-prototype-sidebar-leagues-team-key": teamKey,
       "data-sports-browser-prototype-sidebar-leagues-team-abbrev": teamAbbrev3,
-      children: /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex min-w-0 items-center gap-[0.6ch]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "inline-flex h-[12px] w-[12px] shrink-0 items-center justify-center", children: logoUrl && !logoFailed ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "img",
           {
             src: logoUrl,
@@ -227507,7 +227511,7 @@ function SidebarLeaguesTabMlbTeamListRow({
             onError: () => setLogoFailed(true)
           }
         ) : null }),
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "min-w-0 break-words whitespace-normal", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(SidebarLeaguesTabClickableTeamName, { label, onTeamSelect }) })
       ] })
     }
   );
@@ -227520,7 +227524,7 @@ function SidebarLeaguesTabTeamListPanelInlineTeamEntry({
   children
 }) {
   const onTeamSelect = inlineExpansion ? () => inlineExpansion.onTeamToggle(teamSelectInput) : onTeamSelectForWorkspace;
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
     children(onTeamSelect),
     inlineExpansion?.expandedTeamKey === teamKey ? inlineExpansion.renderExpandedTeamContent(teamSelectInput) : null
   ] });
@@ -227536,9 +227540,9 @@ function SidebarLeaguesTabTeamListPanel({
   const renderTeamListRow = (teamKey, workspaceInput, renderRow) => {
     const onTeamSelectForWorkspace = onLeaguesTabTeamSelect ? () => openTeamWorkspace(workspaceInput) : void 0;
     if (!inlineExpansion) {
-      return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_react361.Fragment, { children: renderRow(onTeamSelectForWorkspace) }, teamKey);
+      return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_react363.Fragment, { children: renderRow(onTeamSelectForWorkspace) }, teamKey);
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
       SidebarLeaguesTabTeamListPanelInlineTeamEntry,
       {
         teamKey,
@@ -227550,15 +227554,15 @@ function SidebarLeaguesTabTeamListPanel({
       teamKey
     );
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "div",
     {
       className: "pl-10 pr-4",
       "data-sports-browser-prototype-sidebar-leagues-team-list": "",
       "data-sports-browser-prototype-sidebar-leagues-team-list-league": leagueKey,
       children: [
-        leagueKey === "MLB" ? MLB_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "MLB" ? MLB_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227575,7 +227579,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabMlbTeamListRow,
                 {
                   teamKey: team.teamKey,
@@ -227587,8 +227591,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NCAAF" ? NCAAF_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "NCAAF" ? NCAAF_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold normal-case tracking-[0.04em] text-[#8a847c]",
@@ -227604,7 +227608,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamKey: team.teamKey,
                 teamDisplayName: team.label
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabPlainTeamListRow,
                 {
                   teamKey: team.teamKey,
@@ -227615,8 +227619,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "MNCAAB" ? MNCAAB_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "MNCAAB" ? MNCAAB_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold normal-case tracking-[0.04em] text-[#8a847c]",
@@ -227632,7 +227636,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamKey: team.teamKey,
                 teamDisplayName: team.label
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabPlainTeamListRow,
                 {
                   teamKey: team.teamKey,
@@ -227643,8 +227647,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "NFL" ? NFL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "NFL" ? NFL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227661,7 +227665,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabProTeamListRow,
                 {
                   league: "NFL",
@@ -227674,8 +227678,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NBA" ? NBA_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "NBA" ? NBA_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227692,7 +227696,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabProTeamListRow,
                 {
                   league: "NBA",
@@ -227705,8 +227709,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "NHL" ? NHL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "NHL" ? NHL_TEAM_POPULATION_BY_DIVISION.map((division) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227723,7 +227727,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabProTeamListRow,
                 {
                   league: "NHL",
@@ -227736,8 +227740,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, division.divisionLabel)) : null,
-        leagueKey === "WNBA" ? WNBA_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "WNBA" ? WNBA_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227754,7 +227758,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabProTeamListRow,
                 {
                   league: "WNBA",
@@ -227767,8 +227771,8 @@ function SidebarLeaguesTabTeamListPanel({
             )
           )
         ] }, conference.conferenceLabel)) : null,
-        leagueKey === "MLS" ? MLS_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        leagueKey === "MLS" ? MLS_TEAM_POPULATION_BY_CONFERENCE.map((conference) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
             "div",
             {
               className: "py-[4px] text-[13px] font-semibold uppercase tracking-[0.04em] text-[#8a847c]",
@@ -227785,7 +227789,7 @@ function SidebarLeaguesTabTeamListPanel({
                 teamDisplayName: team.label,
                 teamAbbrev: team.teamAbbrev
               },
-              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 SidebarLeaguesTabMlsTeamListRow,
                 {
                   teamKey: team.teamKey,
@@ -227806,7 +227810,7 @@ function SidebarLeaguesTabTeamListPanel({
               teamDisplayName: team.label,
               teamAbbrev: team.teamAbbrev
             },
-            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarLeaguesTabMlsTeamListRow,
               {
                 teamKey: team.teamKey,
@@ -227826,7 +227830,7 @@ function SidebarLeaguesTabTeamListPanel({
               teamDisplayName: team.label,
               teamAbbrev: team.teamAbbrev
             },
-            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarLeaguesTabMlsTeamListRow,
               {
                 teamKey: team.teamKey,
@@ -227846,7 +227850,7 @@ function SidebarLeaguesTabTeamListPanel({
               teamDisplayName: team.label,
               teamAbbrev: team.teamAbbrev
             },
-            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarLeaguesTabMlsTeamListRow,
               {
                 teamKey: team.teamKey,
@@ -227866,7 +227870,7 @@ function SidebarLeaguesTabTeamListPanel({
               teamDisplayName: team.label,
               teamAbbrev: team.teamAbbrev
             },
-            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarLeaguesTabMlsTeamListRow,
               {
                 teamKey: team.teamKey,
@@ -227886,7 +227890,7 @@ function SidebarLeaguesTabTeamListPanel({
               teamDisplayName: team.label,
               teamAbbrev: team.teamAbbrev
             },
-            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            (onTeamSelect) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               SidebarLeaguesTabMlsTeamListRow,
               {
                 teamKey: team.teamKey,
@@ -227907,9 +227911,9 @@ function GrarfExtensionTemporalBrowseRegion({
   children
 }) {
   if (!enabled) {
-    return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_jsx_runtime353.Fragment, { children });
+    return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_jsx_runtime355.Fragment, { children });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("div", { className: "min-w-0", "data-grarf-extension-temporal-browse-region": "", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("div", { className: "min-w-0", "data-grarf-extension-temporal-browse-region": "", children });
 }
 function SportsBrowserPrototypeLeftNav({
   className,
@@ -227955,23 +227959,23 @@ function SportsBrowserPrototypeLeftNav({
   void onCommandCenterDestinationSelect;
   void SportsBrowserPrototypeCommandCenterDestinationCard;
   const { catchUpLeagues, yesterdayLeagues, nowLeagues, upcomingLeagues } = useSportsBrowserPrototypeTodayTemporalSlate();
-  const [yesterdayOpen, setYesterdayOpen] = (0, import_react361.useState)(false);
-  const [catchUpTodayActive, setCatchUpTodayActive] = (0, import_react361.useState)(false);
-  const [todayTab, setTodayTab] = (0, import_react361.useState)("today");
-  const [sectionLeagueOpen, setSectionLeagueOpen] = (0, import_react361.useState)({});
-  const [catchUpLeagueOpen, setCatchUpLeagueOpen] = (0, import_react361.useState)({});
-  const [yesterdayLeagueOpen, setYesterdayLeagueOpen] = (0, import_react361.useState)({});
+  const [yesterdayOpen, setYesterdayOpen] = (0, import_react363.useState)(false);
+  const [catchUpTodayActive, setCatchUpTodayActive] = (0, import_react363.useState)(false);
+  const [todayTab, setTodayTab] = (0, import_react363.useState)("today");
+  const [sectionLeagueOpen, setSectionLeagueOpen] = (0, import_react363.useState)({});
+  const [catchUpLeagueOpen, setCatchUpLeagueOpen] = (0, import_react363.useState)({});
+  const [yesterdayLeagueOpen, setYesterdayLeagueOpen] = (0, import_react363.useState)({});
   const extensionSidebarExclusiveLeagueExpansion = isGrarfExtensionRenderer();
-  const exclusiveExpandedLeagueKey2 = (0, import_react361.useSyncExternalStore)(
+  const exclusiveExpandedLeagueKey2 = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionSidebarExclusiveExpandedLeagueKey,
     getGrarfExtensionSidebarExclusiveExpandedLeagueKey,
     () => null
   );
-  const extensionExclusiveLeagueOpen = (0, import_react361.useMemo)(
+  const extensionExclusiveLeagueOpen = (0, import_react363.useMemo)(
     () => buildGrarfExtensionSidebarExclusiveLeagueOpenRecord(exclusiveExpandedLeagueKey2),
     [exclusiveExpandedLeagueKey2]
   );
-  const onExtensionExclusiveLeagueOpenChange = (0, import_react361.useCallback)(
+  const onExtensionExclusiveLeagueOpenChange = (0, import_react363.useCallback)(
     (action) => {
       dispatchGrarfExtensionSidebarExclusiveLeagueOpenChange(action);
     },
@@ -227980,13 +227984,13 @@ function SportsBrowserPrototypeLeftNav({
   const resolvedSectionLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : sectionLeagueOpen;
   const resolvedCatchUpLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : catchUpLeagueOpen;
   const resolvedYesterdayLeagueOpen = extensionSidebarExclusiveLeagueExpansion ? extensionExclusiveLeagueOpen : yesterdayLeagueOpen;
-  const [sidebarTennisTournamentOpen, setSidebarTennisTournamentOpen] = (0, import_react361.useState)({});
-  (0, import_react361.useEffect)(() => {
+  const [sidebarTennisTournamentOpen, setSidebarTennisTournamentOpen] = (0, import_react363.useState)({});
+  (0, import_react363.useEffect)(() => {
     if (!extensionSidebarExclusiveLeagueExpansion) {
       setSidebarTennisTournamentOpen({});
     }
   }, [extensionSidebarExclusiveLeagueExpansion]);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!extensionSidebarExclusiveLeagueExpansion) return;
     const parent = exclusiveExpandedLeagueKey2;
     if (!parent) {
@@ -228003,46 +228007,46 @@ function SportsBrowserPrototypeLeftNav({
       return next;
     });
   }, [exclusiveExpandedLeagueKey2, extensionSidebarExclusiveLeagueExpansion]);
-  const toggleSidebarTennisTournamentExpansion = (0, import_react361.useCallback)((expansionKey) => {
+  const toggleSidebarTennisTournamentExpansion = (0, import_react363.useCallback)((expansionKey) => {
     setSidebarTennisTournamentOpen((prev) => ({
       ...prev,
       [expansionKey]: !(prev[expansionKey] ?? false)
     }));
   }, []);
-  const mergeSidebarTennisTournamentOpen = (0, import_react361.useCallback)(
+  const mergeSidebarTennisTournamentOpen = (0, import_react363.useCallback)(
     (base) => extensionSidebarExclusiveLeagueExpansion ? { ...base, ...sidebarTennisTournamentOpen } : base,
     [extensionSidebarExclusiveLeagueExpansion, sidebarTennisTournamentOpen]
   );
-  const temporalSectionLeagueOpen = (0, import_react361.useMemo)(
+  const temporalSectionLeagueOpen = (0, import_react363.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedSectionLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedSectionLeagueOpen]
   );
-  const temporalCatchUpLeagueOpen = (0, import_react361.useMemo)(
+  const temporalCatchUpLeagueOpen = (0, import_react363.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedCatchUpLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedCatchUpLeagueOpen]
   );
-  const temporalYesterdayLeagueOpen = (0, import_react361.useMemo)(
+  const temporalYesterdayLeagueOpen = (0, import_react363.useMemo)(
     () => mergeSidebarTennisTournamentOpen(resolvedYesterdayLeagueOpen),
     [mergeSidebarTennisTournamentOpen, resolvedYesterdayLeagueOpen]
   );
   const onSidebarTennisTournamentExpansionToggle = extensionSidebarExclusiveLeagueExpansion ? toggleSidebarTennisTournamentExpansion : void 0;
-  const onCatchUpTemporalLeagueSelect = (0, import_react361.useCallback)(
+  const onCatchUpTemporalLeagueSelect = (0, import_react363.useCallback)(
     (leagueKey) => {
       onLeagueSelect?.(leagueKey, { temporalView: "final" });
     },
     [onLeagueSelect]
   );
-  const hasUserSelectedTemporalView = (0, import_react361.useRef)(false);
-  const hasAppliedInitialTemporalDefault = (0, import_react361.useRef)(false);
+  const hasUserSelectedTemporalView = (0, import_react363.useRef)(false);
+  const hasAppliedInitialTemporalDefault = (0, import_react363.useRef)(false);
   const liveGamesUpdatedAt = useOperationalSlateUpdatedAt();
-  const yesterdayLabel = (0, import_react361.useMemo)(() => formatCompactPreviousCalendarDate(), []);
-  const todayCompleteLeagues = (0, import_react361.useMemo)(
+  const yesterdayLabel = (0, import_react363.useMemo)(() => formatCompactPreviousCalendarDate(), []);
+  const todayCompleteLeagues = (0, import_react363.useMemo)(
     () => ensureSportsBrowserPrototypeTemporalHorseRacingSlate(
       buildSportsBrowserPrototypeTodayCompleteLeagueSlates(nowLeagues, upcomingLeagues, catchUpLeagues)
     ),
     [nowLeagues, upcomingLeagues, catchUpLeagues]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!isGrarfExtensionRenderer()) return;
     setGrarfExtensionLeagueCatchUpSectionNavModeGameCountsByLeagueKey(
       buildGrarfExtensionLeagueCatchUpSectionNavGameCountsByLeagueKey(
@@ -228054,11 +228058,11 @@ function SportsBrowserPrototypeLeftNav({
       setGrarfExtensionLeagueCatchUpSectionNavModeGameCountsByLeagueKey(/* @__PURE__ */ new Map());
     };
   }, [todayCompleteLeagues, yesterdayLeagues]);
-  const groupedCatchUpLeagues = (0, import_react361.useMemo)(
+  const groupedCatchUpLeagues = (0, import_react363.useMemo)(
     () => groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(catchUpLeagues),
     [catchUpLeagues]
   );
-  const navigableGames = (0, import_react361.useMemo)(
+  const navigableGames = (0, import_react363.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarNavigableGames({
       view: {
         catchUpTodayActive,
@@ -228088,7 +228092,7 @@ function SportsBrowserPrototypeLeftNav({
       yesterdayOpen
     ]
   );
-  const navigableLeagueKeys = (0, import_react361.useMemo)(
+  const navigableLeagueKeys = (0, import_react363.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarNavigableLeagueKeys({
       view: {
         catchUpTodayActive,
@@ -228118,16 +228122,16 @@ function SportsBrowserPrototypeLeftNav({
       yesterdayOpen
     ]
   );
-  const [sidebarTopLevelMode, setSidebarTopLevelMode] = (0, import_react361.useState)("games");
-  const [leaguesSortMode, setLeaguesSortMode] = (0, import_react361.useState)("on-today");
-  const [leaguesLensSection, setLeaguesLensSection] = (0, import_react361.useState)(null);
-  const [temporaryNavContentSection, setTemporaryNavContentSection] = (0, import_react361.useState)(null);
-  const [temporaryNavContentScope, setTemporaryNavContentScope] = (0, import_react361.useState)(null);
-  const scrollExtensionBrowseTemporalListToTop = (0, import_react361.useCallback)(() => {
+  const [sidebarTopLevelMode, setSidebarTopLevelMode] = (0, import_react363.useState)("games");
+  const [leaguesSortMode, setLeaguesSortMode] = (0, import_react363.useState)("on-today");
+  const [leaguesLensSection, setLeaguesLensSection] = (0, import_react363.useState)(null);
+  const [temporaryNavContentSection, setTemporaryNavContentSection] = (0, import_react363.useState)(null);
+  const [temporaryNavContentScope, setTemporaryNavContentScope] = (0, import_react363.useState)(null);
+  const scrollExtensionBrowseTemporalListToTop = (0, import_react363.useCallback)(() => {
     if (!isGrarfExtensionRenderer()) return;
     scrollGrarfExtensionSidebarTemporalListToTop();
   }, []);
-  const handleTemporaryNavContentNavChange = (0, import_react361.useCallback)(
+  const handleTemporaryNavContentNavChange = (0, import_react363.useCallback)(
     (section, scope) => {
       setTemporaryNavContentSection(section);
       setTemporaryNavContentScope(scope);
@@ -228139,34 +228143,34 @@ function SportsBrowserPrototypeLeftNav({
     },
     [onTemporaryNavContentNavChange, scrollExtensionBrowseTemporalListToTop]
   );
-  const onSidebarTopLevelModeSelect = (0, import_react361.useCallback)((id) => {
+  const onSidebarTopLevelModeSelect = (0, import_react363.useCallback)((id) => {
     setSidebarTopLevelMode(id);
   }, []);
-  const [temporaryNavTopLevel, setTemporaryNavTopLevel] = (0, import_react361.useState)("GAMES");
-  const [temporaryNavLeaguesSearchQuery, setTemporaryNavLeaguesSearchQuery] = (0, import_react361.useState)("");
-  const [homeInlineLeagueExploreFilterQuery, setHomeInlineLeagueExploreFilterQuery] = (0, import_react361.useState)("");
-  const homeInlineLeagueExploreSortModeBeforeSearchRef = (0, import_react361.useRef)(null);
-  const [aiSearchFocusedGameId, setAiSearchFocusedGameId] = (0, import_react361.useState)(null);
-  const [aiSearchFocusedGameEntity, setAiSearchFocusedGameEntity] = (0, import_react361.useState)(null);
-  const clearAiSearchFocusedGame = (0, import_react361.useCallback)(() => {
+  const [temporaryNavTopLevel, setTemporaryNavTopLevel] = (0, import_react363.useState)("GAMES");
+  const [temporaryNavLeaguesSearchQuery, setTemporaryNavLeaguesSearchQuery] = (0, import_react363.useState)("");
+  const [homeInlineLeagueExploreFilterQuery, setHomeInlineLeagueExploreFilterQuery] = (0, import_react363.useState)("");
+  const homeInlineLeagueExploreSortModeBeforeSearchRef = (0, import_react363.useRef)(null);
+  const [aiSearchFocusedGameId, setAiSearchFocusedGameId] = (0, import_react363.useState)(null);
+  const [aiSearchFocusedGameEntity, setAiSearchFocusedGameEntity] = (0, import_react363.useState)(null);
+  const clearAiSearchFocusedGame = (0, import_react363.useCallback)(() => {
     setAiSearchFocusedGameId(null);
     setAiSearchFocusedGameEntity(null);
   }, []);
   const aiSearchInlineLeagueExploreFocus = useGrarfExtensionHomeInlineLeagueExploreFocus();
-  const clearAiSearchInlineLeagueExplore = (0, import_react361.useCallback)(() => {
+  const clearAiSearchInlineLeagueExplore = (0, import_react363.useCallback)(() => {
     setGrarfExtensionHomeInlineLeagueExploreFocus(null);
   }, []);
-  const [aiSearchInlineTemporalFocus, setAiSearchInlineTemporalFocus] = (0, import_react361.useState)(null);
-  const clearAiSearchInlineTemporal = (0, import_react361.useCallback)(() => {
+  const [aiSearchInlineTemporalFocus, setAiSearchInlineTemporalFocus] = (0, import_react363.useState)(null);
+  const clearAiSearchInlineTemporal = (0, import_react363.useCallback)(() => {
     setAiSearchInlineTemporalFocus(null);
   }, []);
-  const clearAiSearchInlineSearchResult = (0, import_react361.useCallback)(() => {
+  const clearAiSearchInlineSearchResult = (0, import_react363.useCallback)(() => {
     clearAiSearchInlineLeagueExplore();
     clearAiSearchInlineTemporal();
   }, [clearAiSearchInlineLeagueExplore, clearAiSearchInlineTemporal]);
   const aiSearchInlineTemporalResultActive = aiSearchInlineTemporalFocus != null;
   const aiSearchInlineSearchResultActive = aiSearchInlineLeagueExploreFocus != null || aiSearchInlineTemporalResultActive;
-  const filterExtensionTemporalLeagueSlates = (0, import_react361.useCallback)(
+  const filterExtensionTemporalLeagueSlates = (0, import_react363.useCallback)(
     (slates) => {
       if (!isGrarfExtensionRenderer()) return slates;
       const focusedGameId = aiSearchFocusedGameId?.trim();
@@ -228187,12 +228191,12 @@ function SportsBrowserPrototypeLeftNav({
     },
     [aiSearchFocusedGameId, temporaryNavLeaguesSearchQuery]
   );
-  const extensionCatchUpRecapsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionCatchUpRecapsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesCatchUpRecapsNavSnapshotActive,
     () => false
   );
-  const extensionGroupedCatchUpLeagues = (0, import_react361.useMemo)(() => {
+  const extensionGroupedCatchUpLeagues = (0, import_react363.useMemo)(() => {
     const filtered = filterExtensionTemporalLeagueSlates(catchUpLeagues);
     if (isGrarfExtensionRenderer() && extensionCatchUpRecapsNavActive) {
       const recapsSlates = applyGrarfExtensionGamesYesterdayDirectLeagueRowRecapsSlates(filtered);
@@ -228200,8 +228204,8 @@ function SportsBrowserPrototypeLeftNav({
     }
     return groupSportsBrowserPrototypeSidebarLeagueSlatesBySoccer(filtered);
   }, [catchUpLeagues, extensionCatchUpRecapsNavActive, filterExtensionTemporalLeagueSlates]);
-  const [extensionGamesYesterdayHighlightsNavigation, setExtensionGamesYesterdayHighlightsNavigation] = (0, import_react361.useState)(null);
-  const handleTemporaryNavTopLevelChange = (0, import_react361.useCallback)(
+  const [extensionGamesYesterdayHighlightsNavigation, setExtensionGamesYesterdayHighlightsNavigation] = (0, import_react363.useState)(null);
+  const handleTemporaryNavTopLevelChange = (0, import_react363.useCallback)(
     (topLevel) => {
       setTemporaryNavTopLevel(topLevel);
       if (topLevel === "GAMES" || topLevel === "RECAPS") {
@@ -228222,14 +228226,14 @@ function SportsBrowserPrototypeLeftNav({
     },
     [scrollExtensionBrowseTemporalListToTop]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     onSidebarTopLevelModeChange?.(sidebarTopLevelMode);
   }, [onSidebarTopLevelModeChange, sidebarTopLevelMode]);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     onNavigableGamesChange?.(navigableGames);
     traceGrarfLiveSidebarNavigableGames(navigableGames);
   }, [navigableGames, onNavigableGamesChange]);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     onNavigableLeagueKeysChange?.(
       sidebarTopLevelMode === "leagues" ? todayCompleteLeagues.map((slate) => slate.key) : navigableLeagueKeys
     );
@@ -228239,7 +228243,7 @@ function SportsBrowserPrototypeLeftNav({
     sidebarTopLevelMode,
     todayCompleteLeagues
   ]);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (hasUserSelectedTemporalView.current) return;
     if (hasAppliedInitialTemporalDefault.current) return;
     if (!liveGamesUpdatedAt) return;
@@ -228249,7 +228253,7 @@ function SportsBrowserPrototypeLeftNav({
     setCatchUpTodayActive(false);
     setTodayTab("now");
   }, [liveGamesUpdatedAt, nowLeagues]);
-  const compactTemporalView = (0, import_react361.useMemo)(() => {
+  const compactTemporalView = (0, import_react363.useMemo)(() => {
     if (yesterdayOpen) return "yesterday";
     if (catchUpTodayActive) return "final";
     if (todayTab === "byTime") return "byTime";
@@ -228257,17 +228261,17 @@ function SportsBrowserPrototypeLeftNav({
     if (todayTab === "upcoming") return "next";
     return "today";
   }, [catchUpTodayActive, todayTab, yesterdayOpen]);
-  const [extensionGamesTodayByTimeNowMs, setExtensionGamesTodayByTimeNowMs] = (0, import_react361.useState)(
+  const [extensionGamesTodayByTimeNowMs, setExtensionGamesTodayByTimeNowMs] = (0, import_react363.useState)(
     () => Date.now()
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!isGrarfExtensionRenderer() || compactTemporalView !== "byTime") return;
     const tick = () => setExtensionGamesTodayByTimeNowMs(Date.now());
     tick();
     const id = window.setInterval(tick, 6e4);
     return () => window.clearInterval(id);
   }, [compactTemporalView]);
-  const extensionGamesTodayByTimeSlots = (0, import_react361.useMemo)(() => {
+  const extensionGamesTodayByTimeSlots = (0, import_react363.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return [];
     return buildGrarfExtensionGamesTodayByTimeSlots(
       filterExtensionTemporalLeagueSlates(todayCompleteLeagues),
@@ -228278,35 +228282,35 @@ function SportsBrowserPrototypeLeftNav({
     filterExtensionTemporalLeagueSlates,
     todayCompleteLeagues
   ]);
-  const extensionNavSnapshot = (0, import_react361.useSyncExternalStore)(
+  const extensionNavSnapshot = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot
   );
-  const extensionGamesSequentialNavScopeId = (0, import_react361.useMemo)(() => {
+  const extensionGamesSequentialNavScopeId = (0, import_react363.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return null;
     if (sidebarTopLevelMode !== "games" || temporaryNavTopLevel !== "GAMES" && temporaryNavTopLevel !== "RECAPS") {
       return null;
     }
     return resolveGrarfExtensionSidebarSequentialNavScopeId(extensionNavSnapshot);
   }, [extensionNavSnapshot, sidebarTopLevelMode, temporaryNavTopLevel]);
-  const extensionYesterdayHighlightsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionYesterdayHighlightsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
   );
-  const extensionYesterdayRecapsNavActive = (0, import_react361.useSyncExternalStore)(
+  const extensionYesterdayRecapsNavActive = (0, import_react363.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayRecapsNavSnapshotActive,
     () => false
   );
-  const onTemporalLeagueSelect = (0, import_react361.useCallback)(
+  const onTemporalLeagueSelect = (0, import_react363.useCallback)(
     (leagueKey) => {
       onLeagueSelect?.(leagueKey, { temporalView: compactTemporalView });
     },
     [compactTemporalView, onLeagueSelect]
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!extensionGamesSequentialNavScopeId) {
       return;
     }
@@ -228375,7 +228379,7 @@ function SportsBrowserPrototypeLeftNav({
     selectedLeagueKey,
     yesterdayLeagues
   ]);
-  const toggleCatchUpLeague = (0, import_react361.useCallback)(
+  const toggleCatchUpLeague = (0, import_react363.useCallback)(
     (leagueKey) => {
       if (isGrarfExtensionGamesCatchUpDirectLeagueRowRecapsLeague(leagueKey)) {
         navigateGrarfExtensionGamesYesterdayDirectLeagueRowRecaps(leagueKey);
@@ -228399,14 +228403,14 @@ function SportsBrowserPrototypeLeftNav({
     },
     [extensionSidebarExclusiveLeagueExpansion, onTemporalLeagueSelect]
   );
-  const onExtensionLeaguesNavDestinationSelect = (0, import_react361.useCallback)(
+  const onExtensionLeaguesNavDestinationSelect = (0, import_react363.useCallback)(
     (...args) => {
       onLeaguesNavDestinationSelect?.(...args);
       scheduleGrarfExtensionSidebarActiveSelectionVisible();
     },
     [onLeaguesNavDestinationSelect]
   );
-  const onExtensionLeagueCardLeaguesLensSectionChange = (0, import_react361.useCallback)(
+  const onExtensionLeagueCardLeaguesLensSectionChange = (0, import_react363.useCallback)(
     (section) => {
       setLeaguesLensSection(section);
       const contentTopLevel = resolveTemporaryNavContentTopLevelFromSection(section);
@@ -228422,14 +228426,14 @@ function SportsBrowserPrototypeLeftNav({
       temporaryNavTopLevel
     ]
   );
-  const onExtensionTemporaryNavContentGameDestinationSelect = (0, import_react361.useCallback)(
+  const onExtensionTemporaryNavContentGameDestinationSelect = (0, import_react363.useCallback)(
     (...args) => {
       onTemporaryNavContentGameDestinationSelect?.(...args);
       scheduleGrarfExtensionSidebarActiveSelectionVisible();
     },
     [onTemporaryNavContentGameDestinationSelect]
   );
-  const onCompactTemporalSelect = (0, import_react361.useCallback)((view) => {
+  const onCompactTemporalSelect = (0, import_react363.useCallback)((view) => {
     hasUserSelectedTemporalView.current = true;
     switch (view) {
       case "yesterday":
@@ -228465,7 +228469,7 @@ function SportsBrowserPrototypeLeftNav({
       scrollExtensionBrowseTemporalListToTop();
     }
   }, [scrollExtensionBrowseTemporalListToTop]);
-  const extensionLeagueCardMenuApplyHandlers = (0, import_react361.useMemo)(
+  const extensionLeagueCardMenuApplyHandlers = (0, import_react363.useMemo)(
     () => ({
       onLeagueSection: onExtensionLeagueCardLeaguesLensSectionChange,
       onGamesDestination: (destination, leagueKey) => {
@@ -228487,28 +228491,28 @@ function SportsBrowserPrototypeLeftNav({
       onTemporalLeagueSelect
     ]
   );
-  const [aiSearchTemporaryNavRequest, setAiSearchTemporaryNavRequest] = (0, import_react361.useState)(null);
-  const sidebarScrollContainerRef = (0, import_react361.useRef)(null);
-  const extensionHomeScrollRef = (0, import_react361.useRef)(null);
-  (0, import_react361.useEffect)(() => {
+  const [aiSearchTemporaryNavRequest, setAiSearchTemporaryNavRequest] = (0, import_react363.useState)(null);
+  const sidebarScrollContainerRef = (0, import_react363.useRef)(null);
+  const extensionHomeScrollRef = (0, import_react363.useRef)(null);
+  (0, import_react363.useEffect)(() => {
     if (!isGrarfExtensionRenderer() || !aiSearchInlineTemporalResultActive) return;
     const homePage = extensionHomeScrollRef.current;
     if (!homePage) return;
     homePage.scrollTop = 0;
   }, [aiSearchInlineTemporalResultActive]);
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!isGrarfExtensionRenderer() || !aiSearchInlineLeagueExploreFocus) return;
     requestAnimationFrame(() => {
       document.querySelector("[data-grarf-extension-home-inline-league-explore-browse]")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
   }, [aiSearchInlineLeagueExploreFocus]);
-  const extensionBrowseScrollRef = (0, import_react361.useRef)(null);
+  const extensionBrowseScrollRef = (0, import_react363.useRef)(null);
   const extensionSidePanelPageNavigation = isGrarfExtensionSidePanelPageNavigation();
   const extensionSidePanelActiveSection = useGrarfExtensionSidePanelSectionStore(
     (state3) => state3.activeSection
   );
   const extensionCommandCenterDeferredReady = useDeferredMount(0, isGrarfExtensionRenderer());
-  const scrollExtensionSidebarToTemporalNav = (0, import_react361.useCallback)(() => {
+  const scrollExtensionSidebarToTemporalNav = (0, import_react363.useCallback)(() => {
     if (!isGrarfExtensionRenderer()) return;
     if (extensionSidePanelPageNavigation) {
       useGrarfExtensionSidePanelSectionStore.getState().navigateToSection("browse");
@@ -228524,7 +228528,7 @@ function SportsBrowserPrototypeLeftNav({
       requestAnimationFrame(scrollToTemporalNav);
     });
   }, [extensionSidePanelPageNavigation]);
-  const requestTemporaryNavTopLevel = (0, import_react361.useCallback)(
+  const requestTemporaryNavTopLevel = (0, import_react363.useCallback)(
     (topLevel, content) => {
       setAiSearchTemporaryNavRequest({
         topLevel: content?.temporaryNavTopLevel ?? topLevel,
@@ -228539,7 +228543,7 @@ function SportsBrowserPrototypeLeftNav({
     },
     []
   );
-  (0, import_react361.useEffect)(() => {
+  (0, import_react363.useEffect)(() => {
     if (!isGrarfExtensionRenderer()) return;
     registerGrarfExtensionLeagueCatchUpSectionNavExplorerSync((payload) => {
       onCompactTemporalSelect(payload.view);
@@ -228553,7 +228557,7 @@ function SportsBrowserPrototypeLeftNav({
     });
     return () => registerGrarfExtensionLeagueCatchUpSectionNavExplorerSync(null);
   }, [handleTemporaryNavTopLevelChange, onCompactTemporalSelect, requestTemporaryNavTopLevel]);
-  const aiSearchGamesCorpus = (0, import_react361.useMemo)(
+  const aiSearchGamesCorpus = (0, import_react363.useMemo)(
     () => buildGrarfExtensionAiSearchEligibleGames({
       nowLeagues,
       upcomingLeagues,
@@ -228562,7 +228566,7 @@ function SportsBrowserPrototypeLeftNav({
     }),
     [catchUpLeagues, nowLeagues, upcomingLeagues, yesterdayLeagues]
   );
-  const aiSearchTemporalGameContext = (0, import_react361.useMemo)(
+  const aiSearchTemporalGameContext = (0, import_react363.useMemo)(
     () => buildGrarfExtensionAiSearchTemporalGameContext({
       nowLeagues,
       upcomingLeagues,
@@ -228571,17 +228575,17 @@ function SportsBrowserPrototypeLeftNav({
     }),
     [catchUpLeagues, nowLeagues, upcomingLeagues, yesterdayLeagues]
   );
-  const aiSearchLeagueLabels = (0, import_react361.useMemo)(() => buildGrarfExtensionAiSearchLeagueLabels(), []);
-  const aiSearchLeagueOptions = (0, import_react361.useMemo)(() => buildGrarfExtensionAiSearchLeagueOptions(), []);
-  const aiSearchHasUpcomingGames = (0, import_react361.useMemo)(
+  const aiSearchLeagueLabels = (0, import_react363.useMemo)(() => buildGrarfExtensionAiSearchLeagueLabels(), []);
+  const aiSearchLeagueOptions = (0, import_react363.useMemo)(() => buildGrarfExtensionAiSearchLeagueOptions(), []);
+  const aiSearchHasUpcomingGames = (0, import_react363.useMemo)(
     () => upcomingLeagues.some((slate) => slate.games.length > 0),
     [upcomingLeagues]
   );
-  const resolveAiSearchGameById = (0, import_react361.useCallback)(
+  const resolveAiSearchGameById = (0, import_react363.useCallback)(
     (gameId) => aiSearchGamesCorpus.find((candidate) => candidate.id === gameId),
     [aiSearchGamesCorpus]
   );
-  const scrollExtensionSidebarToExploreLeagueAfterAiSearch = (0, import_react361.useCallback)(
+  const scrollExtensionSidebarToExploreLeagueAfterAiSearch = (0, import_react363.useCallback)(
     (action) => {
       if (!isGrarfExtensionRenderer()) return;
       if (action?.kind === "temporal" && (action.temporaryNavTopLevel === GRARF_EXTENSION_TEMPORAL_NAV_STANDINGS_TOP_LEVEL || action.temporaryNavTopLevel === GRARF_EXTENSION_TEMPORAL_NAV_STATS_TOP_LEVEL)) {
@@ -228593,7 +228597,7 @@ function SportsBrowserPrototypeLeftNav({
     },
     [resolveAiSearchGameById]
   );
-  const executeGrarfExtensionAiSearchAction = (0, import_react361.useCallback)(
+  const executeGrarfExtensionAiSearchAction = (0, import_react363.useCallback)(
     (action) => {
       const applyEntityScope = () => {
         applyGrarfExtensionAiSearchNavigationScope({
@@ -228792,9 +228796,9 @@ function SportsBrowserPrototypeLeftNav({
   );
   useGrarfExtensionSidebarLeagueExpandScrollHold();
   const sidebarMinimizeSupported = !isGrarfExtensionRenderer();
-  const [sidebarMinimized, setSidebarMinimized] = (0, import_react361.useState)(false);
+  const [sidebarMinimized, setSidebarMinimized] = (0, import_react363.useState)(false);
   const sidebarCollapsed = sidebarMinimizeSupported && sidebarMinimized;
-  (0, import_react361.useLayoutEffect)(() => {
+  (0, import_react363.useLayoutEffect)(() => {
     const trimmedId = selectedGameId?.trim();
     if (!trimmedId) return;
     const scrollContainer = sidebarScrollContainerRef.current;
@@ -228804,11 +228808,11 @@ function SportsBrowserPrototypeLeftNav({
     });
     return () => cancelAnimationFrame(frame);
   }, [selectedGameId]);
-  const temporaryNavDestinationSelection = (0, import_react361.useMemo)(
+  const temporaryNavDestinationSelection = (0, import_react363.useMemo)(
     () => resolveSportsBrowserPrototypeTemporaryNavDestinationSelection(sidebarSelectionPane),
     [sidebarSelectionPane]
   );
-  const handleHomeInlineLeagueExploreFilterQueryChange = (0, import_react361.useCallback)(
+  const handleHomeInlineLeagueExploreFilterQueryChange = (0, import_react363.useCallback)(
     (value) => {
       const wasSearching = homeInlineLeagueExploreFilterQuery.trim().length > 0;
       const willSearch = value.trim().length > 0;
@@ -228826,7 +228830,7 @@ function SportsBrowserPrototypeLeftNav({
     },
     [homeInlineLeagueExploreFilterQuery, leaguesSortMode]
   );
-  const homeInlineLeagueExploreHost = (0, import_react361.useMemo)(() => {
+  const homeInlineLeagueExploreHost = (0, import_react363.useMemo)(() => {
     return {
       todayCompleteLeagues,
       leaguesSortMode,
@@ -228837,7 +228841,7 @@ function SportsBrowserPrototypeLeftNav({
       selectedLeagueKey,
       onLeagueDestinationSelect: onExtensionLeaguesNavDestinationSelect,
       onGlobalDestinationSelect: onTemporaryNavGlobalDestinationSelect,
-      renderTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+      renderTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
         SidebarLeaguesTabTeamListPanel,
         {
           leagueKey,
@@ -228862,7 +228866,7 @@ function SportsBrowserPrototypeLeftNav({
     temporaryNavDestinationSelection,
     todayCompleteLeagues
   ]);
-  const extensionTemporalLeagueSubheaderActions = (0, import_react361.useMemo)(() => {
+  const extensionTemporalLeagueSubheaderActions = (0, import_react363.useMemo)(() => {
     if (!isGrarfExtensionRenderer()) return null;
     return {
       menuApplyHandlers: extensionLeagueCardMenuApplyHandlers,
@@ -228908,7 +228912,7 @@ function SportsBrowserPrototypeLeftNav({
     onTemporalLeagueSelect,
     requestTemporaryNavTopLevel
   ]);
-  return /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionHomeInlineLeagueExploreHostProvider, { value: homeInlineLeagueExploreHost, children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionTemporalLeagueSubheaderProvider, { value: extensionTemporalLeagueSubheaderActions, children: /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionHomeInlineLeagueExploreHostProvider, { value: homeInlineLeagueExploreHost, children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionTemporalLeagueSubheaderProvider, { value: extensionTemporalLeagueSubheaderActions, children: /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
     "nav",
     {
       className: cn2(
@@ -228922,12 +228926,12 @@ function SportsBrowserPrototypeLeftNav({
       "data-sports-browser-prototype-left-nav-minimized": sidebarCollapsed ? "true" : void 0,
       "aria-label": "Sports browser menu",
       children: [
-        sidebarCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+        sidebarCollapsed ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
           "div",
           {
             className: "flex min-h-0 flex-1 flex-col items-center pt-2",
             "data-sports-browser-prototype-sidebar-expand-control": true,
-            children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
               "button",
               {
                 type: "button",
@@ -228936,23 +228940,23 @@ function SportsBrowserPrototypeLeftNav({
                 title: "Expand sidebar",
                 "data-sports-browser-prototype-sidebar-expand-button": true,
                 onClick: () => setSidebarMinimized(false),
-                children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(PanelRightOpen, { className: "h-4 w-4", "aria-hidden": true })
+                children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(PanelRightOpen, { className: "h-4 w-4", "aria-hidden": true })
               }
             )
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
           "div",
           {
             className: cn2("flex min-h-0 flex-1 flex-col overflow-hidden", sidebarCollapsed && "hidden"),
             "aria-hidden": sidebarCollapsed ? true : void 0,
             children: [
-              sidebarMinimizeSupported ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              sidebarMinimizeSupported ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 "div",
                 {
                   className: cn2("flex shrink-0 items-center justify-end border-b px-2 py-1.5", RULE4),
                   "data-sports-browser-prototype-sidebar-minimize-control": true,
-                  children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                  children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                     "button",
                     {
                       type: "button",
@@ -228961,12 +228965,12 @@ function SportsBrowserPrototypeLeftNav({
                       title: "Minimize sidebar",
                       "data-sports-browser-prototype-sidebar-minimize-button": true,
                       onClick: () => setSidebarMinimized(true),
-                      children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(PanelLeftClose, { className: "h-4 w-4", "aria-hidden": true })
+                      children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(PanelLeftClose, { className: "h-4 w-4", "aria-hidden": true })
                     }
                   )
                 }
               ) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime353.jsx)("div", { className: "flex min-h-0 flex-1 flex-col overflow-hidden", children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("div", { className: "flex min-h-0 flex-1 flex-col overflow-hidden", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                 "div",
                 {
                   ref: extensionSidePanelPageNavigation ? void 0 : sidebarScrollContainerRef,
@@ -228976,8 +228980,8 @@ function SportsBrowserPrototypeLeftNav({
                   ),
                   "data-sports-browser-prototype-left-nav-scroll": extensionSidePanelPageNavigation ? void 0 : "",
                   "data-grarf-extension-side-panel-pages": extensionSidePanelPageNavigation ? "" : void 0,
-                  children: extensionSidePanelPageNavigation ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+                  children: extensionSidePanelPageNavigation ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
                       "div",
                       {
                         ref: extensionHomeScrollRef,
@@ -228992,7 +228996,7 @@ function SportsBrowserPrototypeLeftNav({
                         "data-grarf-extension-ai-search-home-inline-result-active": aiSearchInlineTemporalResultActive ? "" : void 0,
                         "data-grarf-extension-ai-search-home-inline-league-explore-active": aiSearchInlineLeagueExploreFocus ? "" : void 0,
                         children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                             GrarfExtensionAiSearchHomeSection,
                             {
                               games: aiSearchGamesCorpus,
@@ -229009,7 +229013,7 @@ function SportsBrowserPrototypeLeftNav({
                               onHistoryClick: scrollExtensionSidebarToTemporalNav
                             }
                           ),
-                          aiSearchInlineTemporalFocus ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                          aiSearchInlineTemporalFocus ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                             ExtensionAiSearchInlineTemporalGamesPanel,
                             {
                               focus: aiSearchInlineTemporalFocus,
@@ -229048,7 +229052,7 @@ function SportsBrowserPrototypeLeftNav({
                         ]
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                       "div",
                       {
                         ref: extensionBrowseScrollRef,
@@ -229056,8 +229060,8 @@ function SportsBrowserPrototypeLeftNav({
                         "data-grarf-extension-side-panel-page": "browse",
                         "data-sports-browser-prototype-left-nav-scroll": "",
                         "data-grarf-extension-side-panel-section-active": extensionSidePanelActiveSection === "browse" ? "browse" : void 0,
-                        children: /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(GrarfExtensionTemporalBrowseRegion, { enabled: true, children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                        children: /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(GrarfExtensionTemporalBrowseRegion, { enabled: true, children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                             SportsBrowserPrototypeTemporaryNavPrototype,
                             {
                               gamesCompactTemporalView: compactTemporalView,
@@ -229084,7 +229088,7 @@ function SportsBrowserPrototypeLeftNav({
                               onContentGameDestinationSelect: onExtensionTemporaryNavContentGameDestinationSelect,
                               onGameSelect,
                               onGameInlineNavigate: onTemporaryNavGameInlineNavigate,
-                              renderContentTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              renderContentTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarLeaguesTabTeamListPanel,
                                 {
                                   leagueKey,
@@ -229101,7 +229105,7 @@ function SportsBrowserPrototypeLeftNav({
                               onExtensionTemporalNavViewChange: scrollExtensionBrowseTemporalListToTop
                             }
                           ),
-                          sidebarTopLevelMode === "games" && (temporaryNavTopLevel === "GAMES" || temporaryNavTopLevel === "RECAPS") ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+                          sidebarTopLevelMode === "games" && (temporaryNavTopLevel === "GAMES" || temporaryNavTopLevel === "RECAPS") ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
                             "div",
                             {
                               className: "border-t border-border",
@@ -229110,7 +229114,7 @@ function SportsBrowserPrototypeLeftNav({
                                 [GRARF_EXTENSION_SEQUENTIAL_NAV_SCOPE_ATTR]: extensionGamesSequentialNavScopeId
                               } : {},
                               children: [
-                                compactTemporalView === "final" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "final" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                   SidebarGroupedTemporalLeagueEntries,
                                   {
                                     entries: isGrarfExtensionRenderer() ? extensionGroupedCatchUpLeagues : groupedCatchUpLeagues,
@@ -229137,7 +229141,7 @@ function SportsBrowserPrototypeLeftNav({
                                     onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                   }
                                 ) : null,
-                                compactTemporalView === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                   SidebarYesterdaySectionLeagues,
                                   {
                                     slates: filterExtensionTemporalLeagueSlates(yesterdayLeagues),
@@ -229160,7 +229164,7 @@ function SportsBrowserPrototypeLeftNav({
                                     onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                   }
                                 ) : null,
-                                compactTemporalView === "today" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "today" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                   SidebarTemporalSectionLeagues,
                                   {
                                     sectionId: "today",
@@ -229185,9 +229189,9 @@ function SportsBrowserPrototypeLeftNav({
                                     onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                   }
                                 ) : null,
-                                compactTemporalView === "byTime" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-                                  /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(GrarfExtensionGamesTodayByTimeLiveClock, {}),
-                                  /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "byTime" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+                                  /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(GrarfExtensionGamesTodayByTimeLiveClock, {}),
+                                  /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                     SidebarTemporalSectionLeagues,
                                     {
                                       sectionId: "now",
@@ -229214,15 +229218,15 @@ function SportsBrowserPrototypeLeftNav({
                                       onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                     }
                                   ),
-                                  extensionGamesTodayByTimeSlots.map((slot) => /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_react361.Fragment, { children: [
-                                    /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                  extensionGamesTodayByTimeSlots.map((slot) => /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_react363.Fragment, { children: [
+                                    /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                       GrarfExtensionGamesTodayByTimeSlotHeader,
                                       {
                                         label: slot.label,
                                         tone: slot.tone
                                       }
                                     ),
-                                    /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                    /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                       SidebarTemporalSectionLeagues,
                                       {
                                         sectionId: "today",
@@ -229253,7 +229257,7 @@ function SportsBrowserPrototypeLeftNav({
                                     )
                                   ] }, slot.sortKey))
                                 ] }) : null,
-                                compactTemporalView === "now" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "now" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                   SidebarTemporalSectionLeagues,
                                   {
                                     sectionId: "now",
@@ -229278,7 +229282,7 @@ function SportsBrowserPrototypeLeftNav({
                                     onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                   }
                                 ) : null,
-                                compactTemporalView === "next" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                                compactTemporalView === "next" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                   SidebarTemporalSectionLeagues,
                                   {
                                     sectionId: "upcoming",
@@ -229309,9 +229313,9 @@ function SportsBrowserPrototypeLeftNav({
                         ] })
                       }
                     )
-                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)("div", { className: "shrink-0", children: [
-                      isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(import_jsx_runtime353.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("div", { className: "shrink-0", children: [
+                      isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(import_jsx_runtime355.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                         GrarfExtensionAiSearchHomeSection,
                         {
                           games: aiSearchGamesCorpus,
@@ -229325,8 +229329,8 @@ function SportsBrowserPrototypeLeftNav({
                           onExecuteAction: executeGrarfExtensionAiSearchAction,
                           onHistoryClick: scrollExtensionSidebarToTemporalNav
                         }
-                      ) }) : /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(import_jsx_runtime353.Fragment, { children: [
-                        onCommandCenterBrowserTabSelect ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                      ) }) : /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(import_jsx_runtime355.Fragment, { children: [
+                        onCommandCenterBrowserTabSelect ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                           "button",
                           {
                             type: "button",
@@ -229339,7 +229343,7 @@ function SportsBrowserPrototypeLeftNav({
                             onClick: onCommandCenterBrowserTabSelect,
                             children: "COMMAND CENTER"
                           }
-                        ) : /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                        ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                           "div",
                           {
                             className: cn2(
@@ -229351,7 +229355,7 @@ function SportsBrowserPrototypeLeftNav({
                             children: "COMMAND CENTER"
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                           SportsBrowserPrototypeBottomRailGames,
                           {
                             layout: "sidebar",
@@ -229372,8 +229376,8 @@ function SportsBrowserPrototypeLeftNav({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(GrarfExtensionTemporalBrowseRegion, { enabled: isGrarfExtensionRenderer(), children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(GrarfExtensionTemporalBrowseRegion, { enabled: isGrarfExtensionRenderer(), children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                           SportsBrowserPrototypeTemporaryNavPrototype,
                           {
                             gamesCompactTemporalView: compactTemporalView,
@@ -229400,7 +229404,7 @@ function SportsBrowserPrototypeLeftNav({
                             onContentGameDestinationSelect: onExtensionTemporaryNavContentGameDestinationSelect,
                             onGameSelect,
                             onGameInlineNavigate: onTemporaryNavGameInlineNavigate,
-                            renderContentTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                            renderContentTeamListPanel: (leagueKey, onTeamSelect, inlineExpansion) => /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                               SidebarLeaguesTabTeamListPanel,
                               {
                                 leagueKey,
@@ -229417,14 +229421,14 @@ function SportsBrowserPrototypeLeftNav({
                             onExtensionTemporalNavViewChange: scrollExtensionBrowseTemporalListToTop
                           }
                         ),
-                        sidebarTopLevelMode === "games" && (temporaryNavTopLevel === "GAMES" || temporaryNavTopLevel === "RECAPS") ? /* @__PURE__ */ (0, import_jsx_runtime353.jsxs)(
+                        sidebarTopLevelMode === "games" && (temporaryNavTopLevel === "GAMES" || temporaryNavTopLevel === "RECAPS") ? /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
                           "div",
                           {
                             className: cn2(!isGrarfExtensionRenderer() && "border-t", RULE4),
                             "data-sports-browser-prototype-sidebar-temporal-content": "",
                             ...extensionGamesSequentialNavScopeId ? { [GRARF_EXTENSION_SEQUENTIAL_NAV_SCOPE_ATTR]: extensionGamesSequentialNavScopeId } : {},
                             children: [
-                              compactTemporalView === "final" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              compactTemporalView === "final" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarGroupedTemporalLeagueEntries,
                                 {
                                   entries: isGrarfExtensionRenderer() ? extensionGroupedCatchUpLeagues : groupedCatchUpLeagues,
@@ -229451,7 +229455,7 @@ function SportsBrowserPrototypeLeftNav({
                                   onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                 }
                               ) : null,
-                              compactTemporalView === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              compactTemporalView === "yesterday" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarYesterdaySectionLeagues,
                                 {
                                   slates: filterExtensionTemporalLeagueSlates(yesterdayLeagues),
@@ -229474,7 +229478,7 @@ function SportsBrowserPrototypeLeftNav({
                                   onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                 }
                               ) : null,
-                              compactTemporalView === "today" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              compactTemporalView === "today" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarTemporalSectionLeagues,
                                 {
                                   sectionId: "today",
@@ -229499,7 +229503,7 @@ function SportsBrowserPrototypeLeftNav({
                                   onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                 }
                               ) : null,
-                              compactTemporalView === "now" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              compactTemporalView === "now" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarTemporalSectionLeagues,
                                 {
                                   sectionId: "now",
@@ -229524,7 +229528,7 @@ function SportsBrowserPrototypeLeftNav({
                                   onTennisTournamentExpansionToggle: onSidebarTennisTournamentExpansionToggle
                                 }
                               ) : null,
-                              compactTemporalView === "next" ? /* @__PURE__ */ (0, import_jsx_runtime353.jsx)(
+                              compactTemporalView === "next" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
                                 SidebarTemporalSectionLeagues,
                                 {
                                   sectionId: "upcoming",
@@ -229569,7 +229573,7 @@ function SportsBrowserPrototypeLeftNav({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeExtensionSidebarGameNavStrip.tsx
 init_define_import_meta_env();
-var import_jsx_runtime354 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime356 = __toESM(require_jsx_runtime(), 1);
 function SportsBrowserPrototypeExtensionSidebarGameNavStrip({
   navigationMode = "games",
   hideNavigationModeSelector = false,
@@ -229597,14 +229601,14 @@ function SportsBrowserPrototypeExtensionSidebarGameNavStrip({
   const navigationModeForUi = hideNavigationModeSelector ? "leagues" : navigationMode;
   const upAriaLabel = navigationModeForUi === "leagues" ? "Previous league" : "Previous game";
   const downAriaLabel = navigationModeForUi === "leagues" ? "Next league" : "Next game";
-  return /* @__PURE__ */ (0, import_jsx_runtime354.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime356.jsx)(
     "div",
     {
       className: "mb-[10px] flex w-full shrink-0 items-center justify-center border-0 bg-transparent p-0 font-sans shadow-none",
       "data-sports-browser-prototype-extension-sidebar-game-nav": true,
       "aria-label": navigationModeForUi === "leagues" ? "League navigation" : "Game navigation",
-      children: /* @__PURE__ */ (0, import_jsx_runtime354.jsxs)("div", { className: "flex shrink-0 items-center gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime354.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime356.jsxs)("div", { className: "flex shrink-0 items-center gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime356.jsx)(
           Button,
           {
             type: "button",
@@ -229618,7 +229622,7 @@ function SportsBrowserPrototypeExtensionSidebarGameNavStrip({
             children: "\u2191"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime354.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime356.jsx)(
           Button,
           {
             type: "button",
@@ -229779,7 +229783,7 @@ function resolveSportsBrowserUpDownNavMinimizedGameCardWidthForGame(game, league
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeUpDownNavMinimizedGameCard.tsx
 init_define_import_meta_env();
 init_isGrarfWebRenderer();
-var import_jsx_runtime355 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime357 = __toESM(require_jsx_runtime(), 1);
 var SIDEBAR_RULE = "border-[#d5d0c6]";
 var PRIMARY = "text-[#1a1a1a]";
 var MUTED = "text-[#6a6a6a]";
@@ -229791,8 +229795,8 @@ var TEAM_PAIR_GAP_CLASS = "ml-[0.85ch]";
 function TeamMark({ game, side, name }) {
   const logoUrl = resolveNewsSportsBrowserTeamLogoUrl(game, side);
   const nameClass = isGrarfExtensionRenderer() ? "text-foreground" : PRIMARY;
-  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)("span", { className: "inline-flex shrink-0 items-center gap-x-[0.25ch]", children: [
-    logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)("span", { className: "inline-flex shrink-0 items-center gap-x-[0.25ch]", children: [
+    logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
       "img",
       {
         src: logoUrl,
@@ -229802,7 +229806,7 @@ function TeamMark({ game, side, name }) {
         decoding: "async"
       }
     ) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0", nameClass), children: name })
+    /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0", nameClass), children: name })
   ] });
 }
 function resolvePreviewContentAlignClass(contentAlign) {
@@ -229828,7 +229832,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
   const widthStyle = widthPx != null && widthPx > 0 ? { width: `${widthPx}px` } : void 0;
   const extensionWindframePreviewState = isGrarfExtensionRenderer() ? variant : void 0;
   if (model.kind === "event") {
-    return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
       "div",
       {
         className: cn2(
@@ -229841,7 +229845,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
         "data-grarf-extension-windframe-card-state": extensionWindframePreviewState,
         "aria-hidden": true,
         children: [
-          leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+          leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
             "img",
             {
               src: leagueLogoUrl,
@@ -229854,9 +229858,9 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
               decoding: "async"
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: mutedTextClass, children: "|" }),
-          /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: resolveGamesSpineCompactEventDisplayLine(model.event) })
+          /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: mutedTextClass, children: "|" }),
+          /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: resolveGamesSpineCompactEventDisplayLine(model.event) })
         ]
       }
     );
@@ -229868,7 +229872,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
     onWatchLive,
     canShowWatchLive
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime355.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
     "div",
     {
       className: cn2(
@@ -229881,7 +229885,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
       "data-grarf-extension-windframe-card-state": extensionWindframePreviewState,
       "aria-hidden": true,
       children: [
-        leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+        leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
           "img",
           {
             src: leagueLogoUrl,
@@ -229894,15 +229898,15 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
             decoding: "async"
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel }),
-        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: mutedTextClass, children: "|" }),
-        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(TeamMark, { game, side: model.left.side, name: leftPresentation.teamName }),
-        variant !== "upcoming" && model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("ml-[0.35ch] shrink-0 tabular-nums", primaryTextClass), children: model.left.score ?? "\u2013" }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: TEAM_PAIR_GAP_CLASS, children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(TeamMark, { game, side: model.right.side, name: rightPresentation.teamName }) }),
-        variant !== "upcoming" && model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("ml-[0.35ch] shrink-0 tabular-nums", primaryTextClass), children: model.right.score ?? "\u2013" }) : null,
-        variant === "upcoming" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0 tabular-nums", mutedTextClass), children: formatGameDisplayTimeLocal(game) }) : null,
-        variant === "final" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: cn2("shrink-0 tracking-wide", mutedTextClass), children: "F" }) : null,
-        showChannelLogo && channel.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)("span", { className: "flex h-[0.7rem] w-[2.2rem] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel }),
+        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: mutedTextClass, children: "|" }),
+        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(TeamMark, { game, side: model.left.side, name: leftPresentation.teamName }),
+        variant !== "upcoming" && model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("ml-[0.35ch] shrink-0 tabular-nums", primaryTextClass), children: model.left.score ?? "\u2013" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: TEAM_PAIR_GAP_CLASS, children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(TeamMark, { game, side: model.right.side, name: rightPresentation.teamName }) }),
+        variant !== "upcoming" && model.showScores ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("ml-[0.35ch] shrink-0 tabular-nums", primaryTextClass), children: model.right.score ?? "\u2013" }) : null,
+        variant === "upcoming" ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0 tabular-nums", mutedTextClass), children: formatGameDisplayTimeLocal(game) }) : null,
+        variant === "final" ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("shrink-0 tracking-wide", mutedTextClass), children: "F" }) : null,
+        showChannelLogo && channel.logoUrl ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: "flex h-[0.7rem] w-[2.2rem] shrink-0 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
           NewsSportsBrowserChannelLogo,
           {
             logoUrl: channel.logoUrl,
@@ -229915,7 +229919,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
             slotClassName: GAMES_SPINE_COMPACT_CHANNEL_LOGO_SLOT_CLASS
           }
         ) }) : null,
-        variant === "live" && showWatch && onWatchLive ? extensionPreview ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+        variant === "live" && showWatch && onWatchLive ? extensionPreview ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
           Button,
           {
             type: "button",
@@ -229928,7 +229932,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
             },
             children: "Watch"
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
           "button",
           {
             type: "button",
@@ -229940,7 +229944,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
             children: "WATCH"
           }
         ) : null,
-        variant === "live" ? /* @__PURE__ */ (0, import_jsx_runtime355.jsx)(
+        variant === "live" ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
           "button",
           {
             type: "button",
@@ -229959,7 +229963,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedGameCard({
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeUpDownNavMinimizedLeagueCard.tsx
 init_define_import_meta_env();
 init_isGrarfWebRenderer();
-var import_jsx_runtime356 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime358 = __toESM(require_jsx_runtime(), 1);
 var PRIMARY2 = "text-[#1a1a1a]";
 var PREVIEW_CELL_CLASS2 = "flex h-9 shrink-0 items-center gap-x-[0.35ch] whitespace-nowrap px-1.5 text-[9px] leading-none";
 var LEAGUE_LOGO_CLASS2 = "h-2.5 w-2.5 shrink-0 object-contain";
@@ -229974,7 +229978,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedLeagueCard({
   const primaryTextClass = isGrarfExtensionRenderer() ? "text-foreground" : PRIMARY2;
   const horseRacingLogoPath = resolveSportsBrowserPrototypeHorseRacingLeagueLogoPath(leagueKey);
   const leagueLogoUrl = horseRacingLogoPath != null ? publicAssetUrl(horseRacingLogoPath) : resolveGamesSpineLeagueHeaderLogoUrl(grarfLeagueKey, sampleGames);
-  return /* @__PURE__ */ (0, import_jsx_runtime356.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime358.jsxs)(
     "div",
     {
       className: cn2(
@@ -229987,7 +229991,7 @@ function SportsBrowserPrototypeUpDownNavMinimizedLeagueCard({
       "data-grarf-extension-windframe-nav-preview": isGrarfExtensionRenderer() ? "" : void 0,
       "aria-hidden": true,
       children: [
-        leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime356.jsx)(
+        leagueLogoUrl ? /* @__PURE__ */ (0, import_jsx_runtime358.jsx)(
           "img",
           {
             src: leagueLogoUrl,
@@ -230001,14 +230005,14 @@ function SportsBrowserPrototypeUpDownNavMinimizedLeagueCard({
             decoding: "async"
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime356.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel })
+        /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("span", { className: cn2("shrink-0", primaryTextClass), children: leagueLabel })
       ]
     }
   );
 }
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeUpDownNavControl.tsx
-var import_jsx_runtime357 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime359 = __toESM(require_jsx_runtime(), 1);
 var SIDEBAR_SURFACE = "bg-[#f3f0ea] text-[#1a1a1a]";
 var SIDEBAR_RULE2 = "border-[#d5d0c6]";
 var UP_DOWN_NAV_CENTER_CONTROL_WIDTH_CLASS = "w-[5.75rem]";
@@ -230056,14 +230060,14 @@ function SportsBrowserPrototypeUpDownNavControl({
   );
   const upAriaLabel = navigationModeForUi === "leagues" ? "Previous league" : "Previous game";
   const downAriaLabel = navigationModeForUi === "leagues" ? "Next league" : "Next game";
-  return /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
     "div",
     {
       className: cn2(
         "pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center font-sans",
         className
       ),
-      children: /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
         "div",
         {
           className: cn2(
@@ -230071,7 +230075,7 @@ function SportsBrowserPrototypeUpDownNavControl({
             !hideNavigationModeSelector && UP_DOWN_NAV_MODE_SELECTOR_ARROW_GAP_CLASS
           ),
           children: [
-            hideNavigationModeSelector ? null : /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
+            hideNavigationModeSelector ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
               "div",
               {
                 className: cn2(
@@ -230084,7 +230088,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                 "aria-label": "Navigation mode",
                 "data-sports-browser-prototype-up-down-nav-mode": true,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     "button",
                     {
                       type: "button",
@@ -230096,8 +230100,8 @@ function SportsBrowserPrototypeUpDownNavControl({
                       children: "GAMES"
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("span", { className: cn2("self-stretch border-l", SIDEBAR_RULE2), "aria-hidden": true }),
-                  /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("span", { className: cn2("self-stretch border-l", SIDEBAR_RULE2), "aria-hidden": true }),
+                  /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     "button",
                     {
                       type: "button",
@@ -230112,14 +230116,14 @@ function SportsBrowserPrototypeUpDownNavControl({
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
               "div",
               {
                 className: "relative flex",
                 "data-sports-browser-prototype-up-down-nav": true,
                 "aria-label": navigationModeForUi === "leagues" ? "League navigation" : "Game navigation",
                 children: [
-                  previousGamePreview ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("div", { className: "absolute right-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  previousGamePreview ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "absolute right-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     SportsBrowserPrototypeUpDownNavMinimizedGameCard,
                     {
                       game: previousGamePreview,
@@ -230133,7 +230137,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                       className: previewBorderClass
                     }
                   ) }) : null,
-                  previousLeaguePreviewKey ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("div", { className: "absolute right-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  previousLeaguePreviewKey ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "absolute right-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     SportsBrowserPrototypeUpDownNavMinimizedLeagueCard,
                     {
                       leagueKey: previousLeaguePreviewKey,
@@ -230142,7 +230146,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                       className: previewBorderClass
                     }
                   ) }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime357.jsxs)(
+                  /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
                     "div",
                     {
                       className: cn2(
@@ -230154,7 +230158,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                         hasNextPreview ? null : "border-r"
                       ),
                       children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                        /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                           "button",
                           {
                             type: "button",
@@ -230171,7 +230175,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                             children: "\u2191"
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                        /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                           "button",
                           {
                             type: "button",
@@ -230186,7 +230190,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                       ]
                     }
                   ),
-                  nextGamePreview ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("div", { className: "absolute left-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  nextGamePreview ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "absolute left-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     SportsBrowserPrototypeUpDownNavMinimizedGameCard,
                     {
                       game: nextGamePreview,
@@ -230200,7 +230204,7 @@ function SportsBrowserPrototypeUpDownNavControl({
                       className: previewBorderClass
                     }
                   ) }) : null,
-                  nextLeaguePreviewKey ? /* @__PURE__ */ (0, import_jsx_runtime357.jsx)("div", { className: "absolute left-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime357.jsx)(
+                  nextLeaguePreviewKey ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "absolute left-full top-0 flex h-9", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
                     SportsBrowserPrototypeUpDownNavMinimizedLeagueCard,
                     {
                       leagueKey: nextLeaguePreviewKey,
@@ -230221,8 +230225,8 @@ function SportsBrowserPrototypeUpDownNavControl({
 
 // ../grarf/desktop/src/components/homeMvp/SportsBrowserPrototypeTerminalFeed.tsx
 init_define_import_meta_env();
-var import_react362 = __toESM(require_react(), 1);
-var import_jsx_runtime358 = __toESM(require_jsx_runtime(), 1);
+var import_react364 = __toESM(require_react(), 1);
+var import_jsx_runtime360 = __toESM(require_jsx_runtime(), 1);
 function formatTerminalFeedClock(iso) {
   return formatLiveTrackTerminalClock(iso).slice(0, 5);
 }
@@ -230276,7 +230280,7 @@ function TerminalFeedRow({
   const headline = resolveTerminalFeedHeadline(item);
   const clock = formatTerminalFeedClock(item.timestamp);
   const source = resolveTerminalFeedSource(item).trim();
-  return /* @__PURE__ */ (0, import_jsx_runtime358.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime360.jsxs)(
     "button",
     {
       type: "button",
@@ -230290,15 +230294,15 @@ function TerminalFeedRow({
       "data-terminal-item-id": item.id,
       "data-sports-browser-prototype-terminal-item": true,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("p", { className: "line-clamp-2 font-sans text-[11px] leading-snug text-[#d7eeee]", children: headline }),
-        source || clock ? /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("p", { className: "mt-0.5 truncate font-sans text-[9px] leading-none text-[#6f8585]", children: [source, clock].filter(Boolean).join(" \xB7 ") }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("p", { className: "line-clamp-2 font-sans text-[11px] leading-snug text-[#d7eeee]", children: headline }),
+        source || clock ? /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("p", { className: "mt-0.5 truncate font-sans text-[9px] leading-none text-[#6f8585]", children: [source, clock].filter(Boolean).join(" \xB7 ") }) : null
       ]
     }
   );
 }
 function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }) {
   const timelineItems = useCenterPaneTimelineItems();
-  const feedItems = (0, import_react362.useMemo)(
+  const feedItems = (0, import_react364.useMemo)(
     () => timelineItems.map((item) => {
       const itemUrl = resolveTimelineItemUrl(item);
       if (!itemUrl) return null;
@@ -230308,7 +230312,7 @@ function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }
     }).filter((entry4) => entry4 != null),
     [timelineItems]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime358.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime360.jsxs)(
     "aside",
     {
       className: cn2(
@@ -230318,8 +230322,8 @@ function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }
       "data-sports-browser-prototype-terminal-feed": true,
       "aria-label": "Terminal feed",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("div", { className: "shrink-0 border-b border-[#24363c]/55 px-3 py-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("h2", { className: "font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8aa0a0]", children: "Terminal" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: feedItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime358.jsx)("p", { className: "px-3 py-2 font-sans text-[10px] text-[#6f8585]", children: "Waiting for terminal posts\u2026" }) : feedItems.map(({ item, itemUrl }) => /* @__PURE__ */ (0, import_jsx_runtime358.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("div", { className: "shrink-0 border-b border-[#24363c]/55 px-3 py-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("h2", { className: "font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8aa0a0]", children: "Terminal" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: feedItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime360.jsx)("p", { className: "px-3 py-2 font-sans text-[10px] text-[#6f8585]", children: "Waiting for terminal posts\u2026" }) : feedItems.map(({ item, itemUrl }) => /* @__PURE__ */ (0, import_jsx_runtime360.jsx)(
           TerminalFeedRow,
           {
             item,
@@ -230336,7 +230340,7 @@ function SportsBrowserPrototypeTerminalFeed({ activeUrl, onOpenPost, className }
 
 // ../grarf/desktop/src/hooks/useCommandCenterLayout.ts
 init_define_import_meta_env();
-var import_react363 = __toESM(require_react(), 1);
+var import_react365 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandCenter/buildCommandCenterBestGameRankingInput.ts
 init_define_import_meta_env();
@@ -230643,10 +230647,10 @@ function useCommandCenterLayout() {
   const manualGamesSpineRefreshMs = useManualGamesSpineLiveRefreshMs();
   const adminFeaturedPriorities = useAdminFeaturedPriorityStore((s2) => s2.priorities);
   const operationsFieldsByGameId = useAdminOperationsCardStore((s2) => s2.fieldsByGameId);
-  const [selectedPrimaryId, setSelectedPrimaryId] = (0, import_react363.useState)(
+  const [selectedPrimaryId, setSelectedPrimaryId] = (0, import_react365.useState)(
     null
   );
-  const rankingInput = (0, import_react363.useMemo)(
+  const rankingInput = (0, import_react365.useMemo)(
     () => buildCommandCenterBestGameRankingInput(
       leagues,
       manualDocument,
@@ -230664,20 +230668,20 @@ function useCommandCenterLayout() {
       operationsFieldsByGameId
     ]
   );
-  const candidates = (0, import_react363.useMemo)(
+  const candidates = (0, import_react365.useMemo)(
     () => resolveCommandCenterCandidates(rankingInput),
     [rankingInput]
   );
-  (0, import_react363.useEffect)(() => {
+  (0, import_react365.useEffect)(() => {
     if (!selectedPrimaryId) return;
     if (candidates.some((candidate) => candidate.id === selectedPrimaryId)) return;
     setSelectedPrimaryId(null);
   }, [candidates, selectedPrimaryId]);
-  const layout = (0, import_react363.useMemo)(
+  const layout = (0, import_react365.useMemo)(
     () => resolveCommandCenterLayoutFromCandidates(candidates, selectedPrimaryId),
     [candidates, selectedPrimaryId]
   );
-  const promoteDestination = (0, import_react363.useCallback)((destinationId) => {
+  const promoteDestination = (0, import_react365.useCallback)((destinationId) => {
     setSelectedPrimaryId(destinationId);
   }, []);
   return {
@@ -231081,12 +231085,12 @@ function applySportsBrowserPrototypeTemporaryNavContentSelectionToPane(pane, con
 }
 
 // ../grarf/desktop/src/pages/HomePage.tsx
-var import_jsx_runtime359 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime361 = __toESM(require_jsx_runtime(), 1);
 var topBarNewsTickerControlClass = "flex h-full shrink-0 items-center justify-center px-2 text-black transition hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black/40";
 var topBarNewsTickerControlActiveClass = "bg-black/10";
 var topBarTimelineIconClass = "block h-[14px] w-[14px] shrink-0";
 function SportsBrowserTopBarSidePaneTimelineIcon() {
-  return /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
     "svg",
     {
       className: topBarTimelineIconClass,
@@ -231095,7 +231099,7 @@ function SportsBrowserTopBarSidePaneTimelineIcon() {
       xmlns: "http://www.w3.org/2000/svg",
       "aria-hidden": true,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
           "rect",
           {
             x: "1.25",
@@ -231107,13 +231111,13 @@ function SportsBrowserTopBarSidePaneTimelineIcon() {
             strokeWidth: "1.25"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("path", { d: "M9.875 1.25V12.75", stroke: "currentColor", strokeWidth: "1.25" })
+        /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("path", { d: "M9.875 1.25V12.75", stroke: "currentColor", strokeWidth: "1.25" })
       ]
     }
   );
 }
 function SportsBrowserTopBarFullScreenTimelineIcon() {
-  return /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
     "svg",
     {
       className: topBarTimelineIconClass,
@@ -231121,7 +231125,7 @@ function SportsBrowserTopBarFullScreenTimelineIcon() {
       fill: "none",
       xmlns: "http://www.w3.org/2000/svg",
       "aria-hidden": true,
-      children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         "rect",
         {
           x: "1.25",
@@ -231142,44 +231146,44 @@ function HomePage() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { homeShellMode } = useAppShell();
-  const [clipsRailMode, setClipsRailMode] = (0, import_react364.useState)(
+  const [clipsRailMode, setClipsRailMode] = (0, import_react366.useState)(
     () => isGrarfWebRenderer2() ? "compact" : "minimized"
   );
-  const [socialRailTvPanelHeightPx, setSocialRailTvPanelHeightPx] = (0, import_react364.useState)(null);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react364.useState)(null);
-  const [gameDeepLinkNotFoundId, setGameDeepLinkNotFoundId] = (0, import_react364.useState)(null);
-  const initialSportsBrowserTabs = (0, import_react364.useMemo)(
+  const [socialRailTvPanelHeightPx, setSocialRailTvPanelHeightPx] = (0, import_react366.useState)(null);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react366.useState)(null);
+  const [gameDeepLinkNotFoundId, setGameDeepLinkNotFoundId] = (0, import_react366.useState)(null);
+  const initialSportsBrowserTabs = (0, import_react366.useMemo)(
     () => createInitialSportsBrowserPrototypeBrowserTabs(),
     []
   );
   const initialSportsBrowserWorkspaceTab = initialSportsBrowserTabs[0];
-  const [sportsBrowserTabs, setSportsBrowserTabs] = (0, import_react364.useState)(() => initialSportsBrowserTabs);
-  const sportsBrowserTabsRef = (0, import_react364.useRef)(initialSportsBrowserTabs);
-  (0, import_react364.useEffect)(() => {
+  const [sportsBrowserTabs, setSportsBrowserTabs] = (0, import_react366.useState)(() => initialSportsBrowserTabs);
+  const sportsBrowserTabsRef = (0, import_react366.useRef)(initialSportsBrowserTabs);
+  (0, import_react366.useEffect)(() => {
     sportsBrowserTabsRef.current = sportsBrowserTabs;
   }, [sportsBrowserTabs]);
-  const [activeSportsBrowserTabId, setActiveSportsBrowserTabId] = (0, import_react364.useState)(
+  const [activeSportsBrowserTabId, setActiveSportsBrowserTabId] = (0, import_react366.useState)(
     initialSportsBrowserWorkspaceTab.id
   );
-  const activeSportsBrowserTabIdRef = (0, import_react364.useRef)(initialSportsBrowserWorkspaceTab.id);
-  const sportsBrowserActivePaneIndexRef = (0, import_react364.useRef)(0);
+  const activeSportsBrowserTabIdRef = (0, import_react366.useRef)(initialSportsBrowserWorkspaceTab.id);
+  const sportsBrowserActivePaneIndexRef = (0, import_react366.useRef)(0);
   const centerPaneNowPresentationMode = useCenterPaneNowPresentationModeStore((s2) => s2.mode);
-  const centerPaneNowPresentationModeRef = (0, import_react364.useRef)(centerPaneNowPresentationMode);
-  (0, import_react364.useEffect)(() => {
+  const centerPaneNowPresentationModeRef = (0, import_react366.useRef)(centerPaneNowPresentationMode);
+  (0, import_react366.useEffect)(() => {
     centerPaneNowPresentationModeRef.current = centerPaneNowPresentationMode;
   }, [centerPaneNowPresentationMode]);
-  const [sportsBrowserNavState, setSportsBrowserNavState] = (0, import_react364.useState)({
+  const [sportsBrowserNavState, setSportsBrowserNavState] = (0, import_react366.useState)({
     canGoBack: false,
     canGoForward: false
   });
-  const sportsBrowserNavigationRef = (0, import_react364.useRef)({
+  const sportsBrowserNavigationRef = (0, import_react366.useRef)({
     goBack: () => {
     },
     goForward: () => {
     }
   });
   const centerPaneTimelineItems = useCenterPaneTimelineItems();
-  const preserveTimelineStoryContextInSidePane = (0, import_react364.useCallback)(
+  const preserveTimelineStoryContextInSidePane = (0, import_react366.useCallback)(
     (url) => {
       const trimmedUrl = url?.trim();
       if (!trimmedUrl) return;
@@ -231209,16 +231213,16 @@ function HomePage() {
     setSportsBrowserTabs,
     setSportsBrowserNavState
   });
-  const onSportsBrowserNavigationReady = (0, import_react364.useCallback)(
+  const onSportsBrowserNavigationReady = (0, import_react366.useCallback)(
     (navigation2) => {
       sportsBrowserNavigationRef.current = navigation2;
     },
     []
   );
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     syncNavState();
   }, [centerPaneNowPresentationMode, syncNavState]);
-  const updateActiveSportsBrowserTab = (0, import_react364.useCallback)(
+  const updateActiveSportsBrowserTab = (0, import_react366.useCallback)(
     (update) => {
       setSportsBrowserTabs(
         (tabs) => tabs.map((tab) => {
@@ -231229,7 +231233,7 @@ function HomePage() {
     },
     []
   );
-  const updateSportsBrowserTabForSidebarSelection = (0, import_react364.useCallback)(
+  const updateSportsBrowserTabForSidebarSelection = (0, import_react366.useCallback)(
     (update) => {
       const priorActiveTabId = activeSportsBrowserTabIdRef.current;
       let nextActiveTabId = priorActiveTabId;
@@ -231310,7 +231314,7 @@ function HomePage() {
     },
     [commitPaneHistoryBeforeChange, syncNavState]
   );
-  const onSportsBrowserActivePaneIndexChange = (0, import_react364.useCallback)(
+  const onSportsBrowserActivePaneIndexChange = (0, import_react366.useCallback)(
     (index2) => {
       sportsBrowserActivePaneIndexRef.current = index2;
       updateActiveSportsBrowserTab((tab) => ({ ...tab, activePaneIndex: index2 }));
@@ -231318,7 +231322,7 @@ function HomePage() {
     },
     [updateActiveSportsBrowserTab, syncNavState]
   );
-  const onSelectSportsBrowserTab = (0, import_react364.useCallback)(
+  const onSelectSportsBrowserTab = (0, import_react366.useCallback)(
     (tabId) => {
       const resolvedTabId = tabId === COMMAND_CENTER_SPORTS_BROWSER_TAB_ID ? COMMAND_CENTER_SPORTS_BROWSER_TAB_ID : tabId;
       setSportsBrowserTabs((tabs) => {
@@ -231335,14 +231339,14 @@ function HomePage() {
     },
     [syncNavState]
   );
-  const onAddSportsBrowserTab = (0, import_react364.useCallback)(() => {
+  const onAddSportsBrowserTab = (0, import_react366.useCallback)(() => {
     const newTab = createFreshSportsBrowserPrototypeBrowserTabState();
     activeSportsBrowserTabIdRef.current = newTab.id;
     sportsBrowserActivePaneIndexRef.current = newTab.activePaneIndex;
     setSportsBrowserTabs((tabs) => [...tabs, newTab]);
     setActiveSportsBrowserTabId(newTab.id);
   }, []);
-  const onCloseSportsBrowserTab = (0, import_react364.useCallback)(
+  const onCloseSportsBrowserTab = (0, import_react366.useCallback)(
     (tabId) => {
       removePaneHistoryForTab(tabId);
       const priorActiveTabId = activeSportsBrowserTabIdRef.current;
@@ -231369,15 +231373,15 @@ function HomePage() {
     },
     [removePaneHistoryForTab, syncNavState]
   );
-  const [sportsBrowserTerminalFeedOpen, setSportsBrowserTerminalFeedOpen] = (0, import_react364.useState)(false);
-  const [gameWatchActive, setGameWatchActive] = (0, import_react364.useState)(false);
-  const [gcProviderId, setGcProviderId] = (0, import_react364.useState)(
+  const [sportsBrowserTerminalFeedOpen, setSportsBrowserTerminalFeedOpen] = (0, import_react366.useState)(false);
+  const [gameWatchActive, setGameWatchActive] = (0, import_react366.useState)(false);
+  const [gcProviderId, setGcProviderId] = (0, import_react366.useState)(
     void 0
   );
-  const [gameUtilityTab, setGameUtilityTab] = (0, import_react364.useState)("signals");
-  const homeStartupResetDone = (0, import_react364.useRef)(false);
-  const focusSessionKeysRef = (0, import_react364.useRef)(/* @__PURE__ */ new Set());
-  const skipStartupResetForBootstrap = (0, import_react364.useMemo)(() => {
+  const [gameUtilityTab, setGameUtilityTab] = (0, import_react366.useState)("signals");
+  const homeStartupResetDone = (0, import_react366.useRef)(false);
+  const focusSessionKeysRef = (0, import_react366.useRef)(/* @__PURE__ */ new Set());
+  const skipStartupResetForBootstrap = (0, import_react366.useMemo)(() => {
     const intent = resolveInitialUrlBootstrapIntent(peekInitialBrowserPathname()).intent;
     return intent.kind === "league-hub" || intent.kind === "game" || intent.kind === "intel";
   }, []);
@@ -231393,44 +231397,44 @@ function HomePage() {
   const isAdminMode = useAdminModeStore((s2) => s2.isAdminMode);
   useHomeOperationalPrioritization();
   useCanonicalHeadlinesLeagueWorkspaceNavigation();
-  const [overlay, dispatchOverlay] = (0, import_react364.useReducer)(
+  const [overlay, dispatchOverlay] = (0, import_react366.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const [wsState, dispatch] = (0, import_react364.useReducer)(
+  const [wsState, dispatch] = (0, import_react366.useReducer)(
     workspaceTabReducer,
     void 0,
     () => workspaceStateForShellMode("home")
   );
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) {
       dispatch({ type: "reset", state: workspaceStateForShellMode(homeShellMode) });
     }
   }, [homeShellMode, isHomeOps]);
-  const contentOverlayTabs = (0, import_react364.useMemo)(
+  const contentOverlayTabs = (0, import_react366.useMemo)(
     () => overlay.tabs.filter((tab) => !isCenterPaneApplicationModeTab(tab)),
     [overlay.tabs]
   );
-  const activeContentOverlayId = (0, import_react364.useMemo)(() => {
+  const activeContentOverlayId = (0, import_react366.useMemo)(() => {
     if (!overlay.activeId) return null;
     const tab = overlay.tabs.find((t2) => t2.id === overlay.activeId);
     if (!tab || isCenterPaneApplicationModeTab(tab)) return null;
     return overlay.activeId;
   }, [overlay.activeId, overlay.tabs]);
   useSyncGuidedAttentionWorkspaceFocus(isHomeOps, activeContentOverlayId);
-  const activeContentOverlayWorkspace = (0, import_react364.useMemo)(() => {
+  const activeContentOverlayWorkspace = (0, import_react366.useMemo)(() => {
     if (!activeContentOverlayId) return null;
     return contentOverlayTabs.find((t2) => t2.id === activeContentOverlayId) ?? null;
   }, [contentOverlayTabs, activeContentOverlayId]);
-  const socialRailActiveGameId = (0, import_react364.useMemo)(() => {
+  const socialRailActiveGameId = (0, import_react366.useMemo)(() => {
     if (!isHomeOps || !activeContentOverlayId) return null;
     const gameId = overlayActiveGameId(overlay);
     if (!gameId) return null;
     const game = findLiveGameById(gameId);
     return resolveSocialRailActiveGame(game) ? gameId : null;
   }, [isHomeOps, activeContentOverlayId, overlay]);
-  const socialRailActiveGameWorkspace = (0, import_react364.useMemo)(() => {
+  const socialRailActiveGameWorkspace = (0, import_react366.useMemo)(() => {
     if (!isHomeOps || !activeContentOverlayId) return null;
     return activeContentOverlayWorkspace;
   }, [isHomeOps, activeContentOverlayId, activeContentOverlayWorkspace]);
@@ -231446,7 +231450,7 @@ function HomePage() {
   const showBrowserSubmenus = !activeContentOverlayId && centerPaneMode === "browser" && !isSportsBrowserPrototype && (isGrarfElectronRenderer() || centerPaneNowPresentationMode === "terminal");
   const showHomeBrowserSourceCardsCenter = showBrowserSubmenus && (liveSubmenuId === "livetrack" || liveSubmenuId === "fantasy" || liveSubmenuId === "betting");
   const activeGamePayload = activeContentOverlayWorkspace?.type === "game" ? activeContentOverlayWorkspace.gamePayload : null;
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     return registerHomeLeagueHubOverlayBridge({
       openTab: (tab) => {
@@ -231461,7 +231465,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     return registerMlbTeamHubOverlayBridge({
       openTab: (tab) => {
@@ -231474,7 +231478,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     return registerTeamHubOverlayBridge({
       openTab: (tab) => {
@@ -231484,7 +231488,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     return registerBrowserFantasyCenterPaneBridge({
       prepareCenterPane: () => {
@@ -231494,7 +231498,7 @@ function HomePage() {
       }
     });
   }, [isHomeOps]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     const hubId = isHomeLeagueHubWorkspaceTab(activeContentOverlayWorkspace) ? activeContentOverlayWorkspace.leagueHubId : null;
     if (!hubId) return;
@@ -231503,7 +231507,7 @@ function HomePage() {
       useHomeLeagueWorkspaceStore.getState().setActiveId(hubId);
     }
   }, [isHomeOps, activeContentOverlayWorkspace]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!activeGamePayload) {
       setGameWatchActive(false);
       setGcProviderId(void 0);
@@ -231512,10 +231516,10 @@ function HomePage() {
     setGcProviderId(activeGamePayload.defaultGamecenterProvider);
     setGameWatchActive(!!activeGamePayload.startInWatchMode);
   }, [activeGamePayload?.gameId, activeGamePayload?.startInWatchMode]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     setGameUtilityTab("signals");
   }, [activeGamePayload?.gameId]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps || centerPaneMode === "whiparound") return;
     const activeTab = overlay.tabs.find((tab) => tab.id === overlay.activeId);
     if (activeTab?.type === "game" && activeTab.gamePayload?.startInWatchMode && activeTab.closable) {
@@ -231523,7 +231527,7 @@ function HomePage() {
       dispatchOverlay({ type: "select", id: null });
     }
   }, [centerPaneMode, isHomeOps, overlay.activeId, overlay.tabs]);
-  const gameWatchCoordination = (0, import_react364.useMemo)(() => {
+  const gameWatchCoordination = (0, import_react366.useMemo)(() => {
     if (activeContentOverlayWorkspace?.type !== "game" || !activeGamePayload) return void 0;
     return {
       watchActive: gameWatchActive,
@@ -231532,7 +231536,7 @@ function HomePage() {
       onGamecenterProviderChange: setGcProviderId
     };
   }, [activeContentOverlayWorkspace?.type, activeGamePayload, gameWatchActive, gcProviderId]);
-  const onReturnToLeagueFromSocialRail = (0, import_react364.useCallback)(() => {
+  const onReturnToLeagueFromSocialRail = (0, import_react366.useCallback)(() => {
     if (activeContentOverlayWorkspace?.type !== "game") return;
     setGameWatchActive(false);
     clearCenterEmbedForSpineGameSelect();
@@ -231541,7 +231545,7 @@ function HomePage() {
     dispatchOverlay({ type: "select", id: null });
     setLastClickedGameId(null);
   }, [activeContentOverlayWorkspace]);
-  const activeHomeWorkspace = (0, import_react364.useMemo)(() => {
+  const activeHomeWorkspace = (0, import_react366.useMemo)(() => {
     if (isHomeOps) return activeContentOverlayWorkspace;
     if (wsState.tabs.length === 0) return null;
     return wsState.tabs.find((t2) => t2.id === wsState.activeId) ?? wsState.tabs[0] ?? null;
@@ -231556,11 +231560,11 @@ function HomePage() {
     liveSubmenuId: isHomeOps && !activeContentOverlayId ? liveSubmenuId : void 0,
     leagueHubCategoryId
   });
-  const homeStatusLabel = (0, import_react364.useMemo)(() => {
+  const homeStatusLabel = (0, import_react366.useMemo)(() => {
     if (activeContentOverlayWorkspace?.title) return activeContentOverlayWorkspace.title;
     return "Select a game from the spine";
   }, [activeContentOverlayWorkspace]);
-  const spineSelectedId = (0, import_react364.useMemo)(() => {
+  const spineSelectedId = (0, import_react366.useMemo)(() => {
     if (isHomeOps) {
       const fromTab = overlayActiveGameId(overlay);
       if (fromTab) return fromTab;
@@ -231568,7 +231572,7 @@ function HomePage() {
     }
     return lastClickedGameId;
   }, [isHomeOps, overlay, lastClickedGameId]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     const current = new Set(
       overlay.tabs.map((tab) => resolveHomeSourceFocusSessionKey(tab)).filter((key2) => key2 != null)
@@ -231586,7 +231590,7 @@ function HomePage() {
     }
     focusSessionKeysRef.current = current;
   }, [isHomeOps, overlay.tabs]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     if (!activeContentOverlayId) {
       setPerformanceContext({ detail: "home-idle" });
@@ -231603,31 +231607,31 @@ function HomePage() {
   const showLeagueMediaStrip = !isSportsBrowserPrototype && (isGrarfWebRenderer2() || shouldShowLeagueAmbientMediaStrip(activeHomeWorkspace));
   const clipsDeferredReady = useDeferredMount(1500, showLeagueMediaStrip && !isGrarfWebRenderer2());
   const clipsReady = isGrarfWebRenderer2() ? showLeagueMediaStrip : clipsDeferredReady;
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!showLeagueMediaStrip) setClipsRailMode("minimized");
   }, [showLeagueMediaStrip]);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isGrarfWebRenderer2()) return;
     if (activeHomeWorkspace?.type !== "game") return;
     setClipsRailMode("minimized");
   }, [activeHomeWorkspace?.id, activeHomeWorkspace?.type]);
-  const onMlbSportscapeInlineWorkspaceOpen = (0, import_react364.useCallback)(() => {
+  const onMlbSportscapeInlineWorkspaceOpen = (0, import_react366.useCallback)(() => {
     setClipsRailMode("minimized");
   }, []);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps) return;
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, [isHomeOps]);
-  const watchDispatch = (0, import_react364.useCallback)((action) => {
+  const watchDispatch = (0, import_react366.useCallback)((action) => {
     dispatchOverlay(action);
   }, []);
-  const onSelectGame = (0, import_react364.useCallback)(
+  const onSelectGame = (0, import_react366.useCallback)(
     (gameId, enrichedGame) => {
       setGameDeepLinkNotFoundId(null);
       setLastClickedGameId(gameId);
@@ -231644,7 +231648,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const operationalAlertActions = (0, import_react364.useMemo)(
+  const operationalAlertActions = (0, import_react366.useMemo)(
     () => ({
       openGame: (gameId) => {
         if (isHomeOps) {
@@ -231665,7 +231669,7 @@ function HomePage() {
     [isHomeOps, onSelectGame, dispatch]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const orchestrationExecutionDriver = (0, import_react364.useMemo)(
+  const orchestrationExecutionDriver = (0, import_react366.useMemo)(
     () => isHomeOps ? {
       hostId: "home",
       getCurrentPrimaryGameId: () => {
@@ -231686,10 +231690,10 @@ function HomePage() {
     [isHomeOps, activeContentOverlayWorkspace, overlay, lastClickedGameId, onSelectGame]
   );
   useOrchestrationExecutionRegistration(orchestrationExecutionDriver);
-  const onSocialRailTvPanelHeightChange = (0, import_react364.useCallback)((heightPx) => {
+  const onSocialRailTvPanelHeightChange = (0, import_react366.useCallback)((heightPx) => {
     setSocialRailTvPanelHeightPx(heightPx > 0 ? heightPx : null);
   }, []);
-  const onOpenIntelligence = (0, import_react364.useCallback)(
+  const onOpenIntelligence = (0, import_react366.useCallback)(
     (briefingId, title) => {
       const tab = buildIntelligenceWorkspaceTab(briefingId, title);
       if (isHomeOps) dispatchOverlay({ type: "open", tab });
@@ -231697,10 +231701,10 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onGameDeepLinkNotFound = (0, import_react364.useCallback)((gameId) => {
+  const onGameDeepLinkNotFound = (0, import_react366.useCallback)((gameId) => {
     setGameDeepLinkNotFoundId(gameId);
   }, []);
-  const onGameDeepLinkRouteCleared = (0, import_react364.useCallback)(() => {
+  const onGameDeepLinkRouteCleared = (0, import_react366.useCallback)(() => {
     setGameDeepLinkNotFoundId(null);
   }, []);
   useInitialUrlBootstrap({
@@ -231723,7 +231727,7 @@ function HomePage() {
     onGameNotFound: onGameDeepLinkNotFound,
     onGameRouteCleared: onGameDeepLinkRouteCleared
   });
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     if (!isHomeOps || homeStartupResetDone.current) return;
     homeStartupResetDone.current = true;
     if (skipStartupResetForBootstrap) return;
@@ -231732,7 +231736,7 @@ function HomePage() {
     dispatchOverlay({ type: "dismissWorkspaceTabs" });
     dispatchOverlay({ type: "select", id: null });
   }, [isHomeOps, skipStartupResetForBootstrap]);
-  const onOpenYoutubeWorkspace = (0, import_react364.useCallback)(
+  const onOpenYoutubeWorkspace = (0, import_react366.useCallback)(
     (title, videoId) => {
       void clearWorkspaceEmbedsForYoutubeLaunch();
       const tab = buildYoutubeWorkspaceTab(title, videoId, { idPrefix: "home-yt" });
@@ -231742,7 +231746,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onTimelineClipOpen = (0, import_react364.useCallback)(
+  const onTimelineClipOpen = (0, import_react366.useCallback)(
     (clip) => {
       const videoId = youtubeVideoIdFromUrl(clip.videoUrl);
       if (!videoId) return;
@@ -231750,7 +231754,7 @@ function HomePage() {
     },
     [onOpenYoutubeWorkspace]
   );
-  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react364.useCallback)(
+  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react366.useCallback)(
     (title, videoId) => {
       void clearWorkspaceEmbedsForYoutubeLaunch();
       const tab = buildYoutubeWorkspaceTab(title, videoId, {
@@ -231764,7 +231768,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const openUrlWorkspaceTab = (0, import_react364.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react366.useCallback)(
     (tab) => {
       if (isHomeOps) dispatchOverlay({ type: "open", tab });
       else dispatch({ type: "open", tab });
@@ -231772,13 +231776,13 @@ function HomePage() {
     [isHomeOps]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  (0, import_react364.useEffect)(() => {
+  (0, import_react366.useEffect)(() => {
     return registerNavigationWorkspaceDispatch((action) => {
       if (action.type !== "open") return;
       openUrlWorkspaceTab(action.tab);
     });
   }, [openUrlWorkspaceTab]);
-  const onOpenLiveShow = (0, import_react364.useCallback)(
+  const onOpenLiveShow = (0, import_react366.useCallback)(
     (req) => {
       if (isDemoDanLeBatardShowWatchRequest(req.channelId)) {
         const tab2 = buildDemoDanLeBatardUrlWorkspaceTab(req.title);
@@ -231799,7 +231803,7 @@ function HomePage() {
     },
     [isHomeOps]
   );
-  const onTickerNavigate = (0, import_react364.useCallback)(
+  const onTickerNavigate = (0, import_react366.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -231826,7 +231830,7 @@ function HomePage() {
     },
     [isHomeOps, onSelectGame, navigate]
   );
-  const onHomeSourceArticleNavigate = (0, import_react364.useCallback)(
+  const onHomeSourceArticleNavigate = (0, import_react366.useCallback)(
     (sectionId, source, articleUrl) => {
       const sessionKey = `${sectionId}-${source.id}`;
       useHomeSourceFocusStore.getState().setSelectedArticle(sessionKey, articleUrl);
@@ -231835,7 +231839,7 @@ function HomePage() {
     },
     []
   );
-  const onHomeSourceFullscreen = (0, import_react364.useCallback)((sectionId, source) => {
+  const onHomeSourceFullscreen = (0, import_react366.useCallback)((sectionId, source) => {
     const sessionKey = `${sectionId}-${source.id}`;
     useHomeSourceFocusStore.getState().clearSelectedArticle(sessionKey);
     if (isCanonicalWebBrowserRenderer()) {
@@ -231846,17 +231850,17 @@ function HomePage() {
     clearCenterEmbedForSpineGameSelect();
     dispatchOverlay({ type: "open", tab: buildHomeSourceFocusTab(sectionId, source, entryUrl) });
   }, []);
-  const onSelectCenterPaneWorkspace = (0, import_react364.useCallback)(() => {
+  const onSelectCenterPaneWorkspace = (0, import_react366.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
     dispatchOverlay({ type: "dismissWorkspaceTabs" });
   }, []);
-  const onOverlayTabSelect = (0, import_react364.useCallback)((id) => {
+  const onOverlayTabSelect = (0, import_react366.useCallback)((id) => {
     dispatchOverlay({ type: "select", id });
   }, []);
-  const onOverlayTabClose = (0, import_react364.useCallback)((id) => {
+  const onOverlayTabClose = (0, import_react366.useCallback)((id) => {
     dispatchOverlay({ type: "close", id });
   }, []);
-  const onSportsBrowserLeagueSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserLeagueSelect = (0, import_react366.useCallback)(
     (leagueKey, context2) => {
       const horseRacingTemporalView = normalizeSportsBrowserPrototypeSidebarHorseRacingTemporalView(
         context2?.temporalView
@@ -231905,7 +231909,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserLeaguesNavDestinationSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserLeaguesNavDestinationSelect = (0, import_react366.useCallback)(
     (leagueKey, section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -231925,7 +231929,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGlobalNavDestinationSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserGlobalNavDestinationSelect = (0, import_react366.useCallback)(
     (section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -231945,7 +231949,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentNavChange = (0, import_react364.useCallback)(
+  const onSportsBrowserTemporaryNavContentNavChange = (0, import_react366.useCallback)(
     (section, scope) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -231964,7 +231968,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavTeamContentDestinationSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserTemporaryNavTeamContentDestinationSelect = (0, import_react366.useCallback)(
     (input, teamContentSectionIndex, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -231983,7 +231987,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentTeamDestinationSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserTemporaryNavContentTeamDestinationSelect = (0, import_react366.useCallback)(
     (input, section, websiteIndex = 0) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -232002,7 +232006,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavGameInlineNavigate = (0, import_react364.useCallback)(
+  const onSportsBrowserTemporaryNavGameInlineNavigate = (0, import_react366.useCallback)(
     (game, action) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -232021,7 +232025,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserTemporaryNavContentGameDestinationSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserTemporaryNavContentGameDestinationSelect = (0, import_react366.useCallback)(
     (game, section) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -232040,7 +232044,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserGameSelect = (0, import_react366.useCallback)(
     (game) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -232050,7 +232054,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameTeamSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserGameTeamSelect = (0, import_react366.useCallback)(
     (game, side) => {
       const resolvedGame = resolveSportsBrowserPrototypeSidebarSelectedGame(game);
       updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -232063,7 +232067,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserLeaguesTabTeamSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserLeaguesTabTeamSelect = (0, import_react366.useCallback)(
     (input) => {
       updateSportsBrowserTabForSidebarSelection((tab) => {
         const next = tab.paneStates.slice();
@@ -232075,7 +232079,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserGameContextSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserGameContextSectionSelect = (0, import_react366.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232105,7 +232109,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserGameTeamContextSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserGameTeamContextSectionSelect = (0, import_react366.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232132,7 +232136,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbUpcomingParentTabSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserMlbUpcomingParentTabSelect = (0, import_react366.useCallback)(
     (paneIndex, parent) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232158,7 +232162,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbUpcomingChildSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserMlbUpcomingChildSectionSelect = (0, import_react366.useCallback)(
     (paneIndex, section) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232184,7 +232188,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbLiveParentTabSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserMlbLiveParentTabSelect = (0, import_react366.useCallback)(
     (paneIndex, parent) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232205,7 +232209,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserMlbLiveChildSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserMlbLiveChildSectionSelect = (0, import_react366.useCallback)(
     (paneIndex, section) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232226,7 +232230,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserLeagueContextSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserLeagueContextSectionSelect = (0, import_react366.useCallback)(
     (paneIndex, sectionIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232240,7 +232244,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserSelectGlobalWebsites = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserSelectGlobalWebsites = (0, import_react366.useCallback)(() => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -232253,7 +232257,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const onSportsBrowserSelectSoccerArchWebsites = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserSelectSoccerArchWebsites = (0, import_react366.useCallback)(() => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -232266,7 +232270,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const onSportsBrowserWebsiteTabSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserWebsiteTabSelect = (0, import_react366.useCallback)(
     (paneIndex, tabIndex) => {
       updateActiveTabWithPaneHistory((tab) => {
         const pane = tab.paneStates[paneIndex] ?? createDefaultSportsBrowserPrototypePaneState();
@@ -232301,7 +232305,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOpenUrl = (0, import_react364.useCallback)((url) => {
+  const onSportsBrowserOpenUrl = (0, import_react366.useCallback)((url) => {
     updateSportsBrowserTabForSidebarSelection((tab) => {
       const next = tab.paneStates.slice();
       const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(tab);
@@ -232310,7 +232314,7 @@ function HomePage() {
       return { ...tab, paneStates: next, activePaneIndex: paneIndex };
     });
   }, [updateSportsBrowserTabForSidebarSelection]);
-  const sportsBrowserWatchDispatch = (0, import_react364.useCallback)(
+  const sportsBrowserWatchDispatch = (0, import_react366.useCallback)(
     (action) => {
       if (action.type !== "open") return;
       const url = resolveWatchOverlayTabStreamUrl(action.tab);
@@ -232328,7 +232332,7 @@ function HomePage() {
   } = useHomeSpineGameInteractions({
     watchDispatch: sportsBrowserWatchDispatch
   });
-  const onSportsBrowserWatchLive = (0, import_react364.useCallback)(
+  const onSportsBrowserWatchLive = (0, import_react366.useCallback)(
     (gameId) => {
       const game = findGamesSpineGameForWatchLive(gameId);
       if (!game || !gameHasHomeSpineWatchLive(game)) {
@@ -232362,7 +232366,7 @@ function HomePage() {
     },
     [spineOnSportsBrowserWatchLive, updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserSocialLive = (0, import_react364.useCallback)(
+  const onSportsBrowserSocialLive = (0, import_react366.useCallback)(
     (gameId) => {
       const game = findGamesSpineGameById(gameId);
       if (!game || !isMlbLiveGameWorkspace(game)) return;
@@ -232383,7 +232387,7 @@ function HomePage() {
     },
     [updateSportsBrowserTabForSidebarSelection]
   );
-  const onSportsBrowserNewsTickerNavigate = (0, import_react364.useCallback)(
+  const onSportsBrowserNewsTickerNavigate = (0, import_react366.useCallback)(
     (url, title) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -232402,7 +232406,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserNewsTimelineViewChange = (0, import_react364.useCallback)(
+  const onSportsBrowserNewsTimelineViewChange = (0, import_react366.useCallback)(
     (paneIndex, viewState, url) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -232427,7 +232431,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOpenTimelineInMainBrowserContent = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserOpenTimelineInMainBrowserContent = (0, import_react366.useCallback)(() => {
     if (isGrarfExtensionRenderer()) return;
     if (centerPaneNowPresentationMode === "timeline") {
       selectCenterPaneTerminalPresentation();
@@ -232445,7 +232449,7 @@ function HomePage() {
     recordPresentationHistoryBeforeTimeline,
     updateActiveTabWithPaneHistory
   ]);
-  const onSportsBrowserOpenTimelineInSidePane = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserOpenTimelineInSidePane = (0, import_react366.useCallback)(() => {
     if (isGrarfExtensionRenderer()) return;
     if (centerPaneNowPresentationMode === "timeline") {
       selectCenterPaneTerminalPresentation();
@@ -232482,10 +232486,10 @@ function HomePage() {
     preserveTimelineStoryContextInSidePane,
     updateActiveTabWithPaneHistory
   ]);
-  const onOpenPreNewsElectronHome = (0, import_react364.useCallback)(() => {
+  const onOpenPreNewsElectronHome = (0, import_react366.useCallback)(() => {
     applyDesktopPrimaryNavTab("now", navigate, pathname);
   }, [navigate, pathname]);
-  const onSportsBrowserOpenTerminalPost = (0, import_react364.useCallback)(
+  const onSportsBrowserOpenTerminalPost = (0, import_react366.useCallback)(
     (url) => {
       if (isGrarfExtensionRenderer()) {
         maybeDelegateGrarfExtensionHostExternalDestination(url);
@@ -232501,7 +232505,7 @@ function HomePage() {
     },
     [updateActiveTabWithPaneHistory]
   );
-  const onSportsBrowserOmniboxNavigate = (0, import_react364.useCallback)(
+  const onSportsBrowserOmniboxNavigate = (0, import_react366.useCallback)(
     (input) => {
       const url = resolveOmniboxNavigationUrl(input);
       if (!url) return;
@@ -232517,7 +232521,7 @@ function HomePage() {
     },
     []
   );
-  const onSportsBrowserAddSplitPane = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserAddSplitPane = (0, import_react366.useCallback)(() => {
     updateActiveTabWithPaneHistory((tab) => ({
       ...tab,
       splitPaneCount: tab.splitPaneCount + 1,
@@ -232525,7 +232529,7 @@ function HomePage() {
       splitPaneLeftWidthRatio: void 0
     }));
   }, [updateActiveTabWithPaneHistory]);
-  const onSportsBrowserRemoveSplitPane = (0, import_react364.useCallback)(() => {
+  const onSportsBrowserRemoveSplitPane = (0, import_react366.useCallback)(() => {
     updateActiveTabWithPaneHistory((tab) => ({
       ...tab,
       splitPaneCount: Math.max(1, tab.splitPaneCount - 1),
@@ -232547,31 +232551,31 @@ function HomePage() {
   const sportsBrowserActivePaneIndex = activeSportsBrowserTab?.activePaneIndex ?? 0;
   const sportsBrowserSplitPaneLeftWidthRatio = activeSportsBrowserTab?.splitPaneLeftWidthRatio;
   const sportsBrowserActivePaneUrl = sportsBrowserPaneStates[sportsBrowserActivePaneIndex]?.url ?? null;
-  const sportsBrowserSidebarSelection = (0, import_react364.useMemo)(
+  const sportsBrowserSidebarSelection = (0, import_react366.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarSelectionFromActiveTab(activeSportsBrowserTab),
     [activeSportsBrowserTab]
   );
   const sportsBrowserSelectedGameId = sportsBrowserSidebarSelection.selectedGameId;
   const sportsBrowserSelectedLeagueKey = sportsBrowserSidebarSelection.selectedLeagueKey;
   const sportsBrowserSelectedSidebarArchLeagueKey = sportsBrowserSidebarSelection.selectedSidebarArchLeagueKey;
-  const [sportsBrowserSidebarNavigableGames, setSportsBrowserSidebarNavigableGames] = (0, import_react364.useState)([]);
-  const [sportsBrowserSidebarNavigableLeagueKeys, setSportsBrowserSidebarNavigableLeagueKeys] = (0, import_react364.useState)([]);
-  const [sportsBrowserUpDownNavMode, setSportsBrowserUpDownNavMode] = (0, import_react364.useState)("games");
-  const [sportsBrowserSidebarTopLevelMode, setSportsBrowserSidebarTopLevelMode] = (0, import_react364.useState)("games");
-  const onSportsBrowserSidebarTopLevelModeChange = (0, import_react364.useCallback)((mode) => {
+  const [sportsBrowserSidebarNavigableGames, setSportsBrowserSidebarNavigableGames] = (0, import_react366.useState)([]);
+  const [sportsBrowserSidebarNavigableLeagueKeys, setSportsBrowserSidebarNavigableLeagueKeys] = (0, import_react366.useState)([]);
+  const [sportsBrowserUpDownNavMode, setSportsBrowserUpDownNavMode] = (0, import_react366.useState)("games");
+  const [sportsBrowserSidebarTopLevelMode, setSportsBrowserSidebarTopLevelMode] = (0, import_react366.useState)("games");
+  const onSportsBrowserSidebarTopLevelModeChange = (0, import_react366.useCallback)((mode) => {
     setSportsBrowserSidebarTopLevelMode(mode);
   }, []);
   const sportsBrowserUpDownNavEffectiveMode = sportsBrowserSidebarTopLevelMode === "leagues" ? "leagues" : sportsBrowserUpDownNavMode;
-  const onSportsBrowserSidebarNavigableGamesChange = (0, import_react364.useCallback)((games) => {
+  const onSportsBrowserSidebarNavigableGamesChange = (0, import_react366.useCallback)((games) => {
     setSportsBrowserSidebarNavigableGames(games);
   }, []);
-  const onSportsBrowserSidebarNavigableLeagueKeysChange = (0, import_react364.useCallback)(
+  const onSportsBrowserSidebarNavigableLeagueKeysChange = (0, import_react366.useCallback)(
     (leagueKeys) => {
       setSportsBrowserSidebarNavigableLeagueKeys(leagueKeys);
     },
     []
   );
-  const sportsBrowserUpDownNavCurrentLeagueKey = (0, import_react364.useMemo)(
+  const sportsBrowserUpDownNavCurrentLeagueKey = (0, import_react366.useMemo)(
     () => resolveSportsBrowserPrototypeSidebarUpDownNavCurrentLeagueKey({
       navigableLeagueKeys: sportsBrowserSidebarNavigableLeagueKeys,
       currentGameId: sportsBrowserSelectedGameId,
@@ -232585,25 +232589,25 @@ function HomePage() {
       sportsBrowserSidebarNavigableLeagueKeys
     ]
   );
-  const onSportsBrowserSidebarLeagueNavigate = (0, import_react364.useCallback)(
+  const onSportsBrowserSidebarLeagueNavigate = (0, import_react366.useCallback)(
     (leagueKey) => {
       onSportsBrowserLeagueSelect(leagueKey);
     },
     [onSportsBrowserLeagueSelect]
   );
-  const extensionGamesYesterdayHighlightsActiveGameId = (0, import_react364.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsActiveGameId = (0, import_react366.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     getGrarfExtensionGamesYesterdayHighlightsActiveGameId,
     () => null
   );
-  const extensionTemporalNavSnapshot = (0, import_react364.useSyncExternalStore)(
+  const extensionTemporalNavSnapshot = (0, import_react366.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     getGrarfExtensionGamesYesterdayHighlightsNavSnapshot
   );
   const extensionNewsOutletsSequentialNavActive = isGrarfExtensionRenderer() && resolveGrarfExtensionSidebarSequentialNavScopeId(extensionTemporalNavSnapshot) === "news-outlets";
   const extensionSidebarSequentialUpDownNavigation = isGrarfExtensionRenderer() && (isGrarfExtensionSidebarSequentialUpDownNavigationActive() || extensionNewsOutletsSequentialNavActive);
-  const extensionGamesYesterdayHighlightsNavActive = (0, import_react364.useSyncExternalStore)(
+  const extensionGamesYesterdayHighlightsNavActive = (0, import_react366.useSyncExternalStore)(
     subscribeGrarfExtensionGamesYesterdayHighlightsNavSnapshot,
     isGrarfExtensionGamesYesterdayHighlightsNavSnapshotActive,
     () => false
@@ -232632,7 +232636,7 @@ function HomePage() {
   const extensionSidePanelActiveSection = useGrarfExtensionSidePanelSectionStore(
     (state3) => state3.activeSection
   );
-  const navigateSportsBrowserSidebarGameUpForUi = (0, import_react364.useCallback)(() => {
+  const navigateSportsBrowserSidebarGameUpForUi = (0, import_react366.useCallback)(() => {
     if (extensionNewsOutletsSequentialNavActive) {
       stepGrarfExtensionNewsOutletsSequentialNav("news", "up");
       return;
@@ -232643,7 +232647,7 @@ function HomePage() {
     }
     navigateSportsBrowserSidebarGameUp();
   }, [extensionNewsOutletsSequentialNavActive, navigateSportsBrowserSidebarGameUp]);
-  const navigateSportsBrowserSidebarGameDownForUi = (0, import_react364.useCallback)(() => {
+  const navigateSportsBrowserSidebarGameDownForUi = (0, import_react366.useCallback)(() => {
     if (extensionNewsOutletsSequentialNavActive) {
       stepGrarfExtensionNewsOutletsSequentialNav("news", "down");
       return;
@@ -232660,7 +232664,7 @@ function HomePage() {
   const sportsBrowserSidebarNextPreviewGame = hookNextPreviewGame;
   const sportsBrowserSidebarPreviousPreviewLeagueKey = hookPreviousPreviewLeagueKey;
   const sportsBrowserSidebarNextPreviewLeagueKey = hookNextPreviewLeagueKey;
-  const sportsBrowserUpDownNavPreviewLeagueWidths = (0, import_react364.useMemo)(
+  const sportsBrowserUpDownNavPreviewLeagueWidths = (0, import_react366.useMemo)(
     () => {
       return resolveSportsBrowserUpDownNavMinimizedGameCardLeagueWidths(
         sportsBrowserSidebarNavigableGames,
@@ -232681,7 +232685,7 @@ function HomePage() {
     candidates: commandCenterCandidates,
     promoteDestination: promoteCommandCenterDestination
   } = useCommandCenterLayout();
-  const onCommandCenterDestinationSelect = (0, import_react364.useCallback)(
+  const onCommandCenterDestinationSelect = (0, import_react366.useCallback)(
     (destinationId) => {
       const destination = commandCenterCandidates.find(
         (candidate) => candidate.id === destinationId
@@ -232699,16 +232703,16 @@ function HomePage() {
       updateSportsBrowserTabForSidebarSelection
     ]
   );
-  const sportsBrowserSidebarSelectionPane = (0, import_react364.useMemo)(() => {
+  const sportsBrowserSidebarSelectionPane = (0, import_react366.useMemo)(() => {
     if (!activeSportsBrowserTab) return null;
     const paneIndex = resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(activeSportsBrowserTab);
     return activeSportsBrowserTab.paneStates[paneIndex] ?? null;
   }, [activeSportsBrowserTab]);
-  const sportsBrowserCommandCenterSelectionPaneIndex = (0, import_react364.useMemo)(
+  const sportsBrowserCommandCenterSelectionPaneIndex = (0, import_react366.useMemo)(
     () => activeSportsBrowserTab ? resolveSportsBrowserPrototypeSidebarSelectionPaneIndex(activeSportsBrowserTab) : 0,
     [activeSportsBrowserTab]
   );
-  const sportsBrowserCommandCenterGameContextPane = (0, import_react364.useMemo)(() => {
+  const sportsBrowserCommandCenterGameContextPane = (0, import_react366.useMemo)(() => {
     if (!activeSportsBrowserTab) return null;
     const pane = activeSportsBrowserTab.paneStates[sportsBrowserCommandCenterSelectionPaneIndex] ?? null;
     if (!pane || !isSportsBrowserPrototypeGameContextPane(pane)) return null;
@@ -232719,7 +232723,7 @@ function HomePage() {
     sportsBrowserCommandCenterSelectionPaneIndex,
     sportsBrowserSelectedGameId
   ]);
-  const onSportsBrowserCommandCenterFollowLiveToggle = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterFollowLiveToggle = (0, import_react366.useCallback)(
     (game) => {
       if (sportsBrowserSelectedGameId === game.id) {
         updateSportsBrowserTabForSidebarSelection((tab) => {
@@ -232740,7 +232744,7 @@ function HomePage() {
       onSportsBrowserGameSelect
     ]
   );
-  const onSportsBrowserCommandCenterGameContextSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterGameContextSectionSelect = (0, import_react366.useCallback)(
     (sectionIndex) => {
       onSportsBrowserGameContextSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -232749,7 +232753,7 @@ function HomePage() {
     },
     [onSportsBrowserGameContextSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterGameTeamContextSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterGameTeamContextSectionSelect = (0, import_react366.useCallback)(
     (sectionIndex) => {
       onSportsBrowserGameTeamContextSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -232758,13 +232762,13 @@ function HomePage() {
     },
     [onSportsBrowserGameTeamContextSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterGameContextWebsiteTabSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterGameContextWebsiteTabSelect = (0, import_react366.useCallback)(
     (tabIndex) => {
       onSportsBrowserWebsiteTabSelect(sportsBrowserCommandCenterSelectionPaneIndex, tabIndex);
     },
     [onSportsBrowserWebsiteTabSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterMlbLiveChildSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterMlbLiveChildSectionSelect = (0, import_react366.useCallback)(
     (section) => {
       onSportsBrowserMlbLiveChildSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -232773,7 +232777,7 @@ function HomePage() {
     },
     [onSportsBrowserMlbLiveChildSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const onSportsBrowserCommandCenterMlbUpcomingChildSectionSelect = (0, import_react364.useCallback)(
+  const onSportsBrowserCommandCenterMlbUpcomingChildSectionSelect = (0, import_react366.useCallback)(
     (section) => {
       onSportsBrowserMlbUpcomingChildSectionSelect(
         sportsBrowserCommandCenterSelectionPaneIndex,
@@ -232782,19 +232786,19 @@ function HomePage() {
     },
     [onSportsBrowserMlbUpcomingChildSectionSelect, sportsBrowserCommandCenterSelectionPaneIndex]
   );
-  const browserSubmenus = showBrowserSubmenus ? /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(import_jsx_runtime359.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveSubmenu, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveLeagueSubmenu, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveSoccerSubmenu, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveFantasySubmenu, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveBettingSubmenu, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeHeadlinesWebsiteSubmenu, {})
+  const browserSubmenus = showBrowserSubmenus ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(import_jsx_runtime361.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveSubmenu, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveLeagueSubmenu, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveSoccerSubmenu, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveFantasySubmenu, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveBettingSubmenu, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeHeadlinesWebsiteSubmenu, {})
   ] }) : null;
-  const centerPaneApplicationSurface = /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  const centerPaneApplicationSurface = /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
     HomeCenterPaneApplicationSurface,
     {
       mode: centerPaneMode,
-      sportscapeContent: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      sportscapeContent: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         HomeSportscapeSurface,
         {
           feedCards: sportscapeFeedCards,
@@ -232802,27 +232806,27 @@ function HomePage() {
           onMlbInlineWorkspaceOpen: onMlbSportscapeInlineWorkspaceOpen
         }
       ),
-      browserContent: isSportsBrowserPrototype ? null : showHomeBrowserSourceCardsCenter ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      browserContent: isSportsBrowserPrototype ? null : showHomeBrowserSourceCardsCenter ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         HomeSourceCardsSurface,
         {
           onSourceArticleNavigate: onHomeSourceArticleNavigate,
           onSourceFullscreen: onHomeSourceFullscreen
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "h-full min-h-0" }),
-      operationsContent: isGrarfWebRenderer2() && isAdminMode ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(OperationsSpine, {}) : null
+      ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "h-full min-h-0" }),
+      operationsContent: isGrarfWebRenderer2() && isAdminMode ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(OperationsSpine, {}) : null
     }
   );
   const hasOperationsCenterContent = isGrarfWebRenderer2() && isAdminMode;
   const showLiveTrackerSplitPane = !activeContentOverlayId && !gameDeepLinkNotFoundId && shouldRenderHomeLiveTrackerSplitPane(centerPaneMode, hasOperationsCenterContent) && (!isCenterPaneNowContextActive || centerPaneNowPresentationMode === "terminal");
-  const centerWorkspace = isHomeOps ? /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
-    !isGrarfElectronRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  const centerWorkspace = isHomeOps ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
+    !isGrarfElectronRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
       HomeCenterPanePrimaryNav,
       {
         onSelectWorkspace: onSelectCenterPaneWorkspace,
         suppressActiveHighlight: activeContentOverlayId != null
       }
     ) : null,
-    contentOverlayTabs.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+    contentOverlayTabs.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
       EphemeralWorkspaceTabs,
       {
         tabs: contentOverlayTabs,
@@ -232832,15 +232836,15 @@ function HomePage() {
       }
     ) : null,
     !activeContentOverlayId ? browserSubmenus : null,
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "relative flex min-h-0 flex-1 flex-col overflow-hidden", children: [
-      showCenterPaneNowModeSelector ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeCenterPaneNowModeSelector, {}) : null,
-      activeContentOverlayId && !showWhipAroundCenterPane ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "relative flex min-h-0 flex-1 flex-col overflow-hidden", children: [
+      showCenterPaneNowModeSelector ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeCenterPaneNowModeSelector, {}) : null,
+      activeContentOverlayId && !showWhipAroundCenterPane ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         GuidedAttentionPanel,
         {
           paneId: "center",
           className: "relative flex min-h-0 flex-1 flex-col overflow-hidden",
-          children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "flex h-full min-h-0 min-w-0 flex-col overflow-hidden", children: shouldPresentElectronBrowserFocusWorkspace(activeContentOverlayWorkspace) && activeContentOverlayWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(import_jsx_runtime359.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "flex h-full min-h-0 min-w-0 flex-col overflow-hidden", children: shouldPresentElectronBrowserFocusWorkspace(activeContentOverlayWorkspace) && activeContentOverlayWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(import_jsx_runtime361.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
               HomeSourceFocusBackHeader,
               {
                 title: activeContentOverlayWorkspace.title,
@@ -232857,8 +232861,8 @@ function HomePage() {
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeSourceFocusWorkspace, { workspace: activeContentOverlayWorkspace })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeSourceFocusWorkspace, { workspace: activeContentOverlayWorkspace })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
             CommandWorkspaceColumn,
             {
               gameContextOnly: true,
@@ -232884,37 +232888,37 @@ function HomePage() {
             }
           ) })
         }
-      ) : showCenterPaneTimelineSurface ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeCenterPaneTimelineMount, { onClipOpen: onTimelineClipOpen }) : showLiveTrackerSplitPane ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      ) : showCenterPaneTimelineSurface ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeCenterPaneTimelineMount, { onClipOpen: onTimelineClipOpen }) : showLiveTrackerSplitPane ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         "div",
         {
           className: "relative min-h-0 flex-1 overflow-hidden",
           "data-center-pane-mode": centerPaneMode,
-          children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0"), children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeLiveTrackerSplitPane, {}) })
+          children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0"), children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeLiveTrackerSplitPane, {}) })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         GuidedAttentionPanel,
         {
           paneId: "center",
           className: "relative flex min-h-0 flex-1 flex-col overflow-hidden",
-          children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
             "div",
             {
               className: "relative min-h-0 flex-1 overflow-hidden",
               "data-center-pane-mode": centerPaneMode,
-              children: gameDeepLinkNotFoundId ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 flex-col"), children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "flex flex-1 items-center justify-center p-8 text-center text-sm text-textdim", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "max-w-md border border-dashed border-line bg-panel2/50 px-6 py-8", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("p", { className: "text-white/90", children: "Game not found" }),
-                /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("p", { className: "mt-2 text-[11px] leading-relaxed", children: [
+              children: gameDeepLinkNotFoundId ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 flex-col"), children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "flex flex-1 items-center justify-center p-8 text-center text-sm text-textdim", children: /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "max-w-md border border-dashed border-line bg-panel2/50 px-6 py-8", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("p", { className: "text-white/90", children: "Game not found" }),
+                /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("p", { className: "mt-2 text-[11px] leading-relaxed", children: [
                   "No game matches",
                   " ",
-                  /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("span", { className: "text-white/80", children: gameDeepLinkNotFoundId }),
+                  /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("span", { className: "text-white/80", children: gameDeepLinkNotFoundId }),
                   " in today's schedule."
                 ] })
-              ] }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0"), children: centerPaneApplicationSurface })
+              ] }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0"), children: centerPaneApplicationSurface })
             }
           )
         }
       ),
-      showLeagueMediaStrip && !showCenterPaneTimelineSurface ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(GuidedAttentionPanel, { paneId: "sports-clips", className: "shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      showLeagueMediaStrip && !showCenterPaneTimelineSurface ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(GuidedAttentionPanel, { paneId: "sports-clips", className: "shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         "div",
         {
           className: "shrink-0",
@@ -232922,7 +232926,7 @@ function HomePage() {
             height: socialRailTvPanelHeightPx,
             maxHeight: socialRailTvPanelHeightPx
           } : void 0,
-          children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
             CollapsibleMediaRail,
             {
               mode: clipsRailMode,
@@ -232934,20 +232938,20 @@ function HomePage() {
                   socialRailTvPanelHeightPx ? "h-full" : "max-h-[calc(11rem+1px)]"
                 ) : "relative"
               ),
-              children: clipsRailMode !== "minimized" ? clipsReady ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              children: clipsRailMode !== "minimized" ? clipsReady ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 LiveAmbientMediaStrip,
                 {
                   embedded: true,
                   railExpanded: clipsRailMode === "expanded",
                   onClipYoutube: onOpenYoutubeWorkspace
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "h-[88px] shrink-0 border-t border-line/40 bg-[#010303]/80", "aria-hidden": true }) : null
+              ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "h-[88px] shrink-0 border-t border-line/40 bg-[#010303]/80", "aria-hidden": true }) : null
             }
           )
         }
       ) }) : null
     ] })
-  ] }) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(GuidedAttentionPanel, { paneId: "center", className: "h-full min-h-0 min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  ] }) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(GuidedAttentionPanel, { paneId: "center", className: "h-full min-h-0 min-w-0", children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
     LeagueWorkspaceColumn,
     {
       tabs: wsState.tabs,
@@ -232956,8 +232960,8 @@ function HomePage() {
       onClose: (id) => dispatch({ type: "close", id })
     }
   ) });
-  const centerStack = /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  const centerStack = /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
       "div",
       {
         className: cn2(
@@ -232967,10 +232971,10 @@ function HomePage() {
         children: centerWorkspace
       }
     ),
-    HOME_CENTER_LIVE_SPORTS_TICKER_ENABLED ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(LiveSportsTicker, { onNavigate: onTickerNavigate }) : null
+    HOME_CENTER_LIVE_SPORTS_TICKER_ENABLED ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(LiveSportsTicker, { onNavigate: onTickerNavigate }) : null
   ] });
   const showSportsBrowserPrototypeTopFeed = isSportsBrowserPrototype && (isGrarfElectronRenderer() || isGrarfExtensionRenderer());
-  const sportsBrowserSidebarBottomNewsFeedInner = showSportsBrowserPrototypeTopFeed && !isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
+  const sportsBrowserSidebarBottomNewsFeedInner = showSportsBrowserPrototypeTopFeed && !isGrarfExtensionRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
     "div",
     {
       className: cn2(
@@ -232979,7 +232983,7 @@ function HomePage() {
       ),
       "data-sports-browser-prototype-left-nav-bottom-feed": true,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "min-h-0 min-w-0 flex-1", "data-sports-browser-prototype-left-nav-ticker": true, children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "min-h-0 min-w-0 flex-1", "data-sports-browser-prototype-left-nav-ticker": true, children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
           GlobalHeaderNewsTicker,
           {
             appearance: "bottomStrip",
@@ -232987,13 +232991,13 @@ function HomePage() {
             onNavigateUrl: onSportsBrowserNewsTickerNavigate
           }
         ) }),
-        isGrarfExtensionRenderer() ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
+        isGrarfExtensionRenderer() ? null : /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
           "div",
           {
             className: "flex h-11 shrink-0 items-stretch border-l border-[#0a1010]/20 bg-[#ece9e2]",
             "data-sports-browser-prototype-top-bar-ticker-controls": true,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 "button",
                 {
                   type: "button",
@@ -233007,10 +233011,10 @@ function HomePage() {
                   ),
                   "data-sports-browser-prototype-top-bar-timeline-side-pane": true,
                   "data-sports-browser-prototype-top-bar-timeline-side-pane-active": isSportsBrowserSidePaneTimelineActive ? "true" : "false",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(SportsBrowserTopBarSidePaneTimelineIcon, {})
+                  children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(SportsBrowserTopBarSidePaneTimelineIcon, {})
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 "button",
                 {
                   type: "button",
@@ -233024,7 +233028,7 @@ function HomePage() {
                   ),
                   "data-sports-browser-prototype-top-bar-timeline-full-screen": true,
                   "data-sports-browser-prototype-top-bar-timeline-full-screen-active": isSportsBrowserFullScreenTimelineActive ? "true" : "false",
-                  children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(SportsBrowserTopBarFullScreenTimelineIcon, {})
+                  children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(SportsBrowserTopBarFullScreenTimelineIcon, {})
                 }
               )
             ]
@@ -233034,8 +233038,8 @@ function HomePage() {
     }
   ) : null;
   const grarfExtensionSidePanelOnlyHost = isGrarfExtensionRenderer();
-  const sportsBrowserSidebarBottomNewsFeed = sportsBrowserSidebarBottomNewsFeedInner == null ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(import_jsx_runtime359.Fragment, { children: [
-    grarfExtensionSidePanelOnlyHost && extensionSidePanelActiveSection === "browse" ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  const sportsBrowserSidebarBottomNewsFeed = sportsBrowserSidebarBottomNewsFeedInner == null ? null : /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(import_jsx_runtime361.Fragment, { children: [
+    grarfExtensionSidePanelOnlyHost && extensionSidePanelActiveSection === "browse" ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
       SportsBrowserPrototypeExtensionSidebarGameNavStrip,
       {
         navigationMode: sportsBrowserUpDownNavEffectiveMode,
@@ -233056,15 +233060,15 @@ function HomePage() {
     ) : null,
     sportsBrowserSidebarBottomNewsFeedInner
   ] });
-  const homeLayout = /* @__PURE__ */ (0, import_jsx_runtime359.jsx)("div", { className: "relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404] text-[#d7eeee]", children: isSportsBrowserPrototype ? /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)(
+  const homeLayout = /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404] text-[#d7eeee]", children: isSportsBrowserPrototype ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
     "div",
     {
       className: "relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
       "data-sports-browser-prototype-shell": true,
       "data-grarf-extension-side-panel-only": grarfExtensionSidePanelOnlyHost ? "" : void 0,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
-          grarfExtensionSidePanelOnlyHost ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
+          grarfExtensionSidePanelOnlyHost ? null : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
             SportsBrowserPrototypeAddressBar,
             {
               paneCount: sportsBrowserSplitPaneCount,
@@ -233094,8 +233098,8 @@ function HomePage() {
               onAddTab: onAddSportsBrowserTab
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 overflow-hidden", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 overflow-hidden", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
               SportsBrowserPrototypeLeftNav,
               {
                 onOpenUrl: onSportsBrowserOpenUrl,
@@ -233140,14 +233144,14 @@ function HomePage() {
                 onTemporaryNavContentGameDestinationSelect: onSportsBrowserTemporaryNavContentGameDestinationSelect
               }
             ),
-            grarfExtensionSidePanelOnlyHost ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsxs)("div", { className: "relative flex min-h-0 min-w-0 flex-1 overflow-hidden", children: [
-              showSportsBrowserMainTimelineContent ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+            grarfExtensionSidePanelOnlyHost ? null : /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "relative flex min-h-0 min-w-0 flex-1 overflow-hidden", children: [
+              showSportsBrowserMainTimelineContent ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 HomeCenterPaneTimelineMount,
                 {
                   onClipOpen: onTimelineClipOpen,
                   className: "h-full min-h-0 min-w-0 flex-1"
                 }
-              ) : showSportsBrowserPrototypeCommandCenterWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              ) : showSportsBrowserPrototypeCommandCenterWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 SportsBrowserPrototypeCommandCenterWorkspace,
                 {
                   primary: commandCenterLayout.primary,
@@ -233172,7 +233176,7 @@ function HomePage() {
                   splitPaneLeftWidthRatio: sportsBrowserSplitPaneLeftWidthRatio,
                   className: "min-h-0 min-w-0 flex-1"
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 SportsBrowserPrototypeBrowserWorkspace,
                 {
                   paneStates: sportsBrowserPaneStates,
@@ -233197,7 +233201,7 @@ function HomePage() {
                 },
                 activeSportsBrowserTabId
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 SportsBrowserPrototypeTerminalFeed,
                 {
                   activeUrl: sportsBrowserActivePaneUrl,
@@ -233205,7 +233209,7 @@ function HomePage() {
                   className: cn2(!sportsBrowserTerminalFeedOpen && "hidden")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
                 SportsBrowserPrototypeUpDownNavControl,
                 {
                   navigationMode: sportsBrowserUpDownNavMode,
@@ -233228,7 +233232,7 @@ function HomePage() {
             ] })
           ] })
         ] }),
-        sportsBrowserWatchPicker ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+        sportsBrowserWatchPicker ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
           WatchOptionsModal,
           {
             game: sportsBrowserWatchPicker.game,
@@ -233237,7 +233241,7 @@ function HomePage() {
             onSelect: onSportsBrowserWatchOptionChosen
           }
         ) : null,
-        isGrarfElectronRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+        isGrarfElectronRenderer() ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
           "button",
           {
             type: "button",
@@ -233250,21 +233254,21 @@ function HomePage() {
         ) : null
       ]
     }
-  ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+  ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
     WorkspacePaneLayout,
     {
       layoutId: "home",
       leftLabel: "Games",
-      leftHeader: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(GamesSpineCommandBriefingHeader, {}),
+      leftHeader: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(GamesSpineCommandBriefingHeader, {}),
       rightLabel: "Signals",
-      left: useHomeDesktopObjectsSpineMigration ? showCatchUpSportscapeLeagueIndexColumn ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeDesktopObjectsSpineCatchUpLeagueIndexColumn, { feedCards: sportscapeFeedCards }) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      left: useHomeDesktopObjectsSpineMigration ? showCatchUpSportscapeLeagueIndexColumn ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeDesktopObjectsSpineCatchUpLeagueIndexColumn, { feedCards: sportscapeFeedCards }) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         HomeDesktopObjectsSpineCombinedColumn,
         {
           selectedId: spineSelectedId,
           onSelectGame,
           watchDispatch
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      ) : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         HomeContextColumn,
         {
           hostedInPaneLayout: true,
@@ -233274,12 +233278,12 @@ function HomePage() {
         }
       ),
       center: centerStack,
-      right: showCenterPaneTimelineSurface ? null : /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+      right: showCenterPaneTimelineSurface ? null : /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
         GuidedAttentionPanel,
         {
           paneId: "right",
           className: "flex h-full min-h-0 w-full min-w-0 flex-col",
-          children: /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
             HomeRightRail,
             {
               activeGameId: socialRailActiveGameId,
@@ -233300,7 +233304,7 @@ function HomePage() {
       )
     }
   ) });
-  return /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(HomeActiveLeagueProvider, { children: showCatchUpSportscapeLeagueIndexColumn ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(SportscapeCatchUpLeagueNavProvider, { feedCards: sportscapeFeedCards, children: useHomeDesktopObjectsSpineMigration ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(MainMenuLeagueSearchProvider, { children: homeLayout }) : homeLayout }) : useHomeDesktopObjectsSpineMigration ? /* @__PURE__ */ (0, import_jsx_runtime359.jsx)(MainMenuLeagueSearchProvider, { children: homeLayout }) : homeLayout });
+  return /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(HomeActiveLeagueProvider, { children: showCatchUpSportscapeLeagueIndexColumn ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(SportscapeCatchUpLeagueNavProvider, { feedCards: sportscapeFeedCards, children: useHomeDesktopObjectsSpineMigration ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(MainMenuLeagueSearchProvider, { children: homeLayout }) : homeLayout }) : useHomeDesktopObjectsSpineMigration ? /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(MainMenuLeagueSearchProvider, { children: homeLayout }) : homeLayout });
 }
 
 // ../grarf/desktop/src/pages/LeagueDirectoryRoutePage.tsx
@@ -233308,13 +233312,13 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/navigation/LeagueWorkspaceWebRouteGate.tsx
 init_define_import_meta_env();
-var import_react365 = __toESM(require_react(), 1);
-var import_jsx_runtime360 = __toESM(require_jsx_runtime(), 1);
+var import_react367 = __toESM(require_react(), 1);
+var import_jsx_runtime362 = __toESM(require_jsx_runtime(), 1);
 function LeagueWorkspaceWebRouteGate({ hubId }) {
-  (0, import_react365.useEffect)(() => {
+  (0, import_react367.useEffect)(() => {
     openCanonicalLeagueWorkspaceFromMainMenu(hubId);
   }, [hubId]);
-  return /* @__PURE__ */ (0, import_jsx_runtime360.jsx)(Navigate, { to: "/", replace: true });
+  return /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(Navigate, { to: "/", replace: true });
 }
 
 // ../grarf/desktop/src/pages/LeagueDirectoryRoutePage.tsx
@@ -233322,12 +233326,12 @@ init_isGrarfWebRenderer();
 
 // ../grarf/desktop/src/pages/DirectoryLeaguePage.tsx
 init_define_import_meta_env();
-var import_react367 = __toESM(require_react(), 1);
+var import_react369 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeaguePageHeader.tsx
 init_define_import_meta_env();
-var import_react366 = __toESM(require_react(), 1);
-var import_jsx_runtime361 = __toESM(require_jsx_runtime(), 1);
+var import_react368 = __toESM(require_react(), 1);
+var import_jsx_runtime363 = __toESM(require_jsx_runtime(), 1);
 var PRIMARY_NAV = [
   { id: "home", label: "HOME" },
   { id: "games", label: "GAMES" },
@@ -233373,9 +233377,9 @@ function LeaguePageHeader({
   onSubNavSelect
 }) {
   const layout = useWorkspaceLayoutStore(selectPaneLayout(layoutId));
-  const [internalTab, setInternalTab] = (0, import_react366.useState)("home");
-  const [internalSubTab, setInternalSubTab] = (0, import_react366.useState)(null);
-  const [logoFailed, setLogoFailed] = (0, import_react366.useState)(false);
+  const [internalTab, setInternalTab] = (0, import_react368.useState)("home");
+  const [internalSubTab, setInternalSubTab] = (0, import_react368.useState)(null);
+  const [logoFailed, setLogoFailed] = (0, import_react368.useState)(false);
   const controlled = onPrimarySelect !== void 0;
   const activeTab = controlled ? activePrimaryId ?? "home" : internalTab;
   const activeSubTab = controlled ? activeSubNavId ?? null : internalSubTab;
@@ -233397,21 +233401,21 @@ function LeaguePageHeader({
       setInternalSubTab((prev) => prev === id ? null : id);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)(
     "div",
     {
       className: "shrink-0 border-b border-line bg-[#020707]/95 font-mono",
       role: "navigation",
       "aria-label": `${league2} league navigation`,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "flex h-7 items-stretch", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)("div", { className: "flex h-7 items-stretch", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)(
             "div",
             {
               className: "flex shrink-0 items-center gap-1.5 border-r border-line/50 px-2",
               style: { width: identityWidth },
               children: [
-                logoUrl && !logoFailed && /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
+                logoUrl && !logoFailed && /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
                   "img",
                   {
                     src: logoUrl,
@@ -233429,18 +233433,18 @@ function LeaguePageHeader({
                     "aria-hidden": true
                   }
                 ),
-                !layout.leftCollapsed && /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("span", { className: "truncate text-[10px] font-semibold tracking-[0.18em] text-white", children: league2 })
+                !layout.leftCollapsed && /* @__PURE__ */ (0, import_jsx_runtime363.jsx)("span", { className: "truncate text-[10px] font-semibold tracking-[0.18em] text-white", children: league2 })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
             "nav",
             {
               className: "flex min-w-0 flex-1 items-stretch overflow-x-auto",
               "aria-label": "League sections",
               children: PRIMARY_NAV.map(({ id, label }) => {
                 const active2 = activeTab === id;
-                return /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
                   "button",
                   {
                     type: "button",
@@ -233457,15 +233461,15 @@ function LeaguePageHeader({
               })
             }
           ),
-          liveCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "flex shrink-0 items-center gap-1.5 border-l border-line/50 px-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("span", { className: "h-1.5 w-1.5 shrink-0 animate-live-pulse rounded-full bg-redsys", "aria-hidden": true }),
-            /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("span", { className: "text-[9px] tracking-[0.14em] text-redsys", children: [
+          liveCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)("div", { className: "flex shrink-0 items-center gap-1.5 border-l border-line/50 px-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime363.jsx)("span", { className: "h-1.5 w-1.5 shrink-0 animate-live-pulse rounded-full bg-redsys", "aria-hidden": true }),
+            /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)("span", { className: "text-[9px] tracking-[0.14em] text-redsys", children: [
               liveCount,
               " LIVE"
             ] })
           ] }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
           "div",
           {
             className: cn2(
@@ -233473,11 +233477,11 @@ function LeaguePageHeader({
               hasSubNav ? "max-h-6 opacity-100 duration-150" : "max-h-0 opacity-0 duration-120"
             ),
             "aria-hidden": !hasSubNav,
-            children: /* @__PURE__ */ (0, import_jsx_runtime361.jsxs)("div", { className: "flex h-6 items-stretch border-t border-line/20", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("div", { className: "shrink-0 border-r border-line/20", style: { width: identityWidth } }),
-              /* @__PURE__ */ (0, import_jsx_runtime361.jsx)("nav", { className: "flex min-w-0 flex-1 items-stretch overflow-x-auto px-1", "aria-label": "Section sub-navigation", children: (subNavItems ?? []).map(({ id, label }) => {
+            children: /* @__PURE__ */ (0, import_jsx_runtime363.jsxs)("div", { className: "flex h-6 items-stretch border-t border-line/20", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime363.jsx)("div", { className: "shrink-0 border-r border-line/20", style: { width: identityWidth } }),
+              /* @__PURE__ */ (0, import_jsx_runtime363.jsx)("nav", { className: "flex min-w-0 flex-1 items-stretch overflow-x-auto px-1", "aria-label": "Section sub-navigation", children: (subNavItems ?? []).map(({ id, label }) => {
                 const active2 = activeSubTab === id;
-                return /* @__PURE__ */ (0, import_jsx_runtime361.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
                   "button",
                   {
                     type: "button",
@@ -233604,34 +233608,34 @@ function isDirectoryLeagueCategoryId(id) {
 }
 
 // ../grarf/desktop/src/pages/DirectoryLeaguePage.tsx
-var import_jsx_runtime362 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime364 = __toESM(require_jsx_runtime(), 1);
 function DirectoryLeaguePage({ item }) {
   const navigate = useNavigate();
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react367.useState)("home");
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react369.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react367.useState)(() => defaultDirectoryLeagueNavState(item.id));
-  const [overlay, dispatchOverlay] = (0, import_react367.useReducer)(
+  const [nav, setNav] = (0, import_react369.useState)(() => defaultDirectoryLeagueNavState(item.id));
+  const [overlay, dispatchOverlay] = (0, import_react369.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const openUrlWorkspaceTab = (0, import_react367.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react369.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  (0, import_react367.useEffect)(() => {
+  (0, import_react369.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const activeWorkspace = (0, import_react367.useMemo)(
+  const activeWorkspace = (0, import_react369.useMemo)(
     () => directoryLeagueBuiltinWorkspace(item.id, nav),
     [item.id, nav]
   );
-  const statusLabel = (0, import_react367.useMemo)(
+  const statusLabel = (0, import_react369.useMemo)(
     () => directoryLeagueWorkspaceStatusLabel(
       item.id,
       nav,
@@ -233639,14 +233643,14 @@ function DirectoryLeaguePage({ item }) {
     ),
     [item.id, nav, overlay.activeId, overlay.tabs]
   );
-  const subnavItems = (0, import_react367.useMemo)(
+  const subnavItems = (0, import_react369.useMemo)(
     () => directoryLeagueSubnavForCategory(item.id, nav.categoryId),
     [item.id, nav.categoryId]
   );
-  const clearOverlayToBuiltin = (0, import_react367.useCallback)(() => {
+  const clearOverlayToBuiltin = (0, import_react369.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react367.useCallback)(
+  const onCategorySelect = (0, import_react369.useCallback)(
     (id) => {
       if (!isDirectoryLeagueCategoryId(id)) return;
       setNav((prev) => ({
@@ -233657,14 +233661,14 @@ function DirectoryLeaguePage({ item }) {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react367.useCallback)(
+  const onSubnavSelect = (0, import_react369.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
     },
     [clearOverlayToBuiltin]
   );
-  const headerActivePrimaryId = (0, import_react367.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react369.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -233675,7 +233679,7 @@ function DirectoryLeaguePage({ item }) {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react367.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react369.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -233696,14 +233700,14 @@ function DirectoryLeaguePage({ item }) {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react367.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react369.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onTickerNavigate = (0, import_react367.useCallback)(
+  const onTickerNavigate = (0, import_react369.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -233728,8 +233732,8 @@ function DirectoryLeaguePage({ item }) {
     },
     [item.id, item.label, navigate]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime362.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime364.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(
       LeaguePageHeader,
       {
         league: item.label,
@@ -233742,20 +233746,20 @@ function DirectoryLeaguePage({ item }) {
         onSubNavSelect: onHeaderSubNavSelect
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(
       WorkspacePaneLayout,
       {
         layoutId: "league",
         leftLabel: "Games",
-        left: /* @__PURE__ */ (0, import_jsx_runtime362.jsxs)("div", { className: "flex h-full min-h-0 flex-col overflow-hidden bg-[#020404] font-mono", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime362.jsx)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime362.jsxs)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: [
+        left: /* @__PURE__ */ (0, import_jsx_runtime364.jsxs)("div", { className: "flex h-full min-h-0 flex-col overflow-hidden bg-[#020404] font-mono", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime364.jsx)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime364.jsxs)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: [
             item.label,
             " \xB7 OPERATIONS"
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime362.jsx)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-3", children: /* @__PURE__ */ (0, import_jsx_runtime362.jsx)("p", { className: "text-[9px] leading-relaxed tracking-[0.12em] text-textdim/70", children: "Games spine will populate when league ingest is connected." }) })
+          /* @__PURE__ */ (0, import_jsx_runtime364.jsx)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-3", children: /* @__PURE__ */ (0, import_jsx_runtime364.jsx)("p", { className: "text-[9px] leading-relaxed tracking-[0.12em] text-textdim/70", children: "Games spine will populate when league ingest is connected." }) })
         ] }),
-        center: showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(LeagueHomePageLayout, { league: item.label }) : /* @__PURE__ */ (0, import_jsx_runtime362.jsxs)("div", { className: "grid h-full min-h-0 min-w-0 grid-rows-[minmax(0,1fr)_auto]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(
+        center: showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(LeagueHomePageLayout, { league: item.label }) : /* @__PURE__ */ (0, import_jsx_runtime364.jsxs)("div", { className: "grid h-full min-h-0 min-w-0 grid-rows-[minmax(0,1fr)_auto]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(
             CommandWorkspaceColumn,
             {
               categories: LEAGUE_BOARD_CATEGORIES,
@@ -233773,7 +233777,7 @@ function DirectoryLeaguePage({ item }) {
               gameContextOnly: true
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime362.jsx)(LiveSportsTicker, { onNavigate: onTickerNavigate })
+          /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(LiveSportsTicker, { onNavigate: onTickerNavigate })
         ] })
       }
     )
@@ -233782,14 +233786,14 @@ function DirectoryLeaguePage({ item }) {
 
 // ../grarf/desktop/src/pages/LeagueBoardPage.tsx
 init_define_import_meta_env();
-var import_react374 = __toESM(require_react(), 1);
+var import_react376 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeagueGamesContextColumn.tsx
 init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingModule.tsx
 init_define_import_meta_env();
-var import_react371 = __toESM(require_react(), 1);
+var import_react373 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandBriefing/buildCommandBriefingGamePool.ts
 init_define_import_meta_env();
@@ -233902,14 +233906,14 @@ function selectBriefingGames(games, bundle, dateKey, _fallbacks = {}, leagueScop
 
 // ../grarf/desktop/src/hooks/useScheduleCacheForSelectedDate.ts
 init_define_import_meta_env();
-var import_react368 = __toESM(require_react(), 1);
+var import_react370 = __toESM(require_react(), 1);
 function useScheduleCacheForSelectedDate(selectedDate) {
   const byDate = useScheduleCacheStore((s2) => s2.byDate);
   const loadingByDate = useScheduleCacheStore((s2) => s2.loadingByDate);
   const setScheduleSlate = useScheduleCacheStore((s2) => s2.setScheduleSlate);
   const setLoading = useScheduleCacheStore((s2) => s2.setLoading);
   const setError = useScheduleCacheStore((s2) => s2.setError);
-  (0, import_react368.useEffect)(() => {
+  (0, import_react370.useEffect)(() => {
     const api = window.grarf?.gamesFetchScheduleSlate;
     if (!api) return;
     let cancelled = false;
@@ -234046,7 +234050,7 @@ function logCommandBriefingMetadataStyling() {
 }
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingCompactItemRow.tsx
-var import_jsx_runtime363 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime365 = __toESM(require_jsx_runtime(), 1);
 function CommandBriefingCompactItemRow({ game, onSelectGame }) {
   const navigate = useNavigate();
   const line = formatCommandBriefingCompactLine(game, resolveCommandBriefingLeagueLabel(game));
@@ -234057,7 +234061,7 @@ function CommandBriefingCompactItemRow({ game, onSelectGame }) {
     }
     navigate(`/game/${encodeURIComponent(game.id)}`);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime363.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime365.jsx)(
     "div",
     {
       role: "button",
@@ -234073,14 +234077,14 @@ function CommandBriefingCompactItemRow({ game, onSelectGame }) {
         "group w-full min-w-0 border-b border-line/40 px-2 py-1 text-left transition",
         "cursor-pointer hover:bg-[#0a1212]/90"
       ),
-      children: /* @__PURE__ */ (0, import_jsx_runtime363.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: line })
+      children: /* @__PURE__ */ (0, import_jsx_runtime365.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: line })
     }
   );
 }
 
 // ../grarf/desktop/src/components/commandBriefing/DemoHomeCommandBriefingPanel.tsx
 init_define_import_meta_env();
-var import_react369 = __toESM(require_react(), 1);
+var import_react371 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/data/demoHomeCommandBriefing.ts
 init_define_import_meta_env();
@@ -234147,7 +234151,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingGameCard.tsx
 init_define_import_meta_env();
-var import_jsx_runtime364 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime366 = __toESM(require_jsx_runtime(), 1);
 function CommandBriefingGameCard({
   leagueLabel,
   game,
@@ -234160,7 +234164,7 @@ function CommandBriefingGameCard({
   homeTeamLabel,
   className
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime364.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime366.jsx)(
     GamesSpineUnifiedGameCard,
     {
       leagueLabel,
@@ -234179,13 +234183,13 @@ function CommandBriefingGameCard({
 }
 
 // ../grarf/desktop/src/components/commandBriefing/DemoHomeCommandBriefingRow.tsx
-var import_jsx_runtime365 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime367 = __toESM(require_jsx_runtime(), 1);
 function demoMarkLabel(mark) {
   return mark.name.trim().toUpperCase();
 }
 function DemoHomeCommandBriefingRow({ card }) {
   if (card.kind === "teams") {
-    return /* @__PURE__ */ (0, import_jsx_runtime365.jsx)("div", { className: cn2(gamesSpineCardPanelSurfaceClass(), "w-full min-w-0 text-left"), children: /* @__PURE__ */ (0, import_jsx_runtime365.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime367.jsx)("div", { className: cn2(gamesSpineCardPanelSurfaceClass(), "w-full min-w-0 text-left"), children: /* @__PURE__ */ (0, import_jsx_runtime367.jsx)(
       CommandBriefingGameCard,
       {
         leagueLabel: card.title,
@@ -234197,9 +234201,9 @@ function DemoHomeCommandBriefingRow({ card }) {
       }
     ) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime365.jsx)("div", { className: cn2(gamesSpineCardPanelSurfaceClass(), "w-full min-w-0 text-left"), children: /* @__PURE__ */ (0, import_jsx_runtime365.jsxs)("div", { className: "flex min-w-0 flex-col gap-2", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime365.jsx)("div", { className: "text-[8px] uppercase leading-none tracking-[0.22em] text-[#4a6666]", children: card.title }),
-    card.matchups.map((matchup, index2) => /* @__PURE__ */ (0, import_jsx_runtime365.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime365.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime367.jsx)("div", { className: cn2(gamesSpineCardPanelSurfaceClass(), "w-full min-w-0 text-left"), children: /* @__PURE__ */ (0, import_jsx_runtime367.jsxs)("div", { className: "flex min-w-0 flex-col gap-2", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime367.jsx)("div", { className: "text-[8px] uppercase leading-none tracking-[0.22em] text-[#4a6666]", children: card.title }),
+    card.matchups.map((matchup, index2) => /* @__PURE__ */ (0, import_jsx_runtime367.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime367.jsx)(
       CommandBriefingGameCard,
       {
         leagueLabel: index2 === 0 ? "MATCH" : `MATCH ${index2 + 1}`,
@@ -234226,25 +234230,25 @@ function formatDemoHomeCommandBriefingCompactLine(card) {
 }
 
 // ../grarf/desktop/src/components/commandBriefing/DemoHomeCommandBriefingPanel.tsx
-var import_jsx_runtime366 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime368 = __toESM(require_jsx_runtime(), 1);
 function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
   const items = DEMO_HOME_COMMAND_BRIEFING_CARDS;
-  const [compactExpanded, setCompactExpanded] = (0, import_react369.useState)(false);
+  const [compactExpanded, setCompactExpanded] = (0, import_react371.useState)(false);
   const isCompactMode = briefingDisplayMode === "compact";
   const showCompactList = isCompactMode && compactExpanded;
   const briefingCount = items.length;
-  return /* @__PURE__ */ (0, import_jsx_runtime366.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)(
     "section",
     {
       className: "border-b border-line/70 bg-[#020506]/95 font-mono",
       "aria-label": "Command briefing",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime366.jsxs)("header", { className: "flex items-center justify-between gap-2 border-b border-line/50 px-2 py-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime366.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "text-[9px] tracking-[0.22em] text-cyansys/85", children: isCompactMode ? `COMMAND BRIEFING (${briefingCount})` : "COMMAND BRIEFING" }),
-            /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "mt-0.5 h-px w-full bg-line/60", "aria-hidden": true })
+        /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("header", { className: "flex items-center justify-between gap-2 border-b border-line/50 px-2 py-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "text-[9px] tracking-[0.22em] text-cyansys/85", children: isCompactMode ? `COMMAND BRIEFING (${briefingCount})` : "COMMAND BRIEFING" }),
+            /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "mt-0.5 h-px w-full bg-line/60", "aria-hidden": true })
           ] }),
-          showCompactList && briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime366.jsx)(
+          showCompactList && briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
             "button",
             {
               type: "button",
@@ -234255,16 +234259,16 @@ function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
             }
           ) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "px-0 py-0", children: isCompactMode ? showCompactList ? items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime366.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-0 py-0", children: isCompactMode ? showCompactList ? items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
           "div",
           {
             className: "w-full min-w-0 border-b border-line/40 px-2 py-1 text-left",
-            children: /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: formatDemoHomeCommandBriefingCompactLine(item) })
+            children: /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: formatDemoHomeCommandBriefingCompactLine(item) })
           },
           item.id
-        )) : /* @__PURE__ */ (0, import_jsx_runtime366.jsxs)(import_jsx_runtime366.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "w-full min-w-0 border-b border-line/40 px-2 py-1 text-left", children: /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: formatDemoHomeCommandBriefingCompactLine(items[0]) }) }),
-          briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: "px-2 pb-2", children: /* @__PURE__ */ (0, import_jsx_runtime366.jsx)(
+        )) : /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)(import_jsx_runtime368.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "w-full min-w-0 border-b border-line/40 px-2 py-1 text-left", children: /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "truncate text-[10px] leading-snug tracking-wide text-white/95", children: formatDemoHomeCommandBriefingCompactLine(items[0]) }) }),
+          briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-2 pb-2", children: /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
             "button",
             {
               type: "button",
@@ -234274,7 +234278,7 @@ function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
               children: "[ EXPAND ]"
             }
           ) }) : null
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime366.jsx)("div", { className: cn2(GAMES_SPINE_CARD_LIST_CLASS, "px-2 py-2"), children: items.map((card) => /* @__PURE__ */ (0, import_jsx_runtime366.jsx)(DemoHomeCommandBriefingRow, { card }, card.id)) }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: cn2(GAMES_SPINE_CARD_LIST_CLASS, "px-2 py-2"), children: items.map((card) => /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(DemoHomeCommandBriefingRow, { card }, card.id)) }) })
       ]
     }
   );
@@ -234282,7 +234286,7 @@ function DemoHomeCommandBriefingPanel({ briefingDisplayMode = "expanded" }) {
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingItemRow.tsx
 init_define_import_meta_env();
-var import_react370 = __toESM(require_react(), 1);
+var import_react372 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/commandBriefing/commandBriefingLayout.ts
 init_define_import_meta_env();
@@ -234302,7 +234306,7 @@ function logCommandBriefingLayoutHierarchyAdjusted() {
 }
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingItemRow.tsx
-var import_jsx_runtime367 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime369 = __toESM(require_jsx_runtime(), 1);
 function CommandBriefingItemRow({
   game,
   briefingText: _briefingText,
@@ -234324,7 +234328,7 @@ function CommandBriefingItemRow({
     }
     navigate(`/game/${encodeURIComponent(gameId)}`);
   };
-  (0, import_react370.useEffect)(() => {
+  (0, import_react372.useEffect)(() => {
     logCommandBriefingLeagueLabel(leagueLabel);
     logCommandBriefingMetadataStyling();
     logCommandBriefingLayoutAligned();
@@ -234335,7 +234339,7 @@ function CommandBriefingItemRow({
     }
   }, [canonicalGame, canonicalGame.status, showWatchLive, leagueLabel]);
   if (bestGameRightNowFeatured) {
-    return /* @__PURE__ */ (0, import_jsx_runtime367.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime369.jsx)(
       BestGameRightNowSection,
       {
         result: bestGameRightNowFeatured,
@@ -234346,7 +234350,7 @@ function CommandBriefingItemRow({
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime367.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime369.jsx)(
     "div",
     {
       role: "button",
@@ -234363,7 +234367,7 @@ function CommandBriefingItemRow({
         "group w-full min-w-0 cursor-pointer text-left"
       ),
       "data-command-briefing-item": "",
-      children: /* @__PURE__ */ (0, import_jsx_runtime367.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime369.jsx)(
         CommandBriefingGameCard,
         {
           ...card,
@@ -234380,7 +234384,7 @@ function CommandBriefingItemRow({
 }
 
 // ../grarf/desktop/src/components/commandBriefing/CommandBriefingModule.tsx
-var import_jsx_runtime368 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime370 = __toESM(require_jsx_runtime(), 1);
 function CommandBriefingExpandedList({
   ranked,
   selectedDate,
@@ -234391,15 +234395,15 @@ function CommandBriefingExpandedList({
   bestGameRightNow,
   selectedId
 }) {
-  const briefingGameIds = (0, import_react371.useMemo)(() => ranked.map(({ game }) => game.id), [ranked]);
+  const briefingGameIds = (0, import_react373.useMemo)(() => ranked.map(({ game }) => game.id), [ranked]);
   const featuredBestGame = resolveBestGameRightNowFeaturedInBriefing(
     bestGameRightNow,
     briefingGameIds
   );
   if (ranked.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-2 py-3 text-[9px] leading-relaxed text-textdim/80", children: editMode ? `Set narrative + priority (1\u201310) on game cards below for ${selectedLabel.toLowerCase()}.` : `No ranked briefing items for ${selectedLabel.toLowerCase()}.` });
+    return /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "px-2 py-3 text-[9px] leading-relaxed text-textdim/80", children: editMode ? `Set narrative + priority (1\u201310) on game cards below for ${selectedLabel.toLowerCase()}.` : `No ranked briefing items for ${selectedLabel.toLowerCase()}.` });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: cn2(GAMES_SPINE_CARD_LIST_CLASS, "px-2 py-2"), children: ranked.map(({ game, narrative }) => /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: cn2(GAMES_SPINE_CARD_LIST_CLASS, "px-2 py-2"), children: ranked.map(({ game, narrative }) => /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
     CommandBriefingItemRow,
     {
       game,
@@ -234414,9 +234418,9 @@ function CommandBriefingExpandedList({
 }
 function CommandBriefingModule(props) {
   if (!props.league && isDemoDataModeEnabled()) {
-    return /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(DemoHomeCommandBriefingPanel, { briefingDisplayMode: props.briefingDisplayMode });
+    return /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(DemoHomeCommandBriefingPanel, { briefingDisplayMode: props.briefingDisplayMode });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(CommandBriefingModuleProduction, { ...props });
+  return /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(CommandBriefingModuleProduction, { ...props });
 }
 function CommandBriefingModuleProduction({
   league: league2,
@@ -234437,10 +234441,10 @@ function CommandBriefingModuleProduction({
   const liveLeagues = useLiveGamesStore((s2) => s2.leagues);
   const scheduleByDate = useScheduleCacheStore((s2) => s2.byDate);
   const persistedSnapshots = useBriefingPersistenceFallbackStore((s2) => s2.snapshots);
-  const [fallbacks, setFallbacks] = (0, import_react371.useState)({});
+  const [fallbacks, setFallbacks] = (0, import_react373.useState)({});
   useScheduleCacheForSelectedDate(selectedDate);
-  const dateOptions = (0, import_react371.useMemo)(() => getBriefingDateOptions(), []);
-  (0, import_react371.useEffect)(() => {
+  const dateOptions = (0, import_react373.useMemo)(() => getBriefingDateOptions(), []);
+  (0, import_react373.useEffect)(() => {
     const api = window.grarf?.commandBriefingGetPersistence;
     if (!api) {
       setFallbacks(persistedSnapshots);
@@ -234454,7 +234458,7 @@ function CommandBriefingModuleProduction({
       setFallbacks(persistedSnapshots);
     });
   }, [persistedSnapshots]);
-  const poolInput = (0, import_react371.useMemo)(
+  const poolInput = (0, import_react373.useMemo)(
     () => ({
       liveLeagues,
       scheduleByDate,
@@ -234464,11 +234468,11 @@ function CommandBriefingModuleProduction({
     }),
     [liveLeagues, scheduleByDate, selectedDate, league2]
   );
-  const briefingGamePool = (0, import_react371.useMemo)(
+  const briefingGamePool = (0, import_react373.useMemo)(
     () => buildCommandBriefingGamePool(poolInput),
     [poolInput]
   );
-  (0, import_react371.useEffect)(() => {
+  (0, import_react373.useEffect)(() => {
     const updates = {};
     for (const game of briefingGamePool) {
       const priority = resolveBriefingPriority(game, bundle, selectedDate);
@@ -234488,17 +234492,17 @@ function CommandBriefingModuleProduction({
       return changed ? next : prev;
     });
   }, [briefingGamePool, bundle, selectedDate]);
-  const mergedFallbacks = (0, import_react371.useMemo)(
+  const mergedFallbacks = (0, import_react373.useMemo)(
     () => ({ ...persistedSnapshots, ...fallbacks }),
     [persistedSnapshots, fallbacks]
   );
-  const scopedFallbacks = (0, import_react371.useMemo)(() => {
+  const scopedFallbacks = (0, import_react373.useMemo)(() => {
     if (!league2) return mergedFallbacks;
     return Object.fromEntries(
       Object.entries(mergedFallbacks).filter(([, snap]) => snap.league === league2)
     );
   }, [mergedFallbacks, league2]);
-  const ranked = (0, import_react371.useMemo)(
+  const ranked = (0, import_react373.useMemo)(
     () => selectBriefingGames(
       briefingGamePool,
       bundle,
@@ -234508,11 +234512,11 @@ function CommandBriefingModuleProduction({
     ),
     [briefingGamePool, bundle, selectedDate, scopedFallbacks, league2]
   );
-  const displayRanked = (0, import_react371.useMemo)(
+  const displayRanked = (0, import_react373.useMemo)(
     () => resolveCommandBriefingDisplayRankedGames(ranked, bestGameRightNow),
     [ranked, bestGameRightNow]
   );
-  (0, import_react371.useEffect)(() => {
+  (0, import_react373.useEffect)(() => {
     if (!onBestGameRightNowBriefingOverlapChange) return;
     if (!bestGameRightNow) {
       onBestGameRightNowBriefingOverlapChange(false);
@@ -234523,15 +234527,15 @@ function CommandBriefingModuleProduction({
     );
   }, [bestGameRightNow, ranked, onBestGameRightNowBriefingOverlapChange]);
   const selectedLabel = dateOptions.find((o2) => o2.key === selectedDate)?.label ?? "TODAY";
-  const [watchPicker, setWatchPicker] = (0, import_react371.useState)(
+  const [watchPicker, setWatchPicker] = (0, import_react373.useState)(
     null
   );
-  const [compactExpanded, setCompactExpanded] = (0, import_react371.useState)(false);
+  const [compactExpanded, setCompactExpanded] = (0, import_react373.useState)(false);
   const isCompactMode = briefingDisplayMode === "compact";
   const showCompactList = isCompactMode && compactExpanded;
   const briefingCount = ranked.length;
   const firstRankedGame = displayRanked[0]?.game;
-  const onWatchLive = (0, import_react371.useCallback)((gameId) => {
+  const onWatchLive = (0, import_react373.useCallback)((gameId) => {
     const game = findGamesSpineGameForWatchLive(gameId);
     if (!game || !gameHasHomeSpineWatchLive(game)) return;
     logWatchLiveLaunch(game);
@@ -234547,7 +234551,7 @@ function CommandBriefingModuleProduction({
       setWatchPicker({ game: result.game, options: result.options });
     }
   }, []);
-  const onWatchOptionChosen = (0, import_react371.useCallback)(
+  const onWatchOptionChosen = (0, import_react373.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, watchDispatch ?? (() => {
@@ -234556,7 +234560,7 @@ function CommandBriefingModuleProduction({
     },
     [watchPicker, watchDispatch]
   );
-  (0, import_react371.useEffect)(() => {
+  (0, import_react373.useEffect)(() => {
     const tick = () => {
       const resolved = resolveActiveBriefingDateKey(selectedDate);
       if (resolved !== selectedDate) setSelectedDate(resolved);
@@ -234565,30 +234569,30 @@ function CommandBriefingModuleProduction({
     const id = window.setInterval(tick, 6e4);
     return () => window.clearInterval(id);
   }, [selectedDate, setSelectedDate]);
-  return /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)(
     "section",
     {
       className: "border-b border-line/70 bg-[#020506]/95 font-mono",
       "aria-label": league2 ? `${league2} command briefing` : "Command briefing",
       children: [
-        !hideHeader ? /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("header", { className: "flex items-center justify-between gap-2 border-b border-line/50 px-2 py-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "text-[9px] tracking-[0.22em] text-cyansys/85", children: isCompactMode ? `${league2 ? `${league2} ` : ""}COMMAND BRIEFING (${briefingCount})` : league2 ? `${league2} COMMAND BRIEFING` : "COMMAND BRIEFING" }),
-            /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "mt-0.5 h-px w-full bg-line/60", "aria-hidden": true })
+        !hideHeader ? /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("header", { className: "flex items-center justify-between gap-2 border-b border-line/50 px-2 py-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "text-[9px] tracking-[0.22em] text-cyansys/85", children: isCompactMode ? `${league2 ? `${league2} ` : ""}COMMAND BRIEFING (${briefingCount})` : league2 ? `${league2} COMMAND BRIEFING` : "COMMAND BRIEFING" }),
+            /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "mt-0.5 h-px w-full bg-line/60", "aria-hidden": true })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("div", { className: "flex shrink-0 items-center gap-1.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)("label", { className: "relative shrink-0", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("span", { className: "sr-only", children: "Briefing date" }),
-              /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("div", { className: "flex shrink-0 items-center gap-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("label", { className: "relative shrink-0", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("span", { className: "sr-only", children: "Briefing date" }),
+              /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
                 "select",
                 {
                   value: selectedDate,
                   onChange: (e2) => setSelectedDate(e2.target.value),
                   className: "cursor-pointer appearance-none border border-line/60 bg-[#050a0a] py-0.5 pl-2 pr-6 text-[9px] tracking-[0.12em] text-cyansys/90 outline-none hover:border-cyansys/35",
-                  children: dateOptions.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("option", { value: opt.key, children: opt.label }, opt.key))
+                  children: dateOptions.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("option", { value: opt.key, children: opt.label }, opt.key))
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
                 "span",
                 {
                   className: "pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[8px] text-textdim",
@@ -234597,7 +234601,7 @@ function CommandBriefingModuleProduction({
                 }
               )
             ] }),
-            showCompactList && briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+            showCompactList && briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
               "button",
               {
                 type: "button",
@@ -234609,15 +234613,15 @@ function CommandBriefingModuleProduction({
             ) : null
           ] })
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-0 py-0", children: isCompactMode ? showCompactList ? displayRanked.map(({ game }) => /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "px-0 py-0", children: isCompactMode ? showCompactList ? displayRanked.map(({ game }) => /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
           CommandBriefingCompactItemRow,
           {
             game,
             onSelectGame
           },
           `briefing-compact-${game.id}-${selectedDate}`
-        )) : briefingCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-2 py-2 text-[9px] leading-relaxed text-textdim/80", children: "No briefing games" }) : /* @__PURE__ */ (0, import_jsx_runtime368.jsxs)(import_jsx_runtime368.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+        )) : briefingCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "px-2 py-2 text-[9px] leading-relaxed text-textdim/80", children: "No briefing games" }) : /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)(import_jsx_runtime370.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
             CommandBriefingCompactItemRow,
             {
               game: firstRankedGame,
@@ -234625,7 +234629,7 @@ function CommandBriefingModuleProduction({
             },
             `briefing-compact-${firstRankedGame.id}-${selectedDate}`
           ),
-          briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)("div", { className: "px-2 pb-2", children: /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+          briefingCount > 1 ? /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "px-2 pb-2", children: /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
             "button",
             {
               type: "button",
@@ -234635,7 +234639,7 @@ function CommandBriefingModuleProduction({
               children: "[ EXPAND ]"
             }
           ) }) : null
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
           CommandBriefingExpandedList,
           {
             ranked: displayRanked,
@@ -234648,7 +234652,7 @@ function CommandBriefingModuleProduction({
             onSelectGame
           }
         ) }),
-        watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime368.jsx)(
+        watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
           WatchOptionsModal,
           {
             game: watchPicker.game,
@@ -234664,7 +234668,7 @@ function CommandBriefingModuleProduction({
 
 // ../grarf/desktop/src/components/league/LeagueGamesSpineFeed.tsx
 init_define_import_meta_env();
-var import_jsx_runtime369 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime371 = __toESM(require_jsx_runtime(), 1);
 function LeagueGamesSpineFeed({
   league: league2,
   selectedId,
@@ -234674,8 +234678,8 @@ function LeagueGamesSpineFeed({
 }) {
   const games = useLiveGamesStore((s2) => s2.leagues[league2]);
   const displayName = resolveGamesSpineLeagueSectionHeaderLabel(league2, games);
-  return /* @__PURE__ */ (0, import_jsx_runtime369.jsxs)("div", { className: "min-w-0 w-full max-w-full flex-col font-mono", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime369.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime371.jsxs)("div", { className: "min-w-0 w-full max-w-full flex-col font-mono", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime371.jsxs)(
       "div",
       {
         className: cn2(
@@ -234683,15 +234687,15 @@ function LeagueGamesSpineFeed({
           "backdrop-blur-sm supports-[backdrop-filter]:bg-[#030606]/90"
         ),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime369.jsxs)("div", { className: "text-[9px] tracking-[0.2em] text-textdim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime371.jsxs)("div", { className: "text-[9px] tracking-[0.2em] text-textdim", children: [
             displayName,
             " SLATE"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime369.jsx)("div", { className: "text-[10px] tracking-wide text-white", children: "Operational queue" })
+          /* @__PURE__ */ (0, import_jsx_runtime371.jsx)("div", { className: "text-[10px] tracking-wide text-white", children: "Operational queue" })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime369.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
       HomeLeagueSpineSection,
       {
         league: league2,
@@ -234711,7 +234715,7 @@ function LeagueGamesSpineFeed({
 }
 
 // ../grarf/desktop/src/components/league/LeagueGamesContextColumn.tsx
-var import_jsx_runtime370 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime372 = __toESM(require_jsx_runtime(), 1);
 function LeagueGamesContextColumn({
   league: league2,
   games: _games,
@@ -234722,7 +234726,7 @@ function LeagueGamesContextColumn({
   canShowWatchLive,
   watchDispatch
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)(
     "div",
     {
       className: cn2(
@@ -234731,15 +234735,15 @@ function LeagueGamesContextColumn({
       ),
       "aria-label": `${league2} command briefing`,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: [
             league2,
             " \xB7 OPERATIONS"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "text-[11px] tracking-wide text-white", children: "Briefing to board" })
+          /* @__PURE__ */ (0, import_jsx_runtime372.jsx)("div", { className: "text-[11px] tracking-wide text-white", children: "Briefing to board" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime370.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: /* @__PURE__ */ (0, import_jsx_runtime370.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime372.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(
             CommandBriefingModule,
             {
               league: league2,
@@ -234748,7 +234752,7 @@ function LeagueGamesContextColumn({
               watchDispatch
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime370.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(
             LeagueGamesSpineFeed,
             {
               league: league2,
@@ -234766,11 +234770,11 @@ function LeagueGamesContextColumn({
 
 // ../grarf/desktop/src/hooks/useGamesCatchUpAutoSelect.ts
 init_define_import_meta_env();
-var import_react372 = __toESM(require_react(), 1);
+var import_react374 = __toESM(require_react(), 1);
 var GAMES_CATCH_UP_ENTRY_KEY = "games:CATCH_UP";
 function useGamesCatchUpAutoSelect(isGamesCatchUp, leadingGameId, onSelectGame) {
-  const entryKeyRef = (0, import_react372.useRef)(null);
-  (0, import_react372.useEffect)(() => {
+  const entryKeyRef = (0, import_react374.useRef)(null);
+  (0, import_react374.useEffect)(() => {
     if (!isGamesCatchUp) {
       entryKeyRef.current = null;
       return;
@@ -234784,12 +234788,12 @@ function useGamesCatchUpAutoSelect(isGamesCatchUp, leadingGameId, onSelectGame) 
 
 // ../grarf/desktop/src/hooks/useLeadingOperationalSpineGameId.ts
 init_define_import_meta_env();
-var import_react373 = __toESM(require_react(), 1);
+var import_react375 = __toESM(require_react(), 1);
 function useLeadingOperationalSpineGameId(league2) {
   const games = useLiveGamesStore((s2) => s2.leagues[league2]);
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
   const retainedById = useRecentFinalizedGamesStore((s2) => s2.byId);
-  return (0, import_react373.useMemo)(() => {
+  return (0, import_react375.useMemo)(() => {
     const supplementalFinals = mergeCatchUpSupplementalFinals(
       useRecentFinalizedGamesStore.getState().getRetainedForLeague(league2)
     );
@@ -234801,7 +234805,7 @@ function useLeadingOperationalSpineGameId(league2) {
 }
 
 // ../grarf/desktop/src/pages/LeagueBoardPage.tsx
-var import_jsx_runtime371 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime373 = __toESM(require_jsx_runtime(), 1);
 var SLUG_BY_LEAGUE = {
   NBA: "nba",
   WNBA: "wnba",
@@ -234820,46 +234824,46 @@ function LeagueBoardPage({ league: league2 }) {
   const navigate = useNavigate();
   const slug = SLUG_BY_LEAGUE[league2];
   const games = useLiveGamesStore((s2) => s2.leagues[league2]);
-  const liveCount = (0, import_react374.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react374.useState)(null);
-  const [watchPicker, setWatchPicker] = (0, import_react374.useState)(null);
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react374.useState)("home");
+  const liveCount = (0, import_react376.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react376.useState)(null);
+  const [watchPicker, setWatchPicker] = (0, import_react376.useState)(null);
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react376.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react374.useState)(() => defaultLeagueWebNavState(slug));
-  const [overlay, dispatchOverlay] = (0, import_react374.useReducer)(
+  const [nav, setNav] = (0, import_react376.useState)(() => defaultLeagueWebNavState(slug));
+  const [overlay, dispatchOverlay] = (0, import_react376.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const openUrlWorkspaceTab = (0, import_react374.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react376.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  const selectedId = (0, import_react374.useMemo)(() => {
+  const selectedId = (0, import_react376.useMemo)(() => {
     const fromTab = overlayActiveGameId(overlay);
     if (fromTab && games.some((g2) => g2.id === fromTab)) return fromTab;
     if (lastClickedGameId && games.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return null;
   }, [games, lastClickedGameId, overlay]);
-  (0, import_react374.useEffect)(() => {
+  (0, import_react376.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const activeWorkspace = (0, import_react374.useMemo)(() => resolveLeagueWebActiveWorkspace(slug, nav, overlay), [slug, nav, overlay]);
+  const activeWorkspace = (0, import_react376.useMemo)(() => resolveLeagueWebActiveWorkspace(slug, nav, overlay), [slug, nav, overlay]);
   useSyncBrowserUrlWithActiveWorkspace({
     activeWorkspace,
     fallbackLeagueKey: league2
   });
-  const statusLabel = (0, import_react374.useMemo)(() => leagueWebWorkspaceStatusLabel(slug, nav, overlay), [slug, nav, overlay]);
-  const subnavItems = (0, import_react374.useMemo)(() => leagueWebSubnavForCategory(slug, nav.categoryId), [slug, nav.categoryId]);
-  const clearOverlayToBuiltin = (0, import_react374.useCallback)(() => {
+  const statusLabel = (0, import_react376.useMemo)(() => leagueWebWorkspaceStatusLabel(slug, nav, overlay), [slug, nav, overlay]);
+  const subnavItems = (0, import_react376.useMemo)(() => leagueWebSubnavForCategory(slug, nav.categoryId), [slug, nav.categoryId]);
+  const clearOverlayToBuiltin = (0, import_react376.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react374.useCallback)(
+  const onCategorySelect = (0, import_react376.useCallback)(
     (id) => {
       if (!isLeagueWebCategoryId(id)) return;
       setNav((prev) => ({
@@ -234870,7 +234874,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react374.useCallback)(
+  const onSubnavSelect = (0, import_react376.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
@@ -234878,7 +234882,7 @@ function LeagueBoardPage({ league: league2 }) {
     [clearOverlayToBuiltin]
   );
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
-  const headerActivePrimaryId = (0, import_react374.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react376.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -234889,7 +234893,7 @@ function LeagueBoardPage({ league: league2 }) {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react374.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react376.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -234910,14 +234914,14 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react374.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react376.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onSelectGame = (0, import_react374.useCallback)(
+  const onSelectGame = (0, import_react376.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       if (isDemoWnbaWhipAroundGameId(gameId)) return;
@@ -234939,7 +234943,7 @@ function LeagueBoardPage({ league: league2 }) {
   const leadingSpineGameId = useLeadingOperationalSpineGameId(league2);
   const isGamesCatchUp = headerPrimaryTab === "games" && operationalMode === "CATCH_UP";
   useGamesCatchUpAutoSelect(isGamesCatchUp, leadingSpineGameId, onSelectGame);
-  const onWatchLive = (0, import_react374.useCallback)(
+  const onWatchLive = (0, import_react376.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       if (isDemoNhlVegasCarolinaGameId(gameId)) {
@@ -234967,7 +234971,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [games, league2, slug, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react374.useMemo)(
+  const operationalAlertActions = (0, import_react376.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -234975,7 +234979,7 @@ function LeagueBoardPage({ league: league2 }) {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react374.useCallback)(
+  const onWatchOptionChosen = (0, import_react376.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -234983,7 +234987,7 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [watchPicker, dispatchOverlay]
   );
-  const onTickerNavigate = (0, import_react374.useCallback)(
+  const onTickerNavigate = (0, import_react376.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -235011,8 +235015,8 @@ function LeagueBoardPage({ league: league2 }) {
     },
     [league2, navigate, onSelectGame, slug]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime371.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime373.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
       LeaguePageHeader,
       {
         league: league2,
@@ -235025,12 +235029,12 @@ function LeagueBoardPage({ league: league2 }) {
         onSubNavSelect: onHeaderSubNavSelect
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
       WorkspacePaneLayout,
       {
         layoutId: "league",
         leftLabel: "Games",
-        left: /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
+        left: /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
           LeagueGamesContextColumn,
           {
             hostedInPaneLayout: true,
@@ -235043,8 +235047,8 @@ function LeagueBoardPage({ league: league2 }) {
             canShowWatchLive: gameHasHomeSpineWatchLive
           }
         ),
-        center: showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(LeagueHomePageLayout, { league: league2 }) : /* @__PURE__ */ (0, import_jsx_runtime371.jsxs)("div", { className: "grid h-full min-h-0 min-w-0 grid-rows-[minmax(0,1fr)_auto]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
+        center: showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(LeagueHomePageLayout, { league: league2 }) : /* @__PURE__ */ (0, import_jsx_runtime373.jsxs)("div", { className: "grid h-full min-h-0 min-w-0 grid-rows-[minmax(0,1fr)_auto]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
             CommandWorkspaceColumn,
             {
               categories: LEAGUE_BOARD_CATEGORIES,
@@ -235062,11 +235066,11 @@ function LeagueBoardPage({ league: league2 }) {
               gameContextOnly: true
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(LiveSportsTicker, { leagueFilter: league2, onNavigate: onTickerNavigate })
+          /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(LiveSportsTicker, { leagueFilter: league2, onNavigate: onTickerNavigate })
         ] })
       }
     ),
-    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime371.jsx)(
+    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
       WatchOptionsModal,
       {
         game: watchPicker.game,
@@ -235080,16 +235084,16 @@ function LeagueBoardPage({ league: league2 }) {
 
 // ../grarf/desktop/src/pages/MLBPage.tsx
 init_define_import_meta_env();
-var import_react384 = __toESM(require_react(), 1);
+var import_react386 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/mlb/MlbCatchUpHomeSurface.tsx
 init_define_import_meta_env();
-var import_react381 = __toESM(require_react(), 1);
+var import_react383 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/league/LeagueHomeWebPane.tsx
 init_define_import_meta_env();
-var import_react375 = __toESM(require_react(), 1);
-var import_jsx_runtime372 = __toESM(require_jsx_runtime(), 1);
+var import_react377 = __toESM(require_react(), 1);
+var import_jsx_runtime374 = __toESM(require_jsx_runtime(), 1);
 var LOCK_CSS = `::-webkit-scrollbar{display:none!important}*{scrollbar-width:none!important}`;
 function anchorFindExpr(anchor) {
   const isKeyword = anchor === "standings";
@@ -235142,19 +235146,19 @@ function LeagueHomeWebPane({
   viewportAnchor,
   className
 }) {
-  const wvRef = (0, import_react375.useRef)(null);
-  const partition = (0, import_react375.useMemo)(() => {
+  const wvRef = (0, import_react377.useRef)(null);
+  const partition = (0, import_react377.useMemo)(() => {
     try {
       return `persist:grarf-home-${new URL(url).hostname.replace(/\./g, "-")}`;
     } catch {
       return "persist:grarf-home-generic";
     }
   }, [url]);
-  (0, import_react375.useEffect)(() => {
+  (0, import_react377.useEffect)(() => {
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, []);
-  (0, import_react375.useEffect)(() => {
+  (0, import_react377.useEffect)(() => {
     const wv = wvRef.current;
     if (!wv) return;
     const onLoad = () => {
@@ -235176,18 +235180,18 @@ function LeagueHomeWebPane({
     wv.addEventListener("did-finish-load", onLoad);
     return () => wv.removeEventListener("did-finish-load", onLoad);
   }, [scrollMode, viewportAnchor, url]);
-  return /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(
     LeagueHomePanel,
     {
       label: title,
       siteUrl: url,
       className,
       bodyClassName: "bg-black",
-      headerRight: /* @__PURE__ */ (0, import_jsx_runtime372.jsxs)(import_jsx_runtime372.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(LeagueHomePaneFocusHeaderActions, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(LeagueHomePanelBadge, { children: scrollMode === "locked" ? "CURATED" : "LIVE" })
+      headerRight: /* @__PURE__ */ (0, import_jsx_runtime374.jsxs)(import_jsx_runtime374.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(LeagueHomePaneFocusHeaderActions, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(LeagueHomePanelBadge, { children: scrollMode === "locked" ? "CURATED" : "LIVE" })
       ] }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime372.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0 bg-black"), children: /* @__PURE__ */ (0, import_jsx_runtime372.jsx)("div", { className: cn2(PANE_EMBED_HOST, "h-full w-full"), children: /* @__PURE__ */ (0, import_jsx_runtime372.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0 bg-black"), children: /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("div", { className: cn2(PANE_EMBED_HOST, "h-full w-full"), children: /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(
         "webview",
         {
           ref: wvRef,
@@ -235203,8 +235207,8 @@ function LeagueHomeWebPane({
 
 // ../grarf/desktop/src/components/mlb/MlbCatchUpStandingsPane.tsx
 init_define_import_meta_env();
-var import_react376 = __toESM(require_react(), 1);
-var import_jsx_runtime373 = __toESM(require_jsx_runtime(), 1);
+var import_react378 = __toESM(require_react(), 1);
+var import_jsx_runtime375 = __toESM(require_jsx_runtime(), 1);
 var LOG53 = "[MlbCatchUpStandings]";
 var MLB_CATCH_UP_PRIMARY_STANDINGS_URL = "https://mlb.theohtani.com/standings/2026";
 var MLB_CATCH_UP_FALLBACK_STANDINGS_URL = "https://www.fangraphs.com/standings/playoff-odds";
@@ -235216,12 +235220,12 @@ var CONTENT_PROBE_JS = `(function(){
   return { err: err, blank: blank };
 })();`;
 function MlbCatchUpStandingsPane({ paneId, className }) {
-  const wvRef = (0, import_react376.useRef)(null);
-  const fallbackUsedRef = (0, import_react376.useRef)(false);
-  const activeSrcRef = (0, import_react376.useRef)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
-  const [activeSrc, setActiveSrc] = (0, import_react376.useState)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
+  const wvRef = (0, import_react378.useRef)(null);
+  const fallbackUsedRef = (0, import_react378.useRef)(false);
+  const activeSrcRef = (0, import_react378.useRef)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
+  const [activeSrc, setActiveSrc] = (0, import_react378.useState)(MLB_CATCH_UP_PRIMARY_STANDINGS_URL);
   activeSrcRef.current = activeSrc;
-  const partition = (0, import_react376.useMemo)(() => {
+  const partition = (0, import_react378.useMemo)(() => {
     try {
       return `persist:grarf-home-${new URL(activeSrc).hostname.replace(/\./g, "-")}`;
     } catch {
@@ -235230,11 +235234,11 @@ function MlbCatchUpStandingsPane({ paneId, className }) {
   }, [activeSrc]);
   const isPrimarySrc = (src) => src === MLB_CATCH_UP_PRIMARY_STANDINGS_URL;
   const isFallbackSrc = (src) => src === MLB_CATCH_UP_FALLBACK_STANDINGS_URL;
-  (0, import_react376.useEffect)(() => {
+  (0, import_react378.useEffect)(() => {
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, []);
-  (0, import_react376.useEffect)(() => {
+  (0, import_react378.useEffect)(() => {
     const wv = wvRef.current;
     if (!wv) return;
     let loadTimeout = null;
@@ -235320,17 +235324,17 @@ function MlbCatchUpStandingsPane({ paneId, className }) {
       wv.removeEventListener("did-finish-load", onFinishLoad);
     };
   }, [activeSrc]);
-  return /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(
     LeagueHomePanel,
     {
       label: "MLB \xB7 STANDINGS",
       className,
       bodyClassName: "bg-black",
-      headerRight: /* @__PURE__ */ (0, import_jsx_runtime373.jsxs)(import_jsx_runtime373.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(LeagueHomePaneFocusHeaderActions, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(LeagueHomePanelBadge, { children: "LIVE" })
+      headerRight: /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)(import_jsx_runtime375.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueHomePaneFocusHeaderActions, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueHomePanelBadge, { children: "LIVE" })
       ] }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime373.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0 bg-black"), children: /* @__PURE__ */ (0, import_jsx_runtime373.jsx)("div", { className: cn2(PANE_EMBED_HOST, "h-full w-full"), children: /* @__PURE__ */ (0, import_jsx_runtime373.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "h-full min-h-0 bg-black"), children: /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("div", { className: cn2(PANE_EMBED_HOST, "h-full w-full"), children: /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(
         "webview",
         {
           ref: wvRef,
@@ -235347,7 +235351,7 @@ function MlbCatchUpStandingsPane({ paneId, className }) {
 
 // ../grarf/desktop/src/components/mlb/MlbHeadlinesFeedPane.tsx
 init_define_import_meta_env();
-var import_react377 = __toESM(require_react(), 1);
+var import_react379 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/gamesSpine/sortOperationalSpineGames.ts
 init_define_import_meta_env();
@@ -235484,7 +235488,7 @@ async function runEspnMlbRssFetchDiagnostics(url = "https://www.espn.com/espn/rs
 }
 
 // ../grarf/desktop/src/components/mlb/MlbHeadlinesFeedPane.tsx
-var import_jsx_runtime374 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime376 = __toESM(require_jsx_runtime(), 1);
 var ESPN_MLB_RSS_URL = "https://www.espn.com/espn/rss/mlb/news";
 function resolveSummaryHeadlineUrl(game) {
   const storyUrl = game.content?.stories?.[0]?.storyUrl?.trim();
@@ -235595,14 +235599,14 @@ function MlbHeadlinesFeedPane({
   const isGameSummaries = contentSource === "game-summaries";
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
   const bundle = useEditorialStore((s2) => s2.bundle);
-  const gameSummaryItems = (0, import_react377.useMemo)(
+  const gameSummaryItems = (0, import_react379.useMemo)(
     () => isGameSummaries ? buildGameSummaryWireItems(mlbGames, bundle, summaryKind) : [],
     [isGameSummaries, mlbGames, bundle, summaryKind]
   );
-  const [rssItems, setRssItems] = (0, import_react377.useState)([]);
-  const [rssLoading, setRssLoading] = (0, import_react377.useState)(true);
-  const [rssError, setRssError] = (0, import_react377.useState)(null);
-  (0, import_react377.useEffect)(() => {
+  const [rssItems, setRssItems] = (0, import_react379.useState)([]);
+  const [rssLoading, setRssLoading] = (0, import_react379.useState)(true);
+  const [rssError, setRssError] = (0, import_react379.useState)(null);
+  (0, import_react379.useEffect)(() => {
     if (isGameSummaries) return;
     let cancelled = false;
     async function loadWire() {
@@ -235661,22 +235665,22 @@ function MlbHeadlinesFeedPane({
   const showEmpty = !loading && !error && items.length === 0;
   const showError = !loading && Boolean(error) && items.length === 0;
   const showFeed = items.length > 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime376.jsx)(
     LeagueHomePanel,
     {
       label: "MLB \xB7 HEADLINES",
       bodyClassName: "flex min-h-0 flex-col",
-      headerRight: showLoading ? /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(LoaderCircle, { size: 10, className: "animate-spin text-textdim/50", "aria-hidden": true }) : isGameSummaries ? null : /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(LeagueHomePanelBadge, { children: "ESPN WIRE" }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime374.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-y-contain", children: [
-        showLoading ? /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("p", { className: "px-2 py-2 font-mono text-[8px] tracking-[0.1em] text-textdim/50", children: isGameSummaries ? "Loading summaries\u2026" : "Syncing wire\u2026" }) : null,
-        showError ? /* @__PURE__ */ (0, import_jsx_runtime374.jsxs)("p", { className: "px-2 py-2 font-mono text-[8px] leading-snug tracking-[0.08em] text-ambersys/80", children: [
+      headerRight: showLoading ? /* @__PURE__ */ (0, import_jsx_runtime376.jsx)(LoaderCircle, { size: 10, className: "animate-spin text-textdim/50", "aria-hidden": true }) : isGameSummaries ? null : /* @__PURE__ */ (0, import_jsx_runtime376.jsx)(LeagueHomePanelBadge, { children: "ESPN WIRE" }),
+      children: /* @__PURE__ */ (0, import_jsx_runtime376.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-y-contain", children: [
+        showLoading ? /* @__PURE__ */ (0, import_jsx_runtime376.jsx)("p", { className: "px-2 py-2 font-mono text-[8px] tracking-[0.1em] text-textdim/50", children: isGameSummaries ? "Loading summaries\u2026" : "Syncing wire\u2026" }) : null,
+        showError ? /* @__PURE__ */ (0, import_jsx_runtime376.jsxs)("p", { className: "px-2 py-2 font-mono text-[8px] leading-snug tracking-[0.08em] text-ambersys/80", children: [
           isGameSummaries ? "Summaries unavailable" : "Wire unavailable",
           error ? ` \u2014 ${error}` : ""
         ] }) : null,
-        showEmpty ? /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("p", { className: "px-2 py-2 font-mono text-[8px] tracking-[0.1em] text-textdim/45", children: isGameSummaries ? "No game summaries" : "No headlines on wire" }) : null,
-        showFeed ? /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("ul", { className: "py-2 pl-2 pr-1 font-mono", role: "list", children: items.map((item) => {
+        showEmpty ? /* @__PURE__ */ (0, import_jsx_runtime376.jsx)("p", { className: "px-2 py-2 font-mono text-[8px] tracking-[0.1em] text-textdim/45", children: isGameSummaries ? "No game summaries" : "No headlines on wire" }) : null,
+        showFeed ? /* @__PURE__ */ (0, import_jsx_runtime376.jsx)("ul", { className: "py-2 pl-2 pr-1 font-mono", role: "list", children: items.map((item) => {
           const isActive = activeHeadlineId === item.id;
-          return /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime374.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime376.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime376.jsxs)(
             "button",
             {
               type: "button",
@@ -235694,7 +235698,7 @@ function MlbHeadlinesFeedPane({
                 isActive && "bg-white/[0.05]"
               ),
               children: [
-                !isGameSummaries ? /* @__PURE__ */ (0, import_jsx_runtime374.jsx)(
+                !isGameSummaries ? /* @__PURE__ */ (0, import_jsx_runtime376.jsx)(
                   "span",
                   {
                     className: "w-11 shrink-0 pt-px text-right text-[8px] tabular-nums tracking-wide text-textdim/40",
@@ -235702,7 +235706,7 @@ function MlbHeadlinesFeedPane({
                     children: formatWireTime(item.pubDateMs)
                   }
                 ) : null,
-                /* @__PURE__ */ (0, import_jsx_runtime374.jsx)("span", { className: "min-w-0 flex-1 whitespace-normal break-words text-[9px] uppercase leading-snug tracking-[0.05em] text-[#b8cccc]", children: item.title })
+                /* @__PURE__ */ (0, import_jsx_runtime376.jsx)("span", { className: "min-w-0 flex-1 whitespace-normal break-words text-[9px] uppercase leading-snug tracking-[0.05em] text-[#b8cccc]", children: item.title })
               ]
             }
           ) }, item.id);
@@ -235730,76 +235734,76 @@ var leagueOverviewRowPrimaryClass = "min-w-0 truncate text-[#c8d4d4]";
 var leagueOverviewRowMetricClass = "shrink-0 tabular-nums text-[#8aa0a0]";
 
 // ../grarf/desktop/src/components/leagueOverview/LeagueOverviewCardSections.tsx
-var import_jsx_runtime375 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime377 = __toESM(require_jsx_runtime(), 1);
 function LeagueOverviewSectionFrame({ title, children, className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("section", { className: cn2(leagueOverviewSectionShellClass, className), "aria-label": title, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("div", { className: "px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("h3", { className: leagueOverviewSectionTitleClass, children: title }) }),
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("section", { className: cn2(leagueOverviewSectionShellClass, className), "aria-label": title, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("h3", { className: leagueOverviewSectionTitleClass, children: title }) }),
     children
   ] });
 }
 function LeagueOverviewSectionEmpty() {
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("div", { className: leagueOverviewSectionEmptyClass, children: "\u2014" });
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: leagueOverviewSectionEmptyClass, children: "\u2014" });
 }
 function LeaderRow({ entry: entry4 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("li", { className: leagueOverviewRowClass, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("li", { className: leagueOverviewRowClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
       entry4.rank != null ? `${entry4.rank}. ` : null,
       entry4.primaryLabel,
-      entry4.secondaryLabel ? /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: "text-textdim/55", children: [
+      entry4.secondaryLabel ? /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: "text-textdim/55", children: [
         " \xB7 ",
         entry4.secondaryLabel
       ] }) : null
     ] }),
-    entry4.metric ? /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.metric }) : null
+    entry4.metric ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.metric }) : null
   ] });
 }
 function LeagueOverviewLeadersSection({
   section
 }) {
   if (!section) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeaderRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionEmpty, {}) });
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeaderRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionEmpty, {}) });
 }
 function RaceRow({ entry: entry4 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("li", { className: leagueOverviewRowClass, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("li", { className: leagueOverviewRowClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
       entry4.rank != null ? `${entry4.rank}. ` : null,
       entry4.primaryLabel,
-      entry4.statusLabel ? /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: "text-textdim/55", children: [
+      entry4.statusLabel ? /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: "text-textdim/55", children: [
         " \xB7 ",
         entry4.statusLabel
       ] }) : null
     ] }),
-    entry4.metric ? /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.metric }) : null
+    entry4.metric ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.metric }) : null
   ] });
 }
 function LeagueOverviewPlayoffRaceSection({
   section
 }) {
   if (!section) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(RaceRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionEmpty, {}) });
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(RaceRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionEmpty, {}) });
 }
 function StatLeaderRow({ entry: entry4 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("li", { className: leagueOverviewRowClass, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime375.jsxs)("span", { className: "text-textdim/55", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("li", { className: leagueOverviewRowClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: leagueOverviewRowPrimaryClass, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("span", { className: "text-textdim/55", children: [
         entry4.categoryLabel,
         ": "
       ] }),
       entry4.leaderLabel
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.valueLabel })
+    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("span", { className: leagueOverviewRowMetricClass, children: entry4.valueLabel })
   ] });
 }
 function LeagueOverviewStatLeadersSection({
   section
 }) {
   if (!section) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime375.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(StatLeaderRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime375.jsx)(LeagueOverviewSectionEmpty, {}) });
+  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionFrame, { title: section.title, children: section.entries.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("ul", { className: "list-none pb-1", children: section.entries.map((entry4) => /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(StatLeaderRow, { entry: entry4 }, entry4.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeagueOverviewSectionEmpty, {}) });
 }
 
 // ../grarf/desktop/src/components/leagueOverview/LeagueOverviewSnapshotContent.tsx
 init_define_import_meta_env();
-var import_react379 = __toESM(require_react(), 1);
+var import_react381 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/leagueOverview/lookupMlbTeamPulseMark.ts
 init_define_import_meta_env();
@@ -235834,15 +235838,15 @@ function lookupMlbTeamPulseMark(games, teamName) {
 
 // ../grarf/desktop/src/components/leagueOverview/LeaguePulseTeamMark.tsx
 init_define_import_meta_env();
-var import_react378 = __toESM(require_react(), 1);
-var import_jsx_runtime376 = __toESM(require_jsx_runtime(), 1);
+var import_react380 = __toESM(require_react(), 1);
+var import_jsx_runtime378 = __toESM(require_jsx_runtime(), 1);
 function LeaguePulseTeamMark({ teamName }) {
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const mark = (0, import_react378.useMemo)(
+  const mark = (0, import_react380.useMemo)(
     () => lookupMlbTeamPulseMark(mlbGames, teamName),
     [mlbGames, teamName]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime376.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(
     GamesSpineTeamMark,
     {
       teamName: mark.label,
@@ -235853,47 +235857,47 @@ function LeaguePulseTeamMark({ teamName }) {
 }
 
 // ../grarf/desktop/src/components/leagueOverview/LeagueOverviewSnapshotContent.tsx
-var import_jsx_runtime377 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime379 = __toESM(require_jsx_runtime(), 1);
 var PULSE_ROTATION_MS = 7e3;
 var PULSE_FADE_MS = 450;
 function PulseCard({ title, children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-col", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("h2", { className: cn2(leagueOverviewSectionTitleClass, "pb-1"), children: title }),
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-col", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("h2", { className: cn2(leagueOverviewSectionTitleClass, "pb-1"), children: title }),
     children
   ] });
 }
 function PulseBlock({ title, children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)("section", { className: "min-w-0 pb-1 last:pb-0", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("h3", { className: cn2(leagueOverviewSectionTitleClass, "pb-0.5"), children: title }),
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)("section", { className: "min-w-0 pb-1 last:pb-0", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("h3", { className: cn2(leagueOverviewSectionTitleClass, "pb-0.5"), children: title }),
     children
   ] });
 }
 function PulseLine({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "truncate text-[9px] leading-snug text-[#c8d4d4]", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "truncate text-[9px] leading-snug text-[#c8d4d4]", children });
 }
 function PulseMuted({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "truncate text-[8px] leading-snug text-textdim/55", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "truncate text-[8px] leading-snug text-textdim/55", children });
 }
 function WildCardBlock({
   title,
   teams
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseBlock, { title, children: teams.length > 0 ? teams.map((team) => /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeaguePulseTeamMark, { teamName: team.name }) }, team.id)) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseMuted, { children: "\u2014" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseBlock, { title, children: teams.length > 0 ? teams.map((team) => /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(LeaguePulseTeamMark, { teamName: team.name }) }, team.id)) : /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseMuted, { children: "\u2014" }) });
 }
 function ClosestRaceBlock({
   title,
   race
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseBlock, { title, children: race ? /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(import_jsx_runtime377.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeaguePulseTeamMark, { teamName: race.teamOne }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseMuted, { children: race.gamesBackLabel }),
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeaguePulseTeamMark, { teamName: race.teamTwo }) })
-  ] }) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseMuted, { children: "\u2014" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseBlock, { title, children: race ? /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(import_jsx_runtime379.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(LeaguePulseTeamMark, { teamName: race.teamOne }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseMuted, { children: race.gamesBackLabel }),
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "py-px", children: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(LeaguePulseTeamMark, { teamName: race.teamTwo }) })
+  ] }) : /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseMuted, { children: "\u2014" }) });
 }
 function LeaguePulsePlayerHeadshot({ src, alt }) {
-  const [failed, setFailed] = (0, import_react379.useState)(false);
+  const [failed, setFailed] = (0, import_react381.useState)(false);
   if (!src || failed) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
     "img",
     {
       src,
@@ -235909,44 +235913,44 @@ function StatLeaderBlock({
   leader
 }) {
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const teamAbbrev3 = (0, import_react379.useMemo)(() => {
+  const teamAbbrev3 = (0, import_react381.useMemo)(() => {
     if (!leader?.teamName) return null;
     return lookupMlbTeamPulseMark(mlbGames, leader.teamName).label;
   }, [mlbGames, leader?.teamName]);
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseBlock, { title, children: leader?.playerName && leader.valueLabel ? /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(import_jsx_runtime377.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(LeaguePulsePlayerHeadshot, { src: leader.headshotUrl, alt: leader.playerName }),
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseLine, { children: leader.playerName }),
-    teamAbbrev3 && teamAbbrev3 !== "\u2014" ? /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseLine, { children: teamAbbrev3 }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseLine, { children: leader.valueLabel })
-  ] }) : /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(PulseMuted, { children: "\u2014" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseBlock, { title, children: leader?.playerName && leader.valueLabel ? /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(import_jsx_runtime379.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(LeaguePulsePlayerHeadshot, { src: leader.headshotUrl, alt: leader.playerName }),
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseLine, { children: leader.playerName }),
+    teamAbbrev3 && teamAbbrev3 !== "\u2014" ? /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseLine, { children: teamAbbrev3 }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseLine, { children: leader.valueLabel })
+  ] }) : /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(PulseMuted, { children: "\u2014" }) });
 }
 function buildLeaguePulseSlides(snapshot2) {
   return [
     {
       id: "playoff-picture",
-      content: /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(PulseCard, { title: "PLAYOFF PICTURE", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(WildCardBlock, { title: snapshot2.alWildCard.title, teams: snapshot2.alWildCard.teams }),
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(WildCardBlock, { title: snapshot2.nlWildCard.title, teams: snapshot2.nlWildCard.teams })
+      content: /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(PulseCard, { title: "PLAYOFF PICTURE", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(WildCardBlock, { title: snapshot2.alWildCard.title, teams: snapshot2.alWildCard.teams }),
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(WildCardBlock, { title: snapshot2.nlWildCard.title, teams: snapshot2.nlWildCard.teams })
       ] })
     },
     {
       id: "league-leaders",
-      content: /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(PulseCard, { title: "LEAGUE LEADERS", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(StatLeaderBlock, { title: "HR LEADER", leader: snapshot2.homeRunLeader }),
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(StatLeaderBlock, { title: "ERA LEADER", leader: snapshot2.eraLeader })
+      content: /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(PulseCard, { title: "LEAGUE LEADERS", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(StatLeaderBlock, { title: "HR LEADER", leader: snapshot2.homeRunLeader }),
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(StatLeaderBlock, { title: "ERA LEADER", leader: snapshot2.eraLeader })
       ] })
     },
     {
       id: "tightest-races",
-      content: /* @__PURE__ */ (0, import_jsx_runtime377.jsxs)(PulseCard, { title: "TIGHTEST RACES", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(
+      content: /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(PulseCard, { title: "TIGHTEST RACES", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
           ClosestRaceBlock,
           {
             title: "Closest AL Division Race",
             race: snapshot2.closestAlDivisionRace
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
           ClosestRaceBlock,
           {
             title: "Closest NL Division Race",
@@ -235958,14 +235962,14 @@ function buildLeaguePulseSlides(snapshot2) {
   ];
 }
 function LeagueOverviewSnapshotContent({ snapshot: snapshot2 }) {
-  const slides = (0, import_react379.useMemo)(() => buildLeaguePulseSlides(snapshot2), [snapshot2]);
-  const [activeIndex, setActiveIndex] = (0, import_react379.useState)(0);
-  const [fadeIn, setFadeIn] = (0, import_react379.useState)(true);
-  (0, import_react379.useEffect)(() => {
+  const slides = (0, import_react381.useMemo)(() => buildLeaguePulseSlides(snapshot2), [snapshot2]);
+  const [activeIndex, setActiveIndex] = (0, import_react381.useState)(0);
+  const [fadeIn, setFadeIn] = (0, import_react381.useState)(true);
+  (0, import_react381.useEffect)(() => {
     setActiveIndex(0);
     setFadeIn(true);
   }, [snapshot2]);
-  (0, import_react379.useEffect)(() => {
+  (0, import_react381.useEffect)(() => {
     if (slides.length <= 1) return;
     const intervalId = window.setInterval(() => {
       setFadeIn(false);
@@ -235979,7 +235983,7 @@ function LeagueOverviewSnapshotContent({ snapshot: snapshot2 }) {
     };
   }, [slides.length]);
   const activeSlide = slides[activeIndex] ?? slides[0];
-  return /* @__PURE__ */ (0, import_jsx_runtime377.jsx)("div", { className: "relative flex min-h-0 flex-1 flex-col overflow-hidden px-2 pb-1.5 pt-1", children: /* @__PURE__ */ (0, import_jsx_runtime377.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: "relative flex min-h-0 flex-1 flex-col overflow-hidden px-2 pb-1.5 pt-1", children: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
     "div",
     {
       className: cn2(
@@ -235994,48 +235998,48 @@ function LeagueOverviewSnapshotContent({ snapshot: snapshot2 }) {
 }
 
 // ../grarf/desktop/src/components/leagueOverview/LeagueOverviewCard.tsx
-var import_jsx_runtime378 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime380 = __toESM(require_jsx_runtime(), 1);
 function LeagueOverviewCardEmptyShell({ className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)(
     "article",
     {
       className: cn2(leagueOverviewCardShellClass, "h-full min-h-0", className),
       "aria-label": "League overview",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("header", { className: leagueOverviewCardHeaderClass, children: /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("div", { className: "truncate text-[10px] tracking-[0.14em] text-white", children: "LEAGUE OVERVIEW" }),
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("div", { className: "mt-0.5 truncate text-[9px] tracking-[0.12em] text-textdim/45", children: "Awaiting data" })
+        /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("header", { className: leagueOverviewCardHeaderClass, children: /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: "truncate text-[10px] tracking-[0.14em] text-white", children: "LEAGUE OVERVIEW" }),
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: "mt-0.5 truncate text-[9px] tracking-[0.12em] text-textdim/45", children: "Awaiting data" })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("div", { className: "flex min-h-0 flex-1 items-center justify-center text-[9px] tracking-[0.1em] text-textdim/35", children: "\u2014" })
+        /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: "flex min-h-0 flex-1 items-center justify-center text-[9px] tracking-[0.1em] text-textdim/35", children: "\u2014" })
       ]
     }
   );
 }
 function LeagueOverviewCard({ model, className }) {
   if (!model) {
-    return /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(LeagueOverviewCardEmptyShell, { className });
+    return /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewCardEmptyShell, { className });
   }
   const { leagueName, seasonPhase, snapshot: snapshot2 } = model;
-  return /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)(
     "article",
     {
       className: cn2(leagueOverviewCardShellClass, className),
       "aria-label": `${leagueName} overview`,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("header", { className: leagueOverviewCardHeaderClass, children: /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)("div", { className: "min-w-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("div", { className: "truncate text-[10px] tracking-[0.14em] text-white", children: leagueName }),
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)("div", { className: "mt-0.5 truncate text-[9px] tracking-[0.12em] text-[#8aa0a0]", children: snapshot2?.seasonProgress.label ?? /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)(import_jsx_runtime378.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("header", { className: leagueOverviewCardHeaderClass, children: /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: "truncate text-[10px] tracking-[0.14em] text-white", children: leagueName }),
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: "mt-0.5 truncate text-[9px] tracking-[0.12em] text-[#8aa0a0]", children: snapshot2?.seasonProgress.label ?? /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)(import_jsx_runtime380.Fragment, { children: [
             seasonPhase.label,
-            seasonPhase.detail ? /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)("span", { className: "text-textdim/55", children: [
+            seasonPhase.detail ? /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)("span", { className: "text-textdim/55", children: [
               " \xB7 ",
               seasonPhase.detail
             ] }) : null
           ] }) })
         ] }) }),
-        snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(LeagueOverviewSnapshotContent, { snapshot: snapshot2 }) : /* @__PURE__ */ (0, import_jsx_runtime378.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(LeagueOverviewLeadersSection, { section: model.leadersSection }),
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(LeagueOverviewPlayoffRaceSection, { section: model.playoffRaceSection }),
-          /* @__PURE__ */ (0, import_jsx_runtime378.jsx)(LeagueOverviewStatLeadersSection, { section: model.statLeadersSection })
+        snapshot2 ? /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewSnapshotContent, { snapshot: snapshot2 }) : /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewLeadersSection, { section: model.leadersSection }),
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewPlayoffRaceSection, { section: model.playoffRaceSection }),
+          /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewStatLeadersSection, { section: model.statLeadersSection })
         ] })
       ]
     }
@@ -236044,7 +236048,7 @@ function LeagueOverviewCard({ model, className }) {
 
 // ../grarf/desktop/src/hooks/useMlbLeagueOverviewCard.ts
 init_define_import_meta_env();
-var import_react380 = __toESM(require_react(), 1);
+var import_react382 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/services/mlbOverview/fetchMlbStatsApiStandings.ts
 init_define_import_meta_env();
@@ -236208,10 +236212,10 @@ function mapMlbStandingsToLeagueOverviewCard(standings, leaders) {
 // ../grarf/desktop/src/hooks/useMlbLeagueOverviewCard.ts
 var REFRESH_MS4 = 10 * 60 * 1e3;
 function useMlbLeagueOverviewCard(enabled = true) {
-  const [model, setModel] = (0, import_react380.useState)(null);
-  const [loading, setLoading] = (0, import_react380.useState)(enabled);
-  const abortRef = (0, import_react380.useRef)(null);
-  const load = (0, import_react380.useCallback)(async () => {
+  const [model, setModel] = (0, import_react382.useState)(null);
+  const [loading, setLoading] = (0, import_react382.useState)(enabled);
+  const abortRef = (0, import_react382.useRef)(null);
+  const load = (0, import_react382.useCallback)(async () => {
     abortRef.current?.abort();
     const controller2 = new AbortController();
     abortRef.current = controller2;
@@ -236228,7 +236232,7 @@ function useMlbLeagueOverviewCard(enabled = true) {
       if (!controller2.signal.aborted) setLoading(false);
     }
   }, []);
-  (0, import_react380.useEffect)(() => {
+  (0, import_react382.useEffect)(() => {
     if (!enabled) {
       setLoading(false);
       return;
@@ -236246,12 +236250,12 @@ function useMlbLeagueOverviewCard(enabled = true) {
 }
 
 // ../grarf/desktop/src/components/mlb/MlbCatchUpHomeSurface.tsx
-var import_jsx_runtime379 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime381 = __toESM(require_jsx_runtime(), 1);
 var EMPTY_WORKSPACE_NAV = [];
 var MLB_GAME_WORKSPACE_PANE_ID = "mlb-game-workspace";
 var CATCH_UP_GAME_WORKSPACE_PANE_RATIOS = [0.9, 0.45, 0.45, 0.45];
 function CatchUpGameWorkspacePane({ paneId: _paneId, children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 min-w-0 flex-col overflow-hidden"), children });
+  return /* @__PURE__ */ (0, import_jsx_runtime381.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 min-w-0 flex-col overflow-hidden"), children });
 }
 function MlbCatchUpHomeSurface({
   onExpandSpotifyWorkspace,
@@ -236268,14 +236272,14 @@ function MlbCatchUpHomeSurface({
   gameWatchCoordination,
   onIntelligenceSelectGame
 }) {
-  const scrollRequestIdRef = (0, import_react381.useRef)(0);
-  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react381.useState)(0);
-  const prevSelectedGameIdRef = (0, import_react381.useRef)(null);
-  const requestGameWorkspaceScroll = (0, import_react381.useCallback)(() => {
+  const scrollRequestIdRef = (0, import_react383.useRef)(0);
+  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react383.useState)(0);
+  const prevSelectedGameIdRef = (0, import_react383.useRef)(null);
+  const requestGameWorkspaceScroll = (0, import_react383.useCallback)(() => {
     scrollRequestIdRef.current += 1;
     setScrollToPaneRequestId(scrollRequestIdRef.current);
   }, []);
-  const onGameSummaryHeadlineSelect = (0, import_react381.useCallback)(
+  const onGameSummaryHeadlineSelect = (0, import_react383.useCallback)(
     (gameId) => {
       prevSelectedGameIdRef.current = gameId;
       onSelectGame(gameId);
@@ -236285,20 +236289,20 @@ function MlbCatchUpHomeSurface({
   );
   const showGameWorkspace = activeWorkspace?.type === "game";
   const { model: leagueOverviewModel } = useMlbLeagueOverviewCard();
-  (0, import_react381.useEffect)(() => {
+  (0, import_react383.useEffect)(() => {
     if (!showGameWorkspace || !selectedGameId) return;
     if (prevSelectedGameIdRef.current === selectedGameId) return;
     prevSelectedGameIdRef.current = selectedGameId;
     requestGameWorkspaceScroll();
   }, [showGameWorkspace, selectedGameId, requestGameWorkspaceScroll]);
-  return /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
     LeagueHomePageLayout,
     {
       league: "MLB",
       className: "h-full min-h-0 w-full",
       topRowClassName: "grid-cols-[minmax(0,80fr)_minmax(0,20fr)]",
       slots: {
-        topLeft: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+        topLeft: /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
           MlbHeadlinesFeedPane,
           {
             activeHeadlineId: selectedGameId,
@@ -236308,8 +236312,8 @@ function MlbCatchUpHomeSurface({
           }
         ),
         topCenter: null,
-        topRight: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(LeagueOverviewCard, { className: "h-full min-h-0", model: leagueOverviewModel }),
-        bottomRail: /* @__PURE__ */ (0, import_jsx_runtime379.jsxs)(
+        topRight: /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(LeagueOverviewCard, { className: "h-full min-h-0", model: leagueOverviewModel }),
+        bottomRail: /* @__PURE__ */ (0, import_jsx_runtime381.jsxs)(
           LeagueHomePaneRail,
           {
             league: "MLB",
@@ -236317,7 +236321,7 @@ function MlbCatchUpHomeSurface({
             scrollToPaneId: showGameWorkspace ? MLB_GAME_WORKSPACE_PANE_ID : null,
             scrollToPaneRequestId,
             children: [
-              showGameWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(CatchUpGameWorkspacePane, { paneId: MLB_GAME_WORKSPACE_PANE_ID, children: /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              showGameWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(CatchUpGameWorkspacePane, { paneId: MLB_GAME_WORKSPACE_PANE_ID, children: /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 CommandWorkspaceColumn,
                 {
                   gameContextOnly: true,
@@ -236340,8 +236344,8 @@ function MlbCatchUpHomeSurface({
                   onIntelligenceSelectGame
                 }
               ) }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(MlbCatchUpStandingsPane, { paneId: "mlb-standings" }),
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(MlbCatchUpStandingsPane, { paneId: "mlb-standings" }),
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: "mlb-stats",
@@ -236350,7 +236354,7 @@ function MlbCatchUpHomeSurface({
                   scrollMode: "free"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: "mlb-shorts",
@@ -236359,7 +236363,7 @@ function MlbCatchUpHomeSurface({
                   scrollMode: "free"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: "mlb-team-stats",
@@ -236368,7 +236372,7 @@ function MlbCatchUpHomeSurface({
                   scrollMode: "free"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: "mlb-transactions",
@@ -236377,7 +236381,7 @@ function MlbCatchUpHomeSurface({
                   scrollMode: "free"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime379.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: "mlb-news-feed",
@@ -236396,8 +236400,8 @@ function MlbCatchUpHomeSurface({
 
 // ../grarf/desktop/src/components/mlb/MlbPreviewHomeSurface.tsx
 init_define_import_meta_env();
-var import_react382 = __toESM(require_react(), 1);
-var import_jsx_runtime380 = __toESM(require_jsx_runtime(), 1);
+var import_react384 = __toESM(require_react(), 1);
+var import_jsx_runtime382 = __toESM(require_jsx_runtime(), 1);
 var EMPTY_WORKSPACE_NAV2 = [];
 var MLB_GAME_WORKSPACE_PANE_ID2 = "mlb-game-workspace";
 var PREVIEW_GAME_WORKSPACE_PANE_RATIOS = [0.9, 0.45, 0.45, 0.45];
@@ -236444,7 +236448,7 @@ var MLB_PREVIEW_PANES = [
   }
 ];
 function PreviewGameWorkspacePane({ paneId: _paneId, children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime380.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 min-w-0 flex-col overflow-hidden"), children });
+  return /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("div", { className: cn2(PANE_CONTENT_CONTAIN, "flex h-full min-h-0 min-w-0 flex-col overflow-hidden"), children });
 }
 function MlbPreviewHomeSurface({
   onSelectGame,
@@ -236459,14 +236463,14 @@ function MlbPreviewHomeSurface({
   gameWatchCoordination,
   onIntelligenceSelectGame
 }) {
-  const scrollRequestIdRef = (0, import_react382.useRef)(0);
-  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react382.useState)(0);
-  const prevSelectedGameIdRef = (0, import_react382.useRef)(null);
-  const requestGameWorkspaceScroll = (0, import_react382.useCallback)(() => {
+  const scrollRequestIdRef = (0, import_react384.useRef)(0);
+  const [scrollToPaneRequestId, setScrollToPaneRequestId] = (0, import_react384.useState)(0);
+  const prevSelectedGameIdRef = (0, import_react384.useRef)(null);
+  const requestGameWorkspaceScroll = (0, import_react384.useCallback)(() => {
     scrollRequestIdRef.current += 1;
     setScrollToPaneRequestId(scrollRequestIdRef.current);
   }, []);
-  const onGameSummaryHeadlineSelect = (0, import_react382.useCallback)(
+  const onGameSummaryHeadlineSelect = (0, import_react384.useCallback)(
     (gameId) => {
       prevSelectedGameIdRef.current = gameId;
       onSelectGame(gameId);
@@ -236476,20 +236480,20 @@ function MlbPreviewHomeSurface({
   );
   const showGameWorkspace = activeWorkspace?.type === "game";
   const { model: leagueOverviewModel } = useMlbLeagueOverviewCard();
-  (0, import_react382.useEffect)(() => {
+  (0, import_react384.useEffect)(() => {
     if (!showGameWorkspace || !selectedGameId) return;
     if (prevSelectedGameIdRef.current === selectedGameId) return;
     prevSelectedGameIdRef.current = selectedGameId;
     requestGameWorkspaceScroll();
   }, [showGameWorkspace, selectedGameId, requestGameWorkspaceScroll]);
-  return /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
     LeagueHomePageLayout,
     {
       league: "MLB",
       className: "h-full min-h-0 w-full",
       topRowClassName: "grid-cols-[minmax(0,80fr)_minmax(0,20fr)]",
       slots: {
-        topLeft: /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(
+        topLeft: /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
           MlbHeadlinesFeedPane,
           {
             activeHeadlineId: selectedGameId,
@@ -236499,8 +236503,8 @@ function MlbPreviewHomeSurface({
           }
         ),
         topCenter: null,
-        topRight: /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(LeagueOverviewCard, { className: "h-full min-h-0", model: leagueOverviewModel }),
-        bottomRail: /* @__PURE__ */ (0, import_jsx_runtime380.jsxs)(
+        topRight: /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(LeagueOverviewCard, { className: "h-full min-h-0", model: leagueOverviewModel }),
+        bottomRail: /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(
           LeagueHomePaneRail,
           {
             league: "MLB",
@@ -236508,7 +236512,7 @@ function MlbPreviewHomeSurface({
             scrollToPaneId: showGameWorkspace ? MLB_GAME_WORKSPACE_PANE_ID2 : null,
             scrollToPaneRequestId,
             children: [
-              showGameWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(PreviewGameWorkspacePane, { paneId: MLB_GAME_WORKSPACE_PANE_ID2, children: /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(
+              showGameWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(PreviewGameWorkspacePane, { paneId: MLB_GAME_WORKSPACE_PANE_ID2, children: /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
                 CommandWorkspaceColumn,
                 {
                   gameContextOnly: true,
@@ -236531,7 +236535,7 @@ function MlbPreviewHomeSurface({
                   onIntelligenceSelectGame
                 }
               ) }) : null,
-              MLB_PREVIEW_PANES.map((pane) => /* @__PURE__ */ (0, import_jsx_runtime380.jsx)(
+              MLB_PREVIEW_PANES.map((pane) => /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
                 LeagueHomeWebPane,
                 {
                   paneId: pane.paneId,
@@ -236557,9 +236561,9 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/briefing/ExpandToWorkspaceButton.tsx
 init_define_import_meta_env();
-var import_jsx_runtime381 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime383 = __toESM(require_jsx_runtime(), 1);
 function ExpandToWorkspaceButton({ onClick, label = "Open in workspace", className }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
     "button",
     {
       type: "button",
@@ -236571,14 +236575,14 @@ function ExpandToWorkspaceButton({ onClick, label = "Open in workspace", classNa
         "hover:border-cyansys/40 hover:bg-cyansys/[0.08] hover:text-cyansys hover:shadow-[0_0_12px_rgba(86,247,255,0.12)]",
         className
       ),
-      children: /* @__PURE__ */ (0, import_jsx_runtime381.jsx)(SquareArrowOutUpRight, { size: 13, strokeWidth: 2, "aria-hidden": true })
+      children: /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(SquareArrowOutUpRight, { size: 13, strokeWidth: 2, "aria-hidden": true })
     }
   );
 }
 
 // ../grarf/desktop/src/components/briefing/BriefingDockedEmbedShell.tsx
 init_define_import_meta_env();
-var import_jsx_runtime382 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime384 = __toESM(require_jsx_runtime(), 1);
 function briefingDockedIframeHeight(variant) {
   if (variant === "pane") return void 0;
   if (variant === "docked") return 216;
@@ -236592,14 +236596,14 @@ function BriefingDockedEmbedShell({
   children
 }) {
   const docked = variant === "docked";
-  return /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(
     "section",
     {
       className: cn2("bg-[#040808]/90", docked ? "border-0 p-2" : "border-b border-line/80 p-3"),
       "aria-label": title,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)("div", { className: cn2("mb-2 flex items-center justify-between gap-2", docked && "mb-1.5"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)("div", { className: cn2("mb-2 flex items-center justify-between gap-2", docked && "mb-1.5"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(
             "div",
             {
               className: cn2(
@@ -236608,11 +236612,11 @@ function BriefingDockedEmbedShell({
               ),
               children: [
                 icon,
-                /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("span", { className: "truncate", children: title })
+                /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("span", { className: "truncate", children: title })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("div", { className: "flex shrink-0 items-center gap-1", children: headerActions })
+          /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("div", { className: "flex shrink-0 items-center gap-1", children: headerActions })
         ] }),
         children
       ]
@@ -236628,7 +236632,7 @@ function BriefingDockedEmbedFrame({
 }) {
   const pane = variant === "pane";
   const iframeH = briefingDockedIframeHeight(variant);
-  return /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(
     "div",
     {
       className: cn2(
@@ -236636,17 +236640,17 @@ function BriefingDockedEmbedFrame({
         pane ? "flex h-full min-h-0 flex-1 flex-col" : "rounded-md border border-line/90 shadow-[0_0_24px_rgba(0,0,0,0.45)]"
       ),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
           "div",
           {
             className: cn2(
               "shrink-0 border-b border-line/80 bg-[#050a0a] px-2 py-1.5",
               pane && "border-line/20 bg-[#040808]/95"
             ),
-            children: /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("p", { className: "line-clamp-2 text-[10px] leading-snug text-white", children: mediaTitle })
+            children: /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("p", { className: "line-clamp-2 text-[10px] leading-snug text-white", children: mediaTitle })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
           "iframe",
           {
             title: iframeTitle,
@@ -236667,7 +236671,7 @@ function BriefingDockedEmbedFrame({
 }
 function BriefingDockedEmbedLoading({ variant = "docked", children }) {
   const pane = variant === "pane";
-  return /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
     "div",
     {
       className: cn2(
@@ -236684,7 +236688,7 @@ function BriefingDockedEmbedError({
   message
 }) {
   const pane = variant === "pane";
-  return /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(
     "div",
     {
       className: cn2(
@@ -236692,10 +236696,10 @@ function BriefingDockedEmbedError({
         pane && "h-full flex-1 border-0 bg-transparent"
       ),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime382.jsx)(TriangleAlert, { size: 12, className: "mt-0.5 shrink-0 text-ambersys", "aria-hidden": true }),
-        /* @__PURE__ */ (0, import_jsx_runtime382.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("div", { className: "font-mono text-[9px] tracking-[0.12em] text-ambersys/90", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime382.jsx)("p", { className: "mt-1 text-[10px] text-[#9eb0b0]", children: message })
+        /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(TriangleAlert, { size: 12, className: "mt-0.5 shrink-0 text-ambersys", "aria-hidden": true }),
+        /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("div", { className: "font-mono text-[9px] tracking-[0.12em] text-ambersys/90", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("p", { className: "mt-1 text-[10px] text-[#9eb0b0]", children: message })
         ] })
       ]
     }
@@ -236703,7 +236707,7 @@ function BriefingDockedEmbedError({
 }
 
 // ../grarf/desktop/src/components/media/SpotifyPodcastPanel.tsx
-var import_jsx_runtime383 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime385 = __toESM(require_jsx_runtime(), 1);
 function SpotifyPodcastPanel({
   showId,
   title = "SPOTIFY BRIEFING",
@@ -236712,10 +236716,10 @@ function SpotifyPodcastPanel({
 }) {
   const pane = variant === "pane";
   const state3 = useSpotifyLatestEpisode(showId);
-  const headerActions = /* @__PURE__ */ (0, import_jsx_runtime383.jsxs)(import_jsx_runtime383.Fragment, { children: [
-    state3.status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(LoaderCircle, { size: 12, className: "animate-spin text-cyansys/80", "aria-hidden": true }),
-    state3.status === "ready" && !pane && /* @__PURE__ */ (0, import_jsx_runtime383.jsx)("span", { className: "hidden font-mono text-[9px] text-textdim sm:inline", title: "Release date (catalog)", children: state3.data.episode.releaseDate || "\u2014" }),
-    state3.status === "ready" && onExpandWorkspace && /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
+  const headerActions = /* @__PURE__ */ (0, import_jsx_runtime385.jsxs)(import_jsx_runtime385.Fragment, { children: [
+    state3.status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(LoaderCircle, { size: 12, className: "animate-spin text-cyansys/80", "aria-hidden": true }),
+    state3.status === "ready" && !pane && /* @__PURE__ */ (0, import_jsx_runtime385.jsx)("span", { className: "hidden font-mono text-[9px] text-textdim sm:inline", title: "Release date (catalog)", children: state3.data.episode.releaseDate || "\u2014" }),
+    state3.status === "ready" && onExpandWorkspace && /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
       ExpandToWorkspaceButton,
       {
         onClick: () => {
@@ -236729,13 +236733,13 @@ function SpotifyPodcastPanel({
       }
     )
   ] });
-  const body = /* @__PURE__ */ (0, import_jsx_runtime383.jsxs)(import_jsx_runtime383.Fragment, { children: [
-    state3.status === "error" && /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(BriefingDockedEmbedError, { variant, label: "SPOTIFY \xB7 STANDBY", message: state3.message }),
-    state3.status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime383.jsxs)(BriefingDockedEmbedLoading, { variant, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(Radio, { size: 12, className: "text-cyansys/70", "aria-hidden": true }),
-      /* @__PURE__ */ (0, import_jsx_runtime383.jsx)("span", { className: "font-mono tracking-tight", children: "Pulling latest episode\u2026" })
+  const body = /* @__PURE__ */ (0, import_jsx_runtime385.jsxs)(import_jsx_runtime385.Fragment, { children: [
+    state3.status === "error" && /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(BriefingDockedEmbedError, { variant, label: "SPOTIFY \xB7 STANDBY", message: state3.message }),
+    state3.status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime385.jsxs)(BriefingDockedEmbedLoading, { variant, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(Radio, { size: 12, className: "text-cyansys/70", "aria-hidden": true }),
+      /* @__PURE__ */ (0, import_jsx_runtime385.jsx)("span", { className: "font-mono tracking-tight", children: "Pulling latest episode\u2026" })
     ] }),
-    state3.status === "ready" && /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
+    state3.status === "ready" && /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
       BriefingDockedEmbedFrame,
       {
         variant,
@@ -236747,11 +236751,11 @@ function SpotifyPodcastPanel({
     )
   ] });
   if (pane) {
-    return /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
       LeagueHomePanel,
       {
         label: title,
-        icon: /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(Headphones, { size: 10, className: "shrink-0 text-greensys", "aria-hidden": true }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(Headphones, { size: 10, className: "shrink-0 text-greensys", "aria-hidden": true }),
         headerRight: headerActions,
         bodyClassName: "flex flex-col",
         children: body
@@ -236759,12 +236763,12 @@ function SpotifyPodcastPanel({
     );
   }
   const docked = variant === "docked";
-  return /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
     BriefingDockedEmbedShell,
     {
       title,
       variant,
-      icon: /* @__PURE__ */ (0, import_jsx_runtime383.jsx)(Headphones, { size: docked ? 11 : 12, className: "shrink-0 text-greensys", "aria-hidden": true }),
+      icon: /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(Headphones, { size: docked ? 11 : 12, className: "shrink-0 text-greensys", "aria-hidden": true }),
       headerActions,
       children: body
     }
@@ -236773,16 +236777,16 @@ function SpotifyPodcastPanel({
 
 // ../grarf/desktop/src/components/briefing/BriefingYoutubeDockedPanel.tsx
 init_define_import_meta_env();
-var import_jsx_runtime384 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime386 = __toESM(require_jsx_runtime(), 1);
 function BriefingYoutubeDockedPanel({
   title = "LINE LABS PREVIEW",
   preview,
   initialLoading,
   onExpandWorkspace
 }) {
-  const headerActions = /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(import_jsx_runtime384.Fragment, { children: [
-    initialLoading && !preview ? /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(LoaderCircle, { size: 12, className: "animate-spin text-cyansys/80", "aria-hidden": true }) : null,
-    preview ? /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
+  const headerActions = /* @__PURE__ */ (0, import_jsx_runtime386.jsxs)(import_jsx_runtime386.Fragment, { children: [
+    initialLoading && !preview ? /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(LoaderCircle, { size: 12, className: "animate-spin text-cyansys/80", "aria-hidden": true }) : null,
+    preview ? /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(
       ExpandToWorkspaceButton,
       {
         onClick: () => onExpandWorkspace(preview.title, preview.videoId),
@@ -236790,19 +236794,19 @@ function BriefingYoutubeDockedPanel({
       }
     ) : null
   ] });
-  return /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime386.jsxs)(
     BriefingDockedEmbedShell,
     {
       title,
       variant: "docked",
-      icon: /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(Video, { size: 11, className: "shrink-0 text-greensys", "aria-hidden": true }),
+      icon: /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(Video, { size: 11, className: "shrink-0 text-greensys", "aria-hidden": true }),
       headerActions,
       children: [
-        initialLoading && !preview ? /* @__PURE__ */ (0, import_jsx_runtime384.jsxs)(BriefingDockedEmbedLoading, { variant: "docked", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(Radio, { size: 12, className: "text-cyansys/70", "aria-hidden": true }),
-          /* @__PURE__ */ (0, import_jsx_runtime384.jsx)("span", { className: "font-mono tracking-tight", children: "Pulling latest preview\u2026" })
+        initialLoading && !preview ? /* @__PURE__ */ (0, import_jsx_runtime386.jsxs)(BriefingDockedEmbedLoading, { variant: "docked", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(Radio, { size: 12, className: "text-cyansys/70", "aria-hidden": true }),
+          /* @__PURE__ */ (0, import_jsx_runtime386.jsx)("span", { className: "font-mono tracking-tight", children: "Pulling latest preview\u2026" })
         ] }) : null,
-        preview ? /* @__PURE__ */ (0, import_jsx_runtime384.jsx)(
+        preview ? /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(
           BriefingDockedEmbedFrame,
           {
             variant: "docked",
@@ -236825,7 +236829,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/src/components/briefing/GameHighlightMediaCard.tsx
 init_define_import_meta_env();
-var import_jsx_runtime385 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime387 = __toESM(require_jsx_runtime(), 1);
 function GameHighlightMediaCard({
   item,
   onActivate,
@@ -236834,7 +236838,7 @@ function GameHighlightMediaCard({
 }) {
   const thumbnailSrc = item.thumbnailUrl ?? youtubeThumbnailUrl(item.videoId);
   if (presentation === "thumbnailOnly") {
-    return /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime387.jsx)(
       "button",
       {
         type: "button",
@@ -236846,7 +236850,7 @@ function GameHighlightMediaCard({
           "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-cyansys/50",
           className ?? "w-full"
         ),
-        children: /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime387.jsx)(
           "img",
           {
             src: thumbnailSrc,
@@ -236859,7 +236863,7 @@ function GameHighlightMediaCard({
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime385.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime387.jsxs)(
     "button",
     {
       type: "button",
@@ -236871,7 +236875,7 @@ function GameHighlightMediaCard({
         className
       ),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime385.jsx)("div", { className: "relative h-[68px] w-[120px] shrink-0 overflow-hidden rounded-md border border-line/60 bg-black", children: /* @__PURE__ */ (0, import_jsx_runtime385.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime387.jsx)("div", { className: "relative h-[68px] w-[120px] shrink-0 overflow-hidden rounded-md border border-line/60 bg-black", children: /* @__PURE__ */ (0, import_jsx_runtime387.jsx)(
           "img",
           {
             src: thumbnailSrc,
@@ -236881,9 +236885,9 @@ function GameHighlightMediaCard({
             decoding: "async"
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime385.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col justify-center gap-0.5 py-0.5 pr-0.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime385.jsx)("p", { className: "line-clamp-2 text-[13px] font-semibold leading-snug tracking-tight text-white", children: item.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime385.jsx)("p", { className: "truncate text-[11px] leading-tight text-textdim", children: item.channel })
+        /* @__PURE__ */ (0, import_jsx_runtime387.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col justify-center gap-0.5 py-0.5 pr-0.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime387.jsx)("p", { className: "line-clamp-2 text-[13px] font-semibold leading-snug tracking-tight text-white", children: item.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime387.jsx)("p", { className: "truncate text-[11px] leading-tight text-textdim", children: item.channel })
         ] })
       ]
     }
@@ -236891,7 +236895,7 @@ function GameHighlightMediaCard({
 }
 
 // ../grarf/desktop/src/components/briefing/InlineRecapModule.tsx
-var import_jsx_runtime386 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime388 = __toESM(require_jsx_runtime(), 1);
 function InlineRecapModule({
   videoId,
   title,
@@ -236904,7 +236908,7 @@ function InlineRecapModule({
   const items = highlights && highlights.length > 0 ? highlights : videoId && title ? [{ videoId, title, channel: channelLabel }] : [];
   if (items.length === 0) return null;
   const thumbnailOnly = presentation === "thumbnailOnly";
-  return /* @__PURE__ */ (0, import_jsx_runtime386.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)(
     "section",
     {
       className: cn2(
@@ -236913,8 +236917,8 @@ function InlineRecapModule({
       ),
       "aria-label": "All game highlights",
       children: [
-        thumbnailOnly ? null : /* @__PURE__ */ (0, import_jsx_runtime386.jsx)("div", { className: "mb-1.5 px-0.5", children: /* @__PURE__ */ (0, import_jsx_runtime386.jsx)("div", { className: "text-[8px] tracking-[0.2em] text-ambersys/85", children: "ALL GAME HIGHLIGHTS" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime386.jsx)("div", { className: cn2("flex flex-col", thumbnailOnly ? "h-full gap-0" : "gap-1.5"), children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime386.jsx)(
+        thumbnailOnly ? null : /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "mb-1.5 px-0.5", children: /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "text-[8px] tracking-[0.2em] text-ambersys/85", children: "ALL GAME HIGHLIGHTS" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: cn2("flex flex-col", thumbnailOnly ? "h-full gap-0" : "gap-1.5"), children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
           GameHighlightMediaCard,
           {
             item,
@@ -236930,7 +236934,7 @@ function InlineRecapModule({
 }
 
 // ../grarf/desktop/src/components/briefing/MlbAllGamesHighlightsBlock.tsx
-var import_jsx_runtime387 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime389 = __toESM(require_jsx_runtime(), 1);
 function MlbAllGamesHighlightsBlock({
   displayHighlight,
   onExpandWorkspace,
@@ -236938,7 +236942,7 @@ function MlbAllGamesHighlightsBlock({
   className
 }) {
   if (!displayHighlight) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime387.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime389.jsx)(
     InlineRecapModule,
     {
       highlights: [displayHighlight],
@@ -236951,7 +236955,7 @@ function MlbAllGamesHighlightsBlock({
 
 // ../grarf/desktop/src/hooks/useMlbLineLabsPreview.ts
 init_define_import_meta_env();
-var import_react383 = __toESM(require_react(), 1);
+var import_react385 = __toESM(require_react(), 1);
 var REFRESH_MS5 = 6 * 60 * 60 * 1e3;
 var STORAGE_KEY14 = "grarf.mlbLineLabsPreview.v1";
 function isValidLineLabsPreview(item) {
@@ -236998,23 +237002,23 @@ function writeCachedPreview(item) {
   }
 }
 function useMlbLineLabsPreview(enabled = true) {
-  const [authoritativePreview, setAuthoritativePreview] = (0, import_react383.useState)(
+  const [authoritativePreview, setAuthoritativePreview] = (0, import_react385.useState)(
     () => readCachedPreview()
   );
-  const [preview, setPreview] = (0, import_react383.useState)(() => readCachedPreview());
-  const [initialLoading, setInitialLoading] = (0, import_react383.useState)(() => readCachedPreview() == null);
-  const authRef = (0, import_react383.useRef)(authoritativePreview);
+  const [preview, setPreview] = (0, import_react385.useState)(() => readCachedPreview());
+  const [initialLoading, setInitialLoading] = (0, import_react385.useState)(() => readCachedPreview() == null);
+  const authRef = (0, import_react385.useRef)(authoritativePreview);
   authRef.current = authoritativePreview;
-  const loadPreview = (0, import_react383.useCallback)(async () => {
+  const loadPreview = (0, import_react385.useCallback)(async () => {
     const hadAuthoritative = authRef.current != null;
-    if (!hadAuthoritative) (0, import_react383.startTransition)(() => setInitialLoading(true));
+    if (!hadAuthoritative) (0, import_react385.startTransition)(() => setInitialLoading(true));
     try {
       const r3 = await fetchMlbLineLabsPreview();
       if (r3.ok) {
         const next = allGamesHighlightToCardItem(r3.video);
         if (isValidLineLabsPreview(next)) {
           writeCachedPreview(next);
-          (0, import_react383.startTransition)(() => {
+          (0, import_react385.startTransition)(() => {
             setAuthoritativePreview(next);
             setPreview(next);
             setInitialLoading(false);
@@ -237022,7 +237026,7 @@ function useMlbLineLabsPreview(enabled = true) {
           return;
         }
         if (authRef.current) {
-          (0, import_react383.startTransition)(() => {
+          (0, import_react385.startTransition)(() => {
             setPreview(authRef.current);
             setInitialLoading(false);
           });
@@ -237030,31 +237034,31 @@ function useMlbLineLabsPreview(enabled = true) {
         }
       }
       if (authRef.current) {
-        (0, import_react383.startTransition)(() => {
+        (0, import_react385.startTransition)(() => {
           setPreview(authRef.current);
           setInitialLoading(false);
         });
         return;
       }
-      (0, import_react383.startTransition)(() => {
+      (0, import_react385.startTransition)(() => {
         setPreview(null);
         setInitialLoading(false);
       });
     } catch {
       if (authRef.current) {
-        (0, import_react383.startTransition)(() => {
+        (0, import_react385.startTransition)(() => {
           setPreview(authRef.current);
           setInitialLoading(false);
         });
         return;
       }
-      (0, import_react383.startTransition)(() => {
+      (0, import_react385.startTransition)(() => {
         setPreview(null);
         setInitialLoading(false);
       });
     }
   }, []);
-  (0, import_react383.useEffect)(() => {
+  (0, import_react385.useEffect)(() => {
     if (!enabled) return;
     void loadPreview();
     const id = window.setInterval(() => {
@@ -237072,7 +237076,7 @@ function useMlbLineLabsPreview(enabled = true) {
 }
 
 // ../grarf/desktop/src/components/mlb/MLBContextColumn.tsx
-var import_jsx_runtime388 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime390 = __toESM(require_jsx_runtime(), 1);
 function MLBContextColumn({
   games: _games,
   selectedId,
@@ -237096,7 +237100,7 @@ function MLBContextColumn({
   const showHighlightsInDefaultSlot = showAllGamesHighlights && !isCatchUpWeekend;
   const { displayHighlight } = useMlbAllGamesDisplayHighlight(showAllGamesHighlights, "mlb page");
   const { preview: lineLabsPreview, initialLoading: previewLoading } = useMlbLineLabsPreview(showLineLabsPreview);
-  return /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)(
     "div",
     {
       className: cn2(
@@ -237105,12 +237109,12 @@ function MLBContextColumn({
       ),
       "aria-label": "MLB briefing and games",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: "MLB \xB7 OPERATIONS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "text-[11px] tracking-wide text-white", children: "Briefing to board" })
+        /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)("div", { className: "shrink-0 border-b border-line bg-[#030606]/90 px-2 py-1.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "text-[10px] tracking-[0.2em] text-textdim", children: "MLB \xB7 OPERATIONS" }),
+          /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "text-[11px] tracking-wide text-white", children: "Briefing to board" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col", children: /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)("div", { className: "min-h-0 flex-1 overflow-y-auto overscroll-contain", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
             CommandBriefingModule,
             {
               league: "MLB",
@@ -237119,10 +237123,10 @@ function MLBContextColumn({
               watchDispatch
             }
           ),
-          showBriefingMedia ? /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)(import_jsx_runtime388.Fragment, { children: [
-            showLineLabsPreview ? /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)(import_jsx_runtime388.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "shrink-0 border-b border-line/70 bg-[#020506]/90 px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "text-[8px] tracking-[0.22em] text-greensys/80", children: "MLB PREVIEW" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+          showBriefingMedia ? /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)(import_jsx_runtime390.Fragment, { children: [
+            showLineLabsPreview ? /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)(import_jsx_runtime390.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "shrink-0 border-b border-line/70 bg-[#020506]/90 px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "text-[8px] tracking-[0.22em] text-greensys/80", children: "MLB PREVIEW" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
                 BriefingYoutubeDockedPanel,
                 {
                   title: "LINE LABS PREVIEW",
@@ -237132,16 +237136,16 @@ function MLBContextColumn({
                 }
               )
             ] }) : null,
-            showHighlightsInMorningSlot ? /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+            showHighlightsInMorningSlot ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
               MlbAllGamesHighlightsBlock,
               {
                 displayHighlight,
                 onExpandWorkspace: onExpandRecapWorkspace
               }
             ) : null,
-            showMorningPodcast ? /* @__PURE__ */ (0, import_jsx_runtime388.jsxs)(import_jsx_runtime388.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "shrink-0 border-b border-line/70 bg-[#020506]/90 px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime388.jsx)("div", { className: "text-[8px] tracking-[0.22em] text-greensys/80", children: "MORNING LINEUP" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+            showMorningPodcast ? /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)(import_jsx_runtime390.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "shrink-0 border-b border-line/70 bg-[#020506]/90 px-2 py-1", children: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "text-[8px] tracking-[0.22em] text-greensys/80", children: "MORNING LINEUP" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
                 SpotifyPodcastPanel,
                 {
                   showId: MLB_MORNING_LINEUP_SPOTIFY_SHOW_ID,
@@ -237151,7 +237155,7 @@ function MLBContextColumn({
                 }
               )
             ] }) : null,
-            showHighlightsInDefaultSlot ? /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+            showHighlightsInDefaultSlot ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
               MlbAllGamesHighlightsBlock,
               {
                 displayHighlight,
@@ -237159,7 +237163,7 @@ function MLBContextColumn({
               }
             ) : null
           ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime388.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
             LeagueGamesSpineFeed,
             {
               league: "MLB",
@@ -237177,7 +237181,7 @@ function MLBContextColumn({
 // ../grarf/desktop/src/components/MLBActivityRail.tsx
 init_define_import_meta_env();
 init_isGrarfWebRenderer();
-var import_jsx_runtime389 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime391 = __toESM(require_jsx_runtime(), 1);
 function MLBActivityRail({
   suggestedScope,
   leagueLabel = "MLB",
@@ -237189,10 +237193,10 @@ function MLBActivityRail({
   hideScopeHeader
 }) {
   const mlbSocialRailResolution = isGrarfWebRenderer2() ? resolveLeagueSocialRailFeedResolution("MLB") : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime389.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime391.jsx)(
     ActivityRail,
     {
-      socialPanel: /* @__PURE__ */ (0, import_jsx_runtime389.jsx)(SocialRailPanel, { resolution: mlbSocialRailResolution }),
+      socialPanel: /* @__PURE__ */ (0, import_jsx_runtime391.jsx)(SocialRailPanel, { resolution: mlbSocialRailResolution }),
       redditUrl: MLB_ACTIVITY_REDDIT_URL,
       suggestedScope,
       leagueLabel,
@@ -237304,28 +237308,28 @@ function consumeLiveTrackMlbCatchUpGameIntent() {
 
 // ../grarf/desktop/src/pages/MLBPage.tsx
 init_isGrarfWebRenderer();
-var import_jsx_runtime390 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime392 = __toESM(require_jsx_runtime(), 1);
 var EMPTY_WORKSPACE_NAV3 = [];
 function MLBPage() {
   const navigate = useNavigate();
   const mlbGames = useLiveGamesStore((s2) => s2.leagues.MLB);
-  const liveCount = (0, import_react384.useMemo)(() => mlbGames.filter((g2) => g2.status === "live").length, [mlbGames]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react384.useState)(null);
-  const [focusedCatchUpGameId, setFocusedCatchUpGameId] = (0, import_react384.useState)(null);
-  const [clipsRailMode, setClipsRailMode] = (0, import_react384.useState)("compact");
-  const [gameWatchActive, setGameWatchActive] = (0, import_react384.useState)(false);
-  const [gcProviderId, setGcProviderId] = (0, import_react384.useState)(void 0);
-  const [gameUtilityTab, setGameUtilityTab] = (0, import_react384.useState)("signals");
-  const [watchPicker, setWatchPicker] = (0, import_react384.useState)(null);
-  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react384.useState)("home");
+  const liveCount = (0, import_react386.useMemo)(() => mlbGames.filter((g2) => g2.status === "live").length, [mlbGames]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react386.useState)(null);
+  const [focusedCatchUpGameId, setFocusedCatchUpGameId] = (0, import_react386.useState)(null);
+  const [clipsRailMode, setClipsRailMode] = (0, import_react386.useState)("compact");
+  const [gameWatchActive, setGameWatchActive] = (0, import_react386.useState)(false);
+  const [gcProviderId, setGcProviderId] = (0, import_react386.useState)(void 0);
+  const [gameUtilityTab, setGameUtilityTab] = (0, import_react386.useState)("signals");
+  const [watchPicker, setWatchPicker] = (0, import_react386.useState)(null);
+  const [headerPrimaryTab, setHeaderPrimaryTab] = (0, import_react386.useState)("home");
   const showHomeSurface = headerPrimaryTab === "home";
-  const [nav, setNav] = (0, import_react384.useState)(() => defaultMlbNavState());
-  const [overlay, dispatchOverlay] = (0, import_react384.useReducer)(
+  const [nav, setNav] = (0, import_react386.useState)(() => defaultMlbNavState());
+  const [overlay, dispatchOverlay] = (0, import_react386.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const selectedId = (0, import_react384.useMemo)(() => {
+  const selectedId = (0, import_react386.useMemo)(() => {
     if (focusedCatchUpGameId && mlbGames.some((g2) => g2.id === focusedCatchUpGameId)) {
       return focusedCatchUpGameId;
     }
@@ -237334,34 +237338,34 @@ function MLBPage() {
     if (lastClickedGameId && mlbGames.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return null;
   }, [mlbGames, focusedCatchUpGameId, lastClickedGameId, overlay]);
-  const openUrlWorkspaceTab = (0, import_react384.useCallback)(
+  const openUrlWorkspaceTab = (0, import_react386.useCallback)(
     (tab) => {
       dispatchOverlay({ type: "open", tab });
     },
     [dispatchOverlay]
   );
   useWorkspaceUrlLauncher(openUrlWorkspaceTab);
-  const activeWorkspace = (0, import_react384.useMemo)(() => resolveMlbActiveWorkspace(nav, overlay), [nav, overlay]);
+  const activeWorkspace = (0, import_react386.useMemo)(() => resolveMlbActiveWorkspace(nav, overlay), [nav, overlay]);
   const operationalMode = useOperationalModeStore((s2) => s2.mode);
   const showMlbCatchUpHome = showHomeSurface && operationalMode === "CATCH_UP";
   const showMlbPreviewHome = showHomeSurface && operationalMode === "PREPARE";
   const showMlbLeagueHomeSurface = showMlbCatchUpHome || showMlbPreviewHome;
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     if (!showMlbLeagueHomeSurface) return;
     void window.grarf?.workspaceEmbedClear?.("center");
     void window.grarf?.workspaceEmbedClear?.("centerChild");
   }, [showMlbLeagueHomeSurface]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     if (showMlbLeagueHomeSurface) return;
     setFocusedCatchUpGameId(null);
   }, [showMlbLeagueHomeSurface]);
-  const catchUpFocusedWorkspace = (0, import_react384.useMemo)(() => {
+  const catchUpFocusedWorkspace = (0, import_react386.useMemo)(() => {
     if (!focusedCatchUpGameId) return null;
     const game = resolveMlbGameRow(focusedCatchUpGameId, mlbGames);
     if (!game) return null;
     return buildMlbGameWorkspaceTab(game, { startInWatchMode: false });
   }, [focusedCatchUpGameId, mlbGames]);
-  const catchUpActiveWorkspace = (0, import_react384.useMemo)(() => {
+  const catchUpActiveWorkspace = (0, import_react386.useMemo)(() => {
     if (!showMlbLeagueHomeSurface) return null;
     if (overlay.activeId && activeWorkspace) return activeWorkspace;
     return catchUpFocusedWorkspace;
@@ -237371,17 +237375,17 @@ function MLBPage() {
     activeWorkspace: centerActiveWorkspace,
     fallbackLeagueKey: "MLB"
   });
-  const statusLabel = (0, import_react384.useMemo)(() => mlbWorkspaceStatusLabel(nav, overlay), [nav, overlay]);
-  const catchUpStatusLabel = (0, import_react384.useMemo)(() => {
+  const statusLabel = (0, import_react386.useMemo)(() => mlbWorkspaceStatusLabel(nav, overlay), [nav, overlay]);
+  const catchUpStatusLabel = (0, import_react386.useMemo)(() => {
     if (catchUpActiveWorkspace?.title) return catchUpActiveWorkspace.title;
     return "Select a game from the spine";
   }, [catchUpActiveWorkspace?.title]);
-  const mlbCatchUpFullOverlayWorkspace = (0, import_react384.useMemo)(() => {
+  const mlbCatchUpFullOverlayWorkspace = (0, import_react386.useMemo)(() => {
     if (!showMlbCatchUpHome || !overlay.activeId || !activeWorkspace) return null;
     if (activeWorkspace.type === "game") return null;
     return activeWorkspace;
   }, [showMlbCatchUpHome, overlay.activeId, activeWorkspace]);
-  const mlbCatchUpRailWorkspace = (0, import_react384.useMemo)(() => {
+  const mlbCatchUpRailWorkspace = (0, import_react386.useMemo)(() => {
     if (!showMlbCatchUpHome) return null;
     if (mlbCatchUpFullOverlayWorkspace) return catchUpFocusedWorkspace;
     return catchUpActiveWorkspace;
@@ -237391,7 +237395,7 @@ function MLBPage() {
     catchUpFocusedWorkspace,
     catchUpActiveWorkspace
   ]);
-  const mlbCatchUpOverlayStatusLabel = (0, import_react384.useMemo)(() => {
+  const mlbCatchUpOverlayStatusLabel = (0, import_react386.useMemo)(() => {
     if (mlbCatchUpFullOverlayWorkspace?.title) return mlbCatchUpFullOverlayWorkspace.title;
     return catchUpStatusLabel;
   }, [mlbCatchUpFullOverlayWorkspace, catchUpStatusLabel]);
@@ -237402,18 +237406,18 @@ function MLBPage() {
     "mlb_utility_rail"
   );
   const utilityLiveStateLabel = (canonicalActiveGame && buildCanonicalLiveStateLabel(canonicalActiveGame)) ?? activeGamePayload?.liveStateLabel;
-  const utilityRailActiveGame = (0, import_react384.useMemo)(
+  const utilityRailActiveGame = (0, import_react386.useMemo)(
     () => activeGamePayload?.gameId ? mlbGames.find((game) => game.id === activeGamePayload.gameId) ?? null : null,
     [activeGamePayload?.gameId, mlbGames]
   );
-  const webGameTeamLabels = (0, import_react384.useMemo)(() => {
+  const webGameTeamLabels = (0, import_react386.useMemo)(() => {
     if (!isGrarfWebRenderer2() || !utilityRailActiveGame) return void 0;
     return {
       away: utilityRailActiveGame.awayTeam.trim().toUpperCase() || "AWAY",
       home: utilityRailActiveGame.homeTeam.trim().toUpperCase() || "HOME"
     };
   }, [utilityRailActiveGame]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     if (!activeGamePayload) {
       setGameWatchActive(false);
       setGcProviderId(void 0);
@@ -237422,7 +237426,7 @@ function MLBPage() {
     setGcProviderId(activeGamePayload.defaultGamecenterProvider);
     setGameWatchActive(!!activeGamePayload.startInWatchMode);
   }, [activeGamePayload?.gameId, activeGamePayload?.startInWatchMode]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     if (centerActiveWorkspace?.type !== "game" || !activeGamePayload) return;
     const gc = activeGamePayload.gamecenterProviders.find(
       (p2) => p2.id === (gcProviderId ?? activeGamePayload.defaultGamecenterProvider)
@@ -237464,14 +237468,14 @@ function MLBPage() {
     selectedGamecenterProviderId: gcProviderId,
     onGamecenterProviderChange: setGcProviderId
   } : void 0;
-  const subnavItems = (0, import_react384.useMemo)(() => mlbSubnavForCategory(nav.categoryId), [nav.categoryId]);
-  const signalSuggestedScope = (0, import_react384.useMemo)(() => {
+  const subnavItems = (0, import_react386.useMemo)(() => mlbSubnavForCategory(nav.categoryId), [nav.categoryId]);
+  const signalSuggestedScope = (0, import_react386.useMemo)(() => {
     return centerActiveWorkspace?.type === "game" ? "game" : "league";
   }, [centerActiveWorkspace?.type]);
-  const gameSignalContextLabel = (0, import_react384.useMemo)(() => {
+  const gameSignalContextLabel = (0, import_react386.useMemo)(() => {
     return centerActiveWorkspace?.type === "game" ? centerActiveWorkspace.title : void 0;
   }, [centerActiveWorkspace]);
-  const gameStoryAction = (0, import_react384.useMemo)(() => {
+  const gameStoryAction = (0, import_react386.useMemo)(() => {
     const g2 = resolveMlbGameRow(selectedId ?? "", mlbGames);
     const story = g2?.content?.stories?.[0];
     if (!g2?.externalIds?.mlb || !story?.storyUrl) return null;
@@ -237496,21 +237500,21 @@ function MLBPage() {
       }
     };
   }, [mlbGames, selectedId]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     setGameUtilityTab("signals");
   }, [activeGamePayload?.gameId]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     if (!showLeagueMediaStrip) setClipsRailExpanded(false);
   }, [showLeagueMediaStrip]);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const clearOverlayToBuiltin = (0, import_react384.useCallback)(() => {
+  const clearOverlayToBuiltin = (0, import_react386.useCallback)(() => {
     dispatchOverlay({ type: "select", id: null });
   }, []);
-  const onCategorySelect = (0, import_react384.useCallback)(
+  const onCategorySelect = (0, import_react386.useCallback)(
     (id) => {
       if (!isMlbCategoryId(id)) return;
       setNav((prev) => ({
@@ -237521,14 +237525,14 @@ function MLBPage() {
     },
     [clearOverlayToBuiltin]
   );
-  const onSubnavSelect = (0, import_react384.useCallback)(
+  const onSubnavSelect = (0, import_react386.useCallback)(
     (id) => {
       setNav((prev) => ({ ...prev, categoryId: "news", newsSourceId: id }));
       clearOverlayToBuiltin();
     },
     [clearOverlayToBuiltin]
   );
-  const headerActivePrimaryId = (0, import_react384.useMemo)(() => {
+  const headerActivePrimaryId = (0, import_react386.useMemo)(() => {
     if (headerPrimaryTab === "home" && !overlay.activeId) return "home";
     if (headerPrimaryTab === "games") return "games";
     const MAP = {
@@ -237539,7 +237543,7 @@ function MLBPage() {
     return MAP[nav.categoryId] ?? headerPrimaryTab;
   }, [headerPrimaryTab, overlay.activeId, nav.categoryId]);
   const headerActiveSubNavId = showHomeSurface || nav.categoryId !== "news" ? null : nav.newsSourceId;
-  const onHeaderPrimarySelect = (0, import_react384.useCallback)(
+  const onHeaderPrimarySelect = (0, import_react386.useCallback)(
     (id) => {
       setHeaderPrimaryTab(id);
       if (id === "home") {
@@ -237560,14 +237564,14 @@ function MLBPage() {
     },
     [onCategorySelect, clearOverlayToBuiltin]
   );
-  const onHeaderSubNavSelect = (0, import_react384.useCallback)(
+  const onHeaderSubNavSelect = (0, import_react386.useCallback)(
     (id) => {
       setHeaderPrimaryTab("news");
       onSubnavSelect(id);
     },
     [onSubnavSelect]
   );
-  const onSelectGame = (0, import_react384.useCallback)(
+  const onSelectGame = (0, import_react386.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = resolveMlbGameRow(gameId, mlbGames);
@@ -237613,13 +237617,13 @@ function MLBPage() {
   const leadingSpineGameId = useLeadingOperationalSpineGameId("MLB");
   const isMlbGamesCatchUp = headerPrimaryTab === "games" && operationalMode === "CATCH_UP";
   useGamesCatchUpAutoSelect(isMlbGamesCatchUp, leadingSpineGameId, onSelectGame);
-  (0, import_react384.useEffect)(() => {
+  (0, import_react386.useEffect)(() => {
     const gameId = consumeLiveTrackMlbCatchUpGameIntent();
     if (!gameId) return;
     setHeaderPrimaryTab("home");
     onSelectGame(gameId);
   }, [onSelectGame]);
-  const onWatchLive = (0, import_react384.useCallback)(
+  const onWatchLive = (0, import_react386.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = resolveMlbGameRow(gameId, mlbGames);
@@ -237632,7 +237636,7 @@ function MLBPage() {
     },
     [mlbGames, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react384.useMemo)(
+  const operationalAlertActions = (0, import_react386.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -237640,7 +237644,7 @@ function MLBPage() {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react384.useCallback)(
+  const onWatchOptionChosen = (0, import_react386.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -237648,7 +237652,7 @@ function MLBPage() {
     },
     [watchPicker, dispatchOverlay]
   );
-  const onTickerNavigate = (0, import_react384.useCallback)(
+  const onTickerNavigate = (0, import_react386.useCallback)(
     (p2) => {
       if (p2.tickerTargetType === "article") {
         const url = p2.articleUrl ?? (p2.nav.kind === "article" ? p2.nav.url : null);
@@ -237679,7 +237683,7 @@ function MLBPage() {
     },
     [mlbGames, navigate, dispatchOverlay]
   );
-  const onOpenLiveShow = (0, import_react384.useCallback)((req) => {
+  const onOpenLiveShow = (0, import_react386.useCallback)((req) => {
     if (isDemoDanLeBatardShowWatchRequest(req.channelId)) {
       const tab = buildDemoDanLeBatardUrlWorkspaceTab(req.title);
       if (tab) openUrlWorkspaceTab(tab);
@@ -237698,7 +237702,7 @@ function MLBPage() {
       }
     });
   }, []);
-  const onOpenIntelligence = (0, import_react384.useCallback)((briefingId, title) => {
+  const onOpenIntelligence = (0, import_react386.useCallback)((briefingId, title) => {
     dispatchOverlay({
       type: "open",
       tab: buildIntelligenceWorkspaceTab(briefingId, title)
@@ -237709,13 +237713,13 @@ function MLBPage() {
     openGame: onSelectGame,
     openIntelBriefing: onOpenIntelligence
   });
-  const onOpenYoutubeWorkspace = (0, import_react384.useCallback)((title, videoId) => {
+  const onOpenYoutubeWorkspace = (0, import_react386.useCallback)((title, videoId) => {
     void clearWorkspaceEmbedsForYoutubeLaunch();
     const tab = buildYoutubeWorkspaceTab(title, videoId, { idPrefix: "mlb-yt" });
     if (!tab) return;
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react384.useCallback)((title, videoId) => {
+  const onOpenMlbAllGamesYoutubeWorkspace = (0, import_react386.useCallback)((title, videoId) => {
     void clearWorkspaceEmbedsForYoutubeLaunch();
     const tab = buildYoutubeWorkspaceTab(title, videoId, {
       idPrefix: "mlb-yt",
@@ -237725,7 +237729,7 @@ function MLBPage() {
     if (!tab) return;
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onIntelligenceSelectGame = (0, import_react384.useCallback)(
+  const onIntelligenceSelectGame = (0, import_react386.useCallback)(
     (gameId) => {
       const game = resolveMlbGameRow(gameId, mlbGames);
       if (!game) return;
@@ -237735,7 +237739,7 @@ function MLBPage() {
     },
     [mlbGames]
   );
-  const onOpenSpotifyWorkspace = (0, import_react384.useCallback)((payload) => {
+  const onOpenSpotifyWorkspace = (0, import_react386.useCallback)((payload) => {
     const tab = {
       id: `mlb-spotify-${Date.now()}`,
       type: "spotify",
@@ -237745,7 +237749,7 @@ function MLBPage() {
     };
     dispatchOverlay({ type: "open", tab });
   }, []);
-  const onReturnToLeagueFromSocialRail = (0, import_react384.useCallback)(() => {
+  const onReturnToLeagueFromSocialRail = (0, import_react386.useCallback)(() => {
     if (centerActiveWorkspace?.type !== "game") return;
     setGameWatchActive(false);
     clearCenterEmbedForSpineGameSelect();
@@ -237767,8 +237771,8 @@ function MLBPage() {
     overlay.activeId,
     overlay.tabs
   ]);
-  const socialRailHierarchyHeader = (0, import_react384.useMemo)(
-    () => /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+  const socialRailHierarchyHeader = (0, import_react386.useMemo)(
+    () => /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
       SocialRailHierarchyHeader,
       {
         leagueLabel: "MLB",
@@ -237778,8 +237782,8 @@ function MLBPage() {
     ),
     [centerActiveWorkspace?.type, centerActiveWorkspace?.title, onReturnToLeagueFromSocialRail]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime392.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
       LeaguePageHeader,
       {
         league: "MLB",
@@ -237792,13 +237796,13 @@ function MLBPage() {
         onSubNavSelect: onHeaderSubNavSelect
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
       WorkspacePaneLayout,
       {
         layoutId: "mlb",
         leftLabel: "Games",
         rightLabel: activeWorkspace?.type === "game" ? "Game mode" : "Signals",
-        left: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+        left: /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
           MLBContextColumn,
           {
             hostedInPaneLayout: true,
@@ -237812,8 +237816,8 @@ function MLBPage() {
             hideBriefingMediaModules: headerPrimaryTab === "games"
           }
         ),
-        center: showMlbCatchUpHome ? /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+        center: showMlbCatchUpHome ? /* @__PURE__ */ (0, import_jsx_runtime392.jsxs)("div", { className: "relative flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
             "div",
             {
               className: cn2(
@@ -237821,7 +237825,7 @@ function MLBPage() {
                 mlbCatchUpFullOverlayWorkspace && "pointer-events-none"
               ),
               "aria-hidden": mlbCatchUpFullOverlayWorkspace ? true : void 0,
-              children: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
                 MlbCatchUpHomeSurface,
                 {
                   onExpandSpotifyWorkspace: onOpenSpotifyWorkspace,
@@ -237841,7 +237845,7 @@ function MLBPage() {
               )
             }
           ),
-          mlbCatchUpFullOverlayWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "absolute inset-0 z-30 flex min-h-0 min-w-0 flex-col overflow-hidden bg-[#010303]", children: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+          mlbCatchUpFullOverlayWorkspace ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)("div", { className: "absolute inset-0 z-30 flex min-h-0 min-w-0 flex-col overflow-hidden bg-[#010303]", children: /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
             CommandWorkspaceColumn,
             {
               gameContextOnly: true,
@@ -237864,7 +237868,7 @@ function MLBPage() {
               onIntelligenceSelectGame: onSelectGame
             }
           ) }) : null
-        ] }) : showMlbPreviewHome ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+        ] }) : showMlbPreviewHome ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
           MlbPreviewHomeSurface,
           {
             onSelectGame,
@@ -237879,7 +237883,7 @@ function MLBPage() {
             gameWatchCoordination,
             onIntelligenceSelectGame: onSelectGame
           }
-        ) : showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(LeagueHomePageLayout, { league: "MLB" }) : /* @__PURE__ */ (0, import_jsx_runtime390.jsxs)(
+        ) : showHomeSurface && !overlay.activeId ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(LeagueHomePageLayout, { league: "MLB" }) : /* @__PURE__ */ (0, import_jsx_runtime392.jsxs)(
           "div",
           {
             className: cn2(
@@ -237887,7 +237891,7 @@ function MLBPage() {
               showLeagueMediaStrip ? "grid-rows-[minmax(0,1fr)_auto_auto]" : "grid-rows-[minmax(0,1fr)_auto]"
             ),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)("div", { className: "flex min-h-0 flex-col overflow-hidden", children: /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime392.jsx)("div", { className: "flex min-h-0 flex-col overflow-hidden", children: /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
                 CommandWorkspaceColumn,
                 {
                   categories: MLB_WORKSPACE_CATEGORIES,
@@ -237908,8 +237912,8 @@ function MLBPage() {
                   gameContextOnly: true
                 }
               ) }),
-              /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(LiveSportsTicker, { leagueFilter: "MLB", onNavigate: onTickerNavigate }),
-              showLeagueMediaStrip ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(LiveSportsTicker, { leagueFilter: "MLB", onNavigate: onTickerNavigate }),
+              showLeagueMediaStrip ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
                 CollapsibleMediaRail,
                 {
                   mode: clipsRailMode,
@@ -237918,7 +237922,7 @@ function MLBPage() {
                     "transition-[max-height,opacity] duration-300 ease-in-out",
                     clipsRailMode === "expanded" ? "max-h-none" : clipsRailMode === "compact" ? "max-h-[130px]" : "relative"
                   ),
-                  children: clipsRailMode !== "minimized" ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+                  children: clipsRailMode !== "minimized" ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
                     LiveAmbientMediaStrip,
                     {
                       embedded: true,
@@ -237932,7 +237936,7 @@ function MLBPage() {
             ]
           }
         ),
-        right: centerActiveWorkspace?.type === "game" && activeGamePayload ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+        right: centerActiveWorkspace?.type === "game" && activeGamePayload ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
           GameUtilityRail,
           {
             workspaceTitle: centerActiveWorkspace.title,
@@ -237958,7 +237962,7 @@ function MLBPage() {
             className: "h-full min-h-0 w-full min-w-0"
           },
           activeGamePayload.gameId
-        ) : /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
           MLBActivityRail,
           {
             hostedInPaneLayout: true,
@@ -237972,7 +237976,7 @@ function MLBPage() {
         )
       }
     ),
-    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime390.jsx)(
+    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(
       WatchOptionsModal,
       {
         game: watchPicker.game,
@@ -237986,54 +237990,54 @@ function MLBPage() {
 
 // ../grarf/desktop/src/pages/NBAPage.tsx
 init_define_import_meta_env();
-var import_jsx_runtime391 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime393 = __toESM(require_jsx_runtime(), 1);
 function NBAPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime391.jsx)(LeagueBoardPage, { league: "NBA" });
+  return /* @__PURE__ */ (0, import_jsx_runtime393.jsx)(LeagueBoardPage, { league: "NBA" });
 }
 
 // ../grarf/desktop/src/pages/NHLPage.tsx
 init_define_import_meta_env();
-var import_jsx_runtime392 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime394 = __toESM(require_jsx_runtime(), 1);
 function NHLPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime392.jsx)(LeagueBoardPage, { league: "NHL" });
+  return /* @__PURE__ */ (0, import_jsx_runtime394.jsx)(LeagueBoardPage, { league: "NHL" });
 }
 
 // ../grarf/desktop/src/pages/MLSPage.tsx
 init_define_import_meta_env();
-var import_jsx_runtime393 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime395 = __toESM(require_jsx_runtime(), 1);
 function MLSPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime393.jsx)(LeagueBoardPage, { league: "MLS" });
+  return /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(LeagueBoardPage, { league: "MLS" });
 }
 
 // ../grarf/desktop/src/pages/WNBAPage.tsx
 init_define_import_meta_env();
-var import_jsx_runtime394 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime396 = __toESM(require_jsx_runtime(), 1);
 function WNBAPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime394.jsx)(LeagueBoardPage, { league: "WNBA" });
+  return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(LeagueBoardPage, { league: "WNBA" });
 }
 
 // ../grarf/desktop/src/pages/F1Page.tsx
 init_define_import_meta_env();
-var import_react385 = __toESM(require_react(), 1);
-var import_jsx_runtime395 = __toESM(require_jsx_runtime(), 1);
+var import_react387 = __toESM(require_react(), 1);
+var import_jsx_runtime397 = __toESM(require_jsx_runtime(), 1);
 var F1_CHANNEL_URL = "https://tv.apple.com/us/channel/formula-1/tvs.sbd.241000";
 var APPLE_TV_PARTITION = STREAMING_PROVIDERS.appletv.partition;
 function F1Page() {
   const games = useLiveGamesStore((s2) => s2.leagues.F1 ?? []);
-  const liveCount = (0, import_react385.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
-  const [lastClickedGameId, setLastClickedGameId] = (0, import_react385.useState)(null);
-  const [watchPicker, setWatchPicker] = (0, import_react385.useState)(null);
-  const [, dispatchOverlay] = (0, import_react385.useReducer)(
+  const liveCount = (0, import_react387.useMemo)(() => games.filter((g2) => g2.status === "live").length, [games]);
+  const [lastClickedGameId, setLastClickedGameId] = (0, import_react387.useState)(null);
+  const [watchPicker, setWatchPicker] = (0, import_react387.useState)(null);
+  const [, dispatchOverlay] = (0, import_react387.useReducer)(
     overlayWorkspaceReducer,
     void 0,
     initialOverlayWorkspaceState
   );
-  const selectedId = (0, import_react385.useMemo)(() => {
+  const selectedId = (0, import_react387.useMemo)(() => {
     if (games.length === 0) return null;
     if (lastClickedGameId && games.some((g2) => g2.id === lastClickedGameId)) return lastClickedGameId;
     return games[0].id;
   }, [games, lastClickedGameId]);
-  const selectedGame = (0, import_react385.useMemo)(
+  const selectedGame = (0, import_react387.useMemo)(
     () => games.find((g2) => g2.id === selectedId) ?? null,
     [games, selectedId]
   );
@@ -238042,12 +238046,12 @@ function F1Page() {
     activeWorkspace: null,
     fallbackLeagueKey: "F1"
   });
-  (0, import_react385.useEffect)(() => {
+  (0, import_react387.useEffect)(() => {
     return () => {
       void window.grarf?.workspaceEmbedClear?.("center");
     };
   }, []);
-  const onSelectGame = (0, import_react385.useCallback)((gameId) => {
+  const onSelectGame = (0, import_react387.useCallback)((gameId) => {
     setLastClickedGameId(gameId);
   }, []);
   useBrowserHistoryNavigation({
@@ -238056,7 +238060,7 @@ function F1Page() {
     openIntelBriefing: (_briefingId, _title) => {
     }
   });
-  const onWatchLive = (0, import_react385.useCallback)(
+  const onWatchLive = (0, import_react387.useCallback)(
     (gameId) => {
       setLastClickedGameId(gameId);
       const game = games.find((g2) => g2.id === gameId);
@@ -238069,7 +238073,7 @@ function F1Page() {
     },
     [games, dispatchOverlay]
   );
-  const operationalAlertActions = (0, import_react385.useMemo)(
+  const operationalAlertActions = (0, import_react387.useMemo)(
     () => ({
       openGame: onSelectGame,
       watchDispatch: dispatchOverlay
@@ -238077,7 +238081,7 @@ function F1Page() {
     [onSelectGame, dispatchOverlay]
   );
   useOperationalAlertActionsRegistration(operationalAlertActions);
-  const onWatchOptionChosen = (0, import_react385.useCallback)(
+  const onWatchOptionChosen = (0, import_react387.useCallback)(
     (opt) => {
       if (!watchPicker) return;
       executeWatchOption(watchPicker.game, opt, dispatchOverlay);
@@ -238085,8 +238089,8 @@ function F1Page() {
     },
     [watchPicker, dispatchOverlay]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime395.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#020404]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
       LeaguePageHeader,
       {
         league: "F1",
@@ -238095,12 +238099,12 @@ function F1Page() {
         layoutId: "league"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
       WorkspacePaneLayout,
       {
         layoutId: "league",
         leftLabel: "Sessions",
-        left: /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
+        left: /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
           LeagueGamesContextColumn,
           {
             hostedInPaneLayout: true,
@@ -238112,12 +238116,12 @@ function F1Page() {
             canShowWatchLive: gameHasAppleTvResolvableStream
           }
         ),
-        center: /* @__PURE__ */ (0, import_jsx_runtime395.jsxs)("div", { className: "relative flex min-h-0 min-w-0 flex-1 flex-col bg-black", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime395.jsxs)("div", { className: "shrink-0 border-b border-line/50 px-2 py-1 text-[8px] tracking-[0.18em] text-textdim", children: [
+        center: /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "relative flex min-h-0 min-w-0 flex-1 flex-col bg-black", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "shrink-0 border-b border-line/50 px-2 py-1 text-[8px] tracking-[0.18em] text-textdim", children: [
             "APPLE TV \xB7 ",
             selectedGame?.awayTeam ?? "Formula 1"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
             WorkspaceEmbedHost,
             {
               url: embedUrl,
@@ -238131,8 +238135,8 @@ function F1Page() {
         ] })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(LiveSportsTicker, {}),
-    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime395.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(LiveSportsTicker, {}),
+    watchPicker ? /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
       WatchOptionsModal,
       {
         game: watchPicker.game,
@@ -238145,7 +238149,7 @@ function F1Page() {
 }
 
 // ../grarf/desktop/src/pages/LeagueDirectoryRoutePage.tsx
-var import_jsx_runtime396 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime398 = __toESM(require_jsx_runtime(), 1);
 var BOARD_LEAGUES = /* @__PURE__ */ new Set([
   "NBA",
   "WNBA",
@@ -238164,40 +238168,40 @@ function LeagueDirectoryRoutePage() {
   const { pathname } = useLocation();
   const item = leagueDirectoryItemForRoute(pathname);
   if (!item || item.route === "/") {
-    return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(Navigate, { to: "/", replace: true });
+    return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(Navigate, { to: "/", replace: true });
   }
   if (isGrarfWebRenderer2()) {
     const hubId = resolveHomeLeagueWorkspaceHubIdFromRoute(pathname);
     if (hubId) {
-      return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(LeagueWorkspaceWebRouteGate, { hubId });
+      return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(LeagueWorkspaceWebRouteGate, { hubId });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(Navigate, { to: "/", replace: true });
+    return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(Navigate, { to: "/", replace: true });
   }
-  if (item.route === "/mlb") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(MLBPage, {});
-  if (item.route === "/nba") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(NBAPage, {});
-  if (item.route === "/nhl") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(NHLPage, {});
-  if (item.route === "/mls") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(MLSPage, {});
-  if (item.route === "/wnba") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(WNBAPage, {});
-  if (item.route === "/f1") return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(F1Page, {});
+  if (item.route === "/mlb") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(MLBPage, {});
+  if (item.route === "/nba") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(NBAPage, {});
+  if (item.route === "/nhl") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(NHLPage, {});
+  if (item.route === "/mls") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(MLSPage, {});
+  if (item.route === "/wnba") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(WNBAPage, {});
+  if (item.route === "/f1") return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(F1Page, {});
   const key2 = item.grarfLeagueKey;
   if (key2 && BOARD_LEAGUES.has(key2)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
       LeagueBoardPage,
       {
         league: key2
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime396.jsx)(DirectoryLeaguePage, { item });
+  return /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(DirectoryLeaguePage, { item });
 }
 
 // ../grarf/desktop/src/pages/SportscapeEditorialAdminPage.tsx
 init_define_import_meta_env();
-var import_react394 = __toESM(require_react(), 1);
+var import_react396 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/GamesSpineAdminPanel.tsx
 init_define_import_meta_env();
-var import_react387 = __toESM(require_react(), 1);
+var import_react389 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/gamesSpine/manual/gamesSpineManualAdminPersistence.ts
 init_define_import_meta_env();
@@ -238739,13 +238743,13 @@ async function importPersistedManualGamesSpineLeague(input) {
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/SavedLeaguesBrowser.tsx
 init_define_import_meta_env();
-var import_react386 = __toESM(require_react(), 1);
+var import_react388 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/GamesSpineLeagueVisualEditor.tsx
 init_define_import_meta_env();
-var import_jsx_runtime397 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime399 = __toESM(require_jsx_runtime(), 1);
 function FieldLabel({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("span", { className: "text-[9px] tracking-[0.14em] text-[#5f7a7a]", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("span", { className: "text-[9px] tracking-[0.14em] text-[#5f7a7a]", children });
 }
 function TextInput({
   value,
@@ -238753,7 +238757,7 @@ function TextInput({
   placeholder: placeholder4,
   className
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
     "input",
     {
       type: "text",
@@ -238816,15 +238820,15 @@ function GamesSpineLeagueVisualEditor({
     });
   };
   const eventsByDate = groupManualGamesSpineEventsByDateWithIndex(draft.games);
-  return /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "space-y-4 rounded border border-greensys/25 bg-[#071012] p-3", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("div", { className: "text-[10px] tracking-[0.16em] text-greensys", children: "VISUAL EDITOR" }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("p", { className: "mt-1 text-[10px] text-textdim", children: "Edits update the in-memory league model immediately. Save League serializes to storage." })
+  return /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "space-y-4 rounded border border-greensys/25 bg-[#071012] p-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "text-[10px] tracking-[0.16em] text-greensys", children: "VISUAL EDITOR" }),
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "mt-1 text-[10px] text-textdim", children: "Edits update the in-memory league model immediately. Save League serializes to storage." })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "grid gap-3 md:grid-cols-2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "LEAGUE NAME" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "grid gap-3 md:grid-cols-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "LEAGUE NAME" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.league,
@@ -238833,9 +238837,9 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "DISPLAY NAME" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "DISPLAY NAME" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.displayName ?? "",
@@ -238844,9 +238848,9 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "AFTER LEAGUE" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "AFTER LEAGUE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.insertAfterLeague ?? "",
@@ -238855,9 +238859,9 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "BEFORE LEAGUE" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "BEFORE LEAGUE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.insertBeforeLeague ?? "",
@@ -238866,10 +238870,10 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("p", { className: "md:col-span-2 text-[10px] leading-relaxed text-textdim", children: "Set one placement field using an operational or manual league name. Leave both empty to append after operational leagues." }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "LEAGUE STREAM CHANNEL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "md:col-span-2 text-[10px] leading-relaxed text-textdim", children: "Set one placement field using an operational or manual league name. Leave both empty to append after operational leagues." }),
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "LEAGUE STREAM CHANNEL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.channel ?? "",
@@ -238878,9 +238882,9 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "LEAGUE STREAM URL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "LEAGUE STREAM URL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           TextInput,
           {
             value: draft.channelUrl ?? "",
@@ -238890,14 +238894,14 @@ function GamesSpineLeagueVisualEditor({
         )
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "space-y-2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "flex items-center justify-between gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "text-[10px] tracking-[0.14em] text-textdim", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "space-y-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "flex items-center justify-between gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "text-[10px] tracking-[0.14em] text-textdim", children: [
           "EVENTS (",
           draft.games.length,
           ")"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
           "button",
           {
             type: "button",
@@ -238907,23 +238911,23 @@ function GamesSpineLeagueVisualEditor({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)("div", { className: "space-y-4", children: eventsByDate.map(({ date, rows }) => /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "space-y-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "border-y border-line/40 bg-[#071012] px-2 py-1.5 text-center font-mono text-[10px] tracking-[0.14em] text-cyansys/80", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "space-y-4", children: eventsByDate.map(({ date, rows }) => /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "space-y-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "border-y border-line/40 bg-[#071012] px-2 py-1.5 text-center font-mono text-[10px] tracking-[0.14em] text-cyansys/80", children: [
           "=== ",
           formatManualGamesSpineAdminDateLabel(date),
           " ==="
         ] }),
-        rows.map(({ event, index: index2 }) => /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)(
+        rows.map(({ event, index: index2 }) => /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)(
           "div",
           {
             className: "rounded border border-line/40 bg-[#0b1216] p-3",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("span", { className: "text-[10px] tracking-[0.12em] text-cyansys/80", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "mb-2 flex items-center justify-between gap-2", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("span", { className: "text-[10px] tracking-[0.12em] text-cyansys/80", children: [
                   "Event ",
                   index2 + 1
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                   "button",
                   {
                     type: "button",
@@ -238933,10 +238937,10 @@ function GamesSpineLeagueVisualEditor({
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "grid gap-2 md:grid-cols-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "DATE" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "grid gap-2 md:grid-cols-2", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "DATE" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.date,
@@ -238945,9 +238949,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "EVENT NAME" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "EVENT NAME" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.eventName,
@@ -238956,9 +238960,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "START TIME" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "START TIME" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.startTime,
@@ -238967,9 +238971,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "END TIME" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "END TIME" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.endTime,
@@ -238978,9 +238982,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "CHANNEL" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "CHANNEL" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.channel ?? "",
@@ -238989,9 +238993,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "CHANNEL URL" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1 md:col-span-2", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "CHANNEL URL" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.channelUrl ?? "",
@@ -239000,9 +239004,9 @@ function GamesSpineLeagueVisualEditor({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("label", { className: "flex flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(FieldLabel, { children: "BEST GAME PRIORITY" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { className: "flex flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(FieldLabel, { children: "BEST GAME PRIORITY" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
                     TextInput,
                     {
                       value: event.bestGamePriority == null ? "" : String(event.bestGamePriority),
@@ -239020,8 +239024,8 @@ function GamesSpineLeagueVisualEditor({
         ))
       ] }, date)) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime397.jsxs)("div", { className: "flex flex-wrap gap-2 border-t border-line/40 pt-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "flex flex-wrap gap-2 border-t border-line/40 pt-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
         "button",
         {
           type: "button",
@@ -239031,7 +239035,7 @@ function GamesSpineLeagueVisualEditor({
           children: saving ? "Saving\u2026" : "Save League"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
         "button",
         {
           type: "button",
@@ -239041,7 +239045,7 @@ function GamesSpineLeagueVisualEditor({
           children: "Cancel"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime397.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
         "button",
         {
           type: "button",
@@ -239056,7 +239060,7 @@ function GamesSpineLeagueVisualEditor({
 }
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/SavedLeaguesBrowser.tsx
-var import_jsx_runtime398 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime400 = __toESM(require_jsx_runtime(), 1);
 function SavedLeaguesBrowser({
   document: document2,
   editingLeagueKey,
@@ -239069,7 +239073,7 @@ function SavedLeaguesBrowser({
   onDraftChange,
   onDelete
 }) {
-  const leagues = (0, import_react386.useMemo)(() => {
+  const leagues = (0, import_react388.useMemo)(() => {
     const rows = listManualGamesSpineLeagues(document2);
     const sortedKeys = sortGrarfLeagueKeysByImportance(
       rows.map((row) => row.league)
@@ -239077,12 +239081,12 @@ function SavedLeaguesBrowser({
     const byKey = new Map(rows.map((row) => [row.league, row]));
     return sortedKeys.map((key2) => byKey.get(key2)).filter((row) => row != null);
   }, [document2]);
-  const [expandedByLeague, setExpandedByLeague] = (0, import_react386.useState)({});
-  (0, import_react386.useEffect)(() => {
+  const [expandedByLeague, setExpandedByLeague] = (0, import_react388.useState)({});
+  (0, import_react388.useEffect)(() => {
     if (!editingLeagueKey) return;
     setExpandedByLeague((prev) => ({ ...prev, [editingLeagueKey]: true }));
   }, [editingLeagueKey]);
-  const toggleExpanded = (0, import_react386.useCallback)(
+  const toggleExpanded = (0, import_react388.useCallback)(
     (leagueName) => {
       if (editingLeagueKey === leagueName) return;
       setExpandedByLeague((prev) => ({
@@ -239092,16 +239096,16 @@ function SavedLeaguesBrowser({
     },
     [editingLeagueKey]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("section", { className: "flex flex-col gap-3", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("h2", { className: "text-[10px] tracking-[0.18em] text-textdim", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("section", { className: "flex flex-col gap-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("h2", { className: "text-[10px] tracking-[0.18em] text-textdim", children: [
         "Saved Leagues (",
         leagues.length,
         ")"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "Authoritative visual editor and preview for manual leagues on the live web app." })
+      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "Authoritative visual editor and preview for manual leagues on the live web app." })
     ] }),
-    leagues.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "rounded border border-line/60 bg-[#071012] px-3 py-6 text-center text-[11px] text-textdim", children: "No saved leagues yet. Paste new league JSON above and save." }) : /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "flex flex-col gap-3", children: leagues.map((league2) => {
+    leagues.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "rounded border border-line/60 bg-[#071012] px-3 py-6 text-center text-[11px] text-textdim", children: "No saved leagues yet. Paste new league JSON above and save." }) : /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "flex flex-col gap-3", children: leagues.map((league2) => {
       const isEditing = editingLeagueKey === league2.league;
       const expanded = isEditing || expandedByLeague[league2.league] === true;
       const eventCount = league2.games.length;
@@ -239109,7 +239113,7 @@ function SavedLeaguesBrowser({
       const eventsByDate = groupManualGamesSpineEventsByDate(league2.games);
       const deleting = deletingLeague === league2.league;
       const displayName = resolveManualGamesSpineLeagueDisplayName(league2);
-      return /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)(
         "article",
         {
           className: cn2(
@@ -239118,7 +239122,7 @@ function SavedLeaguesBrowser({
             isEditing && "ring-1 ring-greensys/35"
           ),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("header", { className: "border-b border-[#24363c]/50", children: /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("header", { className: "border-b border-[#24363c]/50", children: /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
               "button",
               {
                 type: "button",
@@ -239130,9 +239134,9 @@ function SavedLeaguesBrowser({
                   isEditing && "border-l-greensys/60"
                 ),
                 "aria-expanded": expanded,
-                children: /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("span", { className: "flex min-w-0 flex-1 flex-col gap-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("span", { className: "flex min-w-0 items-center gap-2", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+                children: /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("span", { className: "flex min-w-0 flex-1 flex-col gap-1", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("span", { className: "flex min-w-0 items-center gap-2", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
                       "span",
                       {
                         className: "w-3 shrink-0 text-center text-[9px] text-cyansys/55",
@@ -239140,33 +239144,33 @@ function SavedLeaguesBrowser({
                         children: expanded ? "\u25BC" : "\u25B6"
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "truncate font-mono text-[15px] font-bold leading-none tracking-[0.12em] text-[#eef6f6]", children: displayName }),
-                    displayName !== league2.league ? /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("span", { className: "shrink-0 text-[9px] tracking-[0.08em] text-[#5f7a7a]", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "truncate font-mono text-[15px] font-bold leading-none tracking-[0.12em] text-[#eef6f6]", children: displayName }),
+                    displayName !== league2.league ? /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("span", { className: "shrink-0 text-[9px] tracking-[0.08em] text-[#5f7a7a]", children: [
                       "(",
                       league2.league,
                       ")"
                     ] }) : null,
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("span", { className: "shrink-0 text-[10px] tracking-[0.08em] text-[#5f7a7a]", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("span", { className: "shrink-0 text-[10px] tracking-[0.08em] text-[#5f7a7a]", children: [
                       "(",
                       eventCount,
                       " event",
                       eventCount === 1 ? "" : "s",
                       ")"
                     ] }),
-                    isEditing ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "shrink-0 text-[9px] tracking-[0.12em] text-greensys", children: "EDITING" }) : null
+                    isEditing ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "shrink-0 text-[9px] tracking-[0.12em] text-greensys", children: "EDITING" }) : null
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "pl-5 text-[10px] tracking-[0.06em] text-[#5f7a7a]", children: dateRangeLabel })
+                  /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "pl-5 text-[10px] tracking-[0.06em] text-[#5f7a7a]", children: dateRangeLabel })
                 ] })
               }
             ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
               "div",
               {
                 className: cn2(
                   "grid transition-[grid-template-rows] duration-200 ease-out",
                   expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 ),
-                children: /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: cn2("min-h-0 overflow-hidden", expanded && "overflow-visible"), children: /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "space-y-3 px-3 py-3", children: isEditing && draftLeague ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+                children: /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: cn2("min-h-0 overflow-hidden", expanded && "overflow-visible"), children: /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "space-y-3 px-3 py-3", children: isEditing && draftLeague ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
                   GamesSpineLeagueVisualEditor,
                   {
                     draft: draftLeague,
@@ -239177,34 +239181,34 @@ function SavedLeaguesBrowser({
                     onCancel: onCancelEdit,
                     onDeleteLeague: () => onDelete(league2.league)
                   }
-                ) : /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)(import_jsx_runtime398.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "grid gap-2 rounded border border-line/40 bg-[#071012] px-3 py-3 text-[10px] leading-relaxed text-textdim", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "text-[11px] font-medium tracking-[0.08em] text-[#d8e8e8]", children: league2.league }),
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "PLACEMENT" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "mt-2 grid gap-1", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "text-[#d8e8e8]", children: [
+                ) : /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)(import_jsx_runtime400.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "grid gap-2 rounded border border-line/40 bg-[#071012] px-3 py-3 text-[10px] leading-relaxed text-textdim", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "text-[11px] font-medium tracking-[0.08em] text-[#d8e8e8]", children: league2.league }),
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "PLACEMENT" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "mt-2 grid gap-1", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "text-[#d8e8e8]", children: [
                           "After League: ",
                           league2.insertAfterLeague?.trim() || "\u2014"
                         ] }),
-                        /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "text-[#d8e8e8]", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "text-[#d8e8e8]", children: [
                           "Before League: ",
                           league2.insertBeforeLeague?.trim() || "\u2014"
                         ] }),
-                        !league2.insertAfterLeague?.trim() && !league2.insertBeforeLeague?.trim() ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "text-textdim", children: formatManualGamesSpinePlacementLabel(league2) }) : null
+                        !league2.insertAfterLeague?.trim() && !league2.insertBeforeLeague?.trim() ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "text-textdim", children: formatManualGamesSpinePlacementLabel(league2) }) : null
                       ] })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "LEAGUE STREAM" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "mt-1 text-[#d8e8e8]", children: league2.channel?.trim() || "\u2014" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "mt-1 break-all font-mono text-[9px] text-textdim", children: league2.channelUrl?.trim() || "\u2014" })
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "LEAGUE STREAM" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "mt-1 text-[#d8e8e8]", children: league2.channel?.trim() || "\u2014" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "mt-1 break-all font-mono text-[9px] text-textdim", children: league2.channelUrl?.trim() || "\u2014" })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "DATE RANGE" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "mt-1 text-[#d8e8e8]", children: dateRangeLabel })
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "tracking-[0.12em] text-[#5f7a7a]", children: "DATE RANGE" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "mt-1 text-[#d8e8e8]", children: dateRangeLabel })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
                     "div",
                     {
                       className: cn2(
@@ -239212,8 +239216,8 @@ function SavedLeaguesBrowser({
                         GAMES_SPINE_CARD_LIST_CLASS,
                         "mx-0 px-1 py-1"
                       ),
-                      children: eventsByDate.map(({ date, events: events2 }) => /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "mb-3 last:mb-0", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "border-y border-line/40 bg-[#071012] px-2 py-1.5 text-center font-mono text-[10px] tracking-[0.14em] text-cyansys/80", children: [
+                      children: eventsByDate.map(({ date, events: events2 }) => /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "mb-3 last:mb-0", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "border-y border-line/40 bg-[#071012] px-2 py-1.5 text-center font-mono text-[10px] tracking-[0.14em] text-cyansys/80", children: [
                           "=== ",
                           formatManualGamesSpineAdminDateLabel(date),
                           " ==="
@@ -239227,18 +239231,18 @@ function SavedLeaguesBrowser({
                             event,
                             league2
                           );
-                          return /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)(
+                          return /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)(
                             "div",
                             {
                               className: "border-b border-line/30 px-2 py-2 last:border-b-0",
                               children: [
-                                /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "flex min-w-0 items-baseline gap-3", children: [
-                                  /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "shrink-0 font-mono text-[10px] tabular-nums tracking-wide text-cyansys/85", children: formatManualGamesSpineAdminEventTime(event.startTime) }),
-                                  /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("span", { className: "min-w-0 truncate text-[11px] tracking-[0.04em] text-[#eef6f6]", children: event.eventName })
+                                /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "flex min-w-0 items-baseline gap-3", children: [
+                                  /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "shrink-0 font-mono text-[10px] tabular-nums tracking-wide text-cyansys/85", children: formatManualGamesSpineAdminEventTime(event.startTime) }),
+                                  /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: "min-w-0 truncate text-[11px] tracking-[0.04em] text-[#eef6f6]", children: event.eventName })
                                 ] }),
-                                channel || channelUrl ? /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "mt-1 space-y-0.5 pl-[3.25rem] text-[9px] tracking-wide text-textdim", children: [
-                                  channel ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { children: channel }) : null,
-                                  channelUrl ? /* @__PURE__ */ (0, import_jsx_runtime398.jsx)("div", { className: "break-all font-mono", children: channelUrl }) : null
+                                channel || channelUrl ? /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "mt-1 space-y-0.5 pl-[3.25rem] text-[9px] tracking-wide text-textdim", children: [
+                                  channel ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { children: channel }) : null,
+                                  channelUrl ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("div", { className: "break-all font-mono", children: channelUrl }) : null
                                 ] }) : null
                               ]
                             },
@@ -239248,8 +239252,8 @@ function SavedLeaguesBrowser({
                       ] }, date))
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime398.jsxs)("div", { className: "flex flex-wrap gap-2", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "flex flex-wrap gap-2", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
                       "button",
                       {
                         type: "button",
@@ -239259,7 +239263,7 @@ function SavedLeaguesBrowser({
                         children: "Edit"
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime398.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
                       "button",
                       {
                         type: "button",
@@ -239282,51 +239286,51 @@ function SavedLeaguesBrowser({
 }
 
 // ../grarf/desktop/src/components/gamesSpineAdmin/GamesSpineAdminPanel.tsx
-var import_jsx_runtime399 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime401 = __toESM(require_jsx_runtime(), 1);
 function GamesSpineAdminPanel() {
   const storedDocument = useGamesSpineManualStore((state3) => state3.document);
   const setDocument = useGamesSpineManualStore((state3) => state3.setDocument);
-  const importRef = (0, import_react387.useRef)(null);
-  const [savedDocument, setSavedDocument] = (0, import_react387.useState)(
+  const importRef = (0, import_react389.useRef)(null);
+  const [savedDocument, setSavedDocument] = (0, import_react389.useState)(
     storedDocument ?? { leagues: [] }
   );
-  const [importJsonText, setImportJsonText] = (0, import_react387.useState)("");
-  const [editingLeagueKey, setEditingLeagueKey] = (0, import_react387.useState)(null);
-  const [draftLeague, setDraftLeague] = (0, import_react387.useState)(null);
-  const [deletingLeague, setDeletingLeague] = (0, import_react387.useState)(null);
-  const [savingVisualLeague, setSavingVisualLeague] = (0, import_react387.useState)(false);
-  const [validationMessage, setValidationMessage] = (0, import_react387.useState)(null);
-  const [actionError, setActionError] = (0, import_react387.useState)(null);
-  const [busy, setBusy] = (0, import_react387.useState)(null);
-  const [savedAt, setSavedAt] = (0, import_react387.useState)(null);
-  const [pendingImport, setPendingImport] = (0, import_react387.useState)(null);
-  const parsedImportPreview = (0, import_react387.useMemo)(
+  const [importJsonText, setImportJsonText] = (0, import_react389.useState)("");
+  const [editingLeagueKey, setEditingLeagueKey] = (0, import_react389.useState)(null);
+  const [draftLeague, setDraftLeague] = (0, import_react389.useState)(null);
+  const [deletingLeague, setDeletingLeague] = (0, import_react389.useState)(null);
+  const [savingVisualLeague, setSavingVisualLeague] = (0, import_react389.useState)(false);
+  const [validationMessage, setValidationMessage] = (0, import_react389.useState)(null);
+  const [actionError, setActionError] = (0, import_react389.useState)(null);
+  const [busy, setBusy] = (0, import_react389.useState)(null);
+  const [savedAt, setSavedAt] = (0, import_react389.useState)(null);
+  const [pendingImport, setPendingImport] = (0, import_react389.useState)(null);
+  const parsedImportPreview = (0, import_react389.useMemo)(
     () => parseGamesSpineManualLeagueEditorJson(importJsonText),
     [importJsonText]
   );
-  const syncPersistedDocument = (0, import_react387.useCallback)(
+  const syncPersistedDocument = (0, import_react389.useCallback)(
     (document2) => {
       setSavedDocument(document2);
       setDocument(document2);
     },
     [setDocument]
   );
-  const refreshPersistedDocument = (0, import_react387.useCallback)(async () => {
+  const refreshPersistedDocument = (0, import_react389.useCallback)(async () => {
     const document2 = await loadManualGamesSpineDocument();
     syncPersistedDocument(document2);
     return document2;
   }, [syncPersistedDocument]);
-  (0, import_react387.useEffect)(() => {
+  (0, import_react389.useEffect)(() => {
     void refreshPersistedDocument().catch(() => {
     });
   }, [refreshPersistedDocument]);
-  const cancelVisualEdit = (0, import_react387.useCallback)(() => {
+  const cancelVisualEdit = (0, import_react389.useCallback)(() => {
     setEditingLeagueKey(null);
     setDraftLeague(null);
     setValidationMessage("Edit cancelled \u2014 no changes saved");
     setActionError(null);
   }, []);
-  const onValidateImport = (0, import_react387.useCallback)(() => {
+  const onValidateImport = (0, import_react389.useCallback)(() => {
     setBusy("validate");
     setActionError(null);
     setPendingImport(null);
@@ -239341,7 +239345,7 @@ function GamesSpineAdminPanel() {
     }
     setBusy(null);
   }, [importJsonText]);
-  const executeImport = (0, import_react387.useCallback)(
+  const executeImport = (0, import_react389.useCallback)(
     async (league2, mode) => {
       setBusy("save");
       setActionError(null);
@@ -239375,7 +239379,7 @@ function GamesSpineAdminPanel() {
     },
     [syncPersistedDocument]
   );
-  const onImportLeague = (0, import_react387.useCallback)(async () => {
+  const onImportLeague = (0, import_react389.useCallback)(async () => {
     setBusy("save");
     setActionError(null);
     setPendingImport(null);
@@ -239401,7 +239405,7 @@ function GamesSpineAdminPanel() {
     }
     await executeImport(result.league, "create");
   }, [importJsonText, savedDocument, executeImport]);
-  const onLoadCurrent = (0, import_react387.useCallback)(async () => {
+  const onLoadCurrent = (0, import_react389.useCallback)(async () => {
     if (editingLeagueKey) {
       setActionError("Cancel the current visual edit before reloading from storage");
       return;
@@ -239420,14 +239424,14 @@ function GamesSpineAdminPanel() {
       setBusy(null);
     }
   }, [refreshPersistedDocument, editingLeagueKey]);
-  const onClearImport = (0, import_react387.useCallback)(() => {
+  const onClearImport = (0, import_react389.useCallback)(() => {
     setImportJsonText("");
     setPendingImport(null);
     setValidationMessage("Import form cleared");
     setActionError(null);
     setSavedAt(null);
   }, []);
-  const onStartEdit = (0, import_react387.useCallback)(
+  const onStartEdit = (0, import_react389.useCallback)(
     (leagueName) => {
       const league2 = findManualGamesSpineLeague(savedDocument, leagueName);
       if (!league2) return;
@@ -239438,7 +239442,7 @@ function GamesSpineAdminPanel() {
     },
     [savedDocument]
   );
-  const onSaveVisualLeague = (0, import_react387.useCallback)(async () => {
+  const onSaveVisualLeague = (0, import_react389.useCallback)(async () => {
     if (!draftLeague || !editingLeagueKey) return;
     setSavingVisualLeague(true);
     setActionError(null);
@@ -239466,7 +239470,7 @@ function GamesSpineAdminPanel() {
       setSavingVisualLeague(false);
     }
   }, [draftLeague, editingLeagueKey, syncPersistedDocument]);
-  const onDeleteLeague = (0, import_react387.useCallback)(
+  const onDeleteLeague = (0, import_react389.useCallback)(
     async (leagueName) => {
       const existing = findManualGamesSpineLeague(savedDocument, leagueName);
       if (!existing) {
@@ -239496,19 +239500,19 @@ function GamesSpineAdminPanel() {
     },
     [savedDocument, editingLeagueKey, syncPersistedDocument]
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "min-h-[60vh] bg-[#020404] text-[#d8e8e8]", children: /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("main", { className: "mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("h1", { className: "font-sans text-xl", children: "Games Spine Admin" }),
-      /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "mt-2 max-w-3xl text-[11px] leading-relaxed text-textdim", children: "Paste ChatGPT-generated JSON in the canonical manual-import format. The editor normalizes and imports it \u2014 no code changes required. Existing leagues are edited visually in Saved Leagues below." })
+  return /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("div", { className: "min-h-[60vh] bg-[#020404] text-[#d8e8e8]", children: /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("main", { className: "mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("h1", { className: "font-sans text-xl", children: "Games Spine Admin" }),
+      /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-2 max-w-3xl text-[11px] leading-relaxed text-textdim", children: "Paste ChatGPT-generated JSON in the canonical manual-import format. The editor normalizes and imports it \u2014 no code changes required. Existing leagues are edited visually in Saved Leagues below." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("section", { className: "flex flex-col gap-3 rounded border border-dashed border-line/60 bg-[#071012] p-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "text-[10px] tracking-[0.18em] text-textdim", children: "IMPORT / CREATE ONLY" }),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "One league object per paste. Fields: league, displayName, insertAfterLeague, sourceTimeZone, channel, channelUrl, games[]. Events can span multiple dates under the same league key. Importing into an existing league offers Append Events or Replace League." })
+    /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("section", { className: "flex flex-col gap-3 rounded border border-dashed border-line/60 bg-[#071012] p-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("div", { className: "text-[10px] tracking-[0.18em] text-textdim", children: "IMPORT / CREATE ONLY" }),
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "One league object per paste. Fields: league, displayName, insertAfterLeague, sourceTimeZone, channel, channelUrl, games[]. Events can span multiple dates under the same league key. Importing into an existing league offers Append Events or Replace League." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("label", { ref: importRef, className: "flex flex-col gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("span", { className: "text-[10px] tracking-[0.14em] text-[#5f7a7a]", children: "League import JSON" }),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("label", { ref: importRef, className: "flex flex-col gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("span", { className: "text-[10px] tracking-[0.14em] text-[#5f7a7a]", children: "League import JSON" }),
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
           "textarea",
           {
             value: importJsonText,
@@ -239520,8 +239524,8 @@ function GamesSpineAdminPanel() {
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "flex flex-wrap items-center gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { className: "flex flex-wrap items-center gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
           "button",
           {
             type: "button",
@@ -239531,7 +239535,7 @@ function GamesSpineAdminPanel() {
             children: busy === "validate" ? "Validating\u2026" : "Validate Import"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
           "button",
           {
             type: "button",
@@ -239541,7 +239545,7 @@ function GamesSpineAdminPanel() {
             children: busy === "save" ? "Importing\u2026" : "Import League"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
           "button",
           {
             type: "button",
@@ -239551,7 +239555,7 @@ function GamesSpineAdminPanel() {
             children: busy === "load" ? "Loading\u2026" : "Load Current"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
           "button",
           {
             type: "button",
@@ -239562,11 +239566,11 @@ function GamesSpineAdminPanel() {
           }
         )
       ] }),
-      editingLeagueKey ? /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "text-[10px] text-textdim", children: "Finish or cancel the visual edit before importing another league." }) : null,
-      pendingImport ? /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "rounded border border-amber-500/40 bg-amber-500/5 p-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("div", { className: "text-[10px] tracking-[0.14em] text-amber-200/90", children: "LEAGUE ALREADY EXISTS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("p", { className: "mt-2 text-[11px] leading-relaxed text-[#d8e8e8]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("span", { className: "font-medium", children: pendingImport.league.league }),
+      editingLeagueKey ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "text-[10px] text-textdim", children: "Finish or cancel the visual edit before importing another league." }) : null,
+      pendingImport ? /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { className: "rounded border border-amber-500/40 bg-amber-500/5 p-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("div", { className: "text-[10px] tracking-[0.14em] text-amber-200/90", children: "LEAGUE ALREADY EXISTS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("p", { className: "mt-2 text-[11px] leading-relaxed text-[#d8e8e8]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("span", { className: "font-medium", children: pendingImport.league.league }),
           " is already saved with ",
           pendingImport.existingEventCount,
           " event(s) (",
@@ -239577,8 +239581,8 @@ function GamesSpineAdminPanel() {
           pendingImport.incomingDateRange,
           ")."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("div", { className: "mt-3 flex flex-wrap gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { className: "mt-3 flex flex-wrap gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
             "button",
             {
               type: "button",
@@ -239588,7 +239592,7 @@ function GamesSpineAdminPanel() {
               children: "Append Events"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
             "button",
             {
               type: "button",
@@ -239598,7 +239602,7 @@ function GamesSpineAdminPanel() {
               children: "Replace League"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
             "button",
             {
               type: "button",
@@ -239612,17 +239616,17 @@ function GamesSpineAdminPanel() {
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "mt-2 text-[10px] leading-relaxed text-textdim", children: "Append merges new events and skips duplicates (same date + event name). Replace removes all existing events and stores only the import payload." })
+        /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-2 text-[10px] leading-relaxed text-textdim", children: "Append merges new events and skips duplicates (same date + event name). Replace removes all existing events and stores only the import payload." })
       ] }) : null
     ] }),
-    validationMessage ? /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "text-[11px] text-greensys", children: validationMessage }) : null,
-    actionError ? /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "text-[11px] text-redsys", children: actionError }) : null,
-    savedAt ? /* @__PURE__ */ (0, import_jsx_runtime399.jsxs)("p", { className: "text-[10px] tracking-[0.12em] text-textdim", children: [
+    validationMessage ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "text-[11px] text-greensys", children: validationMessage }) : null,
+    actionError ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "text-[11px] text-redsys", children: actionError }) : null,
+    savedAt ? /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("p", { className: "text-[10px] tracking-[0.12em] text-textdim", children: [
       "Persisted at ",
       savedAt
     ] }) : null,
-    importJsonText.trim() && !parsedImportPreview.ok ? /* @__PURE__ */ (0, import_jsx_runtime399.jsx)("p", { className: "text-[10px] text-textdim", children: "Import JSON is not valid yet." }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime399.jsx)(
+    importJsonText.trim() && !parsedImportPreview.ok ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "text-[10px] text-textdim", children: "Import JSON is not valid yet." }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
       SavedLeaguesBrowser,
       {
         document: savedDocument,
@@ -239642,7 +239646,7 @@ function GamesSpineAdminPanel() {
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialManualAiBriefEntry.tsx
 init_define_import_meta_env();
-var import_react388 = __toESM(require_react(), 1);
+var import_react390 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/sportscape/editorial/generateManualEditorialEventId.ts
 init_define_import_meta_env();
@@ -239672,7 +239676,7 @@ function generateManualEditorialEventId(league2, existingEventIds, now = /* @__P
 }
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialManualAiBriefEntry.tsx
-var import_jsx_runtime400 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime402 = __toESM(require_jsx_runtime(), 1);
 var INPUT_CLASS = "mt-1 w-full border border-line/60 bg-[#030808] px-3 py-2 text-sm text-[#d8e8e8] outline-none focus:border-cyansys/40";
 var LABEL_CLASS = "text-[10px] tracking-[0.16em] text-textdim";
 var LEAGUE_NAME_DATALIST_ID = "sportscape-manual-ai-brief-league-suggestions";
@@ -239682,18 +239686,18 @@ function SportscapeEditorialManualAiBriefEntry({
   onEntrySaved,
   onAiBriefSelectionChange
 }) {
-  const [leagueName, setLeagueName] = (0, import_react388.useState)("");
-  const [quickPick, setQuickPick] = (0, import_react388.useState)("");
-  const [headline, setHeadline] = (0, import_react388.useState)("");
-  const [articleUrl, setArticleUrl] = (0, import_react388.useState)("");
-  const [highlightUrl, setHighlightUrl] = (0, import_react388.useState)("");
-  const [highlightsVideoThumbnailUrl, setHighlightsVideoThumbnailUrl] = (0, import_react388.useState)("");
-  const [rank, setRank] = (0, import_react388.useState)(String(suggestedRank));
-  const [busy, setBusy] = (0, import_react388.useState)(false);
-  const [error, setError] = (0, import_react388.useState)(null);
-  const [lastEventId, setLastEventId] = (0, import_react388.useState)(null);
-  const [lastPublishMode, setLastPublishMode] = (0, import_react388.useState)(null);
-  const leagueSuggestions = (0, import_react388.useMemo)(() => {
+  const [leagueName, setLeagueName] = (0, import_react390.useState)("");
+  const [quickPick, setQuickPick] = (0, import_react390.useState)("");
+  const [headline, setHeadline] = (0, import_react390.useState)("");
+  const [articleUrl, setArticleUrl] = (0, import_react390.useState)("");
+  const [highlightUrl, setHighlightUrl] = (0, import_react390.useState)("");
+  const [highlightsVideoThumbnailUrl, setHighlightsVideoThumbnailUrl] = (0, import_react390.useState)("");
+  const [rank, setRank] = (0, import_react390.useState)(String(suggestedRank));
+  const [busy, setBusy] = (0, import_react390.useState)(false);
+  const [error, setError] = (0, import_react390.useState)(null);
+  const [lastEventId, setLastEventId] = (0, import_react390.useState)(null);
+  const [lastPublishMode, setLastPublishMode] = (0, import_react390.useState)(null);
+  const leagueSuggestions = (0, import_react390.useMemo)(() => {
     const seen = /* @__PURE__ */ new Set();
     const next = [];
     for (const label of SPORTSCAPE_EDITORIAL_MANUAL_LEAGUE_QUICK_PICKS) {
@@ -239708,7 +239712,7 @@ function SportscapeEditorialManualAiBriefEntry({
       return a2.localeCompare(b2);
     });
   }, []);
-  const quickPickOptions = (0, import_react388.useMemo)(() => {
+  const quickPickOptions = (0, import_react390.useMemo)(() => {
     const keys = Object.keys(
       SPORTSCAPE_EDITORIAL_SOURCE_LEAGUES
     );
@@ -239805,13 +239809,13 @@ function SportscapeEditorialManualAiBriefEntry({
     }
   };
   const publishModeLabel = lastPublishMode === "aiBrief" ? "AI Brief only" : lastPublishMode === "leagueSection" ? "League section only" : lastPublishMode === "both" ? "AI Brief + league section" : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("section", { className: "border border-ambersys/35 bg-[#040808]/70 p-4", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("h2", { className: "font-sans text-sm text-[#d8e8e8]", children: "Manual AI Brief Entry" }),
-    /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "Publish to AI Brief, a league section, or both. League name is freeform \u2014 tours, events, breaking news, and cross-sport stories." }),
-    /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "mt-4 grid gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "LEAGUE NAME" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("section", { className: "border border-ambersys/35 bg-[#040808]/70 p-4", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("h2", { className: "font-sans text-sm text-[#d8e8e8]", children: "Manual AI Brief Entry" }),
+    /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("p", { className: "mt-1 text-[11px] leading-relaxed text-textdim", children: "Publish to AI Brief, a league section, or both. League name is freeform \u2014 tours, events, breaking news, and cross-sport stories." }),
+    /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "mt-4 grid gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "LEAGUE NAME" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             value: leagueName,
@@ -239825,26 +239829,26 @@ function SportscapeEditorialManualAiBriefEntry({
             required: true
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("datalist", { id: LEAGUE_NAME_DATALIST_ID, children: leagueSuggestions.map((suggestion) => /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("option", { value: suggestion }, suggestion)) })
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("datalist", { id: LEAGUE_NAME_DATALIST_ID, children: leagueSuggestions.map((suggestion) => /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("option", { value: suggestion }, suggestion)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "QUICK PICK (optional)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "QUICK PICK (optional)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)(
           "select",
           {
             value: quickPick,
             onChange: (event) => onQuickPickChange(event.target.value),
             className: INPUT_CLASS,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("option", { value: "", children: "Choose a starter league\u2026" }),
-              quickPickOptions.map((option) => /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("option", { value: option.key, children: option.label }, option.key))
+              /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("option", { value: "", children: "Choose a starter league\u2026" }),
+              quickPickOptions.map((option) => /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("option", { value: option.key, children: option.label }, option.key))
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "HEADLINE" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "HEADLINE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             value: headline,
@@ -239854,9 +239858,9 @@ function SportscapeEditorialManualAiBriefEntry({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "ARTICLE URL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "ARTICLE URL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             type: "url",
@@ -239867,9 +239871,9 @@ function SportscapeEditorialManualAiBriefEntry({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "AI BRIEF RANK (1 = highest, 100 = lowest)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "AI BRIEF RANK (1 = highest, 100 = lowest)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             type: "number",
@@ -239882,9 +239886,9 @@ function SportscapeEditorialManualAiBriefEntry({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "HIGHLIGHT URL (optional)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "HIGHLIGHT URL (optional)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             type: "url",
@@ -239894,9 +239898,9 @@ function SportscapeEditorialManualAiBriefEntry({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("span", { className: LABEL_CLASS, children: "HIGHLIGHTS VIDEO THUMBNAIL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: LABEL_CLASS, children: "HIGHLIGHTS VIDEO THUMBNAIL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "input",
           {
             type: "url",
@@ -239907,14 +239911,14 @@ function SportscapeEditorialManualAiBriefEntry({
           }
         )
       ] }),
-      error ? /* @__PURE__ */ (0, import_jsx_runtime400.jsx)("p", { className: "text-[11px] text-redsys", children: error }) : null,
-      lastEventId ? /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("p", { className: "text-[10px] tracking-[0.12em] text-greensys/85", children: [
+      error ? /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("p", { className: "text-[11px] text-redsys", children: error }) : null,
+      lastEventId ? /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("p", { className: "text-[10px] tracking-[0.12em] text-greensys/85", children: [
         "Added as ",
         lastEventId,
         publishModeLabel ? ` \xB7 ${publishModeLabel}` : ""
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime400.jsxs)("div", { className: "flex flex-wrap gap-2 pt-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "flex flex-wrap gap-2 pt-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "button",
           {
             type: "button",
@@ -239927,7 +239931,7 @@ function SportscapeEditorialManualAiBriefEntry({
             children: busy ? "PUBLISHING\u2026" : "ADD TO AI BRIEF"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "button",
           {
             type: "button",
@@ -239940,7 +239944,7 @@ function SportscapeEditorialManualAiBriefEntry({
             children: busy ? "PUBLISHING\u2026" : "ADD TO LEAGUE SECTION"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "button",
           {
             type: "button",
@@ -239953,7 +239957,7 @@ function SportscapeEditorialManualAiBriefEntry({
             children: busy ? "PUBLISHING\u2026" : "ADD TO BOTH"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime400.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
           "button",
           {
             type: "button",
@@ -239973,8 +239977,8 @@ function SportscapeEditorialManualAiBriefEntry({
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialAiBriefSummary.tsx
 init_define_import_meta_env();
-var import_react389 = __toESM(require_react(), 1);
-var import_jsx_runtime401 = __toESM(require_jsx_runtime(), 1);
+var import_react391 = __toESM(require_react(), 1);
+var import_jsx_runtime403 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialAiBriefSummary({
   lines,
   onRemoveLine,
@@ -239983,7 +239987,7 @@ function SportscapeEditorialAiBriefSummary({
   clearBusy,
   error
 }) {
-  const [confirmClear, setConfirmClear] = (0, import_react389.useState)(false);
+  const [confirmClear, setConfirmClear] = (0, import_react391.useState)(false);
   const controlsDisabled = clearBusy || removingLineId !== null;
   const handleClearClick = () => {
     if (lines.length === 0) return;
@@ -239993,10 +239997,10 @@ function SportscapeEditorialAiBriefSummary({
     }
     void Promise.resolve(onClearAll()).finally(() => setConfirmClear(false));
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("section", { className: "border border-line/50 bg-panel2/80 p-4", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("h2", { className: "text-[10px] tracking-[0.24em] text-cyansys", children: "AI BRIEF SELECTIONS" }),
-      lines.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("section", { className: "border border-line/50 bg-panel2/80 p-4", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("h2", { className: "text-[10px] tracking-[0.24em] text-cyansys", children: "AI BRIEF SELECTIONS" }),
+      lines.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)(
         "button",
         {
           type: "button",
@@ -240010,18 +240014,18 @@ function SportscapeEditorialAiBriefSummary({
         }
       ) : null
     ] }),
-    confirmClear && !clearBusy ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-2 text-[11px] text-redsys/90", children: "Remove all AI Brief selections for this date?" }) : null,
-    lines.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-3 text-[11px] text-textdim", children: "No AI Brief selections" }) : /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("ol", { className: "mt-3 space-y-2", children: lines.map((line) => /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)(
+    confirmClear && !clearBusy ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("p", { className: "mt-2 text-[11px] text-redsys/90", children: "Remove all AI Brief selections for this date?" }) : null,
+    lines.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("p", { className: "mt-3 text-[11px] text-textdim", children: "No AI Brief selections" }) : /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("ol", { className: "mt-3 space-y-2", children: lines.map((line) => /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)(
       "li",
       {
         className: "flex items-start gap-2 text-sm text-[#d8e8e8]",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime401.jsxs)("span", { className: "w-6 shrink-0 pt-0.5 font-mono text-[11px] text-textdim", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("span", { className: "w-6 shrink-0 pt-0.5 font-mono text-[11px] text-textdim", children: [
             line.rank,
             "."
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("span", { className: "min-w-0 flex-1 leading-snug", children: line.headline }),
-          /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("span", { className: "min-w-0 flex-1 leading-snug", children: line.headline }),
+          /* @__PURE__ */ (0, import_jsx_runtime403.jsx)(
             "button",
             {
               type: "button",
@@ -240034,20 +240038,20 @@ function SportscapeEditorialAiBriefSummary({
                 "hover:border-redsys/50 hover:bg-redsys/10 hover:text-redsys",
                 "disabled:opacity-40"
               ),
-              children: /* @__PURE__ */ (0, import_jsx_runtime401.jsx)(X2, { className: "h-3.5 w-3.5", "aria-hidden": true })
+              children: /* @__PURE__ */ (0, import_jsx_runtime403.jsx)(X2, { className: "h-3.5 w-3.5", "aria-hidden": true })
             }
           )
         ]
       },
       line.id
     )) }),
-    error ? /* @__PURE__ */ (0, import_jsx_runtime401.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: error }) : null
+    error ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: error }) : null
   ] });
 }
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialLeagueSection.tsx
 init_define_import_meta_env();
-var import_react391 = __toESM(require_react(), 1);
+var import_react393 = __toESM(require_react(), 1);
 
 // ../grarf/desktop/src/lib/sportscape/editorial/collectSportscapeAdminEventsFromWebSportscape.ts
 init_define_import_meta_env();
@@ -240251,8 +240255,8 @@ function getSportscapeEditorialHighlightSource(league2) {
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialEventRow.tsx
 init_define_import_meta_env();
-var import_react390 = __toESM(require_react(), 1);
-var import_jsx_runtime402 = __toESM(require_jsx_runtime(), 1);
+var import_react392 = __toESM(require_react(), 1);
+var import_jsx_runtime404 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialEventRow({
   event,
   existing,
@@ -240262,23 +240266,23 @@ function SportscapeEditorialEventRow({
   onAiBriefSelectionChange
 }) {
   const defaults = event.sportscapeDefaults;
-  const [headline, setHeadline] = (0, import_react390.useState)(
+  const [headline, setHeadline] = (0, import_react392.useState)(
     existing?.headline ?? defaults?.headline ?? ""
   );
-  const [articleUrl, setArticleUrl] = (0, import_react390.useState)(
+  const [articleUrl, setArticleUrl] = (0, import_react392.useState)(
     existing?.articleUrl ?? defaults?.articleUrl ?? ""
   );
-  const [highlightUrl, setHighlightUrl] = (0, import_react390.useState)(
+  const [highlightUrl, setHighlightUrl] = (0, import_react392.useState)(
     existing?.highlightUrl ?? defaults?.highlightUrl ?? ""
   );
-  const [includeInAiBrief, setIncludeInAiBrief] = (0, import_react390.useState)(Boolean(aiBriefSelection));
-  const [rank, setRank] = (0, import_react390.useState)(String(aiBriefSelection?.rank ?? suggestedRank));
-  const [busy, setBusy] = (0, import_react390.useState)(false);
-  const [aiBriefBusy, setAiBriefBusy] = (0, import_react390.useState)(false);
-  const [error, setError] = (0, import_react390.useState)(null);
-  const [aiBriefError, setAiBriefError] = (0, import_react390.useState)(null);
-  const [savedAt, setSavedAt] = (0, import_react390.useState)(existing?.updatedAt ?? null);
-  (0, import_react390.useEffect)(() => {
+  const [includeInAiBrief, setIncludeInAiBrief] = (0, import_react392.useState)(Boolean(aiBriefSelection));
+  const [rank, setRank] = (0, import_react392.useState)(String(aiBriefSelection?.rank ?? suggestedRank));
+  const [busy, setBusy] = (0, import_react392.useState)(false);
+  const [aiBriefBusy, setAiBriefBusy] = (0, import_react392.useState)(false);
+  const [error, setError] = (0, import_react392.useState)(null);
+  const [aiBriefError, setAiBriefError] = (0, import_react392.useState)(null);
+  const [savedAt, setSavedAt] = (0, import_react392.useState)(existing?.updatedAt ?? null);
+  (0, import_react392.useEffect)(() => {
     setHeadline(existing?.headline ?? defaults?.headline ?? "");
     setArticleUrl(existing?.articleUrl ?? defaults?.articleUrl ?? "");
     setHighlightUrl(existing?.highlightUrl ?? defaults?.highlightUrl ?? "");
@@ -240293,11 +240297,11 @@ function SportscapeEditorialEventRow({
     defaults?.articleUrl,
     defaults?.highlightUrl
   ]);
-  (0, import_react390.useEffect)(() => {
+  (0, import_react392.useEffect)(() => {
     setIncludeInAiBrief(Boolean(aiBriefSelection));
     setRank(String(aiBriefSelection?.rank ?? suggestedRank));
   }, [aiBriefSelection?.id, aiBriefSelection?.rank, suggestedRank]);
-  const dirty = (0, import_react390.useMemo)(
+  const dirty = (0, import_react392.useMemo)(
     () => headline !== (existing?.headline ?? defaults?.headline ?? "") || articleUrl !== (existing?.articleUrl ?? defaults?.articleUrl ?? "") || highlightUrl !== (existing?.highlightUrl ?? defaults?.highlightUrl ?? ""),
     [headline, articleUrl, highlightUrl, existing, defaults]
   );
@@ -240387,18 +240391,18 @@ function SportscapeEditorialEventRow({
       setRank(String(aiBriefSelection?.rank ?? suggestedRank));
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("article", { className: "border border-line/40 bg-[#040808]/70 p-4", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("p", { className: "text-[10px] tracking-[0.16em] text-textdim", children: event.eventId }),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("h3", { className: "mt-1 font-sans text-sm text-[#d8e8e8]", children: event.title })
+  return /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("article", { className: "border border-line/40 bg-[#040808]/70 p-4", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("div", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("p", { className: "text-[10px] tracking-[0.16em] text-textdim", children: event.eventId }),
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("h3", { className: "mt-1 font-sans text-sm text-[#d8e8e8]", children: event.title })
       ] }),
-      savedAt && !dirty ? /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "shrink-0 text-[10px] tracking-[0.14em] text-greensys/80", children: "SAVED" }) : null
+      savedAt && !dirty ? /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "shrink-0 text-[10px] tracking-[0.14em] text-greensys/80", children: "SAVED" }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "mt-4 grid gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "HEADLINE" }),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("div", { className: "mt-4 grid gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "HEADLINE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
           "input",
           {
             value: headline,
@@ -240407,9 +240411,9 @@ function SportscapeEditorialEventRow({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "ARTICLE URL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "ARTICLE URL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
           "input",
           {
             value: articleUrl,
@@ -240418,9 +240422,9 @@ function SportscapeEditorialEventRow({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "HIGHLIGHT URL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("label", { className: "block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "HIGHLIGHT URL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
           "input",
           {
             value: highlightUrl,
@@ -240430,9 +240434,9 @@ function SportscapeEditorialEventRow({
         )
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("div", { className: "mt-4 flex flex-wrap items-center gap-4 border-t border-line/30 pt-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "flex items-center gap-2 text-[11px] text-[#d8e8e8]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("div", { className: "mt-4 flex flex-wrap items-center gap-4 border-t border-line/30 pt-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("label", { className: "flex items-center gap-2 text-[11px] text-[#d8e8e8]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
           "input",
           {
             type: "checkbox",
@@ -240442,11 +240446,11 @@ function SportscapeEditorialEventRow({
             className: "h-4 w-4 border border-line/60 bg-[#030808] accent-cyansys"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "INCLUDE IN AI BRIEF" })
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "INCLUDE IN AI BRIEF" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime402.jsxs)("label", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "AI BRIEF PRIORITY (1 = highest, 100 = lowest)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime404.jsxs)("label", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("span", { className: "text-[10px] tracking-[0.16em] text-textdim", children: "AI BRIEF PRIORITY (1 = highest, 100 = lowest)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
           "input",
           {
             type: "number",
@@ -240465,9 +240469,9 @@ function SportscapeEditorialEventRow({
         )
       ] })
     ] }),
-    error ? /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: error }) : null,
-    aiBriefError ? /* @__PURE__ */ (0, import_jsx_runtime402.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: aiBriefError }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime402.jsx)(
+    error ? /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: error }) : null,
+    aiBriefError ? /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("p", { className: "mt-3 text-[11px] text-redsys", children: aiBriefError }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(
       "button",
       {
         type: "button",
@@ -240484,7 +240488,7 @@ function SportscapeEditorialEventRow({
 }
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialLeagueSection.tsx
-var import_jsx_runtime403 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime405 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialLeagueSection({
   league: league2,
   events: events2,
@@ -240494,13 +240498,13 @@ function SportscapeEditorialLeagueSection({
   onEntrySaved,
   onAiBriefSelectionChange
 }) {
-  const [expanded, setExpanded] = (0, import_react391.useState)(() => {
+  const [expanded, setExpanded] = (0, import_react393.useState)(() => {
     if (!isSportscapeEditorialLeagueKey(league2)) return true;
     return !SPORTSCAPE_EDITORIAL_LEAGUES_COLLAPSED_BY_DEFAULT.has(league2);
   });
   const highlightSource = isSportscapeEditorialLeagueKey(league2) ? getSportscapeEditorialHighlightSource(league2) : null;
   const label = resolveSportscapeEditorialLeagueDisplayLabel(league2);
-  const highlightLabel = (0, import_react391.useMemo)(() => {
+  const highlightLabel = (0, import_react393.useMemo)(() => {
     if (!highlightSource) return null;
     try {
       const host = new URL(highlightSource.highlightsUrl).hostname.replace(/^www\./, "");
@@ -240510,17 +240514,17 @@ function SportscapeEditorialLeagueSection({
       return `${label} highlights`;
     }
   }, [highlightSource, label]);
-  return /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("section", { className: "border border-line/50 bg-panel2/80", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("header", { className: "flex flex-wrap items-center justify-between gap-3 border-b border-line/40 px-4 py-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("section", { className: "border border-line/50 bg-panel2/80", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("header", { className: "flex flex-wrap items-center justify-between gap-3 border-b border-line/40 px-4 py-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)(
         "button",
         {
           type: "button",
           onClick: () => setExpanded((value) => !value),
           className: "flex min-w-0 items-center gap-2 text-left",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("span", { className: "text-[10px] text-textdim", children: expanded ? "\u25BE" : "\u25B8" }),
-            /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("span", { className: "font-sans text-sm tracking-[0.08em] text-[#d8e8e8]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("span", { className: "text-[10px] text-textdim", children: expanded ? "\u25BE" : "\u25B8" }),
+            /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("span", { className: "font-sans text-sm tracking-[0.08em] text-[#d8e8e8]", children: [
               label,
               " (",
               events2.length,
@@ -240529,7 +240533,7 @@ function SportscapeEditorialLeagueSection({
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime403.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
         "a",
         {
           href: highlightSource?.highlightsUrl,
@@ -240553,8 +240557,8 @@ function SportscapeEditorialLeagueSection({
         }
       )
     ] }),
-    expanded ? /* @__PURE__ */ (0, import_jsx_runtime403.jsxs)("div", { className: "space-y-3 p-4", children: [
-      events2.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("p", { className: "text-[11px] text-textdim", children: "No Sportscape games for this date." }) : events2.map((event) => /* @__PURE__ */ (0, import_jsx_runtime403.jsx)(
+    expanded ? /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("div", { className: "space-y-3 p-4", children: [
+      events2.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("p", { className: "text-[11px] text-textdim", children: "No Sportscape games for this date." }) : events2.map((event) => /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
         SportscapeEditorialEventRow,
         {
           event,
@@ -240566,24 +240570,24 @@ function SportscapeEditorialLeagueSection({
         },
         `${league2}:${event.eventId}`
       )),
-      expanded && events2.length > 0 && highlightLabel ? /* @__PURE__ */ (0, import_jsx_runtime403.jsx)("p", { className: "text-[10px] text-textdim", children: highlightLabel }) : null
+      expanded && events2.length > 0 && highlightLabel ? /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("p", { className: "text-[10px] text-textdim", children: highlightLabel }) : null
     ] }) : null
   ] });
 }
 
 // ../grarf/desktop/src/components/sportscapeEditorial/SportscapeEditorialPasswordGate.tsx
 init_define_import_meta_env();
-var import_react392 = __toESM(require_react(), 1);
-var import_jsx_runtime404 = __toESM(require_jsx_runtime(), 1);
+var import_react394 = __toESM(require_react(), 1);
+var import_jsx_runtime406 = __toESM(require_jsx_runtime(), 1);
 function SportscapeEditorialPasswordGate({ children }) {
-  const [authed, setAuthed] = (0, import_react392.useState)(() => isSportscapeAdminAuthed());
-  if (authed) return /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(import_jsx_runtime404.Fragment, { children });
-  return /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime404.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime404.jsx)(SportscapeEditorialPasswordForm, { onSuccess: () => setAuthed(true) }) }) });
+  const [authed, setAuthed] = (0, import_react394.useState)(() => isSportscapeAdminAuthed());
+  if (authed) return /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(import_jsx_runtime406.Fragment, { children });
+  return /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(SportscapeEditorialPasswordForm, { onSuccess: () => setAuthed(true) }) }) });
 }
 
 // ../grarf/desktop/src/hooks/useSportscapeAdminEvents.ts
 init_define_import_meta_env();
-var import_react393 = __toESM(require_react(), 1);
+var import_react395 = __toESM(require_react(), 1);
 function countAutomatedArticles(mergedByLeague) {
   let total = 0;
   for (const league2 of AUTOMATED_SPORTSCAPE_EDITORIAL_LEAGUES) {
@@ -240602,13 +240606,13 @@ function useSportscapeAdminEvents(options) {
   const worldCupGameScoresByEventId = useWorldCupSportscapeGameScores(liveLeagues);
   const mcwsSportscapeArticles = useMcwsSportscapeArticles();
   const mcwsGameScoresByEventId = useMcwsSportscapeGameScores();
-  const [feedsSettled, setFeedsSettled] = (0, import_react393.useState)(false);
-  (0, import_react393.useEffect)(() => {
+  const [feedsSettled, setFeedsSettled] = (0, import_react395.useState)(false);
+  (0, import_react395.useEffect)(() => {
     const timer = window.setTimeout(() => setFeedsSettled(true), 5e3);
     return () => window.clearTimeout(timer);
   }, []);
-  const gamesByEventId = (0, import_react393.useMemo)(() => buildEventIdGameIndex(liveLeagues), [liveLeagues]);
-  const mergedArticlesByLeague = (0, import_react393.useMemo)(() => {
+  const gamesByEventId = (0, import_react395.useMemo)(() => buildEventIdGameIndex(liveLeagues), [liveLeagues]);
+  const mergedArticlesByLeague = (0, import_react395.useMemo)(() => {
     return {
       MLB: mergeSportscapeArticlesWithEditorial({
         automatic: mlbSportscapeArticles,
@@ -240654,7 +240658,7 @@ function useSportscapeAdminEvents(options) {
     worldCupGameScoresByEventId,
     mcwsGameScoresByEventId
   ]);
-  const events2 = (0, import_react393.useMemo)(
+  const events2 = (0, import_react395.useMemo)(
     () => collectSportscapeAdminEventsFromWebSportscape({
       mergedArticlesByLeague,
       editorialEntries,
@@ -240662,7 +240666,7 @@ function useSportscapeAdminEvents(options) {
     }),
     [mergedArticlesByLeague, editorialEntries, gamesByEventId]
   );
-  const automatedArticleCount = (0, import_react393.useMemo)(
+  const automatedArticleCount = (0, import_react395.useMemo)(
     () => countAutomatedArticles(mergedArticlesByLeague),
     [mergedArticlesByLeague]
   );
@@ -240679,7 +240683,7 @@ function useSportscapeAdminEvents(options) {
 }
 
 // ../grarf/desktop/src/pages/SportscapeEditorialAdminPage.tsx
-var import_jsx_runtime405 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime407 = __toESM(require_jsx_runtime(), 1);
 function SportscapeAdminTabBar({
   activeTab,
   onTabChange
@@ -240688,14 +240692,14 @@ function SportscapeAdminTabBar({
     { id: "sportscape", label: "Sportscape" },
     { id: "games-spine", label: "Games Spine" }
   ];
-  return /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
     "nav",
     {
       className: "border-b border-line/50 bg-[#020404]",
       "aria-label": "Admin sections",
-      children: /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("div", { className: "mx-auto flex max-w-5xl gap-0 px-4", children: tabs.map((tab) => {
+      children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("div", { className: "mx-auto flex max-w-5xl gap-0 px-4", children: tabs.map((tab) => {
         const active2 = activeTab === tab.id;
-        return /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
           "button",
           {
             type: "button",
@@ -240714,7 +240718,7 @@ function SportscapeAdminTabBar({
   );
 }
 function GamesSpineAdminPlaceholder() {
-  return /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(GamesSpineAdminPanel, {});
+  return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(GamesSpineAdminPanel, {});
 }
 function buildAiBriefSelectionsByEventId(selections) {
   const next = /* @__PURE__ */ new Map();
@@ -240725,15 +240729,15 @@ function buildAiBriefSelectionsByEventId(selections) {
 }
 function SportscapeEditorialAdminContent() {
   const updatedAt = useLiveGamesStore((state3) => state3.updatedAt);
-  const [entriesByEventId, setEntriesByEventId] = (0, import_react394.useState)(
+  const [entriesByEventId, setEntriesByEventId] = (0, import_react396.useState)(
     /* @__PURE__ */ new Map()
   );
-  const [aiBriefSelectionsByEventId, setAiBriefSelectionsByEventId] = (0, import_react394.useState)(/* @__PURE__ */ new Map());
-  const [loadError, setLoadError] = (0, import_react394.useState)(null);
-  const [aiBriefActionError, setAiBriefActionError] = (0, import_react394.useState)(null);
-  const [removingLineId, setRemovingLineId] = (0, import_react394.useState)(null);
-  const [clearBusy, setClearBusy] = (0, import_react394.useState)(false);
-  const editorialEntries = (0, import_react394.useMemo)(
+  const [aiBriefSelectionsByEventId, setAiBriefSelectionsByEventId] = (0, import_react396.useState)(/* @__PURE__ */ new Map());
+  const [loadError, setLoadError] = (0, import_react396.useState)(null);
+  const [aiBriefActionError, setAiBriefActionError] = (0, import_react396.useState)(null);
+  const [removingLineId, setRemovingLineId] = (0, import_react396.useState)(null);
+  const [clearBusy, setClearBusy] = (0, import_react396.useState)(false);
+  const editorialEntries = (0, import_react396.useMemo)(
     () => [...entriesByEventId.values()],
     [entriesByEventId]
   );
@@ -240744,7 +240748,7 @@ function SportscapeEditorialAdminContent() {
     operationalDateKey,
     automatedArticleCount
   } = useSportscapeAdminEvents({ editorialEntries });
-  (0, import_react394.useEffect)(() => {
+  (0, import_react396.useEffect)(() => {
     void fetchSportscapeEditorialDocument().then((document2) => {
       const nextEntries = /* @__PURE__ */ new Map();
       for (const entry4 of document2.entries) {
@@ -240756,20 +240760,20 @@ function SportscapeEditorialAdminContent() {
       setLoadError(err instanceof Error ? err.message : "Unable to load editorial data");
     });
   }, []);
-  const sortedEvents = (0, import_react394.useMemo)(() => sortSportscapeEditorialAdminEvents(events2), [events2]);
-  const grouped = (0, import_react394.useMemo)(
+  const sortedEvents = (0, import_react396.useMemo)(() => sortSportscapeEditorialAdminEvents(events2), [events2]);
+  const grouped = (0, import_react396.useMemo)(
     () => groupSportscapeEditorialEventsByLeague(sortedEvents),
     [sortedEvents]
   );
-  const leagueSections = (0, import_react394.useMemo)(
+  const leagueSections = (0, import_react396.useMemo)(
     () => listSportscapeEditorialAdminLeagueSections(grouped),
     [grouped]
   );
-  const suggestedRank = (0, import_react394.useMemo)(
+  const suggestedRank = (0, import_react396.useMemo)(
     () => suggestNextAiBriefRank(aiBriefSelectionsByEventId.values()),
     [aiBriefSelectionsByEventId]
   );
-  const headlineByEventId = (0, import_react394.useMemo)(() => {
+  const headlineByEventId = (0, import_react396.useMemo)(() => {
     const next = /* @__PURE__ */ new Map();
     for (const event of events2) {
       const existing = resolveEditorialEntryForAdminEvent(event, entriesByEventId);
@@ -240784,11 +240788,11 @@ function SportscapeEditorialAdminContent() {
     }
     return next;
   }, [events2, entriesByEventId]);
-  const existingEditorialEventIds = (0, import_react394.useMemo)(
+  const existingEditorialEventIds = (0, import_react396.useMemo)(
     () => [...entriesByEventId.keys()],
     [entriesByEventId]
   );
-  const aiBriefSummaryLines = (0, import_react394.useMemo)(
+  const aiBriefSummaryLines = (0, import_react396.useMemo)(
     () => buildAiBriefSummaryLines({
       selections: [...aiBriefSelectionsByEventId.values()],
       headlineByEventId
@@ -240848,21 +240852,21 @@ function SportscapeEditorialAdminContent() {
       setClearBusy(false);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("div", { className: "min-h-screen bg-[#020404] text-[#d8e8e8]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(LiveGamesBridge, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("header", { className: "border-b border-line/50 bg-panel/90 px-4 py-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("p", { className: "text-[10px] tracking-[0.28em] text-textdim", children: "GRARF \xB7 ADMIN" }),
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("h1", { className: "mt-1 font-sans text-xl", children: "Sportscape Editorial" }),
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("p", { className: "mt-2 max-w-3xl text-[11px] leading-relaxed text-textdim", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)("div", { className: "min-h-screen bg-[#020404] text-[#d8e8e8]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(LiveGamesBridge, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)("header", { className: "border-b border-line/50 bg-panel/90 px-4 py-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("p", { className: "text-[10px] tracking-[0.28em] text-textdim", children: "GRARF \xB7 ADMIN" }),
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("h1", { className: "mt-1 font-sans text-xl", children: "Sportscape Editorial" }),
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)("p", { className: "mt-2 max-w-3xl text-[11px] leading-relaxed text-textdim", children: [
         "Same games as Catch Up Sportscape on webapp.html for ",
         operationalDateLabel,
         ". Edit headlines, article URLs, and highlights; rank selections for AI Brief. Saves to the Sportscape Editorial cloud API."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("p", { className: "mt-2 text-[10px] tracking-[0.14em] text-textdim", children: sportscapeEventsLoading ? "Loading Sportscape games\u2026" : `${events2.length} Sportscape games \xB7 ${automatedArticleCount} automated recaps \xB7 ${operationalDateKey} \xB7 ingest ${updatedAt ?? "pending"}` }),
-      loadError ? /* @__PURE__ */ (0, import_jsx_runtime405.jsx)("p", { className: "mt-2 text-[11px] text-redsys", children: loadError }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("p", { className: "mt-2 text-[10px] tracking-[0.14em] text-textdim", children: sportscapeEventsLoading ? "Loading Sportscape games\u2026" : `${events2.length} Sportscape games \xB7 ${automatedArticleCount} automated recaps \xB7 ${operationalDateKey} \xB7 ingest ${updatedAt ?? "pending"}` }),
+      loadError ? /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("p", { className: "mt-2 text-[11px] text-redsys", children: loadError }) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)("main", { className: "mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)("main", { className: "mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
         SportscapeEditorialManualAiBriefEntry,
         {
           existingEventIds: existingEditorialEventIds,
@@ -240871,7 +240875,7 @@ function SportscapeEditorialAdminContent() {
           onAiBriefSelectionChange: (eventId, selection) => onAiBriefSelectionChange(eventId, selection)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
         SportscapeEditorialAiBriefSummary,
         {
           lines: aiBriefSummaryLines,
@@ -240882,7 +240886,7 @@ function SportscapeEditorialAdminContent() {
           error: aiBriefActionError
         }
       ),
-      leagueSections.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(
+      leagueSections.map((league2) => /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
         SportscapeEditorialLeagueSection,
         {
           league: league2,
@@ -240899,15 +240903,15 @@ function SportscapeEditorialAdminContent() {
   ] });
 }
 function SportscapeEditorialAdminPage() {
-  const [activeTab, setActiveTab] = (0, import_react394.useState)("sportscape");
-  (0, import_react394.useEffect)(() => {
+  const [activeTab, setActiveTab] = (0, import_react396.useState)("sportscape");
+  (0, import_react396.useEffect)(() => {
     const previousTitle = document.title;
     document.title = "Admin GRARF";
     return () => {
       document.title = previousTitle;
     };
   }, []);
-  (0, import_react394.useEffect)(() => {
+  (0, import_react396.useEffect)(() => {
     const root = document.getElementById("grarf-web-root");
     if (!root) return;
     const previousClassName = root.className;
@@ -240917,37 +240921,37 @@ function SportscapeEditorialAdminPage() {
       root.className = previousClassName;
     };
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime405.jsxs)(SportscapeEditorialPasswordGate, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(SportscapeAdminTabBar, { activeTab, onTabChange: setActiveTab }),
-    activeTab === "sportscape" ? /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(SportscapeEditorialAdminContent, {}) : /* @__PURE__ */ (0, import_jsx_runtime405.jsx)(GamesSpineAdminPlaceholder, {})
+  return /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)(SportscapeEditorialPasswordGate, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(SportscapeAdminTabBar, { activeTab, onTabChange: setActiveTab }),
+    activeTab === "sportscape" ? /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(SportscapeEditorialAdminContent, {}) : /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(GamesSpineAdminPlaceholder, {})
   ] });
 }
 
 // ../grarf/desktop/src/components/adminMode/AdminModeOverlay.tsx
 init_define_import_meta_env();
-var import_react395 = __toESM(require_react(), 1);
+var import_react397 = __toESM(require_react(), 1);
 init_isGrarfWebRenderer();
-var import_jsx_runtime406 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime408 = __toESM(require_jsx_runtime(), 1);
 function AdminModeOverlay() {
   const { isAdminMode, enterAdminMode, exitAdminMode } = useAdminModeStore();
-  const [passwordPromptOpen, setPasswordPromptOpen] = (0, import_react395.useState)(false);
-  const [isAuthed, setIsAuthed] = (0, import_react395.useState)(isGrarfAdmin);
-  const refreshAuthState = (0, import_react395.useCallback)(() => {
+  const [passwordPromptOpen, setPasswordPromptOpen] = (0, import_react397.useState)(false);
+  const [isAuthed, setIsAuthed] = (0, import_react397.useState)(isGrarfAdmin);
+  const refreshAuthState = (0, import_react397.useCallback)(() => {
     setIsAuthed(isGrarfAdmin());
   }, []);
-  const requestEnterAdminMode = (0, import_react395.useCallback)(() => {
+  const requestEnterAdminMode = (0, import_react397.useCallback)(() => {
     if (isGrarfAdmin()) {
       enterAdminMode();
       return;
     }
     setPasswordPromptOpen(true);
   }, [enterAdminMode]);
-  const onAdminAuthed = (0, import_react395.useCallback)(() => {
+  const onAdminAuthed = (0, import_react397.useCallback)(() => {
     setPasswordPromptOpen(false);
     refreshAuthState();
     enterAdminMode();
   }, [enterAdminMode, refreshAuthState]);
-  (0, import_react395.useEffect)(() => {
+  (0, import_react397.useEffect)(() => {
     function onKeyDown(e2) {
       if ((e2.metaKey || e2.ctrlKey) && e2.shiftKey && e2.key === "A") {
         e2.preventDefault();
@@ -240961,15 +240965,15 @@ function AdminModeOverlay() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [exitAdminMode, isAdminMode, requestEnterAdminMode]);
-  (0, import_react395.useEffect)(() => {
+  (0, import_react397.useEffect)(() => {
     refreshAuthState();
   }, [isAdminMode, passwordPromptOpen, refreshAuthState]);
   if (!isGrarfWebRenderer2()) return null;
   const canShowAdminEntry = isAuthed || hasGrarfAdminMarker();
   if (!isAdminMode) {
     if (!canShowAdminEntry) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime406.jsxs)(import_jsx_runtime406.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime408.jsxs)(import_jsx_runtime408.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime408.jsx)(
         SportscapeEditorialPasswordModal,
         {
           open: passwordPromptOpen,
@@ -240980,7 +240984,7 @@ function AdminModeOverlay() {
           onSuccess: onAdminAuthed
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime408.jsx)(
         "button",
         {
           className: "grarf-admin-mode-trigger",
@@ -240991,8 +240995,8 @@ function AdminModeOverlay() {
       )
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime406.jsxs)(import_jsx_runtime406.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime408.jsxs)(import_jsx_runtime408.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime408.jsx)(
       SportscapeEditorialPasswordModal,
       {
         open: passwordPromptOpen,
@@ -241003,13 +241007,13 @@ function AdminModeOverlay() {
         onSuccess: onAdminAuthed
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("div", { className: "grarf-admin-mode-overlay", role: "region", "aria-label": "GRARF Admin Mode", children: /* @__PURE__ */ (0, import_jsx_runtime406.jsxs)("div", { className: "grarf-admin-mode-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime406.jsxs)("div", { className: "grarf-admin-mode-bar__start", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("span", { className: "grarf-admin-mode-bar__badge", children: "ADMIN" }),
-        /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("span", { className: "grarf-admin-mode-bar__label", children: "GRARF Admin Mode" })
+    /* @__PURE__ */ (0, import_jsx_runtime408.jsx)("div", { className: "grarf-admin-mode-overlay", role: "region", "aria-label": "GRARF Admin Mode", children: /* @__PURE__ */ (0, import_jsx_runtime408.jsxs)("div", { className: "grarf-admin-mode-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime408.jsxs)("div", { className: "grarf-admin-mode-bar__start", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime408.jsx)("span", { className: "grarf-admin-mode-bar__badge", children: "ADMIN" }),
+        /* @__PURE__ */ (0, import_jsx_runtime408.jsx)("span", { className: "grarf-admin-mode-bar__label", children: "GRARF Admin Mode" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("div", { className: "grarf-admin-mode-bar__controls" }),
-      /* @__PURE__ */ (0, import_jsx_runtime406.jsx)("div", { className: "grarf-admin-mode-bar__end", children: /* @__PURE__ */ (0, import_jsx_runtime406.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime408.jsx)("div", { className: "grarf-admin-mode-bar__controls" }),
+      /* @__PURE__ */ (0, import_jsx_runtime408.jsx)("div", { className: "grarf-admin-mode-bar__end", children: /* @__PURE__ */ (0, import_jsx_runtime408.jsx)(
         "button",
         {
           className: "grarf-admin-mode-bar__exit-btn",
@@ -241068,7 +241072,7 @@ async function hydrateOperationalGameOverridesFromPersistence() {
 
 // webapp/desktop-bootstrap.tsx
 init_operationalIngestConfig();
-var import_jsx_runtime407 = __toESM(require_jsx_runtime());
+var import_jsx_runtime409 = __toESM(require_jsx_runtime());
 var reactRoot = null;
 function isAdminHtmlEntry2() {
   return Boolean(window.__GRARF_ADMIN_ENTRY);
@@ -241081,9 +241085,9 @@ function activateAdminEntry() {
   }
 }
 function AdminEntryPasswordGate({ children }) {
-  const [authed, setAuthed] = (0, import_react396.useState)(() => !isAdminHtmlEntry2() || isSportscapeAdminAuthed());
+  const [authed, setAuthed] = (0, import_react398.useState)(() => !isAdminHtmlEntry2() || isSportscapeAdminAuthed());
   if (!authed) {
-    return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime409.jsx)("div", { className: "flex min-h-screen items-center justify-center bg-[#020404] px-4", children: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)("div", { className: "w-full max-w-sm border border-line/60 bg-panel2 p-6 shadow-lg", children: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(
       SportscapeEditorialPasswordForm,
       {
         idPrefix: "grarf-admin-entry",
@@ -241097,45 +241101,45 @@ function AdminEntryPasswordGate({ children }) {
       }
     ) }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(import_jsx_runtime407.Fragment, { children });
+  return /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(import_jsx_runtime409.Fragment, { children });
 }
 function IntelligenceSyncBridge() {
-  (0, import_react396.useEffect)(() => bindIntelligenceStoreUpdates(), []);
+  (0, import_react398.useEffect)(() => bindIntelligenceStoreUpdates(), []);
   return null;
 }
-var appShellRouteElements = /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)(import_jsx_runtime407.Fragment, { children: [
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { index: true, element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "sportscape", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "browser", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "whiparound", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "newswire", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "livetracker", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "highlightstv", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) }),
-  leagueDirectoryUniqueRoutes().map((item) => /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(
+var appShellRouteElements = /* @__PURE__ */ (0, import_jsx_runtime409.jsxs)(import_jsx_runtime409.Fragment, { children: [
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { index: true, element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "sportscape", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "browser", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "whiparound", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "newswire", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "livetracker", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "highlightstv", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) }),
+  leagueDirectoryUniqueRoutes().map((item) => /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(
     Route,
     {
       path: item.route.replace(/^\//, ""),
-      element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(LeagueDirectoryRoutePage, {})
+      element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(LeagueDirectoryRoutePage, {})
     },
     item.route
   )),
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "game/:id", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "game/:id", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) })
 ] });
-var adminAppShellRouteElements = /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)(import_jsx_runtime407.Fragment, { children: [
+var adminAppShellRouteElements = /* @__PURE__ */ (0, import_jsx_runtime409.jsxs)(import_jsx_runtime409.Fragment, { children: [
   appShellRouteElements,
-  /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "operations", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(HomePage, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "operations", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(HomePage, {}) })
 ] });
 function WebHomeApp() {
-  return /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(GrarfDataModeProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)(AnalyticsProvider, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(IntelligenceSyncBridge, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime407.jsxs)(Routes, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(AppShellLayout, {}), children: appShellRouteElements }),
-      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "webapp.html", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(AppShellLayout, {}), children: appShellRouteElements }),
-      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "admin.html", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(AppShellLayout, {}), children: adminAppShellRouteElements }),
-      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "admin/sportscape", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(SportscapeEditorialAdminPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(Navigate, { to: "/", replace: true }) })
+  return /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(GrarfDataModeProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime409.jsxs)(AnalyticsProvider, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(IntelligenceSyncBridge, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime409.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(AppShellLayout, {}), children: appShellRouteElements }),
+      /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "webapp.html", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(AppShellLayout, {}), children: appShellRouteElements }),
+      /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "admin.html", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(AppShellLayout, {}), children: adminAppShellRouteElements }),
+      /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "admin/sportscape", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(SportscapeEditorialAdminPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(Navigate, { to: "/", replace: true }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(AdminModeOverlay, {})
+    /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(AdminModeOverlay, {})
   ] }) });
 }
 function mountWebHome(container) {
@@ -241143,7 +241147,7 @@ function mountWebHome(container) {
     reactRoot = (0, import_client.createRoot)(container);
   }
   reactRoot.render(
-    /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(import_react396.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(AdminEntryPasswordGate, { children: /* @__PURE__ */ (0, import_jsx_runtime407.jsx)(WebHomeApp, {}) }) }) })
+    /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(import_react398.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(AdminEntryPasswordGate, { children: /* @__PURE__ */ (0, import_jsx_runtime409.jsx)(WebHomeApp, {}) }) }) })
   );
 }
 async function bootDesktopWebClient(container) {
