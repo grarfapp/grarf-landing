@@ -14128,6 +14128,7 @@ var LEAGUE_PRIORITY_SEED_ORDER = [
   "BUNDESLIGA",
   "GER_SUPER_CUP",
   "SERIEA",
+  "ITA_SUPER_CUP",
   "nav.fa-cup",
   "BOXING",
   "UFC",
@@ -14340,6 +14341,7 @@ var GAMES_COLUMN_LEAGUE_LABEL = {
   NCAAWSOC: "NCAA Women's Soccer",
   LIGAMX: "Liga MX",
   SERIEA: "Serie A",
+  ITA_SUPER_CUP: "Italian Supercoppa",
   LIGUE1: "Ligue 1",
   EREDIVISIE: "Eredivisie",
   BUNDESLIGA: "Bundesliga",
@@ -14634,6 +14636,13 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES = [
     "label": "International Friendlies",
     "slug": "fifa.friendly",
     "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
+  },
+  {
+    "key": "ITA_SUPER_CUP",
+    "sport": "soccer",
+    "label": "Italian Supercoppa",
+    "slug": "ita.super_cup",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.super_cup/scoreboard"
   },
   {
     "key": "KORNFERRY",
@@ -15335,7 +15344,9 @@ var LEAGUE_PRESENTATION_LABEL_BY_KEY = {
   NCAAM: "NCAA M Basketball",
   NCAAW: "NCAA W Basketball",
   SAUDI: "Saudi Pro League",
-  NCAAVB: "NCAA W Volleyball"
+  NCAAVB: "NCAA W Volleyball",
+  GER_SUPER_CUP: "German Supercup",
+  ITA_SUPER_CUP: "Italian Supercoppa"
 };
 function forcedPresentationLabelForKey(leagueKey) {
   const key = leagueKey.trim();
@@ -15375,7 +15386,9 @@ var GAMES_SPINE_LEAGUE_DISPLAY_LABEL = {
   WIMBLEDON_WOMEN: "Wimbledon (Women's)",
   US_OPEN_TENNIS: "U.S. Open",
   US_OPEN_CUP: "U.S. Open Cup",
-  USATF: "Track & Field"
+  USATF: "Track & Field",
+  GER_SUPER_CUP: "German Supercup",
+  ITA_SUPER_CUP: "Italian Supercoppa"
 };
 function resolveManualGamesSpineLeagueDisplayName(games) {
   for (const game of games ?? []) {
@@ -20240,10 +20253,7 @@ var NBA_GAME_CENTER_URL_PREFIX = "https://www.nba.com/game/";
 function nbaTricodeToGameCenterSlug(tricode) {
   const normalized = tricode.trim().toUpperCase();
   if (!normalized) return "";
-  const slugOverrides = {
-    GSW: "gs"
-  };
-  return (slugOverrides[normalized] ?? normalized).toLowerCase();
+  return normalized.toLowerCase();
 }
 function buildNbaGameCenterSlug(awayTricode, homeTricode, nbaGameId) {
   const away = nbaTricodeToGameCenterSlug(awayTricode);
@@ -20329,19 +20339,20 @@ function mergeWatchLinks(game, link) {
 }
 function enrichGameWithNbaLeaguePassStream(game, scoreboardRows) {
   if (game.league !== "NBA") return game;
-  if (!gameHasNbaLeaguePassBroadcast(game)) return game;
-  if (game.streamUrl?.trim() && game.streamProvider && LOCKED_STREAM_PROVIDERS.has(game.streamProvider)) {
-    return game;
-  }
   const scoreboardRow = matchOperationalGameToNbaScoreboardRow(game, scoreboardRows);
   if (!scoreboardRow) return game;
+  const withNbaGameId = () => game.nbaGameId?.trim() === scoreboardRow.gameId ? game : { ...game, nbaGameId: scoreboardRow.gameId };
+  if (!gameHasNbaLeaguePassBroadcast(game)) return withNbaGameId();
+  if (game.streamUrl?.trim() && game.streamProvider && LOCKED_STREAM_PROVIDERS.has(game.streamProvider)) {
+    return withNbaGameId();
+  }
   const streamUrl = buildNbaLeaguePassWatchUrl(
     scoreboardRow.awayTricode,
     scoreboardRow.homeTricode,
     scoreboardRow.gameId,
     { watchLive: isGameLive(game.status) }
   );
-  if (!streamUrl) return game;
+  if (!streamUrl) return withNbaGameId();
   return {
     ...game,
     nbaGameId: scoreboardRow.gameId,
@@ -20357,7 +20368,7 @@ function enrichGameWithNbaLeaguePassStream(game, scoreboardRows) {
 }
 function enrichGamesWithNbaLeaguePassStreams(games, scoreboardRows) {
   if (!games.length || !scoreboardRows.length) return games;
-  if (!games.some((game) => game.league === "NBA" && gameHasNbaLeaguePassBroadcast(game))) {
+  if (!games.some((game) => game.league === "NBA")) {
     return games;
   }
   return games.map((game) => enrichGameWithNbaLeaguePassStream(game, scoreboardRows));
@@ -23032,7 +23043,7 @@ init_define_import_meta_env();
 
 // ../grarf/desktop/electron/espn/espnOperationalLeagueConstants.generated.js
 init_define_import_meta_env();
-var SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
+var SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "ITA_SUPER_CUP", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
 var NATIONAL_TEAM_SOCCER_LEAGUE_KEYS = /* @__PURE__ */ new Set(["CONCACAF_NG", "CONCACAF_WC", "COPA", "EURO", "GOLDCUP", "INTFRIENDLY", "NATIONS", "UWCQ", "WORLDCUP", "WWC"]);
 
 // ../grarf/desktop/electron/espn/espnPlusStream.js
@@ -30049,7 +30060,7 @@ init_define_import_meta_env();
 
 // ../grarf/grarf-operational-service/src/config/espnOperationalLeagueConstants.generated.ts
 init_define_import_meta_env();
-var SOCCER_LEAGUE_KEYS2 = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
+var SOCCER_LEAGUE_KEYS2 = /* @__PURE__ */ new Set(["ARG1", "BEL1", "BRA1", "BUNDESLIGA", "CAF_WNATIONS", "CARABAO_CUP", "CHAMPIONSHIP", "CLUBFRIENDLY", "CLUBWC", "CONCACAF_CAC", "CONCACAF_CL", "CONCACAF_NG", "CONCACAF_WC", "CONCACAF_WCHAMP", "COPA", "COPA_BRASIL", "COPPAITALIA", "DFB_POKAL", "EPL", "EREDIVISIE", "EURO", "GER_SUPER_CUP", "GOLDCUP", "INTFRIENDLY", "ITA_SUPER_CUP", "LALIGA", "LEAGUES_CUP", "LIBERTADORES", "LIGAMX", "LIGUE1", "MLS", "NATIONS", "NCAAMSOC", "NCAAWSOC", "NWSL", "POR1", "SAUDI", "SCOTTISH_LEAGUE_CUP", "SERIEA", "SPFL", "SUDAMERICANA", "SUPERLIG", "UCL", "UCLQ", "UECL", "UECLQ", "UEL", "UELQ", "US_OPEN_CUP", "USL1", "USLC", "USLCUP", "UWCQ", "WOMENS_UCL", "WORLDCUP", "WWC"]);
 
 // ../grarf/grarf-operational-service/src/watch/fotmob/enrichSoccerGamesWithFotmobUrls.ts
 init_define_import_meta_env();
@@ -30350,6 +30361,14 @@ var ESPN_OPERATIONAL_INGEST_LEAGUES2 = [
     "label": "International Friendlies",
     "sport": "soccer",
     "slug": "fifa.friendly",
+    "active": true
+  },
+  {
+    "key": "ITA_SUPER_CUP",
+    "endpoint": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.super_cup/scoreboard",
+    "label": "Italian Supercoppa",
+    "sport": "soccer",
+    "slug": "ita.super_cup",
     "active": true
   },
   {
@@ -33570,7 +33589,7 @@ async function fetchNbaCdnScoreboardGamesForDates(dateKeys, options) {
 function collectScoreboardDateKeys(games) {
   const keys = /* @__PURE__ */ new Set(["today"]);
   for (const game of games) {
-    if (game.league !== "NBA" || !gameHasNbaLeaguePassBroadcast(game)) continue;
+    if (game.league !== "NBA") continue;
     const scheduled = game.scheduledDateKey?.trim();
     if (scheduled) {
       const compact = scheduled.replace(/-/g, "");
@@ -33585,7 +33604,7 @@ function collectScoreboardDateKeys(games) {
 }
 async function enrichNbaGamesWithLeaguePassStreams(games) {
   if (!games.length) return games;
-  if (!games.some((game) => game.league === "NBA" && gameHasNbaLeaguePassBroadcast(game))) {
+  if (!games.some((game) => game.league === "NBA")) {
     return games;
   }
   let scoreboardRows;
