@@ -217523,6 +217523,12 @@ function PreviewTopGameRowFeaturedTeam({
     abbrev ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__preview-top-game-team-abbrev", children: abbrev }) : null
   ] });
 }
+function previewTopGameSideAbbrev(presentation, side) {
+  return side === "away" ? presentation.awayAbbrev : presentation.homeAbbrev;
+}
+function previewTopGameSideScore(presentation, side) {
+  return side === "away" ? presentation.awayScore : presentation.homeScore;
+}
 function PreviewTopGameRowChannel({
   presentation
 }) {
@@ -217543,6 +217549,35 @@ function PreviewTopGameRowChannel({
       ) : /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__preview-top-game-channel-label", children: presentation.channelLabel })
     }
   );
+}
+function PreviewTopGameRowTeamCells({
+  game,
+  presentation
+}) {
+  const [leftSide, rightSide] = resolveGamesSpineMatchupSideOrder(game);
+  return /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(import_jsx_runtime324.Fragment, { children: [leftSide, rightSide].map((side) => {
+    const abbrev = previewTopGameSideAbbrev(presentation, side);
+    const score2 = previewTopGameSideScore(presentation, side);
+    return /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(
+      "span",
+      {
+        className: "grarf-extension-daily-summary-league__preview-top-game-team-cell",
+        "data-team-side": side,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(PreviewTopGameRowFeaturedTeam, { game, side, abbrev }),
+          score2 != null ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
+            "span",
+            {
+              className: "grarf-extension-daily-summary-league__preview-top-game-score tabular-nums",
+              "data-team-side": side,
+              children: score2
+            }
+          ) : null
+        ]
+      },
+      side
+    );
+  }) });
 }
 function GrarfExtensionDailySummaryLeaguePreviewTopGameRow({ game }) {
   const presentation = resolveGrarfExtensionDailySummaryPreviewTopGamePresentation(game);
@@ -217587,56 +217622,7 @@ function GrarfExtensionDailySummaryLeaguePreviewTopGameRow({ game }) {
           presentation.timingDetail ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__preview-top-game-timing-detail tabular-nums", children: presentation.timingDetail }) : null,
           !presentation.liveLabel && !presentation.finalLabel && !presentation.scheduleTime && !presentation.timingDetail ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)("span", { className: "grarf-extension-daily-summary-league__preview-top-game-time", children: "\u2014" }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(
-          "span",
-          {
-            className: "grarf-extension-daily-summary-league__preview-top-game-team-cell",
-            "data-team-side": "away",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
-                PreviewTopGameRowFeaturedTeam,
-                {
-                  game,
-                  side: "away",
-                  abbrev: presentation.awayAbbrev
-                }
-              ),
-              presentation.awayScore != null ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
-                "span",
-                {
-                  className: "grarf-extension-daily-summary-league__preview-top-game-score tabular-nums",
-                  "data-team-side": "away",
-                  children: presentation.awayScore
-                }
-              ) : null
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime324.jsxs)(
-          "span",
-          {
-            className: "grarf-extension-daily-summary-league__preview-top-game-team-cell",
-            "data-team-side": "home",
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
-                PreviewTopGameRowFeaturedTeam,
-                {
-                  game,
-                  side: "home",
-                  abbrev: presentation.homeAbbrev
-                }
-              ),
-              presentation.homeScore != null ? /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(
-                "span",
-                {
-                  className: "grarf-extension-daily-summary-league__preview-top-game-score tabular-nums",
-                  "data-team-side": "home",
-                  children: presentation.homeScore
-                }
-              ) : null
-            ]
-          }
-        ),
+        /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(PreviewTopGameRowTeamCells, { game, presentation }),
         /* @__PURE__ */ (0, import_jsx_runtime324.jsx)(PreviewTopGameRowChannel, { presentation })
       ]
     }
