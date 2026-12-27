@@ -15944,8 +15944,9 @@ function resolveManualGamesSpineStatus(nowMs, startTimeMs, endTimeMs) {
   if (nowMs < endTimeMs) return "live";
   return "final";
 }
-function formatManualGamesSpineStatusLine(status, endTimeMs, nowMs) {
+function formatManualGamesSpineStatusLine(status, endTimeMs, nowMs, options) {
   if (status === "live") {
+    if (options?.liveWithoutCountdown) return "Live";
     const remainingMs = Math.max(0, endTimeMs - nowMs);
     const totalMinutes = Math.floor(remainingMs / 6e4);
     const hours = Math.floor(totalMinutes / 60);
@@ -18043,8 +18044,9 @@ function resolveManualGamesSpineStreamProvider(channel, channelUrl) {
 function manualGamesSpineEventId(leagueLabel, eventName, date) {
   return `manual-gs-${slugPart(leagueLabel)}-${slugPart(eventName)}-${date}`;
 }
-function formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs) {
+function formatManualGamesSpineStatusLine2(status, startTimeMs, endTimeMs, nowMs, options) {
   if (status === "live") {
+    if (options?.liveWithoutCountdown) return "Live";
     const remainingMs = Math.max(0, endTimeMs - nowMs);
     const totalMinutes = Math.floor(remainingMs / 6e4);
     const hours = Math.floor(totalMinutes / 60);
