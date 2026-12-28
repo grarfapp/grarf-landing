@@ -19842,6 +19842,9 @@ var ESPNU_CHANNEL_LOGO_URL = "/league-logos/channel-espnu.png";
 var ESPN_PLUS_CHANNEL_LOGO_URL = "/league-logos/channel-espn-plus.png";
 var ESPN_DEPORTES_CHANNEL_LOGO_URL = "/league-logos/channel-espn-deportes.png";
 var SECN_PLUS_CHANNEL_LOGO_URL = "/league-logos/channel-secn-plus.png";
+var SEC_NETWORK_CHANNEL_LOGO_URL = "/league-logos/channel-sec-network.png";
+var TRUTV_CHANNEL_LOGO_URL = "/league-logos/channel-trutv.png";
+var CW_CHANNEL_LOGO_URL = "/league-logos/channel-cw.png";
 var CHANNEL_LOGO_BY_LABEL = {
   ABC: "/league-logos/channel-abc.png",
   CBS: CBS_CHANNEL_LOGO_URL,
@@ -19889,7 +19892,12 @@ var CHANNEL_LOGO_BY_LABEL = {
   "NFL NETWORK": NFL_NETWORK_CHANNEL_LOGO_URL,
   NFLN: NFL_NETWORK_CHANNEL_LOGO_URL,
   "SECN+": SECN_PLUS_CHANNEL_LOGO_URL,
-  "SECN PLUS": SECN_PLUS_CHANNEL_LOGO_URL
+  "SECN PLUS": SECN_PLUS_CHANNEL_LOGO_URL,
+  TRUTV: TRUTV_CHANNEL_LOGO_URL,
+  "TRU TV": TRUTV_CHANNEL_LOGO_URL,
+  CW: CW_CHANNEL_LOGO_URL,
+  "THE CW": CW_CHANNEL_LOGO_URL,
+  "SEC NETWORK": SEC_NETWORK_CHANNEL_LOGO_URL
 };
 function normalizeChannelLogoKey(label) {
   const key2 = label.trim().replace(/\s+/g, " ").toUpperCase();
@@ -19943,6 +19951,15 @@ function resolveChannelLogoUrl(channelLabel) {
   if (/\bCBS\b/.test(key2)) return CBS_CHANNEL_LOGO_URL;
   if (/\bSECN\s*\+|\bSECN\s*PLUS\b/.test(key2)) {
     return SECN_PLUS_CHANNEL_LOGO_URL;
+  }
+  if (/\bSEC\s+NETWORK\b/.test(key2)) {
+    return SEC_NETWORK_CHANNEL_LOGO_URL;
+  }
+  if (/\bTRU\s*TV\b/.test(key2)) {
+    return TRUTV_CHANNEL_LOGO_URL;
+  }
+  if (key2 === "CW" || /\bTHE\s+CW\b/.test(key2)) {
+    return CW_CHANNEL_LOGO_URL;
   }
   if (/\bAPPLE\s*TV\b/.test(key2)) {
     return CHANNEL_LOGO_BY_LABEL["APPLE TV"] ?? null;
@@ -88452,7 +88469,7 @@ init_grarfExtensionPresentationClient();
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-newswire.json
-var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:15:20.363Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "Calais Campbell became second player 40 or older with multiple sacks in a game on Sunday", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/calais-campbell-became-second-player-40-or-older-with-multiple-sacks-in-a-game-on-sunday", publishedAt: "2026-12-28T13:03:20.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "Warriors Steve Kerr impressed with Draymond Green's leadership", url: "https://sports.yahoo.com/nba/articles/warriors-steve-kerr-impressed-draymond-130134517.html", publishedAt: "2026-12-28T13:01:34.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Top Stories of 2026: Inside the Giants' Wild Year at Kicker", url: "https://www.si.com/nfl/giants/onsi/giants-kicker-dominic-zvada-ben-sauls-playoff-push-01maspqgpn00", publishedAt: "2026-12-28T13:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "Colts' Anthony Richardson Said to 'Not Be Trusted' as Starting QB", url: "https://www.si.com/nfl/colts/onsi/colts-anthony-richardson-said-not-be-trusted-starting-qb", publishedAt: "2026-12-28T13:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "How the Protect College Sports Act affects the portal", url: "https://www.espn.com/college-football/story/_/id/50896663/transfer-portal-protect-college-sports-act-affects", publishedAt: "2026-12-28T12:55:00.000Z", source: "ESPN" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "NFL Week 17 early odds: Bears' line shifts against Lions, Patriots home underdogs after demoralizing loss", url: "https://www.cbssports.com/nfl/news/nfl-week-17-early-odds-bears-lions-patriots-broncos/", publishedAt: "2026-12-28T12:53:36.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "Andy Reid: We played lights-out defense against a very good offense", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-reid-we-played-lights-out-defense-against-a-very-good-offense", publishedAt: "2026-12-28T12:51:41.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "2026-27 NBA Power Rankings Week 11: Celtics remain on top with team's New Years resolutions", url: "https://www.nbcsports.com/nba/news/2026-27-nba-power-rankings-week-11-celtics-remain-on-top-with-teams-new-years-resolutions", publishedAt: "2026-12-28T12:50:30.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Lions vs. Giants props: 'Monday Night Football' same-game parlay picks, best bets from SportsLine AI", url: "https://www.cbssports.com/betting/news/lions-giants-props-monday-night-football-same-game-parlay-picks-best-bets/", publishedAt: "2026-12-28T12:48:36.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Detroit Lions Week 16 Updated Depth Chart Against Giants", url: "https://www.si.com/nfl/lions/onsi/detroit-lions-week-16-updated-depth-chart-against-giants", publishedAt: "2026-12-28T12:48:26.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "Incomplete Grade for Daniel Jones First Start for Atlanta Falcons", url: "https://www.si.com/nfl/falcons/onsi/incomplete-grade-for-daniel-jones-first-start-for-atlanta-falcons", publishedAt: "2026-12-28T12:48:10.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "Jets RB Braelon Allen: We kept receipts from last year with Patriots", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jets-rb-braelon-allen-we-kept-receipts-from-last-year-with-patriots", publishedAt: "2026-12-28T12:38:47.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "New York Giants vs. Detroit Lions: How to watch Monday Night Football tonight, start time and where to stream", url: "https://sports.yahoo.com/nfl/article/new-york-giants-vs-detroit-lions-how-to-watch-monday-night-football-tonight-start-time-and-where-to-stream-123000594.html", publishedAt: "2026-12-28T12:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "Shavon Revel Injury Update From Jerry Jones Confirms Worst-Case Scenario For Cowboys CB", url: "https://www.si.com/nfl/cowboys/onsi/shavon-revel-injury-update-frojerry-jones-confirms-worst-case-scenario-dallas-cowboys", publishedAt: "2026-12-28T12:30:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "NFL DFS, Lions vs. Giants: Daily Fantasy picks, lineups, advice for 'Monday Night Football'", url: "https://www.cbssports.com/betting/news/nfl-dfs-lions-giants-daily-fantasy-picks-fanduel-draftkings-lineups-monday-night-football/", publishedAt: "2026-12-28T12:22:11.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "Since missing a 70-yard attempt in Week 3, Cam Little has made 30 consecutive field goals", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/since-missing-a-70-yard-attempt-in-week-3-cam-little-has-made-30-consecutive-field-goals", publishedAt: "2026-12-28T12:20:43.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "Borgata Sportsbook promo code 2026: Bet $20, get $100 instantly in bonus bets", url: "https://www.cbssports.com/betting/news/borgata-promo-code/", publishedAt: "2026-12-28T12:17:16.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "'Monday Night Football' prediction, odds, spread, time: Giants vs. Lions picks from expert on 24-11 run", url: "https://www.cbssports.com/betting/news/monday-night-football-prediction-odds-time-lions-giants-expert-picks-week-16/", publishedAt: "2026-12-28T12:04:50.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "Duke vs. Arizona Holiday Bowl odds, picks, parlay: Hardwood bluebloods finally clash on the gridiron Monday", url: "https://www.cbssports.com/betting/news/duke-vs-arizona-holiday-bowl-odds-picks-parlay-hardwood-bluebloods-finally-clash-on-the-gridiron-monday/", publishedAt: "2026-12-28T12:03:09.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Dolphins Urged to Make Blockbuster Offer for Ravens\u2019 Lamar Jackson", url: "https://sports.yahoo.com/nfl/articles/dolphins-urged-blockbuster-offer-ravens-120216847.html", publishedAt: "2026-12-28T12:02:16.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "Yankees' Zack Gelof Trade Buzz is Compelling", url: "https://sports.yahoo.com/mlb/articles/yankees-zack-gelof-trade-buzz-120035386.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "Colin Cowherd Thinks Caleb Williams is Better Than Patrick Mahomes", url: "https://sports.yahoo.com/nfl/articles/colin-cowherd-thinks-caleb-williams-120035281.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Can Texans Build On Run Game Momentum?", url: "https://sports.yahoo.com/nfl/articles/texans-build-run-game-momentum-120035412.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "5 Buccaneers Players Playing for Their Jobs Over Final 2 Games", url: "https://www.si.com/nfl/buccaneers/onsi/5-buccaneers-players-playing-for-their-jobs-over-final-2-games-2026", publishedAt: "2026-12-28T12:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "4 Biggest Reasons Behind Eagles' Steep 2026 Drop-Off, From the Jalen Hurts Injury to Nick Sirianni", url: "https://www.si.com/nfl/eagles/onsi/4-biggest-reasons-behind-eagles-steep-2026-drop-off-jalen-hurts-injury-nick-sirianni-01mawg2yrv3k", publishedAt: "2026-12-28T12:00:01.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Tennessee Titans news: Reacting after Week 16 loss vs. Raiders", url: "https://sports.yahoo.com/nfl/articles/tennessee-titans-news-reacting-week-120000966.html", publishedAt: "2026-12-28T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "Orioles news: A brutal year for Baltimore sports", url: "https://sports.yahoo.com/mlb/articles/orioles-news-brutal-baltimore-sports-120000184.html", publishedAt: "2026-12-28T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "Giants vs. Lions prediction, odds, time: Week 16 'Monday Night Football' picks from proven model", url: "https://www.cbssports.com/betting/news/giants-lions-prediction-odds-game-time-nfl-week-16-monday-night-football-picks/", publishedAt: "2026-12-28T11:54:41.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "Kyle Shanahan defends decision not to try to score before halftime", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyle-shanahan-defends-decision-not-to-try-to-score-before-halftime", publishedAt: "2026-12-28T11:44:49.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Colts' Jonathan Taylor Keeping Hall-of-Fame Company", url: "https://sports.yahoo.com/nfl/articles/colts-jonathan-taylor-keeping-hall-112308484.html", publishedAt: "2026-12-28T11:23:08.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Commanders Daily: Why Jacory \u201CBill\u201D Croskey-Merritt Could End the Jaguars\u2019 32-Game Streak", url: "https://www.si.com/nfl/commanders/onsi/commanders-bill-croskey-merritt-jaguars-rushing-streak", publishedAt: "2026-12-28T11:14:12.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "\u201CShould Never Have Been Hired\u201D, \u201CWhy Wasn\u2019t He Fired Already\u201D: Cowboys Fans Make Brian Schottenheimer Their Target After 30-24 Loss to Ja\u2026", url: "https://sports.yahoo.com/nfl/articles/never-hired-why-wasn-t-111300451.html", publishedAt: "2026-12-28T11:13:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "NFL Week 16 Winners and Losers: Mike McCarthy and the Steelers Can\u2019t Get Out of Their Own Way", url: "https://www.si.com/nfl/nfl-week-16-winners-and-losers-mike-mccarthy-steelers-cant-get-out-of-their-own-way", publishedAt: "2026-12-28T11:08:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "Nissan Stadium's top sports moments included Titans highlights and more", url: "https://sports.yahoo.com/nfl/articles/nissan-stadiums-top-sports-moments-110120828.html", publishedAt: "2026-12-28T11:01:20.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "Georgia Trending Strongly for Elite Linebacker Recruit Against Biggest Rival", url: "https://sports.yahoo.com/college-football/articles/georgia-trending-strongly-elite-linebacker-110026850.html", publishedAt: "2026-12-28T11:00:26.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "How Daronte Jones Sparked Commanders Defense in Homecoming Win", url: "https://sports.yahoo.com/nfl/articles/daronte-jones-sparked-commanders-defense-110026109.html", publishedAt: "2026-12-28T11:00:26.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "2027 NFL Mock Draft: Week 16 Flips the First Round Upside Down", url: "https://www.si.com/nfl/draft/onsi/news/2027-nfl-mock-draft-week-16-flips-the-first-round-upside-down", publishedAt: "2026-12-28T11:00:01.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "What college football bowl games are on today? Full schedule, info for Monday, Dec. 28", url: "https://www.nbcsports.com/college-football/news/what-college-football-bowl-games-are-on-today-full-schedule-info-for-monday-dec-28-army-virginia-tech-arizona-duke", publishedAt: "2026-12-28T11:00:00.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "Giants news: Helmet catch, McCarthy-Nabers dinner, Jaxson Dart status", url: "https://sports.yahoo.com/nfl/articles/giants-news-helmet-catch-mccarthy-110000009.html", publishedAt: "2026-12-28T11:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "2027 NFL Draft: Why the Dolphins Should Pick QB Drew Mestemaker Over WR Jeremiah Smith", url: "https://www.si.com/nfl/2027-nfl-draft-why-dolphins-should-pick-drew-mestemaker-over-jeremiah-smith", publishedAt: "2026-12-28T11:00:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "\u201CYou\u2019re the Best Offense in the NFL\u201D: JJ Watt Unloads on Kyle Shanahan for Being \u201CScared\u201D of Patrick Mahomes and Co. After Questionable 4\u2026", url: "https://sports.yahoo.com/nfl/articles/best-offense-nfl-jj-watt-104323536.html", publishedAt: "2026-12-28T10:43:23.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "Lions on Verge of Breaking 48-Year-Old Franchise Record", url: "https://sports.yahoo.com/nfl/articles/lions-verge-breaking-48-old-103721299.html", publishedAt: "2026-12-28T10:37:21.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "NFL Wake-up Call: Week 16 exposes ugly AFC playoff race and contenders with issues", url: "https://www.nytimes.com/athletic/7893477/2026/12/28/nfl-week-16-takeaways-winners-losers/", publishedAt: "2026-12-28T10:30:21.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "The drastic change the Packers should consider (but would probably never make): Pick Six", url: "https://www.nytimes.com/athletic/7893708/2026/12/28/packers-matt-lafleur-coach-nfl-week-16/", publishedAt: "2026-12-28T10:30:10.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "NBA trade deadline: What all 30 teams need most, from help for Steph Curry to a Clippers rebuild", url: "https://www.nytimes.com/athletic/7885965/2026/12/28/nba-trade-deadline-needs-2026-27/", publishedAt: "2026-12-28T10:28:55.000Z", source: "Athletic" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "\u201CNot Sure He Is the Long-Term Guy\u201D: CBS Analyst Questions Shedeur Sanders\u2019 Future as Browns QB1 After Back-to-Back Losses", url: "https://sports.yahoo.com/nfl/articles/not-sure-long-term-guy-101852153.html", publishedAt: "2026-12-28T10:18:52.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "States want to curb rapid sports betting. But they\u2019re hooked on the tax revenue.", url: "https://www.nbcnews.com/news/us-news/sports-betting-prop-bets-gambling-addiction-sportsbooks-regulation-rcna615280", publishedAt: "2026-12-28T10:02:00.000Z", source: "Nbcnews" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "Jerry Jones: Fans who think I should get a big-name coach might have a great idea", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jerry-jones-fans-who-think-i-should-get-a-big-name-coach-might-have-a-great-idea", publishedAt: "2026-12-28T10:01:55.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "\u201CPlayed His Game 7 Already\u201D, \u201CWon His Championship\u201D \u2013 NBA Fans Diss LeBron James For Playing Lakers on Christmas But Resting Alternate Games", url: "https://sports.yahoo.com/nba/articles/played-game-7-already-won-095356450.html", publishedAt: "2026-12-28T09:53:56.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "\u201CWorst Player in the League,\u201D \u201CCut Him\u201D: NFL Fans React to Xavier Worthy Dropping Deep Ball From Patrick Mahomes in Chiefs vs. 49ers", url: "https://sports.yahoo.com/nfl/articles/worst-player-league-cut-him-091603438.html", publishedAt: "2026-12-28T09:16:03.000Z", source: "Yahoo" }] };
+var presentation_newswire_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:41:24.665Z", feedId: "_YQJFO8TR3FiyO9s4", items: [{ id: "newswire-published-_YQJFO8TR3FiyO9s4-0", headline: "2027 NFL Draft order after Week 16: Dolphins' loss all but assures them of top overall pick", url: "https://www.cbssports.com/nfl/news/2027-nfl-draft-order-after-week-16-dolphins-top-overall-pick/", publishedAt: "2026-12-28T13:29:57.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-1", headline: "Steelers' frustrations boil over; NFL Week 16 grades, winners and losers", url: "https://www.cbssports.com/nfl/news/steelers-frustrations-boil-over-nfl-week-16-grades-winners-and-losers/", publishedAt: "2026-12-28T13:29:45.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-2", headline: "Cover 32: Did Aaron Glenn just save his job? Plus game balls, biggest gaffes from Week 16", url: "https://www.cbssports.com/nfl/news/nfl-cover-32-jets-aaron-glenn-saves-his-job-plus-game-balls-biggest-gaffes-week-16/", publishedAt: "2026-12-28T13:21:34.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-3", headline: "Giants vs. Lions odds, NFL Week 16 MNF prediction: Use Polymarket promo code CBSSPORTS for up to $70 bonus", url: "https://www.cbssports.com/prediction/news/giants-vs-lions-odds-nfl-week-16-mnf-prediction-use-polymarket-promo-code-cbssports-for-up-to-70-bonus/", publishedAt: "2026-12-28T13:18:08.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-4", headline: "Steelers' frustration boils over | NFL Week 16 grades, winners and losers", url: "https://www.cbssports.com/", publishedAt: "2026-12-28T13:17:56.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-5", headline: "Virginia Tech vs, Army odds, prediction, time: 2026 Military Bowl picks from proven model", url: "https://www.cbssports.com/betting/news/virginia-tech-army-odds-prediction-time-2026-military-bowl-picks-bets/", publishedAt: "2026-12-28T13:15:47.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-6", headline: "Kyle Shanahan still can\u2019t overcome the Chiefs", url: "https://sports.yahoo.com/nfl/articles/kyle-shanahan-still-t-overcome-131500546.html", publishedAt: "2026-12-28T13:15:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-7", headline: "Calais Campbell became second player 40 or older with multiple sacks in a game on Sunday", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/calais-campbell-became-second-player-40-or-older-with-multiple-sacks-in-a-game-on-sunday", publishedAt: "2026-12-28T13:03:20.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-8", headline: "Warriors Steve Kerr impressed with Draymond Green's leadership", url: "https://sports.yahoo.com/nba/articles/warriors-steve-kerr-impressed-draymond-130134517.html", publishedAt: "2026-12-28T13:01:34.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-9", headline: "Colts' Anthony Richardson Said to 'Not Be Trusted' as Starting QB", url: "https://www.si.com/nfl/colts/onsi/colts-anthony-richardson-said-not-be-trusted-starting-qb", publishedAt: "2026-12-28T13:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-10", headline: "Top Stories of 2026: Inside the Giants' Wild Year at Kicker", url: "https://www.si.com/nfl/giants/onsi/giants-kicker-dominic-zvada-ben-sauls-playoff-push-01maspqgpn00", publishedAt: "2026-12-28T13:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-11", headline: "Scaling the Rocks: Cristian Arguelles is turning heads", url: "https://sports.yahoo.com/mlb/articles/scaling-rocks-cristian-arguelles-turning-130000823.html", publishedAt: "2026-12-28T13:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-12", headline: "The Rams went all in on a Super Bowl run. Was drafting Ty Simpson their biggest mistake?", url: "https://www.cbssports.com/nfl/news/nfl-draft-rams-went-all-in-super-bowl-drafting-ty-simpson-biggest-mistake/", publishedAt: "2026-12-28T12:55:13.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-13", headline: "How the Protect College Sports Act affects the portal", url: "https://www.espn.com/college-football/story/_/id/50896663/transfer-portal-protect-college-sports-act-affects", publishedAt: "2026-12-28T12:55:00.000Z", source: "ESPN" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-14", headline: "NFL Week 17 early odds: Bears' line shifts against Lions, Patriots home underdogs after demoralizing loss", url: "https://www.cbssports.com/nfl/news/nfl-week-17-early-odds-bears-lions-patriots-broncos/", publishedAt: "2026-12-28T12:53:36.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-15", headline: "Andy Reid: We played lights-out defense against a very good offense", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-reid-we-played-lights-out-defense-against-a-very-good-offense", publishedAt: "2026-12-28T12:51:41.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-16", headline: "2026-27 NBA Power Rankings Week 11: Celtics remain on top with team's New Years resolutions", url: "https://www.nbcsports.com/nba/news/2026-27-nba-power-rankings-week-11-celtics-remain-on-top-with-teams-new-years-resolutions", publishedAt: "2026-12-28T12:50:30.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-17", headline: "Mitch Johnson Hints At Rookie's Role With Spurs", url: "https://sports.yahoo.com/nba/articles/mitch-johnson-hints-rookies-role-125017234.html", publishedAt: "2026-12-28T12:50:17.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-18", headline: "Lions vs. Giants props: 'Monday Night Football' same-game parlay picks, best bets from SportsLine AI", url: "https://www.cbssports.com/betting/news/lions-giants-props-monday-night-football-same-game-parlay-picks-best-bets/", publishedAt: "2026-12-28T12:48:36.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-19", headline: "Detroit Lions Week 16 Updated Depth Chart Against Giants", url: "https://www.si.com/nfl/lions/onsi/detroit-lions-week-16-updated-depth-chart-against-giants", publishedAt: "2026-12-28T12:48:26.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-20", headline: "Incomplete Grade for Daniel Jones First Start for Atlanta Falcons", url: "https://www.si.com/nfl/falcons/onsi/incomplete-grade-for-daniel-jones-first-start-for-atlanta-falcons", publishedAt: "2026-12-28T12:48:10.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-21", headline: "Jets RB Braelon Allen: We kept receipts from last year with Patriots", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jets-rb-braelon-allen-we-kept-receipts-from-last-year-with-patriots", publishedAt: "2026-12-28T12:38:47.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-22", headline: "Shavon Revel Injury Update From Jerry Jones Confirms Worst-Case Scenario For Cowboys CB", url: "https://www.si.com/nfl/cowboys/onsi/shavon-revel-injury-update-frojerry-jones-confirms-worst-case-scenario-dallas-cowboys", publishedAt: "2026-12-28T12:30:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-23", headline: "New York Giants vs. Detroit Lions: How to watch Monday Night Football tonight, start time and where to stream", url: "https://sports.yahoo.com/nfl/article/new-york-giants-vs-detroit-lions-how-to-watch-monday-night-football-tonight-start-time-and-where-to-stream-123000594.html", publishedAt: "2026-12-28T12:30:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-24", headline: "NFL DFS, Lions vs. Giants: Daily Fantasy picks, lineups, advice for 'Monday Night Football'", url: "https://www.cbssports.com/betting/news/nfl-dfs-lions-giants-daily-fantasy-picks-fanduel-draftkings-lineups-monday-night-football/", publishedAt: "2026-12-28T12:22:11.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-25", headline: "Since missing a 70-yard attempt in Week 3, Cam Little has made 30 consecutive field goals", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/since-missing-a-70-yard-attempt-in-week-3-cam-little-has-made-30-consecutive-field-goals", publishedAt: "2026-12-28T12:20:43.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-26", headline: "Borgata Sportsbook promo code 2026: Bet $20, get $100 instantly in bonus bets", url: "https://www.cbssports.com/betting/news/borgata-promo-code/", publishedAt: "2026-12-28T12:17:16.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-27", headline: "'Monday Night Football' prediction, odds, spread, time: Giants vs. Lions picks from expert on 24-11 run", url: "https://www.cbssports.com/betting/news/monday-night-football-prediction-odds-time-lions-giants-expert-picks-week-16/", publishedAt: "2026-12-28T12:04:50.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-28", headline: "Duke vs. Arizona Holiday Bowl odds, picks, parlay: Hardwood bluebloods finally clash on the gridiron Monday", url: "https://www.cbssports.com/betting/news/duke-vs-arizona-holiday-bowl-odds-picks-parlay-hardwood-bluebloods-finally-clash-on-the-gridiron-monday/", publishedAt: "2026-12-28T12:03:09.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-29", headline: "Dolphins Urged to Make Blockbuster Offer for Ravens\u2019 Lamar Jackson", url: "https://sports.yahoo.com/nfl/articles/dolphins-urged-blockbuster-offer-ravens-120216847.html", publishedAt: "2026-12-28T12:02:16.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-30", headline: "Colin Cowherd Thinks Caleb Williams is Better Than Patrick Mahomes", url: "https://sports.yahoo.com/nfl/articles/colin-cowherd-thinks-caleb-williams-120035281.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-31", headline: "Can Texans Build On Run Game Momentum?", url: "https://sports.yahoo.com/nfl/articles/texans-build-run-game-momentum-120035412.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-32", headline: "Yankees' Zack Gelof Trade Buzz is Compelling", url: "https://sports.yahoo.com/mlb/articles/yankees-zack-gelof-trade-buzz-120035386.html", publishedAt: "2026-12-28T12:00:35.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-33", headline: "5 Buccaneers Players Playing for Their Jobs Over Final 2 Games", url: "https://www.si.com/nfl/buccaneers/onsi/5-buccaneers-players-playing-for-their-jobs-over-final-2-games-2026", publishedAt: "2026-12-28T12:00:02.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-34", headline: "4 Biggest Reasons Behind Eagles' Steep 2026 Drop-Off, From the Jalen Hurts Injury to Nick Sirianni", url: "https://www.si.com/nfl/eagles/onsi/4-biggest-reasons-behind-eagles-steep-2026-drop-off-jalen-hurts-injury-nick-sirianni-01mawg2yrv3k", publishedAt: "2026-12-28T12:00:01.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-35", headline: "Tennessee Titans news: Reacting after Week 16 loss vs. Raiders", url: "https://sports.yahoo.com/nfl/articles/tennessee-titans-news-reacting-week-120000966.html", publishedAt: "2026-12-28T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-36", headline: "Orioles news: A brutal year for Baltimore sports", url: "https://sports.yahoo.com/mlb/articles/orioles-news-brutal-baltimore-sports-120000184.html", publishedAt: "2026-12-28T12:00:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-37", headline: "Giants vs. Lions prediction, odds, time: Week 16 'Monday Night Football' picks from proven model", url: "https://www.cbssports.com/betting/news/giants-lions-prediction-odds-game-time-nfl-week-16-monday-night-football-picks/", publishedAt: "2026-12-28T11:54:41.000Z", source: "CBS" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-38", headline: "Kyle Shanahan defends decision not to try to score before halftime", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyle-shanahan-defends-decision-not-to-try-to-score-before-halftime", publishedAt: "2026-12-28T11:44:49.000Z", source: "NBC" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-39", headline: "Colts' Jonathan Taylor Keeping Hall-of-Fame Company", url: "https://sports.yahoo.com/nfl/articles/colts-jonathan-taylor-keeping-hall-112308484.html", publishedAt: "2026-12-28T11:23:08.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-40", headline: "Commanders Daily: Why Jacory \u201CBill\u201D Croskey-Merritt Could End the Jaguars\u2019 32-Game Streak", url: "https://www.si.com/nfl/commanders/onsi/commanders-bill-croskey-merritt-jaguars-rushing-streak", publishedAt: "2026-12-28T11:14:12.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-41", headline: "\u201CShould Never Have Been Hired\u201D, \u201CWhy Wasn\u2019t He Fired Already\u201D: Cowboys Fans Make Brian Schottenheimer Their Target After 30-24 Loss to Ja\u2026", url: "https://sports.yahoo.com/nfl/articles/never-hired-why-wasn-t-111300451.html", publishedAt: "2026-12-28T11:13:00.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-42", headline: "NFL Week 16 Winners and Losers: Mike McCarthy and the Steelers Can\u2019t Get Out of Their Own Way", url: "https://www.si.com/nfl/nfl-week-16-winners-and-losers-mike-mccarthy-steelers-cant-get-out-of-their-own-way", publishedAt: "2026-12-28T11:08:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-43", headline: "Nissan Stadium's top sports moments included Titans highlights and more", url: "https://sports.yahoo.com/nfl/articles/nissan-stadiums-top-sports-moments-110120828.html", publishedAt: "2026-12-28T11:01:20.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-44", headline: "Nissan Stadium's top sports moments included Titans highlights and more", url: "https://sports.yahoo.com/nfl/articles/nissan-stadiums-top-sports-moments-110120321.html", publishedAt: "2026-12-28T11:01:20.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-45", headline: "Georgia Trending Strongly for Elite Linebacker Recruit Against Biggest Rival", url: "https://sports.yahoo.com/college-football/articles/georgia-trending-strongly-elite-linebacker-110026850.html", publishedAt: "2026-12-28T11:00:26.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-46", headline: "How Daronte Jones Sparked Commanders Defense in Homecoming Win", url: "https://sports.yahoo.com/nfl/articles/daronte-jones-sparked-commanders-defense-110026109.html", publishedAt: "2026-12-28T11:00:26.000Z", source: "Yahoo" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-47", headline: "2027 NFL Mock Draft: Week 16 Flips the First Round Upside Down", url: "https://www.si.com/nfl/draft/onsi/news/2027-nfl-mock-draft-week-16-flips-the-first-round-upside-down", publishedAt: "2026-12-28T11:00:01.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-48", headline: "2027 NFL Draft: Why the Dolphins Should Pick QB Drew Mestemaker Over WR Jeremiah Smith", url: "https://www.si.com/nfl/2027-nfl-draft-why-dolphins-should-pick-drew-mestemaker-over-jeremiah-smith", publishedAt: "2026-12-28T11:00:00.000Z", source: "Si" }, { id: "newswire-published-_YQJFO8TR3FiyO9s4-49", headline: "What college football bowl games are on today? Full schedule, info for Monday, Dec. 28", url: "https://www.nbcsports.com/college-football/news/what-college-football-bowl-games-are-on-today-full-schedule-info-for-monday-dec-28-army-virginia-tech-arizona-duke", publishedAt: "2026-12-28T11:00:00.000Z", source: "NBC" }] };
 
 // ../grarf/desktop/src/lib/newswire/feed/mapPublishedNewswireFeedItem.ts
 init_define_import_meta_env();
@@ -89438,8 +89455,723 @@ function buildPresentationTimelineFeed(input) {
 // ../grarf/desktop/bundled/presentation-timeline-feed.json
 var presentation_timeline_feed_default = {
   schemaVersion: 1,
-  generatedAt: "2026-12-28T13:15:20.363Z",
+  generatedAt: "2026-12-28T13:41:24.665Z",
   items: [
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:31:00.000Z",
+      event: {
+        id: "livetrack-4819593cfa51f77e64deb438",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "TheAthleticFC",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "TheAthleticFC"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-0",
+          tweetUrl: "https://x.com/TheAthleticFC/status/2137541829251715353",
+          headline: "Joao Pedro is finding the net, on average, every 77 minutes this season, and his eight goals have come from just 21 shots.But focusing solely on the numbers shows only part of the picture of what makes Joao Pedro such a special striker.\u{1F4DD} @liam_twomey \u{1F517}\u2014 @TheAthleticFC Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoGyVKXUAAdFLK.jpg",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC"
+        },
+        timestamp: "2026-12-28T13:31:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:29:57.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-0",
+        headline: "2027 NFL Draft order after Week 16: Dolphins' loss all but assures them of top overall pick",
+        url: "https://www.cbssports.com/nfl/news/2027-nfl-draft-order-after-week-16-dolphins-top-overall-pick/",
+        publishedAt: "2026-12-28T13:29:57.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:29:45.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-1",
+        headline: "Steelers' frustrations boil over; NFL Week 16 grades, winners and losers",
+        url: "https://www.cbssports.com/nfl/news/steelers-frustrations-boil-over-nfl-week-16-grades-winners-and-losers/",
+        publishedAt: "2026-12-28T13:29:45.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:29:00.000Z",
+      event: {
+        id: "livetrack-9b70fe524cb1ce1c819e0260",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "ESPNNFL",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "ESPNNFL"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-0",
+          tweetUrl: "https://x.com/ESPNNFL/status/2137541435263955307",
+          headline: 'RT @GetUpESPN: \u201CFor the past 30-to-40 years, I feel like the Steelers have had one of the most admired and respected cultures in all of NFL history. Mike McCarthy, under his leadership, has decimated it than less than a year."\u2014 @Foxworth24 on the state of the Steelers \u2B07\uFE0F\u2014 @ESPNNFL Dec 28, 2026',
+          previewImageUrl: "",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/ESPNNFL"
+        },
+        timestamp: "2026-12-28T13:29:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "clip",
+      occurredAt: "2026-12-28T13:28:33.000Z",
+      clip: {
+        id: "11knx2n6kds",
+        title: "Rex Ryan weighs in on the Chiefs \u{1F3C8}",
+        thumbnail: "https://i2.ytimg.com/vi/11knx2n6kds/hqdefault.jpg",
+        publishedAt: "2026-12-28T13:28:33+00:00",
+        source: "ESPN",
+        videoUrl: "https://www.youtube.com/shorts/11knx2n6kds",
+        descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN",
+        hasShortsPath: true
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:28:00.000Z",
+      event: {
+        id: "livetrack-86641366ef7df16946660181",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "EuropaLeague",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "EuropaLeague"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-1",
+          tweetUrl: "https://x.com/EuropaLeague/status/2137541192275394699",
+          headline: "RT @UEFA: \u{1F389} \u2019Tis the season to celebrate!\u{1F3C6} Our 2026 European club competition winners show us how it\u2019s done!\u2014 @EuropaLeague Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:28:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:24:00.000Z",
+      event: {
+        id: "livetrack-e1830ec6a64cfa39e943d6a2",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "RapSheet",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "RapSheet"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-1",
+          tweetUrl: "https://x.com/RapSheet/status/2137540085247512947",
+          headline: "From @GMFB (in-studio!): The latest on #Bears RB Kyle Monangai and #Packers LB Zaire Franklin after a few days of discussions.\u2014 @RapSheet Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/RapSheet"
+        },
+        timestamp: "2026-12-28T13:24:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:24:00.000Z",
+      event: {
+        id: "livetrack-a7a5a944ad4eb35daec60d2e",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "CBSSportsGolazo",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "CBSSportsGolazo"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-2",
+          tweetUrl: "https://x.com/CBSSportsGolazo/status/2137540132014014966",
+          headline: "How important is Marcus Rashford to this Man United side? \u{1F914} @T_Deeney, @MikeLahoud and @GeoffShreeves discuss his role on this current Manchester United roster \u{1F534}\u2014 @CBSSportsGolazo Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:24:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:21:34.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-2",
+        headline: "Cover 32: Did Aaron Glenn just save his job? Plus game balls, biggest gaffes from Week 16",
+        url: "https://www.cbssports.com/nfl/news/nfl-cover-32-jets-aaron-glenn-saves-his-job-plus-game-balls-biggest-gaffes-week-16/",
+        publishedAt: "2026-12-28T13:21:34.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:21:00.000Z",
+      event: {
+        id: "livetrack-be1c590607be2e3380919661",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "tntsports",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "tntsports"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-3",
+          tweetUrl: "https://x.com/tntsports/status/2137539514977358067",
+          headline: "Her FIRST giant slalom win! \u{1F929} Zrinka Ljutic battles past challenging conditions to take a sensational victory in Gosau! \u26F7\uFE0F\u2014 @tntsports Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:21:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:20:00.000Z",
+      event: {
+        id: "livetrack-68eb0cb3040a916e501245b3",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "FabrizioRomano",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "FabrizioRomano"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-2",
+          tweetUrl: "https://x.com/FabrizioRomano/status/2137539105156223227",
+          headline: "\u{1F6A8}\u{1F987} Ilias Akhomach to Valencia, here we go! Deal in place with Villarreal for the Moroccan winger.Fee around \u20AC4m and medical tests booked on Tuesday in Valencia.Contract until June 2031. \u{1F1F2}\u{1F1E6}\u2014 @FabrizioRomano Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoQemvXAAIrKf_.jpg",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano"
+        },
+        timestamp: "2026-12-28T13:20:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:19:00.000Z",
+      event: {
+        id: "livetrack-f6f917cd1b88064060413efa",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "CBSSportsGolazo",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "CBSSportsGolazo"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-4",
+          tweetUrl: "https://x.com/CBSSportsGolazo/status/2137538812167237801",
+          headline: "Manchester United are out of the relegation zone \u{1F4C8}Mauricio Pochettino reflects on his squad\u2019s win against Nottingham Forest in the Premier League \u{1F44F}\u2014 @CBSSportsGolazo Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:19:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:19:00.000Z",
+      event: {
+        id: "livetrack-409653918538e5581151c73a",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "cricbuzz",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "cricbuzz"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-0",
+          tweetUrl: "https://x.com/cricbuzz/status/2137538948767666447",
+          headline: "\u{1F6A8} SQUAD ANNOUNCEMENT \u{1F6A8}South Africa\u{1F1FF}\u{1F1E6} have named a full-strength ODI squad for the three-match series against England\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\u2014 @cricbuzz Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoQEgpbYAA3H87.jpg",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
+        },
+        timestamp: "2026-12-28T13:19:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:18:08.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-3",
+        headline: "Giants vs. Lions odds, NFL Week 16 MNF prediction: Use Polymarket promo code CBSSPORTS for up to $70 bonus",
+        url: "https://www.cbssports.com/prediction/news/giants-vs-lions-odds-nfl-week-16-mnf-prediction-use-polymarket-promo-code-cbssports-for-up-to-70-bonus/",
+        publishedAt: "2026-12-28T13:18:08.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:18:00.000Z",
+      event: {
+        id: "livetrack-739aec078777134b67759e11",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "WTA",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "WTA"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-3",
+          tweetUrl: "https://x.com/WTA/status/2137538726154613076",
+          headline: "Ready for action \u{1F44A}We're just days away from kicking off the 2027 season! The Australian Swing awaits \u{1F64C} #WTA\u2014 @WTA Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:18:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:17:56.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-4",
+        headline: "Steelers' frustration boils over | NFL Week 16 grades, winners and losers",
+        url: "https://www.cbssports.com/",
+        publishedAt: "2026-12-28T13:17:56.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:16:00.000Z",
+      event: {
+        id: "livetrack-f9593ef3bde5276fac65c3fd",
+        league: "Pulse1",
+        sport: "Pulse1",
+        sourceLabel: "YahooSports",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "YahooSports"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-1-0",
+          tweetUrl: "https://x.com/YahooSports/status/2137538248213667886",
+          headline: "Mike Vrabel wasn\u2019t thrilled about reports claiming that Pats QB Drake Maye was returning to practice this week.\u2014 @YahooSports Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoPtVwXgAA3JgN.jpg",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/YahooSports"
+        },
+        timestamp: "2026-12-28T13:16:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:15:47.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-5",
+        headline: "Virginia Tech vs, Army odds, prediction, time: 2026 Military Bowl picks from proven model",
+        url: "https://www.cbssports.com/betting/news/virginia-tech-army-odds-prediction-time-2026-military-bowl-picks-bets/",
+        publishedAt: "2026-12-28T13:15:47.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:15:00.000Z",
+      event: {
+        id: "livetrack-b5073d67ba1dafe905b2d7fc",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "DAZNBoxing",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "DAZNBoxing"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-6",
+          tweetUrl: "https://x.com/DAZNBoxing/status/2137537932693303775",
+          headline: "The top boxing prospects of the year! The final FIVE \u{1F94A}\u{1F4CA}Watch the FULL video on our official DAZN Boxing YouTube channel! \u25B6\uFE0F #BestOf2026\u2014 @DAZNBoxing Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:15:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:15:00.000Z",
+      event: {
+        id: "livetrack-5a91d56b47522a22d97272e0",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "MMAJunkie",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "MMAJunkie"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-7",
+          tweetUrl: "https://x.com/MMAJunkie/status/2137537927194243518",
+          headline: "UFC 336: Carlos Prates, Michael Morales full fight marathon https://t.co/YDtoKKImUo\u2014 @MMAJunkie Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:15:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:15:00.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-6",
+        headline: "Kyle Shanahan still can\u2019t overcome the Chiefs",
+        url: "https://sports.yahoo.com/nfl/articles/kyle-shanahan-still-t-overcome-131500546.html",
+        publishedAt: "2026-12-28T13:15:00.000Z",
+        source: "Yahoo"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:14:00.000Z",
+      event: {
+        id: "livetrack-54fca74931f9e81e93c36f1c",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "SkySportsPL",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "SkySportsPL"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-3",
+          tweetUrl: "https://x.com/SkySportsPL/status/2137537647144784225",
+          headline: "Listen to the FULL podcast here: \u{1F399}\uFE0F https://t.co/4r6qQ2GU9e\u2014 @SkySportsPL Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:14:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:13:00.000Z",
+      event: {
+        id: "livetrack-fdc1bdc2aa9e86f6ed6ff450",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "RapSheet",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "RapSheet"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-5",
+          tweetUrl: "https://x.com/RapSheet/status/2137537332270322040",
+          headline: "RT @nflnetwork: \u201CWe\u2019re going to have to go back to the drawing board in a lot of ways.\u201DJerry Jones on the changes the Cowboys made this offseason not working.\u2014 @RapSheet Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/RapSheet"
+        },
+        timestamp: "2026-12-28T13:13:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:13:00.000Z",
+      event: {
+        id: "livetrack-d75ada2c442c8cf7dd5e7abc",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "PierreVLeBrun",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "PierreVLeBrun"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-6",
+          tweetUrl: "https://x.com/PierreVLeBrun/status/2137537309763637695",
+          headline: "I spoke with Gerard Gallant earlier this season about Gavin McKenna\u2019s ice time and the similarities to when Gallant coached a young Lafreniere in NY. Pertinent comments especially now \u2935\uFE0F https://t.co/pq9gcFgrdT\u2014 @PierreVLeBrun Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:13:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:13:00.000Z",
+      event: {
+        id: "livetrack-cc9d17434653bdbdc7a8b6de",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "SkySportsPL",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "SkySportsPL"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-4",
+          tweetUrl: "https://x.com/SkySportsPL/status/2137537539648950367",
+          headline: `"If you go down holding your face when you've been pushed in the chest, let's stick a red card on it" \u{1F7E5}Gary Neville thinks things need to be done to decrease the number of times players go down \u{1F399}\uFE0F\u2014 @SkySportsPL Dec 28, 2026`,
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:13:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:12:00.000Z",
+      event: {
+        id: "livetrack-9c7160cfee61b3882ecf9932",
+        league: "Pulse1",
+        sport: "Pulse1",
+        sourceLabel: "sportingnews",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "sportingnews"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-1-1",
+          tweetUrl: "https://x.com/sportingnews/status/2137537229320798645",
+          headline: "Ranking Dolphins' six best options for No. 1 pick in 2027 NFL Draft, from Jeremiah Smith to Lamar Jackson trade https://t.co/vFiovzj4tY\u2014 @sportingnews Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:12:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:12:00.000Z",
+      event: {
+        id: "livetrack-f910b6d9bc3397a784916de1",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "RapSheet",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "RapSheet"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-8",
+          tweetUrl: "https://x.com/RapSheet/status/2137537050824036507",
+          headline: "Ian Rapoport: Headlines: -- #Jets keep receipts -- #Dolphins nearly secured No. 1 -- Drew Allar is now up for the #Steelers -- The #Chiefs are back?\n\nHeadlines:-- #Jets keep receipts https://t.co/2vIprYceJy-- #Dolphins nearly secured No. 1 https://t.co/Dx2AeXOwpG-- Drew Allar is now up for the #Steelers https://t.co/iV7nyKKxOn-- The #Chiefs are back? https://t.co/8U9ubAzYfB\u2014 @RapSheet Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/RapSheet"
+        },
+        timestamp: "2026-12-28T13:12:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:11:00.000Z",
+      event: {
+        id: "livetrack-8af4d29d30d70844b3746ad8",
+        league: "Pulse2",
+        sport: "Pulse2",
+        sourceLabel: "goal",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "goal"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-2-9",
+          tweetUrl: "https://x.com/goal/status/2137537002497290486",
+          headline: "On this day in 2019, Luis Suarez went in goal during Diego Forlan\u2019s testimonial \u{1F9E4}\u{1F923}\u2014 @goal Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoOkaOaUAAI6C2.jpg",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:11:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:10:00.000Z",
+      event: {
+        id: "livetrack-2b66bbc0baf55be77b3035b9",
+        league: "Pulse3",
+        sport: "Pulse3",
+        sourceLabel: "RotoWire",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "RotoWire"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-3-9",
+          tweetUrl: "https://x.com/RotoWire/status/2137536597583118760",
+          headline: "Injuries to monitor ahead of the fantasy football championships(via @SportMDAnalysis)\u2014 @RotoWire Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoOM-tXQAAHxQW.jpg",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:10:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:09:00.000Z",
+      event: {
+        id: "livetrack-d39daec5a2fa9bb969fcc09d",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "janufooty",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "janufooty"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-5",
+          tweetUrl: "https://x.com/janufooty/status/2137536338983530777",
+          headline: "RT @DataMB_: \u{1F1EA}\u{1F1FA} Top 5 League Full-backs : Dribbles per 100 touches\u{1F947} \xC1. P\xE9rez (Alav\xE9s, 24) \u2014 18.65\u{1F948} Alessio Cacciamani (Torino, 19) \u2014 18.56\u{1F949} Andr\xE9s Garc\xEDa (Getafe, 23) \u2014 15.45\u{1F3C5} S. Chukwueze (Milan, 27) \u2014 15.33\u{1F3C5} Diego Moreira (Milan, 22) \u2014 14.54\u{1F4CA} Free trial:\u2014 @janufooty Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoJpC3WwAApA1k.jpg",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:09:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
     {
       kind: "social",
       occurredAt: "2026-12-28T13:07:00.000Z",
@@ -89457,7 +90189,7 @@ var presentation_timeline_feed_default = {
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-0",
+          tweetId: "pulse-submenu-3-10",
           tweetUrl: "https://x.com/MV33Racing/status/2137535940239220794",
           headline: `MV33Racing\u{1F3CE}: GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him enough." Mansell shared the track with Max at Portim\xE3o in GTWC Europe earlier this year. "Yeah man. I think we as drivers don't appreciate enough how cool that is. When you're there, it's very important that you don't start acting like a fan. That is a distraction, because you're going to try to race against him. Whether you're good enough to keep up with him on the track, or whether you're faster or slower, you just can't think: Oh my god, that's Max!" "Don't get me wrong. When I first saw him on the entry list, I also thought: Phew, that's going to be pretty tough." "After the weekend, you come back
 
@@ -89487,7 +90219,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-0",
+          tweetId: "pulse-submenu-2-10",
           tweetUrl: "https://x.com/awfulannouncing/status/2137535301736169614",
           headline: "Shannon Sharpe mocks NFL for considering more rules to protect QBs while expanding schedule https://t.co/jWhncmPMm5\u2014 @awfulannouncing Dec 28, 2026",
           previewImageUrl: "",
@@ -89499,10 +90231,39 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       }
     },
     {
+      kind: "social",
+      occurredAt: "2026-12-28T13:04:00.000Z",
+      event: {
+        id: "livetrack-43cd5997d122c94547c7a150",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "Ligue1_ENG",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "Ligue1_ENG"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-6",
+          tweetUrl: "https://x.com/Ligue1_ENG/status/2137535209503420564",
+          headline: "POGBA ON THE YOUTH FOOT TREND \u{1F633}\u{1F1EB}\u{1F1F7}Paul Pogba named the ones that impressed him the most during youth path to pro \u{1F92F}\u{1F525}\u2014 @Ligue1_ENG Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HaoM3MsWEAAJLLS.jpg",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG"
+        },
+        timestamp: "2026-12-28T13:04:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
       kind: "newswire",
       occurredAt: "2026-12-28T13:03:20.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-0",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-7",
         headline: "Calais Campbell became second player 40 or older with multiple sacks in a game on Sunday",
         url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/calais-campbell-became-second-player-40-or-older-with-multiple-sacks-in-a-game-on-sunday",
         publishedAt: "2026-12-28T13:03:20.000Z",
@@ -89513,7 +90274,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T13:01:34.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-1",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-8",
         headline: "Warriors Steve Kerr impressed with Draymond Green's leadership",
         url: "https://sports.yahoo.com/nba/articles/warriors-steve-kerr-impressed-draymond-130134517.html",
         publishedAt: "2026-12-28T13:01:34.000Z",
@@ -89537,7 +90298,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-1",
+          tweetId: "pulse-submenu-2-11",
           tweetUrl: "https://x.com/TheAthleticFC/status/2137534280582545689",
           headline: "Welcome to The Athletic\u2019s Premier League performance table \u2014 where only your last game matters.The highlights from gameweek 17 included Brighton ripping Fulham apart, Nicolas Jackson and Johan Manzambi producing the goods again for Aston Villa, and an injury-depleted Sunderland destroying Everton away from home.Is Joao Pedro back? He certainly looked great for Chelsea, scoring a hat-trick against Coventry before going off with another knock. @SebSB ranks the 20 Premier League clubs based purely on their latest performance \u2014 from best to worst.\u{1F517}\u2014 @TheAthleticFC Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoHFrAWoAAaVmX.jpg",
@@ -89553,9 +90314,9 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T13:00:02.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-2",
-        headline: "Top Stories of 2026: Inside the Giants' Wild Year at Kicker",
-        url: "https://www.si.com/nfl/giants/onsi/giants-kicker-dominic-zvada-ben-sauls-playoff-push-01maspqgpn00",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-9",
+        headline: "Colts' Anthony Richardson Said to 'Not Be Trusted' as Starting QB",
+        url: "https://www.si.com/nfl/colts/onsi/colts-anthony-richardson-said-not-be-trusted-starting-qb",
         publishedAt: "2026-12-28T13:00:02.000Z",
         source: "Si"
       }
@@ -89564,9 +90325,9 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T13:00:02.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-3",
-        headline: "Colts' Anthony Richardson Said to 'Not Be Trusted' as Starting QB",
-        url: "https://www.si.com/nfl/colts/onsi/colts-anthony-richardson-said-not-be-trusted-starting-qb",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-10",
+        headline: "Top Stories of 2026: Inside the Giants' Wild Year at Kicker",
+        url: "https://www.si.com/nfl/giants/onsi/giants-kicker-dominic-zvada-ben-sauls-playoff-push-01maspqgpn00",
         publishedAt: "2026-12-28T13:00:02.000Z",
         source: "Si"
       }
@@ -89588,7 +90349,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-0",
+          tweetId: "pulse-submenu-1-2",
           tweetUrl: "https://x.com/espn/status/2137534032426528938",
           headline: "New York vs. Detroit in primetime \u{1F440}Watch Giants-Lions at 8 ET on ABC, ESPN and the ESPN App \u{1F37F}\u2014 @espn Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HamWIhyXgAE7ULy.jpg",
@@ -89617,7 +90378,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-2",
+          tweetId: "pulse-submenu-2-12",
           tweetUrl: "https://x.com/MotoGP/status/2137534133379248162",
           headline: "When the title is on the line, one must use a little bit of mind games \u{1F9E0} #IndonesianGP \u{1F1EE}\u{1F1E9} | #SeasonRecap\u2014 @MotoGP Dec 28, 2026",
           previewImageUrl: "",
@@ -89645,12 +90406,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-3",
+          tweetId: "pulse-submenu-2-13",
           tweetUrl: "https://x.com/premierleague/status/2137534048708784309",
           headline: "Premier League: It's time to pick the weekend's star performer \u2B50\uFE0F Vote NOW \u{1F5F3}\uFE0F\n\nIt's time to pick the weekend's star performer \u2B50\uFE0FVote NOW \u{1F5F3}\uFE0F https://t.co/c6tJ4sWz5G\u2014 @premierleague Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoHgSfWoAAC8Zk.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/premierleague"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T13:00:00.000Z",
         sortOrder: 0,
@@ -89674,7 +90434,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-4",
+          tweetId: "pulse-submenu-2-14",
           tweetUrl: "https://x.com/NBA/status/2137534048205472000",
           headline: "Jamal Murray was HOOPIN' in Denver's 4th consecutive win \u{1F525}38 PTS | 4 REB | 2 STL | 4 3PM\u2014 @NBA Dec 28, 2026",
           previewImageUrl: "",
@@ -89703,12 +90463,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-5",
+          tweetId: "pulse-submenu-2-15",
           tweetUrl: "https://x.com/OneFootball/status/2137534046813266134",
           headline: "Johan Manzambi is enjoying life in his debut season in the Premier League \u{1F60D}\u{1F3AF}\u2014 @OneFootball Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han4wlDXEAAqqIT.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OneFootball"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T13:00:00.000Z",
         sortOrder: 0,
@@ -89732,7 +90491,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-6",
+          tweetId: "pulse-submenu-2-16",
           tweetUrl: "https://x.com/GolfDigest/status/2137534033081106572",
           headline: "Public courses can be more like private clubs in this very important way\u2014and it has nothing to do with clubhouses, service, or amenities. https://t.co/Cw4I9yi2nW\u2014 @GolfDigest Dec 28, 2026",
           previewImageUrl: "",
@@ -89741,6 +90500,102 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         timestamp: "2026-12-28T13:00:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:00:00.000Z",
+      event: {
+        id: "livetrack-ff079a34d7d9c86ccaf16fb9",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "SixNationsRugby",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "SixNationsRugby"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-8",
+          tweetUrl: "https://x.com/SixNationsRugby/status/2137534098474258708",
+          headline: "The master \u{1F91D}\u2014 @SixNationsRugby Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/SixNationsRugby"
+        },
+        timestamp: "2026-12-28T13:00:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:00:00.000Z",
+      event: {
+        id: "livetrack-3dec5b02359c8319d6a1c72e",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "LaLigaEN",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "LaLigaEN"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-11",
+          tweetUrl: "https://x.com/LaLigaEN/status/2137534033236037819",
+          headline: "Mini idols \u{1F929} #LALIGAFCFUTURES\u2014 @LaLigaEN Dec 28, 2026",
+          previewImageUrl: "https://pbs.twimg.com/media/HanaCw0XsAAxDeA.jpg",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:00:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T13:00:00.000Z",
+      event: {
+        id: "livetrack-c3f7a4db76c11b1fd7a72ca3",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "DPWorldTour",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "DPWorldTour"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-12",
+          tweetUrl: "https://x.com/DPWorldTour/status/2137534029079388372",
+          headline: "WHAT ARE THE CHANCES?! \u{1F92F}Rasmus H\xF8jgaard with a slam dunk but wait for the result...\u2014 @DPWorldTour Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T13:00:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T13:00:00.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-11",
+        headline: "Scaling the Rocks: Cristian Arguelles is turning heads",
+        url: "https://sports.yahoo.com/mlb/articles/scaling-rocks-cristian-arguelles-turning-130000823.html",
+        publishedAt: "2026-12-28T13:00:00.000Z",
+        source: "Yahoo"
       }
     },
     {
@@ -89760,7 +90615,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-6",
+          tweetId: "pulse-submenu-3-16",
           tweetUrl: "https://x.com/tntsports/status/2137533739169108227",
           headline: "Marco Odermatt had to fight to get revenge on Bormio's downhill slope \u{1F624}\u2014 @tntsports Dec 28, 2026",
           previewImageUrl: "",
@@ -89788,7 +90643,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-0",
+          tweetId: "pulse-submenu-4-13",
           tweetUrl: "https://x.com/spfl/status/2137533706990752001",
           headline: "Boxing Day belters and a derby decider \u{1F62E}\u200D\u{1F4A8}Pick YOUR @WilliamHill SPFL Goal of the Week \u{1FAF5}\u2014 @spfl Dec 28, 2026",
           previewImageUrl: "",
@@ -89816,7 +90671,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-1",
+          tweetId: "pulse-submenu-4-14",
           tweetUrl: "https://x.com/spfl/status/2137533713357709618",
           headline: "SPFL: \u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\n\n\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u2014 @spfl Dec 28, 2026",
           previewImageUrl: "",
@@ -89829,9 +90684,20 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
     },
     {
       kind: "newswire",
+      occurredAt: "2026-12-28T12:55:13.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-12",
+        headline: "The Rams went all in on a Super Bowl run. Was drafting Ty Simpson their biggest mistake?",
+        url: "https://www.cbssports.com/nfl/news/nfl-draft-rams-went-all-in-super-bowl-drafting-ty-simpson-biggest-mistake/",
+        publishedAt: "2026-12-28T12:55:13.000Z",
+        source: "CBS"
+      }
+    },
+    {
+      kind: "newswire",
       occurredAt: "2026-12-28T12:55:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-4",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-13",
         headline: "How the Protect College Sports Act affects the portal",
         url: "https://www.espn.com/college-football/story/_/id/50896663/transfer-portal-protect-college-sports-act-affects",
         publishedAt: "2026-12-28T12:55:00.000Z",
@@ -89855,7 +90721,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-8",
+          tweetId: "pulse-submenu-2-18",
           tweetUrl: "https://x.com/FabrizioRomano/status/2137532701259530372",
           headline: "\u26AA\uFE0F\u26A0\uFE0F Ra\xFAl Asencio on Endrick\u2019s future:\u201CIf Mourinho asks you to stay, you can\u2019t ignore him. He\u2019s the number one\u201D.\u201CI\u2019d listen to Mourinho.\u201D\u2014 @FabrizioRomano Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoKqTmWsAEawEq.jpg",
@@ -89871,7 +90737,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:53:36.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-5",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-14",
         headline: "NFL Week 17 early odds: Bears' line shifts against Lions, Patriots home underdogs after demoralizing loss",
         url: "https://www.cbssports.com/nfl/news/nfl-week-17-early-odds-bears-lions-patriots-broncos/",
         publishedAt: "2026-12-28T12:53:36.000Z",
@@ -89882,7 +90748,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:51:41.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-6",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-15",
         headline: "Andy Reid: We played lights-out defense against a very good offense",
         url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-reid-we-played-lights-out-defense-against-a-very-good-offense",
         publishedAt: "2026-12-28T12:51:41.000Z",
@@ -89906,7 +90772,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-7",
+          tweetId: "pulse-submenu-3-17",
           tweetUrl: "https://x.com/mmamania/status/2137531764759572676",
           headline: "Conor McGregor shares rehab update and comeback goals: \u2018Scan coming this week\u2019 https://t.co/j6jr7U14lD\u2014 @mmamania Dec 28, 2026",
           previewImageUrl: "",
@@ -89921,11 +90787,22 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:50:30.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-7",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-16",
         headline: "2026-27 NBA Power Rankings Week 11: Celtics remain on top with team's New Years resolutions",
         url: "https://www.nbcsports.com/nba/news/2026-27-nba-power-rankings-week-11-celtics-remain-on-top-with-teams-new-years-resolutions",
         publishedAt: "2026-12-28T12:50:30.000Z",
         source: "NBC"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T12:50:17.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-17",
+        headline: "Mitch Johnson Hints At Rookie's Role With Spurs",
+        url: "https://sports.yahoo.com/nba/articles/mitch-johnson-hints-rookies-role-125017234.html",
+        publishedAt: "2026-12-28T12:50:17.000Z",
+        source: "Yahoo"
       }
     },
     {
@@ -89945,7 +90822,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-8",
+          tweetId: "pulse-submenu-3-18",
           tweetUrl: "https://x.com/TheAthleticNFL/status/2137531512572838074",
           headline: "The Steelers, Patriots and Browns are in the mix for postseason berths. They aren't playing like it. https://t.co/3hA0qn0Rla\u2014 @TheAthleticNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -89973,7 +90850,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-9",
+          tweetId: "pulse-submenu-2-19",
           tweetUrl: "https://x.com/FabrizioRomano/status/2137531444637635040",
           headline: "Fabrizio Romano: \u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro. \u{1F4DD} @Time2playItalia\n\n\u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro.\u{1F4DD} @Time2playItalia https://t.co/btUPf7kwkE\u2014 @FabrizioRomano Dec 28, 2026",
           previewImageUrl: "",
@@ -89989,7 +90866,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:48:36.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-8",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-18",
         headline: "Lions vs. Giants props: 'Monday Night Football' same-game parlay picks, best bets from SportsLine AI",
         url: "https://www.cbssports.com/betting/news/lions-giants-props-monday-night-football-same-game-parlay-picks-best-bets/",
         publishedAt: "2026-12-28T12:48:36.000Z",
@@ -90000,7 +90877,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:48:26.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-9",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-19",
         headline: "Detroit Lions Week 16 Updated Depth Chart Against Giants",
         url: "https://www.si.com/nfl/lions/onsi/detroit-lions-week-16-updated-depth-chart-against-giants",
         publishedAt: "2026-12-28T12:48:26.000Z",
@@ -90011,7 +90888,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:48:10.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-10",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-20",
         headline: "Incomplete Grade for Daniel Jones First Start for Atlanta Falcons",
         url: "https://www.si.com/nfl/falcons/onsi/incomplete-grade-for-daniel-jones-first-start-for-atlanta-falcons",
         publishedAt: "2026-12-28T12:48:10.000Z",
@@ -90035,12 +90912,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-10",
+          tweetId: "pulse-submenu-2-20",
           tweetUrl: "https://x.com/OptaJoe/status/2137530920727093352",
           headline: "19 - Bruno Fernandes has assisted 19 Premier League goals in 2026, the most by a player from Europe's big-five leagues in a year since Lionel Messi assisted 20 goals in 2022.Inventive.\u2014 @OptaJoe Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoIoREWgAAzjCH.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OptaJoe"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T12:47:00.000Z",
         sortOrder: 0,
@@ -90064,7 +90940,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-11",
+          tweetId: "pulse-submenu-2-21",
           tweetUrl: "https://x.com/Buster_ESPN/status/2137530588357935428",
           headline: "One stat that will make or break 2027 for all 15 AL teams. Here are the numbers that could define your favorite American League squad in the new year. https://t.co/cqfEclCCdb\u2014 @Buster_ESPN Dec 28, 2026",
           previewImageUrl: "",
@@ -90092,7 +90968,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-9",
+          tweetId: "pulse-submenu-3-19",
           tweetUrl: "https://x.com/CFBAlerts_/status/2137530302956466638",
           headline: "A first-round CFP bye is 1\u20137 in the quarterfinals \u{1F633} Would YOU take the bye?\u2014 @CFBAlerts_ Dec 28, 2026",
           previewImageUrl: "",
@@ -90120,11 +90996,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-3",
+          tweetId: "pulse-submenu-4-16",
           tweetUrl: "https://x.com/Ligue1_ENG/status/2137530154012279149",
           headline: "Ligue 1 returns this week! \u2764\uFE0F\u200D\u{1F525}\u2014 @Ligue1_ENG Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG"
         },
         timestamp: "2026-12-28T12:44:00.000Z",
         sortOrder: 0,
@@ -90148,7 +91025,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-12",
+          tweetId: "pulse-submenu-2-22",
           tweetUrl: "https://x.com/autosport/status/2137529507745812903",
           headline: "Autosport: There's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1} \u{1F5F3}\uFE0F\n\nThere's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1}\u{1F5F3}\uFE0F https://t.co/AlfN3jX2qu\u2014 @autosport Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoHmxYW4AAs56J.jpg",
@@ -90176,11 +91053,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-4",
+          tweetId: "pulse-submenu-4-17",
           tweetUrl: "https://x.com/cricbuzz/status/2137529324433723657",
           headline: "@virendersehwag @DineshKarthik @bhogleharsha @MichaelVaughan @ImZaheer @7polly7 @ajinkyarahane88 @RayuduAmbati @MohammadKaif @joybhattacharj @gauravkapur @tiwarymanoj @imohitsharma18 @kartikmurali @rohangava9 @sthalekar93, @SaiyamiKher, @mmbangwa, @manishbatavia, Tanya Purohit & Simon Doull\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T12:41:00.000Z",
         sortOrder: 0,
@@ -90191,7 +91069,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:38:47.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-11",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-21",
         headline: "Jets RB Braelon Allen: We kept receipts from last year with Patriots",
         url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jets-rb-braelon-allen-we-kept-receipts-from-last-year-with-patriots",
         publishedAt: "2026-12-28T12:38:47.000Z",
@@ -90215,11 +91093,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-5",
+          tweetId: "pulse-submenu-4-18",
           tweetUrl: "https://x.com/cricbuzz/status/2137528487116476507",
           headline: "@virendersehwag, @DineshKarthik, @bhogleharsha, @MichaelVaughan, @ImZaheer, @7polly7, @ajinkyarahane88, @RayuduAmbati, @MohammadKaif, @joybhattacharj, @gauravkapur, @tiwarymanoj, @imohitsharma18, @kartikmurali, @rohangava9\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T12:37:00.000Z",
         sortOrder: 0,
@@ -90243,7 +91122,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-1",
+          tweetId: "pulse-submenu-1-3",
           tweetUrl: "https://x.com/YahooSports/status/2137528049771934057",
           headline: "How did the Chiefs shut down the 49ers\u2019 high-powered offense? @HaydenWinks and @Nate_Tice react to Kansas City handing San Francisco their second loss of the season on Sunday.(via Football 301)\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "",
@@ -90272,7 +91151,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-2",
+          tweetId: "pulse-submenu-1-4",
           tweetUrl: "https://x.com/SBNation/status/2137527990238232909",
           headline: "NFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/zTi71BUwPW\u2014 @SBNation Dec 28, 2026",
           previewImageUrl: "",
@@ -90300,7 +91179,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-12",
+          tweetId: "pulse-submenu-3-22",
           tweetUrl: "https://x.com/tntsports/status/2137527501060518136",
           headline: "Marco Odermatt makes history in Bormio! \u{1F525}The Swiss skiing superstar becomes just the third man to record 10+ World Cup victories in three disciplines \u{1F1E8}\u{1F1ED}\u26F7\uFE0F\u2014 @tntsports Dec 28, 2026",
           previewImageUrl: "",
@@ -90328,7 +91207,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-13",
+          tweetId: "pulse-submenu-3-23",
           tweetUrl: "https://x.com/TheAthleticNBA/status/2137526983223579133",
           headline: "\u201COur job is to get him open,\u201D Joel Embiid said of Tyrese Maxey after the latter scored a season-high 39 points against the Clippers. https://t.co/v5WX5l7UkX\u2014 @TheAthleticNBA Dec 28, 2026",
           previewImageUrl: "",
@@ -90356,7 +91235,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-14",
+          tweetId: "pulse-submenu-3-24",
           tweetUrl: "https://x.com/TheAthleticCFB/status/2137526983072608602",
           headline: "Seasons will be defined, and legacies will be shaped by how some of these QBs play over the next three rounds. https://t.co/8ffGWrL2nz\u2014 @TheAthleticCFB Dec 28, 2026",
           previewImageUrl: "",
@@ -90384,7 +91263,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-3",
+          tweetId: "pulse-submenu-1-5",
           tweetUrl: "https://x.com/SBNation/status/2137526731557019922",
           headline: "The AFC North has become bizarro world https://t.co/t2orcJAPdC\u2014 @SBNation Dec 28, 2026",
           previewImageUrl: "",
@@ -90412,7 +91291,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-15",
+          tweetId: "pulse-submenu-3-25",
           tweetUrl: "https://x.com/SBNationNFL/status/2137526731766722978",
           headline: "SB Nation NFL \u{1F3C8}: The AFC North has become bizarro world\n\nThe AFC North has become bizarro world https://t.co/Rwceli8Quf\u2014 @SBNationNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -90440,7 +91319,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-16",
+          tweetId: "pulse-submenu-3-26",
           tweetUrl: "https://x.com/SBNationNFL/status/2137526731666006108",
           headline: "SB Nation NFL \u{1F3C8}: NFL draft order: Dolphins inch closer to clinching No. 1 pick\n\nNFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/HWhsmAJVP4\u2014 @SBNationNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -90468,12 +91347,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-4",
+          tweetId: "pulse-submenu-1-6",
           tweetUrl: "https://x.com/KalshiSports/status/2137526520067334431",
           headline: "\u{1F6A8} BREAKING! \u{1F37F}Real Madrid are WAITING to see what punishment Manchester City could face before deciding their next transfer moves. \u26AA\uFE0FThey are MONITORING Erling Haaland's situation VERY closely. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @diarioas\u2014 @KalshiSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoE2SsXQAAz1Fq.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/KalshiSports"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T12:30:00.000Z",
         sortOrder: 0,
@@ -90497,11 +91375,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-7",
+          tweetId: "pulse-submenu-4-20",
           tweetUrl: "https://x.com/cricbuzz/status/2137526484659298654",
           headline: "Indian cricket's 2026 report card \u{1F6A8}Good \u2705 or Bad \u2049\uFE0F\u{1F631} @bhogleharsha, @RayuduAmbati & @gauravkapur share their views, on Cricbuzz Live #INDvSL\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T12:30:00.000Z",
         sortOrder: 0,
@@ -90512,22 +91391,22 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:30:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-12",
-        headline: "New York Giants vs. Detroit Lions: How to watch Monday Night Football tonight, start time and where to stream",
-        url: "https://sports.yahoo.com/nfl/article/new-york-giants-vs-detroit-lions-how-to-watch-monday-night-football-tonight-start-time-and-where-to-stream-123000594.html",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-22",
+        headline: "Shavon Revel Injury Update From Jerry Jones Confirms Worst-Case Scenario For Cowboys CB",
+        url: "https://www.si.com/nfl/cowboys/onsi/shavon-revel-injury-update-frojerry-jones-confirms-worst-case-scenario-dallas-cowboys",
         publishedAt: "2026-12-28T12:30:00.000Z",
-        source: "Yahoo"
+        source: "Si"
       }
     },
     {
       kind: "newswire",
       occurredAt: "2026-12-28T12:30:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-13",
-        headline: "Shavon Revel Injury Update From Jerry Jones Confirms Worst-Case Scenario For Cowboys CB",
-        url: "https://www.si.com/nfl/cowboys/onsi/shavon-revel-injury-update-frojerry-jones-confirms-worst-case-scenario-dallas-cowboys",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-23",
+        headline: "New York Giants vs. Detroit Lions: How to watch Monday Night Football tonight, start time and where to stream",
+        url: "https://sports.yahoo.com/nfl/article/new-york-giants-vs-detroit-lions-how-to-watch-monday-night-football-tonight-start-time-and-where-to-stream-123000594.html",
         publishedAt: "2026-12-28T12:30:00.000Z",
-        source: "Si"
+        source: "Yahoo"
       }
     },
     {
@@ -90547,11 +91426,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-8",
+          tweetId: "pulse-submenu-4-21",
           tweetUrl: "https://x.com/cricbuzz/status/2137526185768960391",
           headline: "1.36 BILLION views \u{1F600}That's how much cricket you watched with us in 2026 \u2764\uFE0FThank you! 2027 promises to be Bigger & Better \u{1F3CF}\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoEmhbawAApadh.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T12:28:00.000Z",
         sortOrder: 0,
@@ -90575,12 +91455,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-15",
+          tweetId: "pulse-submenu-2-25",
           tweetUrl: "https://x.com/Motorsport/status/2137525452730241472",
           headline: "Build your F1 lineup. \u{1F4DD}\u2014 @Motorsport Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoEEbmWcAAWrJS.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/Motorsport"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T12:25:00.000Z",
         sortOrder: 0,
@@ -90604,7 +91483,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-9",
+          tweetId: "pulse-submenu-4-22",
           tweetUrl: "https://x.com/Conf_League/status/2137525331594785165",
           headline: "RT @UEFA: \u{1F389} \u2019Tis the season to celebrate!\u{1F3C6} Our 2026 European club competition winners show us how it\u2019s done!\u2014 @Conf_League Dec 28, 2026",
           previewImageUrl: "",
@@ -90619,7 +91498,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:22:11.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-14",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-24",
         headline: "NFL DFS, Lions vs. Giants: Daily Fantasy picks, lineups, advice for 'Monday Night Football'",
         url: "https://www.cbssports.com/betting/news/nfl-dfs-lions-giants-daily-fantasy-picks-fanduel-draftkings-lineups-monday-night-football/",
         publishedAt: "2026-12-28T12:22:11.000Z",
@@ -90643,11 +91522,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-16",
+          tweetId: "pulse-submenu-2-26",
           tweetUrl: "https://x.com/AdamSchefter/status/2137524307865854404",
           headline: "Cowboys owner Jerry Jones said changes are to come in 2027, but was mum on names and details, via @toddarcher. https://t.co/ZrBcgu23U3\u2014 @AdamSchefter Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/AdamSchefter"
         },
         timestamp: "2026-12-28T12:21:00.000Z",
         sortOrder: 0,
@@ -90658,7 +91538,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:20:43.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-15",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-25",
         headline: "Since missing a 70-yard attempt in Week 3, Cam Little has made 30 consecutive field goals",
         url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/since-missing-a-70-yard-attempt-in-week-3-cam-little-has-made-30-consecutive-field-goals",
         publishedAt: "2026-12-28T12:20:43.000Z",
@@ -90682,7 +91562,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-5",
+          tweetId: "pulse-submenu-1-7",
           tweetUrl: "https://x.com/usatodaysports/status/2137523993657635224",
           headline: "The year 2026 was filled with unforgettable moments and feats that will live on in women's sports history. USA TODAY Sports compiled a list of the top 12. https://t.co/f2kvpMHbDC\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -90697,7 +91577,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:17:16.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-16",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-26",
         headline: "Borgata Sportsbook promo code 2026: Bet $20, get $100 instantly in bonus bets",
         url: "https://www.cbssports.com/betting/news/borgata-promo-code/",
         publishedAt: "2026-12-28T12:17:16.000Z",
@@ -90721,7 +91601,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-10",
+          tweetId: "pulse-submenu-4-23",
           tweetUrl: "https://x.com/Conf_League/status/2137523187676012590",
           headline: "The Mateta celebration \u2122\uFE0F #UECL | @CPFC\u2014 @Conf_League Dec 28, 2026",
           previewImageUrl: "",
@@ -90749,7 +91629,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-6",
+          tweetId: "pulse-submenu-1-8",
           tweetUrl: "https://x.com/SkySportsNews/status/2137522537256960428",
           headline: "BREAKING: Alvaro Arbeloa is expected to remain in charge for Fulham's next game against Arsenal on Wednesday. But the Spaniard is under increasing pressure to keep his job at Craven Cottage, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026",
           previewImageUrl: "",
@@ -90777,7 +91657,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-17",
+          tweetId: "pulse-submenu-2-27",
           tweetUrl: "https://x.com/FabrizioRomano/status/2137522347439718713",
           headline: "\u{1F6A8}\u{1F7E2}\u26AA\uFE0F Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!Straight loan until June, no buy option clause and back to Real Madrid next season.Green light from the club and medical next \u2014 after @mariocortegana. Deal in place.\u2014 @FabrizioRomano Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoBPY1XsAA6ZuF.jpg",
@@ -90806,12 +91686,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-11",
+          tweetId: "pulse-submenu-4-24",
           tweetUrl: "https://x.com/SkySportsPL/status/2137521951954358338",
           headline: "Listen to the FULL podcast here: \u{1F399}\uFE0F https://t.co/4r6qQ2GU9e\u2014 @SkySportsPL Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T12:12:00.000Z",
         sortOrder: 0,
@@ -90835,7 +91714,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-19",
+          tweetId: "pulse-submenu-3-29",
           tweetUrl: "https://x.com/DAZNBoxing/status/2137521393411428582",
           headline: "Adam Smith's moment of 2026 could only be Katie Taylor's memorable night at Croke Park \u{1F979}\u{1F451} #TaylorPili \uFFED\u2014 @DAZNBoxing Dec 28, 2026",
           previewImageUrl: "",
@@ -90863,11 +91742,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-13",
+          tweetId: "pulse-submenu-4-26",
           tweetUrl: "https://x.com/cricbuzz/status/2137521328991416490",
           headline: "A sensational new-ball spell from Siraj yesterday on his T20I comeback \u{1F44C}\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaoAPu4a8AA814_.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T12:09:00.000Z",
         sortOrder: 0,
@@ -90891,11 +91771,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-14",
+          tweetId: "pulse-submenu-4-27",
           tweetUrl: "https://x.com/Ligue1_ENG/status/2137520539082043565",
           headline: "Ligue 1 is back this week! \u2764\uFE0F\u200D\u{1F525}\u{1F64C}\u2014 @Ligue1_ENG Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG"
         },
         timestamp: "2026-12-28T12:06:00.000Z",
         sortOrder: 0,
@@ -90919,7 +91800,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-20",
+          tweetId: "pulse-submenu-3-30",
           tweetUrl: "https://x.com/TheAthleticNFL/status/2137520187863962034",
           headline: 'Two teams hunting for division titles meet in a big Week 16 "Monday Night Football" matchup. https://t.co/NgancUPPmf\u2014 @TheAthleticNFL Dec 28, 2026',
           previewImageUrl: "",
@@ -90934,7 +91815,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:04:50.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-17",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-27",
         headline: "'Monday Night Football' prediction, odds, spread, time: Giants vs. Lions picks from expert on 24-11 run",
         url: "https://www.cbssports.com/betting/news/monday-night-football-prediction-odds-time-lions-giants-expert-picks-week-16/",
         publishedAt: "2026-12-28T12:04:50.000Z",
@@ -90945,7 +91826,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:03:09.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-18",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-28",
         headline: "Duke vs. Arizona Holiday Bowl odds, picks, parlay: Hardwood bluebloods finally clash on the gridiron Monday",
         url: "https://www.cbssports.com/betting/news/duke-vs-arizona-holiday-bowl-odds-picks-parlay-hardwood-bluebloods-finally-clash-on-the-gridiron-monday/",
         publishedAt: "2026-12-28T12:03:09.000Z",
@@ -90969,7 +91850,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-18",
+          tweetId: "pulse-submenu-2-28",
           tweetUrl: "https://x.com/awfulannouncing/status/2137519724053291014",
           headline: "TV and streaming viewing picks for December 28, 2026: How to watch Giants-Lions https://t.co/aXzgKD9X08\u2014 @awfulannouncing Dec 28, 2026",
           previewImageUrl: "",
@@ -90997,7 +91878,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-21",
+          tweetId: "pulse-submenu-3-31",
           tweetUrl: "https://x.com/TheAthleticNHL/status/2137519685226938469",
           headline: "After an unusual draft year, Hemming is just happy to be back where he belongs with Team Finland. https://t.co/0S4M4NnXZg\u2014 @TheAthleticNHL Dec 28, 2026",
           previewImageUrl: "",
@@ -91012,7 +91893,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:02:16.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-19",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-29",
         headline: "Dolphins Urged to Make Blockbuster Offer for Ravens\u2019 Lamar Jackson",
         url: "https://sports.yahoo.com/nfl/articles/dolphins-urged-blockbuster-offer-ravens-120216847.html",
         publishedAt: "2026-12-28T12:02:16.000Z",
@@ -91036,7 +91917,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-7",
+          tweetId: "pulse-submenu-1-9",
           tweetUrl: "https://x.com/SBNation/status/2137519434906669453",
           headline: "2027 NFL free agency rankings: Tight ends https://t.co/7U3v0Ltsjp\u2014 @SBNation Dec 28, 2026",
           previewImageUrl: "",
@@ -91064,7 +91945,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-8",
+          tweetId: "pulse-submenu-1-10",
           tweetUrl: "https://x.com/SBNation/status/2137519434751467687",
           headline: "NFL playoff picture: How Week 16 moved the needle https://t.co/31Wh6MX5g4\u2014 @SBNation Dec 28, 2026",
           previewImageUrl: "",
@@ -91092,7 +91973,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-22",
+          tweetId: "pulse-submenu-3-32",
           tweetUrl: "https://x.com/SBNationNFL/status/2137519434919227701",
           headline: "SB Nation NFL \u{1F3C8}: 2027 NFL free agency rankings: Tight ends\n\n2027 NFL free agency rankings: Tight ends https://t.co/KbOYHVDysm\u2014 @SBNationNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -91120,7 +92001,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-24",
+          tweetId: "pulse-submenu-3-34",
           tweetUrl: "https://x.com/SBNationNFL/status/2137519434780864938",
           headline: "SB Nation NFL \u{1F3C8}: NFL playoff picture: How Week 16 moved the needle\n\nNFL playoff picture: How Week 16 moved the needle https://t.co/ZoDKA62ATK\u2014 @SBNationNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -91148,7 +92029,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-26",
+          tweetId: "pulse-submenu-3-36",
           tweetUrl: "https://x.com/TheAthleticMLB/status/2137519434302701802",
           headline: "Here they come, the Strange But True Games of 2026, including some postseason classics and a minor-league detour to cap things off. https://t.co/ld4JxqFMbC\u2014 @TheAthleticMLB Dec 28, 2026",
           previewImageUrl: "",
@@ -91176,7 +92057,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-19",
+          tweetId: "pulse-submenu-2-29",
           tweetUrl: "https://x.com/TheAthleticFC/status/2137519306887839790",
           headline: "Coming into this season, much was made of Arsenal\u2019s squad depth, particularly in midfield. But is Mikel Arteta getting the most out of his richly assembled squad?Another stuttering performance, this time in a 1-1 draw at Crystal Palace, suggests not.\u{1F4DD} @amylawrence71 https://t.co/4uCMUZ5wCV\u2014 @TheAthleticFC Dec 28, 2026",
           previewImageUrl: "",
@@ -91192,18 +92073,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:00:35.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-20",
-        headline: "Yankees' Zack Gelof Trade Buzz is Compelling",
-        url: "https://sports.yahoo.com/mlb/articles/yankees-zack-gelof-trade-buzz-120035386.html",
-        publishedAt: "2026-12-28T12:00:35.000Z",
-        source: "Yahoo"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T12:00:35.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-21",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-30",
         headline: "Colin Cowherd Thinks Caleb Williams is Better Than Patrick Mahomes",
         url: "https://sports.yahoo.com/nfl/articles/colin-cowherd-thinks-caleb-williams-120035281.html",
         publishedAt: "2026-12-28T12:00:35.000Z",
@@ -91214,7 +92084,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:00:35.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-22",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-31",
         headline: "Can Texans Build On Run Game Momentum?",
         url: "https://sports.yahoo.com/nfl/articles/texans-build-run-game-momentum-120035412.html",
         publishedAt: "2026-12-28T12:00:35.000Z",
@@ -91223,9 +92093,20 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
     },
     {
       kind: "newswire",
+      occurredAt: "2026-12-28T12:00:35.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-32",
+        headline: "Yankees' Zack Gelof Trade Buzz is Compelling",
+        url: "https://sports.yahoo.com/mlb/articles/yankees-zack-gelof-trade-buzz-120035386.html",
+        publishedAt: "2026-12-28T12:00:35.000Z",
+        source: "Yahoo"
+      }
+    },
+    {
+      kind: "newswire",
       occurredAt: "2026-12-28T12:00:02.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-23",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-33",
         headline: "5 Buccaneers Players Playing for Their Jobs Over Final 2 Games",
         url: "https://www.si.com/nfl/buccaneers/onsi/5-buccaneers-players-playing-for-their-jobs-over-final-2-games-2026",
         publishedAt: "2026-12-28T12:00:02.000Z",
@@ -91236,7 +92117,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:00:01.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-24",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-34",
         headline: "4 Biggest Reasons Behind Eagles' Steep 2026 Drop-Off, From the Jalen Hurts Injury to Nick Sirianni",
         url: "https://www.si.com/nfl/eagles/onsi/4-biggest-reasons-behind-eagles-steep-2026-drop-off-jalen-hurts-injury-nick-sirianni-01mawg2yrv3k",
         publishedAt: "2026-12-28T12:00:01.000Z",
@@ -91260,7 +92141,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-9",
+          tweetId: "pulse-submenu-1-11",
           tweetUrl: "https://x.com/usatodaysports/status/2137519012615496130",
           headline: "In the Chiefs' moment of need, Steve Spagnuolo delivered a masterclass against the 49ers. Who else comprised NFL Week 16's winners and losers? https://t.co/HrkQxes7yJ\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -91288,7 +92169,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-20",
+          tweetId: "pulse-submenu-2-30",
           tweetUrl: "https://x.com/NBA/status/2137518942461874414",
           headline: "Maxey recorded his 7th regular-season game with 35+ PTS, 5+ REB, 5+ AST and 5+ 3PM, surpassing AI for the most such games in @sixers franchise history \u{1F514}39 PTS | 5 REB | 8 AST | 3 STL | 7 3PMPhilly picked up the road victory!\u2014 @NBA Dec 28, 2026",
           previewImageUrl: "",
@@ -91317,12 +92198,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-21",
+          tweetId: "pulse-submenu-2-31",
           tweetUrl: "https://x.com/OneFootball/status/2137518930000482594",
           headline: "Man United have become the fastest team to get out of the relegation zone after being bottom on Christmas day \u{1F62E}\u{1F44F}The previous fastest was West Ham, who did so on January 1 in the 2010/11 season \u{1F440}Mauricio Pochettino may have got them cooking \u{1F4AB}\u2014 @OneFootball Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han4j8NWsAAsz4c.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OneFootball"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T12:00:00.000Z",
         sortOrder: 0,
@@ -91346,11 +92226,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-15",
+          tweetId: "pulse-submenu-4-28",
           tweetUrl: "https://x.com/ICC/status/2137518982609637391",
           headline: "England recall experienced spinner Jack Leach for the third Test in the #WTC27 series against South Africa \u{1F3CF} https://t.co/G5AFohz6B0\u2014 @ICC Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/ICC"
         },
         timestamp: "2026-12-28T12:00:00.000Z",
         sortOrder: 0,
@@ -91374,11 +92255,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-17",
+          tweetId: "pulse-submenu-4-30",
           tweetUrl: "https://x.com/EmiratesFACup/status/2137518932302995959",
           headline: "Take a look behind the badge for some of our #EmiratesFACup third round sides \u{1F440}\u{1F50E}\u2014 @EmiratesFACup Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HZ1d10lXcAAeSlR.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/EmiratesFACup"
         },
         timestamp: "2026-12-28T12:00:00.000Z",
         sortOrder: 0,
@@ -91389,7 +92271,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:00:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-25",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-35",
         headline: "Tennessee Titans news: Reacting after Week 16 loss vs. Raiders",
         url: "https://sports.yahoo.com/nfl/articles/tennessee-titans-news-reacting-week-120000966.html",
         publishedAt: "2026-12-28T12:00:00.000Z",
@@ -91400,7 +92282,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T12:00:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-26",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-36",
         headline: "Orioles news: A brutal year for Baltimore sports",
         url: "https://sports.yahoo.com/mlb/articles/orioles-news-brutal-baltimore-sports-120000184.html",
         publishedAt: "2026-12-28T12:00:00.000Z",
@@ -91424,12 +92306,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-18",
+          tweetId: "pulse-submenu-4-31",
           tweetUrl: "https://x.com/SkySportsPL/status/2137518908596777004",
           headline: '"Watkins and Toney are the IDEAL solution" \u26BD\uFE0FGary Neville says that Manchester United need to sign a striker and defenders in the January transfer window \u{1F4B0}\u2014 @SkySportsPL Dec 28, 2026',
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:59:00.000Z",
         sortOrder: 0,
@@ -91440,7 +92321,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:54:41.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-27",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-37",
         headline: "Giants vs. Lions prediction, odds, time: Week 16 'Monday Night Football' picks from proven model",
         url: "https://www.cbssports.com/betting/news/giants-lions-prediction-odds-game-time-nfl-week-16-monday-night-football-picks/",
         publishedAt: "2026-12-28T11:54:41.000Z",
@@ -91464,11 +92345,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-19",
+          tweetId: "pulse-submenu-4-32",
           tweetUrl: "https://x.com/cricbuzz/status/2137517394906210560",
           headline: "Tom Curran defends 11 off the final over in BBL \u{1F525}\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han8bv-a8AAOQ1L.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T11:53:00.000Z",
         sortOrder: 0,
@@ -91492,12 +92374,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-22",
+          tweetId: "pulse-submenu-2-32",
           tweetUrl: "https://x.com/OptaJoe/status/2137516974188188049",
           headline: "7 - Only in May 2022 (10) and April 2021 (9) have Arsenal endured a longer run of games in the Premier League under Mikel Arteta without a clean sheet than their ongoing run of seven.Stumble.\u2014 @OptaJoe Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OptaJoe"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:52:00.000Z",
         sortOrder: 0,
@@ -91521,12 +92402,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-23",
+          tweetId: "pulse-submenu-2-33",
           tweetUrl: "https://x.com/premierleague/status/2137516912313770308",
           headline: "Premier League: Dance with Cherki \u{1F57A} \u2728 @ManCity\n\nDance with Cherki \u{1F57A}\u2728 @ManCity\u2014 @premierleague Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/premierleague"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:51:00.000Z",
         sortOrder: 0,
@@ -91550,11 +92430,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-21",
+          tweetId: "pulse-submenu-4-34",
           tweetUrl: "https://x.com/cricbuzz/status/2137516593244746194",
           headline: "Parth Jindal explains the captaincy switch at Delhi Capitals \u{1F447}[Axar Patel, KL Rahul, DC, IPL 2027]\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han73zga0AAgikE.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T11:50:00.000Z",
         sortOrder: 0,
@@ -91578,11 +92459,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-22",
+          tweetId: "pulse-submenu-4-35",
           tweetUrl: "https://x.com/cricbuzz/status/2137515764802609172",
           headline: "A team effort, and not a one-man show from RCB \u{1F3C6}\u2014 @cricbuzz Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han7O8TbUAAOARd.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cricbuzz"
         },
         timestamp: "2026-12-28T11:47:00.000Z",
         sortOrder: 0,
@@ -91606,7 +92488,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-23",
+          tweetId: "pulse-submenu-4-36",
           tweetUrl: "https://x.com/spfl/status/2137515733315932555",
           headline: "August \u{1F91D} DecemberFife Derby D\xE9j\xE0 vu for Josh Cooper & Dunfermline \u{1F440}\u2014 @spfl Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han7LVeXwAAkfJH.jpg",
@@ -91634,7 +92516,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-30",
+          tweetId: "pulse-submenu-3-40",
           tweetUrl: "https://x.com/TheAthleticNBA/status/2137515406999077166",
           headline: "As you canvass the NBA landscape ahead of Feb. 11, a few common themes emerge. https://t.co/e8hUuhbGgR\u2014 @TheAthleticNBA Dec 28, 2026",
           previewImageUrl: "",
@@ -91662,7 +92544,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-31",
+          tweetId: "pulse-submenu-3-41",
           tweetUrl: "https://x.com/TheAthleticCFB/status/2137515406843912700",
           headline: "The upcoming slate includes some notable opt-ins, and several first-year coaches look to close out with a win. https://t.co/HS9McGxb10\u2014 @TheAthleticCFB Dec 28, 2026",
           previewImageUrl: "",
@@ -91690,7 +92572,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-10",
+          tweetId: "pulse-submenu-1-12",
           tweetUrl: "https://x.com/YahooSports/status/2137515153474175320",
           headline: "Yahoo Sports: Are the 10-5 Chiefs finding their stride just in time for the playoffs? More from @jaybusbee:\n\nAre the 10-5 Chiefs finding their stride just in time for the playoffs?More from @jaybusbee: https://t.co/psyplV2R02\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HamT2wna4AAvhcL.jpg",
@@ -91706,7 +92588,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:44:49.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-28",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-38",
         headline: "Kyle Shanahan defends decision not to try to score before halftime",
         url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyle-shanahan-defends-decision-not-to-try-to-score-before-halftime",
         publishedAt: "2026-12-28T11:44:49.000Z",
@@ -91730,11 +92612,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-25",
+          tweetId: "pulse-submenu-4-38",
           tweetUrl: "https://x.com/cyclingontnt/status/2137515138249089231",
           headline: "Three riders, five epic men\u2019s Monuments \u{1F929}Wout van Aert, Tadej Poga\u010Dar and Paul Seixas shared the five Monument victories in 2026, delivering some incredible racing along the way.\u2014 @cyclingontnt Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han6pOLWwAAH-pn.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/cyclingontnt"
         },
         timestamp: "2026-12-28T11:44:00.000Z",
         sortOrder: 0,
@@ -91758,12 +92641,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-11",
+          tweetId: "pulse-submenu-1-13",
           tweetUrl: "https://x.com/KalshiSports/status/2137514889375891795",
           headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are confident and optimistic that they can reach an agreement for Kenan Y\u0131ld\u0131z. \u{1F1F9}\u{1F1F7}The plan is to keep pushing and put the right offer on the table in the coming days, to avoid turning this into a saga. \u{1F91D}Juve are demanding \u20AC100m. \u{1F4B8}\u2139\uFE0F @Gazzetta_it\u2014 @KalshiSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han6c-0XcAA7mg4.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/KalshiSports"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:43:00.000Z",
         sortOrder: 0,
@@ -91787,7 +92669,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-12",
+          tweetId: "pulse-submenu-1-14",
           tweetUrl: "https://x.com/usatodaysports/status/2137513926589866189",
           headline: "After a day off, the college football bowl extravaganza resumes with a pair of games Monday featuring teams from the ACC, Big 12 and American. https://t.co/vA7c2TBBKz\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -91815,7 +92697,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-13",
+          tweetId: "pulse-submenu-1-15",
           tweetUrl: "https://x.com/SkySportsNews/status/2137513896852234325",
           headline: "BREAKING: Ipswich are in talks with Carlos Corberan over becoming their next head coach, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026",
           previewImageUrl: "",
@@ -91843,11 +92725,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-26",
+          tweetId: "pulse-submenu-4-39",
           tweetUrl: "https://x.com/ICC/status/2137511934731915300",
           headline: "ICC: Shreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F} More \u27A1\uFE0F\n\nShreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F}More \u27A1\uFE0F https://t.co/oBV0fg6Wg2\u2014 @ICC Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han3wq0a0AETMwA.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/ICC"
         },
         timestamp: "2026-12-28T11:32:00.000Z",
         sortOrder: 0,
@@ -91871,7 +92754,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-26",
+          tweetId: "pulse-submenu-2-36",
           tweetUrl: "https://x.com/TheAthleticFC/status/2137511630598500510",
           headline: "On Sunday, Manchester United became the 92nd and final team in England\u2019s top four tiers to keep a clean sheet in the league in 2026-27.It was hard-fought and should give Mauricio Pochettino a platform to build on as he begins to lead the team away from the Premier League relegation zone. @reallycerys on a landmark moment for a team in a troubled campaign. https://t.co/eVIpvPGgwy\u2014 @TheAthleticFC Dec 28, 2026",
           previewImageUrl: "",
@@ -91900,7 +92783,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-27",
+          tweetId: "pulse-submenu-2-37",
           tweetUrl: "https://x.com/TennisTV/status/2137511352474513475",
           headline: "Tennis TV: RT @TennisTV: That time of the year \u{1F37F} Sit back and enjoy the TOP 100 shots of the 2026 ATP season! \u2192\n\nRT @TennisTV: That time of the year \u{1F37F}Sit back and enjoy the TOP 100 shots of the 2026 ATP season!\u2192 https://t.co/QvgWI7bNZs\u2014 @TennisTV Dec 28, 2026",
           previewImageUrl: "",
@@ -91928,11 +92811,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-28",
+          tweetId: "pulse-submenu-2-38",
           tweetUrl: "https://x.com/RapSheet/status/2137510278359372124",
           headline: "#Cowboys CB Shavon Revel Jr suffered a dislocated ankle that led to him being carted off with an air cast against the #Jaguars, per owner Jerry Jones. His season is over.\u2014 @RapSheet Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han2RQjaYAAinJi.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/RapSheet"
         },
         timestamp: "2026-12-28T11:25:00.000Z",
         sortOrder: 0,
@@ -91956,7 +92840,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-29",
+          tweetId: "pulse-submenu-2-39",
           tweetUrl: "https://x.com/sidlowe/status/2137510036775833662",
           headline: "Today is Spain\u2019s April fool\u2019s day so keep that in mind when you read the football transfer news today. The one about Messi joining Oviedo is true, though.(Today is the day in which I tweet something like; \u201Cno different to any other day, then\u201D, etc and so on).\u2014 @sidlowe Dec 28, 2026",
           previewImageUrl: "",
@@ -91971,7 +92855,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:23:08.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-29",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-39",
         headline: "Colts' Jonathan Taylor Keeping Hall-of-Fame Company",
         url: "https://sports.yahoo.com/nfl/articles/colts-jonathan-taylor-keeping-hall-112308484.html",
         publishedAt: "2026-12-28T11:23:08.000Z",
@@ -91995,7 +92879,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-27",
+          tweetId: "pulse-submenu-4-40",
           tweetUrl: "https://x.com/spfl/status/2137509431273271392",
           headline: "Ethan Hamilton doesn't do tap-ins \u{1F680}\u2014 @spfl Dec 28, 2026",
           previewImageUrl: "",
@@ -92023,7 +92907,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-14",
+          tweetId: "pulse-submenu-1-16",
           tweetUrl: "https://x.com/usatodaysports/status/2137508887796330760",
           headline: "NHL scoring leader Connor McDavid is helping lead the Edmonton Oilers to a dominant season. Who's in the mix for the Hart Trophy? https://t.co/mTbXQJBfuB\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -92051,7 +92935,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-35",
+          tweetId: "pulse-submenu-3-45",
           tweetUrl: "https://x.com/TheAthleticNFL/status/2137508611916218812",
           headline: "The Chiefs kept themselves in the hunt to win the AFC West while preventing the 49ers from securing an easy path to the NFC's No. 1 seed. https://t.co/SzGuhPTCZS\u2014 @TheAthleticNFL Dec 28, 2026",
           previewImageUrl: "",
@@ -92079,11 +92963,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-30",
+          tweetId: "pulse-submenu-2-40",
           tweetUrl: "https://x.com/AdamSchefter/status/2137508464373153970",
           headline: "If the Lions beat the Giants on Monday Night Football, then the winner of Lions-Bears in Chicago in Week 17 will clinch the NFC North title.\u2014 @AdamSchefter Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/AdamSchefter"
         },
         timestamp: "2026-12-28T11:18:00.000Z",
         sortOrder: 0,
@@ -92107,7 +92992,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-36",
+          tweetId: "pulse-submenu-3-46",
           tweetUrl: "https://x.com/TheAthleticNHL/status/2137508108654268533",
           headline: "We\u2019re looking at every NHL defenseman\u2019s five-on-five matchups and putting them into percentiles to see who has the toughest assignments. https://t.co/0Rz442c4vR\u2014 @TheAthleticNHL Dec 28, 2026",
           previewImageUrl: "",
@@ -92135,7 +93020,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-37",
+          tweetId: "pulse-submenu-3-47",
           tweetUrl: "https://x.com/tntsports/status/2137508106846236920",
           headline: "The eras may change but the challenge remains the same \u{1F3BE}2021 US Open champion Daniil Medvedev reflects on the difficulty of winning a Slam across different generations \u{1F3C6}\u2014 @tntsports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Han0SnPXIAAJhgW.jpg",
@@ -92163,11 +93048,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-31",
+          tweetId: "pulse-submenu-2-41",
           tweetUrl: "https://x.com/RapSheet/status/2137508012604682615",
           headline: "Ian Rapoport: What would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach? \u201CWell, I would say that they might have a great idea, really.\u201C\n\nWhat would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach?\u201CWell, I would say that they might have a great idea, really.\u201C https://t.co/XzYujZL0dC https://t.co/XzYujZL0dC\u2014 @RapSheet Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/RapSheet"
         },
         timestamp: "2026-12-28T11:16:00.000Z",
         sortOrder: 0,
@@ -92191,7 +93077,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-32",
+          tweetId: "pulse-submenu-2-42",
           tweetUrl: "https://x.com/sidlowe/status/2137507874414768251",
           headline: "RT @IAPonomarenko: Elon Musk has ultimately turned Twitter from a global public square into a cesspool of Russian bot farms and the most moronic brainrot slop imaginable.\u2014 @sidlowe Dec 28, 2026",
           previewImageUrl: "",
@@ -92206,7 +93092,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:14:12.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-30",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-40",
         headline: "Commanders Daily: Why Jacory \u201CBill\u201D Croskey-Merritt Could End the Jaguars\u2019 32-Game Streak",
         url: "https://www.si.com/nfl/commanders/onsi/commanders-bill-croskey-merritt-jaguars-rushing-streak",
         publishedAt: "2026-12-28T11:14:12.000Z",
@@ -92230,7 +93116,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-28",
+          tweetId: "pulse-submenu-4-41",
           tweetUrl: "https://x.com/EuroLeague/status/2137507374906884600",
           headline: "RT @EBF_Official: Every bandwagon has a first passenger.Which of these five did you own before the crowd showed up? #EBF | #EveryGameMatters\u2014 @EuroLeague Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HanxyBmWkAANMji.jpg",
@@ -92245,7 +93131,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:13:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-31",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-41",
         headline: "\u201CShould Never Have Been Hired\u201D, \u201CWhy Wasn\u2019t He Fired Already\u201D: Cowboys Fans Make Brian Schottenheimer Their Target After 30-24 Loss to Ja\u2026",
         url: "https://sports.yahoo.com/nfl/articles/never-hired-why-wasn-t-111300451.html",
         publishedAt: "2026-12-28T11:13:00.000Z",
@@ -92256,7 +93142,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:08:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-32",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-42",
         headline: "NFL Week 16 Winners and Losers: Mike McCarthy and the Steelers Can\u2019t Get Out of Their Own Way",
         url: "https://www.si.com/nfl/nfl-week-16-winners-and-losers-mike-mccarthy-steelers-cant-get-out-of-their-own-way",
         publishedAt: "2026-12-28T11:08:00.000Z",
@@ -92280,12 +93166,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-33",
+          tweetId: "pulse-submenu-2-43",
           tweetUrl: "https://x.com/OneFootball/status/2137505153934655623",
           headline: "Asking AI to predict every winner of the Premier League for the rest of the 21st century and I can't decide if it cooked \u{1F62D}\u{1F916}\u{1F4C9}\u{1F4C8} Man City get RELEGATED, but quickly return back to the top\u{1F3C6} \u{1F3C6} \u{1F3C6} LEEDS will be the only side to go back-to-back-to-back\u{1F633} Championship sides Birmingham, West Brom, Middlesborough, Southampton & Wolves will all taste gloryStarting to think Admin 2 should get his job back... \u{1F62D}\u2014 @OneFootball Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Hanxg7JXAAAcu3j.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OneFootball"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:05:00.000Z",
         sortOrder: 0,
@@ -92309,11 +93194,12 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-29",
+          tweetId: "pulse-submenu-4-42",
           tweetUrl: "https://x.com/Ligue1_ENG/status/2137504784341152137",
           headline: "All hail the passing king \u{1F451}\u2014 @Ligue1_ENG Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HanxDxHXUAECz_l.jpg",
-          videoUrl: ""
+          videoUrl: "",
+          authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG"
         },
         timestamp: "2026-12-28T11:03:00.000Z",
         sortOrder: 0,
@@ -92324,9 +93210,20 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:01:20.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-33",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-43",
         headline: "Nissan Stadium's top sports moments included Titans highlights and more",
         url: "https://sports.yahoo.com/nfl/articles/nissan-stadiums-top-sports-moments-110120828.html",
+        publishedAt: "2026-12-28T11:01:20.000Z",
+        source: "Yahoo"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T11:01:20.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-44",
+        headline: "Nissan Stadium's top sports moments included Titans highlights and more",
+        url: "https://sports.yahoo.com/nfl/articles/nissan-stadiums-top-sports-moments-110120321.html",
         publishedAt: "2026-12-28T11:01:20.000Z",
         source: "Yahoo"
       }
@@ -92348,37 +93245,9 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-39",
+          tweetId: "pulse-submenu-3-49",
           tweetUrl: "https://x.com/TheAthleticCFB/status/2137504082642563212",
           headline: "Millions tuned in weekly to watch Manning, Sarkisian and one of the most expensive teams in college football navigate a season of trials. https://t.co/yudIzkiu7h\u2014 @TheAthleticCFB Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T11:01:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T11:01:00.000Z",
-      event: {
-        id: "livetrack-b54d0fee49153602837fbd32",
-        league: "Pulse3",
-        sport: "Pulse3",
-        sourceLabel: "TheAthleticNBA",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "TheAthleticNBA"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-3-40",
-          tweetUrl: "https://x.com/TheAthleticNBA/status/2137504082520842741",
-          headline: "New York is hoping to gain confidence from a six-game Western Conference trek that features three teams with losing records. https://t.co/AMKeJMrSag\u2014 @TheAthleticNBA Dec 28, 2026",
           previewImageUrl: "",
           videoUrl: ""
         },
@@ -92404,12 +93273,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-30",
+          tweetId: "pulse-submenu-4-43",
           tweetUrl: "https://x.com/SkySportsPL/status/2137504263450361973",
           headline: "Mikel Arteta describes Arsenal\u2019s Champions League defeat against PSG as \u201Cthe most pain he has felt as a manager\u201D \u{1F5E3}\uFE0F\u2014 @SkySportsPL Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:01:00.000Z",
         sortOrder: 0,
@@ -92433,12 +93301,39 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-31",
+          tweetId: "pulse-submenu-4-44",
           tweetUrl: "https://x.com/SkySportsPL/status/2137504265971392561",
           headline: "Watch the full episode of \u2018Boss\u2019 HERE \u{1F4FA}: https://t.co/sTFspKuGn5\u2014 @SkySportsPL Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL"
+          videoUrl: ""
+        },
+        timestamp: "2026-12-28T11:01:00.000Z",
+        sortOrder: 0,
+        momentTier: "feed"
+      }
+    },
+    {
+      kind: "social",
+      occurredAt: "2026-12-28T11:01:00.000Z",
+      event: {
+        id: "livetrack-b54d0fee49153602837fbd32",
+        league: "Pulse4",
+        sport: "Pulse4",
+        sourceLabel: "TheAthleticNBA",
+        gameState: {
+          awayTeam: "",
+          awayScore: 0,
+          homeTeam: "",
+          homeScore: 0,
+          phase: "TheAthleticNBA"
+        },
+        embed: {
+          provider: "article",
+          tweetId: "pulse-submenu-4-45",
+          tweetUrl: "https://x.com/TheAthleticNBA/status/2137504082520842741",
+          headline: "New York is hoping to gain confidence from a six-game Western Conference trek that features three teams with losing records. https://t.co/AMKeJMrSag\u2014 @TheAthleticNBA Dec 28, 2026",
+          previewImageUrl: "",
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:01:00.000Z",
         sortOrder: 0,
@@ -92449,7 +93344,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:00:26.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-34",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-45",
         headline: "Georgia Trending Strongly for Elite Linebacker Recruit Against Biggest Rival",
         url: "https://sports.yahoo.com/college-football/articles/georgia-trending-strongly-elite-linebacker-110026850.html",
         publishedAt: "2026-12-28T11:00:26.000Z",
@@ -92460,7 +93355,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:00:26.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-35",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-46",
         headline: "How Daronte Jones Sparked Commanders Defense in Homecoming Win",
         url: "https://sports.yahoo.com/nfl/articles/daronte-jones-sparked-commanders-defense-110026109.html",
         publishedAt: "2026-12-28T11:00:26.000Z",
@@ -92471,7 +93366,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:00:01.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-36",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-47",
         headline: "2027 NFL Mock Draft: Week 16 Flips the First Round Upside Down",
         url: "https://www.si.com/nfl/draft/onsi/news/2027-nfl-mock-draft-week-16-flips-the-first-round-upside-down",
         publishedAt: "2026-12-28T11:00:01.000Z",
@@ -92495,7 +93390,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-34",
+          tweetId: "pulse-submenu-2-44",
           tweetUrl: "https://x.com/TheAthleticFC/status/2137503910742958245",
           headline: "Manchester United are in discussions to travel to South Africa for two games as part of a post-season tour at the end of the Premier League campaign.More from @AdamCrafton_ & @lauriewhitwell https://t.co/qRocjStRzy\u2014 @TheAthleticFC Dec 28, 2026",
           previewImageUrl: "",
@@ -92524,12 +93419,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-35",
+          tweetId: "pulse-submenu-2-45",
           tweetUrl: "https://x.com/premierleague/status/2137503858196648319",
           headline: "Premier League: Vote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D} \u{1F5F3}\uFE0F\n\nVote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D}\u{1F5F3}\uFE0F https://t.co/s1CpzNlUDV\u2014 @premierleague Dec 28, 2026",
           previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/premierleague"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:00:00.000Z",
         sortOrder: 0,
@@ -92553,7 +93447,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-36",
+          tweetId: "pulse-submenu-2-46",
           tweetUrl: "https://x.com/ChampionsLeague/status/2137503846377070794",
           headline: "UEFA Champions League: 2026 \u{1F3C6} #UCL\n\n2026 \u{1F3C6} #UCL\u2014 @ChampionsLeague Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HaEq2nrXAAA4zGk.jpg",
@@ -92581,7 +93475,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-37",
+          tweetId: "pulse-submenu-2-47",
           tweetUrl: "https://x.com/NBA/status/2137503845940908153",
           headline: "Playing this Carter Bryant SLAM from last night on repeat \u{1F504}He set a new career-high in points with 21 as the @spurs won their 5th straight!\u2014 @NBA Dec 28, 2026",
           previewImageUrl: "",
@@ -92610,12 +93504,11 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-38",
+          tweetId: "pulse-submenu-2-48",
           tweetUrl: "https://x.com/goal/status/2137503842812002763",
           headline: "Poch backs 'special' Rashford! \u{1F534} Fresh off ending his two-year wait for a Man Utd goal, Mauricio Pochettino hopes the forward stays despite growing links to Bayern Munich in January \u{1F9D0}\u2014 @goal Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HanVrMYaQAIIqri.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/goal"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T11:00:00.000Z",
         sortOrder: 0,
@@ -92627,8 +93520,8 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       occurredAt: "2026-12-28T11:00:00.000Z",
       event: {
         id: "livetrack-9a072d108527b6347494e99b",
-        league: "Pulse3",
-        sport: "Pulse3",
+        league: "Pulse4",
+        sport: "Pulse4",
         sourceLabel: "DAZNBoxing",
         gameState: {
           awayTeam: "",
@@ -92639,7 +93532,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-3-41",
+          tweetId: "pulse-submenu-4-46",
           tweetUrl: "https://x.com/DAZNBoxing/status/2137504031769506217",
           headline: "Tyson Fury & Andy Lee have helped Joseph Parker stay at the top of the game \u{1F91D}GambleAware 18+ Please play responsibly\u{1F39F}\uFE0FBuy #DuboisParker NOW at https://t.co/yxybEeo0Px | Jan 30 | Live on DAZN | #DZBTUK #DAZNBTFR #DZBTCANADA \uFFED\u2014 @DAZNBoxing Dec 28, 2026",
           previewImageUrl: "",
@@ -92667,7 +93560,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-4-35",
+          tweetId: "pulse-submenu-4-48",
           tweetUrl: "https://x.com/DPWorldTour/status/2137503848159957364",
           headline: `"Please tell me you got that on camera, please tell me?!" @richardmansel14 couldn't believe he made this shot \u{1F923}\u2014 @DPWorldTour Dec 28, 2026`,
           previewImageUrl: "",
@@ -92682,33 +93575,22 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
       kind: "newswire",
       occurredAt: "2026-12-28T11:00:00.000Z",
       story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-37",
-        headline: "What college football bowl games are on today? Full schedule, info for Monday, Dec. 28",
-        url: "https://www.nbcsports.com/college-football/news/what-college-football-bowl-games-are-on-today-full-schedule-info-for-monday-dec-28-army-virginia-tech-arizona-duke",
-        publishedAt: "2026-12-28T11:00:00.000Z",
-        source: "NBC"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T11:00:00.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-38",
-        headline: "Giants news: Helmet catch, McCarthy-Nabers dinner, Jaxson Dart status",
-        url: "https://sports.yahoo.com/nfl/articles/giants-news-helmet-catch-mccarthy-110000009.html",
-        publishedAt: "2026-12-28T11:00:00.000Z",
-        source: "Yahoo"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T11:00:00.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-39",
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-48",
         headline: "2027 NFL Draft: Why the Dolphins Should Pick QB Drew Mestemaker Over WR Jeremiah Smith",
         url: "https://www.si.com/nfl/2027-nfl-draft-why-dolphins-should-pick-drew-mestemaker-over-jeremiah-smith",
         publishedAt: "2026-12-28T11:00:00.000Z",
         source: "Si"
+      }
+    },
+    {
+      kind: "newswire",
+      occurredAt: "2026-12-28T11:00:00.000Z",
+      story: {
+        id: "newswire-published-_YQJFO8TR3FiyO9s4-49",
+        headline: "What college football bowl games are on today? Full schedule, info for Monday, Dec. 28",
+        url: "https://www.nbcsports.com/college-football/news/what-college-football-bowl-games-are-on-today-full-schedule-info-for-monday-dec-28-army-virginia-tech-arizona-duke",
+        publishedAt: "2026-12-28T11:00:00.000Z",
+        source: "NBC"
       }
     },
     {
@@ -92728,7 +93610,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-2-39",
+          tweetId: "pulse-submenu-2-49",
           tweetUrl: "https://x.com/TheAthleticFC/status/2137503502985298136",
           headline: "RT @lauriewhitwell: EXC: Manchester United in talks for post-season tour to South Africa.Would replicate trip to Malaysia + Hong Kong in 2025.Early stages, but if agreed will bring in revenue. #MUFC not been to South Africa since 2012.w/ @AdamCrafton_ \u2B07\uFE0F https://t.co/Pt1cU0Bvup\u2014 @TheAthleticFC Dec 28, 2026",
           previewImageUrl: "",
@@ -92738,142 +93620,6 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         timestamp: "2026-12-28T10:58:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:52:00.000Z",
-      event: {
-        id: "livetrack-e8c21b8ab24a7dc64724a374",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "autosport",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "autosport"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-40",
-          tweetUrl: "https://x.com/autosport/status/2137501943085809989",
-          headline: "Max ending 2026 with one final dig at George \u{1F440}\u2014 @autosport Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/Hanunk6W4AAJ46h.jpg",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:52:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:48:00.000Z",
-      event: {
-        id: "livetrack-48bb80a9802d76b4ba897367",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "F1",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "F1"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-41",
-          tweetUrl: "https://x.com/F1/status/2137500808505708793",
-          headline: "Our late Christmas gift to you... 20 new F1 reaction pics for the group chat \u{1F4F2} #F1\u2014 @F1 Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HaFGzDNXcAA9iYw.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/F1"
-        },
-        timestamp: "2026-12-28T10:48:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:45:00.000Z",
-      event: {
-        id: "livetrack-5ff0e84ff4428683af85f43e",
-        league: "Pulse3",
-        sport: "Pulse3",
-        sourceLabel: "tntsports",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "tntsports"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-3-47",
-          tweetUrl: "https://x.com/tntsports/status/2137500171944546538",
-          headline: "Zrinka Ljutic tops the standings after the opening giant slalom run in Gosau! \u26F7\uFE0F\u2014 @tntsports Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:45:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:43:23.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-40",
-        headline: "\u201CYou\u2019re the Best Offense in the NFL\u201D: JJ Watt Unloads on Kyle Shanahan for Being \u201CScared\u201D of Patrick Mahomes and Co. After Questionable 4\u2026",
-        url: "https://sports.yahoo.com/nfl/articles/best-offense-nfl-jj-watt-104323536.html",
-        publishedAt: "2026-12-28T10:43:23.000Z",
-        source: "Yahoo"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:42:00.000Z",
-      event: {
-        id: "livetrack-054db2948a7fdae73f0a6d1a",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "premierleague",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "premierleague"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-42",
-          tweetUrl: "https://x.com/premierleague/status/2137499365023404438",
-          headline: "Premier League: Xabi Alonso. Still got it. \u{1F45F} \u{1F535} @ChelseaFC\n\nXabi Alonso. Still got it. \u{1F45F}\u{1F535} @ChelseaFC\u2014 @premierleague Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/premierleague"
-        },
-        timestamp: "2026-12-28T10:42:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:37:21.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-41",
-        headline: "Lions on Verge of Breaking 48-Year-Old Franchise Record",
-        url: "https://sports.yahoo.com/nfl/articles/lions-verge-breaking-48-old-103721299.html",
-        publishedAt: "2026-12-28T10:37:21.000Z",
-        source: "Yahoo"
       }
     },
     {
@@ -92893,70 +93639,13 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-15",
+          tweetId: "pulse-submenu-1-17",
           tweetUrl: "https://x.com/KalshiSports/status/2137498110393979004",
           headline: "\u{1F6A8} BREAKING! \u{1F633}Vin\xEDcius Junior has LOST his starting spot to Yan Diomande. \u{1F1E7}\u{1F1F7}For Jos\xE9 Mourinho, there is no longer any doubt over who starts when both are available. \u{1F91D}\u2139\uFE0F @marca\u2014 @KalshiSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HanrMM6WMAAINr4.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/KalshiSports"
-        },
-        timestamp: "2026-12-28T10:37:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:37:00.000Z",
-      event: {
-        id: "livetrack-2dc3e8256a79808d8d0d1b4d",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "cyclingontnt",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "cyclingontnt"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-40",
-          tweetUrl: "https://x.com/cyclingontnt/status/2137498141188592069",
-          headline: "One of the greatest Tour de France finishes EVER \u{1F60D}\u2014 @cyclingontnt Dec 28, 2026",
-          previewImageUrl: "",
           videoUrl: ""
         },
         timestamp: "2026-12-28T10:37:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:34:00.000Z",
-      event: {
-        id: "livetrack-629800269561b9072a0e8a15",
-        league: "Pulse3",
-        sport: "Pulse3",
-        sourceLabel: "TheAthleticNFL",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "TheAthleticNFL"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-3-49",
-          tweetUrl: "https://x.com/TheAthleticNFL/status/2137497288062935339",
-          headline: "Mendoza completed 25 of his first 27 passes before finishing with 241 yards through the air. https://t.co/h3YaKwVop3\u2014 @TheAthleticNFL Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:34:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
       }
@@ -92978,131 +93667,13 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-16",
+          tweetId: "pulse-submenu-1-18",
           tweetUrl: "https://x.com/KalshiSports/status/2137496947208683776",
           headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Several clubs have made enquiries for Amad Diallo as a January option. \u{1F1E8}\u{1F1EE}Paris Saint-Germain, AC Milan and Atl\xE9tico have asked about his situation. \u{1F91D}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HanqI4GWMAAbO9Y.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/KalshiSports"
+          videoUrl: ""
         },
         timestamp: "2026-12-28T10:32:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:30:21.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-42",
-        headline: "NFL Wake-up Call: Week 16 exposes ugly AFC playoff race and contenders with issues",
-        url: "https://www.nytimes.com/athletic/7893477/2026/12/28/nfl-week-16-takeaways-winners-losers/",
-        publishedAt: "2026-12-28T10:30:21.000Z",
-        source: "Athletic"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:30:10.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-43",
-        headline: "The drastic change the Packers should consider (but would probably never make): Pick Six",
-        url: "https://www.nytimes.com/athletic/7893708/2026/12/28/packers-matt-lafleur-coach-nfl-week-16/",
-        publishedAt: "2026-12-28T10:30:10.000Z",
-        source: "Athletic"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:30:00.000Z",
-      event: {
-        id: "livetrack-571a989fa1580718018bbe7b",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "henrywinter",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "henrywinter"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-45",
-          tweetUrl: "https://x.com/henrywinter/status/2137496506944921816",
-          headline: "Some thoughts on Everton, David Moyes and the Friedkins. #EFC Column @FourFourTwo https://t.co/MYpEXnZsJn\u2014 @henrywinter Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:30:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:28:55.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-44",
-        headline: "NBA trade deadline: What all 30 teams need most, from help for Steph Curry to a Clippers rebuild",
-        url: "https://www.nytimes.com/athletic/7885965/2026/12/28/nba-trade-deadline-needs-2026-27/",
-        publishedAt: "2026-12-28T10:28:55.000Z",
-        source: "Athletic"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:26:00.000Z",
-      event: {
-        id: "livetrack-1e4f6022954c4a5218700bc8",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "cricbuzz",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "cricbuzz"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-41",
-          tweetUrl: "https://x.com/cricbuzz/status/2137495285626724397",
-          headline: "Cricbuzz: \u{1F440}\n\n\u{1F440}\u2014 @cricbuzz Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HanofygakAAbrT3.jpg",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:26:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:25:00.000Z",
-      event: {
-        id: "livetrack-c73819b5fbdefc0fc5d93517",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "AdamSchefter",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "AdamSchefter"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-46",
-          tweetUrl: "https://x.com/AdamSchefter/status/2137495100867416499",
-          headline: "Adam Schefter: There\u2019s a chance that the seven remaining playoff spots could all be wrapped up in Week 17. Since the playoffs expanded to 12 teams in 1990, there has never been a season where every playoff spot has been wrapped up before the final week of the season. The Bears will have a chance to clinch the NFC North next week and, if the Lions beat the Giants on Monday Night Football, the winner of the Detroit-Chicago game in Week 17 will clinch the division title. The Bengals can wrap up the AFC North with a win Thursday night against the Ravens \u2013 or losses later in the week by the Steelers and Browns. The Broncos can clinch the AFC West if the Chiefs lose at the Chargers on Saturday. Th\n\nThere\u2019s a chance that the seven remaining playoff spots could all be wrapped up in Week 17. Since the playoffs expanded to 12 teams in 1990, there has never been a season where every playoff spot has been wrapped up before the final week of the season.The Bears will have a chance to clinch the NFC North next week and, if the Lions beat the Giants on Monday Night Football, the winner of the Detroit-Chicago game in Week 17 will clinch the division title.The Bengals can wrap up the AFC North with a win Thursday night against the Ravens \u2013 or losses later in the week by the Steelers and Browns.The Broncos can clinch the AFC West if the Chiefs lose at the Chargers on Saturday. The Giants can secure their first NFC East title since 2011 with wins against the Lions on Monday Night and the Cowboys in Week 17, or one win and a Commanders loss Saturday night in Jacksonville.\u2014 @AdamSchefter Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:25:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
       }
@@ -93124,7 +93695,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-17",
+          tweetId: "pulse-submenu-1-19",
           tweetUrl: "https://x.com/usatodaysports/status/2137493793695838647",
           headline: "Duke added another statement win before Christmas, giving the Blue Devils another reason to get closer to the top of the top 25. https://t.co/EnB4VrrRZF\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93133,372 +93704,6 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         timestamp: "2026-12-28T10:20:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:20:00.000Z",
-      event: {
-        id: "livetrack-975aa6d7168c7e582967e722",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "cricbuzz",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "cricbuzz"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-42",
-          tweetUrl: "https://x.com/cricbuzz/status/2137493988592775371",
-          headline: "A for effort, though! Sonny Baker \u{1FAE1}\u2014 @cricbuzz Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:20:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:18:52.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-45",
-        headline: "\u201CNot Sure He Is the Long-Term Guy\u201D: CBS Analyst Questions Shedeur Sanders\u2019 Future as Browns QB1 After Back-to-Back Losses",
-        url: "https://sports.yahoo.com/nfl/articles/not-sure-long-term-guy-101852153.html",
-        publishedAt: "2026-12-28T10:18:52.000Z",
-        source: "Yahoo"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:12:00.000Z",
-      event: {
-        id: "livetrack-801c6de50675840dc546c8ed",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "BoxingNewsED",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "BoxingNewsED"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-43",
-          tweetUrl: "https://x.com/BoxingNewsED/status/2137491787056886175",
-          headline: "\u201CI\u2019m on screen twice for about two seconds each time,\u201D Woodhall once told Boxing News of his Snatch cameo. \u201CIt\u2019s in the fight scene at the end. You see me get hit, go down and get kicked around the floor. \u201CI remember going to the studios and there was a caravan with my name on the door. \u201CNext to it was what looked like a mobile home where Brad Pitt had been staying. He went the day before I got there. I was gutted.\u201D\u2014 @BoxingNewsED Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/Hanlc9XXQAAHK6Z.jpg",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:12:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:07:00.000Z",
-      event: {
-        id: "livetrack-ac206590f06a529a5ab3147d",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "cricbuzz",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "cricbuzz"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-44",
-          tweetUrl: "https://x.com/cricbuzz/status/2137490734483976496",
-          headline: "Cricbuzz: \u{1F44C}\n\n\u{1F44C}\u2014 @cricbuzz Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HankbuKbwAAoFJ0.jpg",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:07:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:07:00.000Z",
-      event: {
-        id: "livetrack-7513ccea4ce2efd331cdaaea",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "cricbuzz",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "cricbuzz"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-45",
-          tweetUrl: "https://x.com/cricbuzz/status/2137490511477059900",
-          headline: "\u{1F534} \u{1D5DC}\u{1D5E3}\u{1D5DF} \u{1D5FC}\u{1D604}\u{1D5FB}\u{1D5F2}\u{1D5FF}\u{1D600} \u{1D5F2}\u{1D606}\u{1D5F2} \u{1D5E5}\u{1D5F2}\u{1D5FB}\u{1D5F2}\u{1D5F4}\u{1D5EE}\u{1D5F1}\u{1D5F2}\u{1D600}\u{1F3CF} Six bidders remain in the race to acquire the BBL franchise.\u{1F30D} Groups from North America and Europe are also in contention.\u{1F440} Cricket Victoria says an IPL owner could emerge as the successful bidder\u2014 @cricbuzz Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HaniWSTbYAAgJh5.jpg",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:07:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:04:00.000Z",
-      event: {
-        id: "livetrack-dc12d3c4d1808fb32ef0ca2b",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "MatchroomBoxing",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "MatchroomBoxing"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-46",
-          tweetUrl: "https://x.com/MatchroomBoxing/status/2137489894713049093",
-          headline: "What a moment \u{1F62E}\u200D\u{1F4A8} @ConahWalker\u2014 @MatchroomBoxing Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:04:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:03:00.000Z",
-      event: {
-        id: "livetrack-e631f8526bfd36a0a53bcf0f",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "ICC",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "ICC"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-47",
-          tweetUrl: "https://x.com/ICC/status/2137489682460258799",
-          headline: "Tom Blundell spearheads New Zealand\u2019s determined batting display as they claim the lead on Day 3 of the #WTC27 contest in Melbourne \u{1F4AA} https://t.co/V1bWvGPKZk\u2014 @ICC Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:03:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:02:00.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-46",
-        headline: "States want to curb rapid sports betting. But they\u2019re hooked on the tax revenue.",
-        url: "https://www.nbcnews.com/news/us-news/sports-betting-prop-bets-gambling-addiction-sportsbooks-regulation-rcna615280",
-        publishedAt: "2026-12-28T10:02:00.000Z",
-        source: "Nbcnews"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T10:01:55.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-47",
-        headline: "Jerry Jones: Fans who think I should get a big-name coach might have a great idea",
-        url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jerry-jones-fans-who-think-i-should-get-a-big-name-coach-might-have-a-great-idea",
-        publishedAt: "2026-12-28T10:01:55.000Z",
-        source: "NBC"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:01:00.000Z",
-      event: {
-        id: "livetrack-65c0286bc15d21f0ca1dbf18",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "TheAthleticFC",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "TheAthleticFC"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-47",
-          tweetUrl: "https://x.com/TheAthleticFC/status/2137489108083642838",
-          headline: "The furore over Hull City\u2019s perfectly legitimate goal against Liverpool and a referee\u2019s clear application of the rules has been breathtaking.It has also exposed a shocking truth: footballers appear less knowledgeable about the laws of the game they play for a living than players in any other sport.\u{1F4DD} @Refsplaining\u2014 @TheAthleticFC Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HanOkojW4AASz8G.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC"
-        },
-        timestamp: "2026-12-28T10:01:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:01:00.000Z",
-      event: {
-        id: "livetrack-186c723c51b53f7b303219eb",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "EuropaLeague",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "EuropaLeague"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-48",
-          tweetUrl: "https://x.com/EuropaLeague/status/2137488981139116479",
-          headline: "Ronaldo in the 1998 final \u{1F1E7}\u{1F1F7} #UEL | @Inter\u2014 @EuropaLeague Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:01:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:00:00.000Z",
-      event: {
-        id: "livetrack-3e38c3f33d6458bb73d3d95e",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "goal",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "goal"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-48",
-          tweetUrl: "https://x.com/goal/status/2137488854890254540",
-          headline: "On this day in 2019, Luis Suarez went in goal during Diego Forlan\u2019s testimonial \u{1F9E4}\u{1F923}\u2014 @goal Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HaIwD5HW8AAmCkM.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/goal"
-        },
-        timestamp: "2026-12-28T10:00:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:00:00.000Z",
-      event: {
-        id: "livetrack-9dcbfbc8e1c30f7b374f06e5",
-        league: "Pulse2",
-        sport: "Pulse2",
-        sourceLabel: "OneFootball",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "OneFootball"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-2-49",
-          tweetUrl: "https://x.com/OneFootball/status/2137488840638038331",
-          headline: "Gianluigi Donnarumma is currently struggling at Man City and is considering a move away from the club, with @tuttosport suggesting Inter are ready to make a move for the goalkeeper \u{1F440}\u{1F5DE}\uFE0FDonnarumma started his career at Inter\u2019s arch-rivals Milan, making 251 appearances and captaining the side several times before leaving on a free in 2021 \u{1F44B}\u2014 @OneFootball Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HanixCoXkAAru16.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/OneFootball"
-        },
-        timestamp: "2026-12-28T10:00:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T10:00:00.000Z",
-      event: {
-        id: "livetrack-7eb932882c0896425eca0efc",
-        league: "Pulse4",
-        sport: "Pulse4",
-        sourceLabel: "Womens6Nations",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "Womens6Nations"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-4-49",
-          tweetUrl: "https://x.com/Womens6Nations/status/2137488807838556564",
-          headline: "Guinness Women's Six Nations: \u{1F525}\u{1F525} from the Italians \u{1F929} Watch the best tries from Italy in 2026 here \u27A1\uFE0F #GuinnessW6N\n\n\u{1F525}\u{1F525} from the Italians \u{1F929}Watch the best tries from Italy in 2026 here\u27A1\uFE0F https://t.co/U4t4Iy29Yz #GuinnessW6N\u2014 @Womens6Nations Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T10:00:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T09:53:56.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-48",
-        headline: "\u201CPlayed His Game 7 Already\u201D, \u201CWon His Championship\u201D \u2013 NBA Fans Diss LeBron James For Playing Lakers on Christmas But Resting Alternate Games",
-        url: "https://sports.yahoo.com/nba/articles/played-game-7-already-won-095356450.html",
-        publishedAt: "2026-12-28T09:53:56.000Z",
-        source: "Yahoo"
-      }
-    },
-    {
-      kind: "newswire",
-      occurredAt: "2026-12-28T09:16:03.000Z",
-      story: {
-        id: "newswire-published-_YQJFO8TR3FiyO9s4-49",
-        headline: "\u201CWorst Player in the League,\u201D \u201CCut Him\u201D: NFL Fans React to Xavier Worthy Dropping Deep Ball From Patrick Mahomes in Chiefs vs. 49ers",
-        url: "https://sports.yahoo.com/nfl/articles/worst-player-league-cut-him-091603438.html",
-        publishedAt: "2026-12-28T09:16:03.000Z",
-        source: "Yahoo"
       }
     },
     {
@@ -93518,7 +93723,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-18",
+          tweetId: "pulse-submenu-1-20",
           tweetUrl: "https://x.com/SkySportsNews/status/2137477140580860365",
           headline: "BREAKING: Jack Leach has been added to the England squad ahead of third Test against South Africa\u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026",
           previewImageUrl: "",
@@ -93546,7 +93751,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-19",
+          tweetId: "pulse-submenu-1-21",
           tweetUrl: "https://x.com/BBCSport/status/2137474369018581196",
           headline: "RT @BBCMOTD: Should Arsenal be concerned with their recent form? \u{1F62C}\u2014 @BBCSport Dec 28, 2026",
           previewImageUrl: "",
@@ -93574,7 +93779,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-20",
+          tweetId: "pulse-submenu-1-22",
           tweetUrl: "https://x.com/BBCSport/status/2137474230761521196",
           headline: "RT @BBCMOTD: Have Man Utd found the right centre-back partnership? \u{1F914}\u2014 @BBCSport Dec 28, 2026",
           previewImageUrl: "",
@@ -93602,7 +93807,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-21",
+          tweetId: "pulse-submenu-1-23",
           tweetUrl: "https://x.com/usatodaysports/status/2137453523604242815",
           headline: "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts. https://t.co/sMpLgeVTjU\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93630,7 +93835,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-22",
+          tweetId: "pulse-submenu-1-24",
           tweetUrl: "https://x.com/SkySportsNews/status/2137450284498424204",
           headline: `On today's #SkySportsFC\u{1F3C6} Is victory against Nottingham Forest the turning point for Manchester United?\u{1F91D} Keane: "Rashford has a great chance of being a hero". Will he be United's hero?\u{1F440} No clean sheets in nine games - do Arsenal have a defensive problem?\u{1F534} Ian Wright calls for January additions to Arsenal's forward line. Who should they target?\u2049\uFE0F Does Joao Pedro return make Chelsea favourites for Champions League spot?\u{1F92B} Wesley Fofana booed when he came on - how do you deal with that as a player?\u{1F9E4} Should Enzo Maresca drop Gianluigi Donnarumma after Newcastle mistake?Get Involved:\u2014 @SkySportsNews Dec 28, 2026`,
           previewImageUrl: "https://pbs.twimg.com/media/Ham_pcvWUAAFTrF.jpg",
@@ -93658,7 +93863,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-23",
+          tweetId: "pulse-submenu-1-25",
           tweetUrl: "https://x.com/usatodaysports/status/2137448492016533984",
           headline: "As the 2026 NFL regular season marches toward its conclusion, it feels like the league has entered an era more infused with mediocrity than parity. https://t.co/HOgkgbrR7P\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93686,7 +93891,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-24",
+          tweetId: "pulse-submenu-1-26",
           tweetUrl: "https://x.com/usatodaysports/status/2137443480393719996",
           headline: "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season. https://t.co/JpqfeBUoJ8\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93714,7 +93919,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-25",
+          tweetId: "pulse-submenu-1-27",
           tweetUrl: "https://x.com/usatodaysports/status/2137438417927446591",
           headline: "USA TODAY Sports' Madison Tenenbaum reacts to NFL Week 16, including the Chiefs' win over the 49ers and the latest playoff scenarios. https://t.co/bdAvHEcPwv\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93742,7 +93947,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-26",
+          tweetId: "pulse-submenu-1-28",
           tweetUrl: "https://x.com/YahooSports/status/2137433997265322416",
           headline: "Austin Reaves put on a SHOW in the Lakers\u2019 110-98 bounce-back win vs. Grizzlies\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/Hamw5F3WYAAq43V.jpg",
@@ -93771,7 +93976,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-27",
+          tweetId: "pulse-submenu-1-29",
           tweetUrl: "https://x.com/usatodaysports/status/2137433385966481864",
           headline: "The Cowboys lost CeeDee Lamb to an apparent injury at the end of his team's loss to the Jaguars. Here's what to know about his injury. https://t.co/Kvnk8xIH48\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93799,7 +94004,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-28",
+          tweetId: "pulse-submenu-1-30",
           tweetUrl: "https://x.com/YahooSports/status/2137431396604121238",
           headline: "Jerry Jones reflects on the Cowboys\u2019 offseason changes not living up to standards.\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "",
@@ -93842,7 +94047,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-29",
+          tweetId: "pulse-submenu-1-31",
           tweetUrl: "https://x.com/usatodaysports/status/2137428396577640476",
           headline: "The Golden State Warriors' Steph Curry suffered a hyperextended knee against the Minnesota Timberwolves. Here's what happened. https://t.co/S7g6bTSVPu\u2014 @usatodaysports Dec 28, 2026",
           previewImageUrl: "",
@@ -93870,7 +94075,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-30",
+          tweetId: "pulse-submenu-1-32",
           tweetUrl: "https://x.com/YahooSports/status/2137426502442426852",
           headline: "Dak Prescott is all-in on keeping George Pickens long-term\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "https://pbs.twimg.com/media/HamqEsBXIAA2p6o.jpg",
@@ -93926,7 +94131,7 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-31",
+          tweetId: "pulse-submenu-1-33",
           tweetUrl: "https://x.com/YahooSports/status/2137424697323327686",
           headline: "\u201CThere won\u2019t be any changes here before the end of the season.\u201DJerry Jones spoke on coaching changes in Dallas after the loss to Jacksonville.\u2014 @YahooSports Dec 28, 2026",
           previewImageUrl: "",
@@ -93968,197 +94173,13 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
         },
         embed: {
           provider: "article",
-          tweetId: "pulse-submenu-1-32",
+          tweetId: "pulse-submenu-1-34",
           tweetUrl: "https://x.com/usatodaysports/status/2137423322363130133",
           headline: 'The Toronto Maple Leafs announced that head coach Jim Hiller "has been relieved of his duties," with Gerard Gallant tabbed as interim coach. https://t.co/vbsMP5Hs7R\u2014 @usatodaysports Dec 28, 2026',
           previewImageUrl: "",
           videoUrl: ""
         },
         timestamp: "2026-12-28T05:40:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "clip",
-      occurredAt: "2026-12-28T05:34:53.000Z",
-      clip: {
-        id: "Tck7i5VAN8Q",
-        title: "'We scrapped out the dub today and it showed' - Bhayshul Tuten on Jags' comeback win | SC with SVP",
-        thumbnail: "https://i1.ytimg.com/vi/Tck7i5VAN8Q/hqdefault.jpg",
-        publishedAt: "2026-12-28T05:34:53+00:00",
-        source: "ESPN",
-        videoUrl: "https://www.youtube.com/shorts/Tck7i5VAN8Q",
-        descriptionSnippet: "Jacksonville Jaguars running back Bhayshul Tuten joins Scott Van Pelt on SportsCenter to discuss beating the Cowboys in Dallas, Ameer Abdullah's play, the key to Jacksonville's offense amid injuries and what to expect heading into the playoffs.\n\n\u2714\uFE0F Subscribe to ESPN Unlimited: ht",
-        hasShortsPath: true
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:23:00.000Z",
-      event: {
-        id: "livetrack-13a60a0ef0c96a91bb2339ff",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "YahooSports",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "YahooSports"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-33",
-          tweetUrl: "https://x.com/YahooSports/status/2137419222712033662",
-          headline: "Cowboys HC Brian Schottenheimer said WR CeeDee Lamb is in concussion protocol.Lamb was injured in the final minutes of Dallas\u2019 loss vs. Jacksonville.\u2014 @YahooSports Dec 28, 2026",
-          previewImageUrl: "https://pbs.twimg.com/media/HamjdKSXUAAiwib.jpg",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/YahooSports"
-        },
-        timestamp: "2026-12-28T05:23:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:20:00.000Z",
-      event: {
-        id: "livetrack-848886e40ab8dce71be3e3f4",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "usatodaysports",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "usatodaysports"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-34",
-          tweetUrl: "https://x.com/usatodaysports/status/2137418381598884036",
-          headline: "49ers' Keenan Allen didn't hold back in criticizing NFL officiating, and coach Kyle Shanahan agreed with his complaints following the loss to the Chiefs. https://t.co/EEFTbzq9G1\u2014 @usatodaysports Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T05:20:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:16:00.000Z",
-      event: {
-        id: "livetrack-67e18c267b3fd75cd3b606c2",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "YahooSports",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "YahooSports"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-35",
-          tweetUrl: "https://x.com/YahooSports/status/2137417367592268080",
-          headline: "Dak Prescott\u2019s three-touchdown evening was not enough for the Cowboys at home.\u2014 @YahooSports Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: "",
-          authorProfileImageUrl: "https://unavatar.io/x/YahooSports"
-        },
-        timestamp: "2026-12-28T05:16:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:13:00.000Z",
-      event: {
-        id: "livetrack-df5c0c910eda76373c1b93ca",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "TheAthletic",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "TheAthletic"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-36",
-          tweetUrl: "https://x.com/TheAthletic/status/2137416579776135532",
-          headline: "RT @jonmachota: Jerry Jones knows the Dallas Cowboys need to make changes, but he won\u2019t get into anything about coaching changes right now\u2014 @TheAthletic Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T05:13:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:13:00.000Z",
-      event: {
-        id: "livetrack-6d5626cfcfd3068a1375a437",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "TheAthletic",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "TheAthletic"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-37",
-          tweetUrl: "https://x.com/TheAthletic/status/2137416536168259890",
-          headline: "RT @TA_FootballShow: \u201CIt felt enormous.\u201D @robertmays, @davehelman_ and Derrik Klassen break down how much the San Francisco 49ers offense felt Mike Evans\u2019 absence.\u2014 @TheAthletic Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T05:13:00.000Z",
-        sortOrder: 0,
-        momentTier: "feed"
-      }
-    },
-    {
-      kind: "social",
-      occurredAt: "2026-12-28T05:05:00.000Z",
-      event: {
-        id: "livetrack-c5b6edc419af8375998b34ba",
-        league: "Pulse1",
-        sport: "Pulse1",
-        sourceLabel: "usatodaysports",
-        gameState: {
-          awayTeam: "",
-          awayScore: 0,
-          homeTeam: "",
-          homeScore: 0,
-          phase: "usatodaysports"
-        },
-        embed: {
-          provider: "article",
-          tweetId: "pulse-submenu-1-38",
-          tweetUrl: "https://x.com/usatodaysports/status/2137414603684430192",
-          headline: "Week 16 is done, and Week 17 is quickly approaching. Who are some of the top waiver targets for championship week of the fantasy football playoffs? https://t.co/D0nMSlpCS1\u2014 @usatodaysports Dec 28, 2026",
-          previewImageUrl: "",
-          videoUrl: ""
-        },
-        timestamp: "2026-12-28T05:05:00.000Z",
         sortOrder: 0,
         momentTier: "feed"
       }
@@ -94170,9 +94191,9 @@ GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him eno
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-timeline-social.json
-var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:15:20.363Z", events: [{ id: "livetrack-39cc936959a97e493d0616cc", league: "Pulse3", sport: "Pulse3", sourceLabel: "MV33Racing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MV33Racing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/MV33Racing/status/2137535940239220794", headline: `MV33Racing\u{1F3CE}: GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him enough." Mansell shared the track with Max at Portim\xE3o in GTWC Europe earlier this year. "Yeah man. I think we as drivers don't appreciate enough how cool that is. When you're there, it's very important that you don't start acting like a fan. That is a distraction, because you're going to try to race against him. Whether you're good enough to keep up with him on the track, or whether you're faster or slower, you just can't think: Oh my god, that's Max!" "Don't get me wrong. When I first saw him on the entry list, I also thought: Phew, that's going to be pretty tough." "After the weekend, you come back
+var presentation_timeline_social_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:41:24.665Z", events: [{ id: "livetrack-4819593cfa51f77e64deb438", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/TheAthleticFC/status/2137541829251715353", headline: "Joao Pedro is finding the net, on average, every 77 minutes this season, and his eight goals have come from just 21 shots.But focusing solely on the numbers shows only part of the picture of what makes Joao Pedro such a special striker.\u{1F4DD} @liam_twomey \u{1F517}\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoGyVKXUAAdFLK.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T13:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b70fe524cb1ce1c819e0260", league: "Pulse3", sport: "Pulse3", sourceLabel: "ESPNNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ESPNNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-0", tweetUrl: "https://x.com/ESPNNFL/status/2137541435263955307", headline: 'RT @GetUpESPN: \u201CFor the past 30-to-40 years, I feel like the Steelers have had one of the most admired and respected cultures in all of NFL history. Mike McCarthy, under his leadership, has decimated it than less than a year."\u2014 @Foxworth24 on the state of the Steelers \u2B07\uFE0F\u2014 @ESPNNFL Dec 28, 2026', previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/ESPNNFL" }, timestamp: "2026-12-28T13:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-86641366ef7df16946660181", league: "Pulse3", sport: "Pulse3", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-3-1", tweetUrl: "https://x.com/EuropaLeague/status/2137541192275394699", headline: "RT @UEFA: \u{1F389} \u2019Tis the season to celebrate!\u{1F3C6} Our 2026 European club competition winners show us how it\u2019s done!\u2014 @EuropaLeague Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:28:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e1830ec6a64cfa39e943d6a2", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/RapSheet/status/2137540085247512947", headline: "From @GMFB (in-studio!): The latest on #Bears RB Kyle Monangai and #Packers LB Zaire Franklin after a few days of discussions.\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/RapSheet" }, timestamp: "2026-12-28T13:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a7a5a944ad4eb35daec60d2e", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsGolazo", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsGolazo" }, embed: { provider: "article", tweetId: "pulse-submenu-3-2", tweetUrl: "https://x.com/CBSSportsGolazo/status/2137540132014014966", headline: "How important is Marcus Rashford to this Man United side? \u{1F914} @T_Deeney, @MikeLahoud and @GeoffShreeves discuss his role on this current Manchester United roster \u{1F534}\u2014 @CBSSportsGolazo Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-be1c590607be2e3380919661", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-3", tweetUrl: "https://x.com/tntsports/status/2137539514977358067", headline: "Her FIRST giant slalom win! \u{1F929} Zrinka Ljutic battles past challenging conditions to take a sensational victory in Gosau! \u26F7\uFE0F\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68eb0cb3040a916e501245b3", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/FabrizioRomano/status/2137539105156223227", headline: "\u{1F6A8}\u{1F987} Ilias Akhomach to Valencia, here we go! Deal in place with Villarreal for the Moroccan winger.Fee around \u20AC4m and medical tests booked on Tuesday in Valencia.Contract until June 2031. \u{1F1F2}\u{1F1E6}\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoQemvXAAIrKf_.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T13:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f6f917cd1b88064060413efa", league: "Pulse3", sport: "Pulse3", sourceLabel: "CBSSportsGolazo", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CBSSportsGolazo" }, embed: { provider: "article", tweetId: "pulse-submenu-3-4", tweetUrl: "https://x.com/CBSSportsGolazo/status/2137538812167237801", headline: "Manchester United are out of the relegation zone \u{1F4C8}Mauricio Pochettino reflects on his squad\u2019s win against Nottingham Forest in the Premier League \u{1F44F}\u2014 @CBSSportsGolazo Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-409653918538e5581151c73a", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/cricbuzz/status/2137538948767666447", headline: "\u{1F6A8} SQUAD ANNOUNCEMENT \u{1F6A8}South Africa\u{1F1FF}\u{1F1E6} have named a full-strength ODI squad for the three-match series against England\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoQEgpbYAA3H87.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T13:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-739aec078777134b67759e11", league: "Pulse2", sport: "Pulse2", sourceLabel: "WTA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "WTA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/WTA/status/2137538726154613076", headline: "Ready for action \u{1F44A}We're just days away from kicking off the 2027 season! The Australian Swing awaits \u{1F64C} #WTA\u2014 @WTA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f9593ef3bde5276fac65c3fd", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/YahooSports/status/2137538248213667886", headline: "Mike Vrabel wasn\u2019t thrilled about reports claiming that Pats QB Drake Maye was returning to practice this week.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoPtVwXgAA3JgN.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T13:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b5073d67ba1dafe905b2d7fc", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/DAZNBoxing/status/2137537932693303775", headline: "The top boxing prospects of the year! The final FIVE \u{1F94A}\u{1F4CA}Watch the FULL video on our official DAZN Boxing YouTube channel! \u25B6\uFE0F #BestOf2026\u2014 @DAZNBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5a91d56b47522a22d97272e0", league: "Pulse3", sport: "Pulse3", sourceLabel: "MMAJunkie", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MMAJunkie" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/MMAJunkie/status/2137537927194243518", headline: "UFC 336: Carlos Prates, Michael Morales full fight marathon https://t.co/YDtoKKImUo\u2014 @MMAJunkie Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:15:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-54fca74931f9e81e93c36f1c", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/SkySportsPL/status/2137537647144784225", headline: "Listen to the FULL podcast here: \u{1F399}\uFE0F https://t.co/4r6qQ2GU9e\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fdc1bdc2aa9e86f6ed6ff450", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/RapSheet/status/2137537332270322040", headline: "RT @nflnetwork: \u201CWe\u2019re going to have to go back to the drawing board in a lot of ways.\u201DJerry Jones on the changes the Cowboys made this offseason not working.\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/RapSheet" }, timestamp: "2026-12-28T13:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d75ada2c442c8cf7dd5e7abc", league: "Pulse2", sport: "Pulse2", sourceLabel: "PierreVLeBrun", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "PierreVLeBrun" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/PierreVLeBrun/status/2137537309763637695", headline: "I spoke with Gerard Gallant earlier this season about Gavin McKenna\u2019s ice time and the similarities to when Gallant coached a young Lafreniere in NY. Pertinent comments especially now \u2935\uFE0F https://t.co/pq9gcFgrdT\u2014 @PierreVLeBrun Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cc9d17434653bdbdc7a8b6de", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/SkySportsPL/status/2137537539648950367", headline: `"If you go down holding your face when you've been pushed in the chest, let's stick a red card on it" \u{1F7E5}Gary Neville thinks things need to be done to decrease the number of times players go down \u{1F399}\uFE0F\u2014 @SkySportsPL Dec 28, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9c7160cfee61b3882ecf9932", league: "Pulse1", sport: "Pulse1", sourceLabel: "sportingnews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sportingnews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/sportingnews/status/2137537229320798645", headline: "Ranking Dolphins' six best options for No. 1 pick in 2027 NFL Draft, from Jeremiah Smith to Lamar Jackson trade https://t.co/vFiovzj4tY\u2014 @sportingnews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f910b6d9bc3397a784916de1", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/RapSheet/status/2137537050824036507", headline: "Ian Rapoport: Headlines: -- #Jets keep receipts -- #Dolphins nearly secured No. 1 -- Drew Allar is now up for the #Steelers -- The #Chiefs are back?\n\nHeadlines:-- #Jets keep receipts https://t.co/2vIprYceJy-- #Dolphins nearly secured No. 1 https://t.co/Dx2AeXOwpG-- Drew Allar is now up for the #Steelers https://t.co/iV7nyKKxOn-- The #Chiefs are back? https://t.co/8U9ubAzYfB\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/RapSheet" }, timestamp: "2026-12-28T13:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8af4d29d30d70844b3746ad8", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/goal/status/2137537002497290486", headline: "On this day in 2019, Luis Suarez went in goal during Diego Forlan\u2019s testimonial \u{1F9E4}\u{1F923}\u2014 @goal Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoOkaOaUAAI6C2.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:11:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2b66bbc0baf55be77b3035b9", league: "Pulse3", sport: "Pulse3", sourceLabel: "RotoWire", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RotoWire" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/RotoWire/status/2137536597583118760", headline: "Injuries to monitor ahead of the fantasy football championships(via @SportMDAnalysis)\u2014 @RotoWire Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoOM-tXQAAHxQW.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:10:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d39daec5a2fa9bb969fcc09d", league: "Pulse4", sport: "Pulse4", sourceLabel: "janufooty", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "janufooty" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/janufooty/status/2137536338983530777", headline: "RT @DataMB_: \u{1F1EA}\u{1F1FA} Top 5 League Full-backs : Dribbles per 100 touches\u{1F947} \xC1. P\xE9rez (Alav\xE9s, 24) \u2014 18.65\u{1F948} Alessio Cacciamani (Torino, 19) \u2014 18.56\u{1F949} Andr\xE9s Garc\xEDa (Getafe, 23) \u2014 15.45\u{1F3C5} S. Chukwueze (Milan, 27) \u2014 15.33\u{1F3C5} Diego Moreira (Milan, 22) \u2014 14.54\u{1F4CA} Free trial:\u2014 @janufooty Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoJpC3WwAApA1k.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-39cc936959a97e493d0616cc", league: "Pulse3", sport: "Pulse3", sourceLabel: "MV33Racing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MV33Racing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-10", tweetUrl: "https://x.com/MV33Racing/status/2137535940239220794", headline: `MV33Racing\u{1F3CE}: GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him enough." Mansell shared the track with Max at Portim\xE3o in GTWC Europe earlier this year. "Yeah man. I think we as drivers don't appreciate enough how cool that is. When you're there, it's very important that you don't start acting like a fan. That is a distraction, because you're going to try to race against him. Whether you're good enough to keep up with him on the track, or whether you're faster or slower, you just can't think: Oh my god, that's Max!" "Don't get me wrong. When I first saw him on the entry list, I also thought: Phew, that's going to be pretty tough." "After the weekend, you come back
 
-GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him enough."Mansell shared the track with Max at Portim\xE3o in GTWC Europe earlier this year."Yeah man. I think we as drivers don't appreciate enough how cool that is. When you're there, it's very important that you don't start acting like a fan. That is a distraction, because you're going to try to race against him. Whether you're good enough to keep up with him on the track, or whether you're faster or slower, you just can't think: Oh my god, that's Max!""Don't get me wrong. When I first saw him on the entry list, I also thought: Phew, that's going to be pretty tough.""After the weekend, you come back to your senses a bit. Then you say: Yes, I raced against Max Verstappen. That was bizarre.""Unfortunately, as drivers, we can never enjoy this as much as the fans. I have friends who are huge Verstappen fans, and I think: That's cool."[RN365]\u2014 @MV33Racing Dec 28, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-22c41c864b8b4225f1f27d18", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-0", tweetUrl: "https://x.com/awfulannouncing/status/2137535301736169614", headline: "Shannon Sharpe mocks NFL for considering more rules to protect QBs while expanding schedule https://t.co/jWhncmPMm5\u2014 @awfulannouncing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fcfcefcff266760c890bd22b", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-1", tweetUrl: "https://x.com/TheAthleticFC/status/2137534280582545689", headline: "Welcome to The Athletic\u2019s Premier League performance table \u2014 where only your last game matters.The highlights from gameweek 17 included Brighton ripping Fulham apart, Nicolas Jackson and Johan Manzambi producing the goods again for Aston Villa, and an injury-depleted Sunderland destroying Everton away from home.Is Joao Pedro back? He certainly looked great for Chelsea, scoring a hat-trick against Coventry before going off with another knock. @SebSB ranks the 20 Premier League clubs based purely on their latest performance \u2014 from best to worst.\u{1F517}\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHFrAWoAAaVmX.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b396c235579572c55f58a81", league: "Pulse1", sport: "Pulse1", sourceLabel: "espn", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "espn" }, embed: { provider: "article", tweetId: "pulse-submenu-1-0", tweetUrl: "https://x.com/espn/status/2137534032426528938", headline: "New York vs. Detroit in primetime \u{1F440}Watch Giants-Lions at 8 ET on ABC, ESPN and the ESPN App \u{1F37F}\u2014 @espn Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamWIhyXgAE7ULy.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/espn" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd9f72079a5b996f46349100", league: "Pulse2", sport: "Pulse2", sourceLabel: "MotoGP", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MotoGP" }, embed: { provider: "article", tweetId: "pulse-submenu-2-2", tweetUrl: "https://x.com/MotoGP/status/2137534133379248162", headline: "When the title is on the line, one must use a little bit of mind games \u{1F9E0} #IndonesianGP \u{1F1EE}\u{1F1E9} | #SeasonRecap\u2014 @MotoGP Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-efc80cf5d31dde0ab39bc7a4", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-3", tweetUrl: "https://x.com/premierleague/status/2137534048708784309", headline: "Premier League: It's time to pick the weekend's star performer \u2B50\uFE0F Vote NOW \u{1F5F3}\uFE0F\n\nIt's time to pick the weekend's star performer \u2B50\uFE0FVote NOW \u{1F5F3}\uFE0F https://t.co/c6tJ4sWz5G\u2014 @premierleague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHgSfWoAAC8Zk.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/premierleague" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f477cc1079c2c3be209570fd", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-4", tweetUrl: "https://x.com/NBA/status/2137534048205472000", headline: "Jamal Murray was HOOPIN' in Denver's 4th consecutive win \u{1F525}38 PTS | 4 REB | 2 STL | 4 3PM\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875b75c87669236a401514bf", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-5", tweetUrl: "https://x.com/OneFootball/status/2137534046813266134", headline: "Johan Manzambi is enjoying life in his debut season in the Premier League \u{1F60D}\u{1F3AF}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han4wlDXEAAqqIT.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OneFootball" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c6f1500f5bd4f9756f0e6da", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-2-6", tweetUrl: "https://x.com/GolfDigest/status/2137534033081106572", headline: "Public courses can be more like private clubs in this very important way\u2014and it has nothing to do with clubhouses, service, or amenities. https://t.co/Cw4I9yi2nW\u2014 @GolfDigest Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d3e37fb37923dd5ee2c829c3", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-6", tweetUrl: "https://x.com/tntsports/status/2137533739169108227", headline: "Marco Odermatt had to fight to get revenge on Bormio's downhill slope \u{1F624}\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d560f0c36c6cd7848bcd5820", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-0", tweetUrl: "https://x.com/spfl/status/2137533706990752001", headline: "Boxing Day belters and a derby decider \u{1F62E}\u200D\u{1F4A8}Pick YOUR @WilliamHill SPFL Goal of the Week \u{1FAF5}\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-859ca18e9d7b1cd0c20ad174", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-1", tweetUrl: "https://x.com/spfl/status/2137533713357709618", headline: "SPFL: \u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\n\n\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9438fa10c0a61ad88fb5d950", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-8", tweetUrl: "https://x.com/FabrizioRomano/status/2137532701259530372", headline: "\u26AA\uFE0F\u26A0\uFE0F Ra\xFAl Asencio on Endrick\u2019s future:\u201CIf Mourinho asks you to stay, you can\u2019t ignore him. He\u2019s the number one\u201D.\u201CI\u2019d listen to Mourinho.\u201D\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoKqTmWsAEawEq.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-187878f7c5eabd3fa6ce2c43", league: "Pulse3", sport: "Pulse3", sourceLabel: "mmamania", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mmamania" }, embed: { provider: "article", tweetId: "pulse-submenu-3-7", tweetUrl: "https://x.com/mmamania/status/2137531764759572676", headline: "Conor McGregor shares rehab update and comeback goals: \u2018Scan coming this week\u2019 https://t.co/j6jr7U14lD\u2014 @mmamania Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-686c65e9565d5d0dd70a97e1", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-8", tweetUrl: "https://x.com/TheAthleticNFL/status/2137531512572838074", headline: "The Steelers, Patriots and Browns are in the mix for postseason berths. They aren't playing like it. https://t.co/3hA0qn0Rla\u2014 @TheAthleticNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a65bff3c39a52b9fd9839648", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-9", tweetUrl: "https://x.com/FabrizioRomano/status/2137531444637635040", headline: "Fabrizio Romano: \u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro. \u{1F4DD} @Time2playItalia\n\n\u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro.\u{1F4DD} @Time2playItalia https://t.co/btUPf7kwkE\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-613bcd65774d94c4633140d1", league: "Pulse2", sport: "Pulse2", sourceLabel: "OptaJoe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OptaJoe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/OptaJoe/status/2137530920727093352", headline: "19 - Bruno Fernandes has assisted 19 Premier League goals in 2026, the most by a player from Europe's big-five leagues in a year since Lionel Messi assisted 20 goals in 2022.Inventive.\u2014 @OptaJoe Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoIoREWgAAzjCH.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OptaJoe" }, timestamp: "2026-12-28T12:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c12fa1d454746b1a27061a8", league: "Pulse2", sport: "Pulse2", sourceLabel: "Buster_ESPN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Buster_ESPN" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/Buster_ESPN/status/2137530588357935428", headline: "One stat that will make or break 2027 for all 15 AL teams. Here are the numbers that could define your favorite American League squad in the new year. https://t.co/cqfEclCCdb\u2014 @Buster_ESPN Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-be38c796ac454a49eeaba177", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-9", tweetUrl: "https://x.com/CFBAlerts_/status/2137530302956466638", headline: "A first-round CFP bye is 1\u20137 in the quarterfinals \u{1F633} Would YOU take the bye?\u2014 @CFBAlerts_ Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2e979d90b6d1577027fe2f26", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-3", tweetUrl: "https://x.com/Ligue1_ENG/status/2137530154012279149", headline: "Ligue 1 returns this week! \u2764\uFE0F\u200D\u{1F525}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-92abf2bdc8b0462378a0a1ee", league: "Pulse2", sport: "Pulse2", sourceLabel: "autosport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "autosport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/autosport/status/2137529507745812903", headline: "Autosport: There's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1} \u{1F5F3}\uFE0F\n\nThere's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1}\u{1F5F3}\uFE0F https://t.co/AlfN3jX2qu\u2014 @autosport Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHmxYW4AAs56J.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-17baabb3fa135d5f105385e9", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-4", tweetUrl: "https://x.com/cricbuzz/status/2137529324433723657", headline: "@virendersehwag @DineshKarthik @bhogleharsha @MichaelVaughan @ImZaheer @7polly7 @ajinkyarahane88 @RayuduAmbati @MohammadKaif @joybhattacharj @gauravkapur @tiwarymanoj @imohitsharma18 @kartikmurali @rohangava9 @sthalekar93, @SaiyamiKher, @mmbangwa, @manishbatavia, Tanya Purohit & Simon Doull\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-40ba4dfdb2c83e9a084ca837", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-5", tweetUrl: "https://x.com/cricbuzz/status/2137528487116476507", headline: "@virendersehwag, @DineshKarthik, @bhogleharsha, @MichaelVaughan, @ImZaheer, @7polly7, @ajinkyarahane88, @RayuduAmbati, @MohammadKaif, @joybhattacharj, @gauravkapur, @tiwarymanoj, @imohitsharma18, @kartikmurali, @rohangava9\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a928b7401540a43613071e5e", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-1", tweetUrl: "https://x.com/YahooSports/status/2137528049771934057", headline: "How did the Chiefs shut down the 49ers\u2019 high-powered offense? @HaydenWinks and @Nate_Tice react to Kansas City handing San Francisco their second loss of the season on Sunday.(via Football 301)\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-084a2e9725d88a7ce85b237d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/SBNation/status/2137527990238232909", headline: "NFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/zTi71BUwPW\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89244134acd38fa86d5c4ba6", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-12", tweetUrl: "https://x.com/tntsports/status/2137527501060518136", headline: "Marco Odermatt makes history in Bormio! \u{1F525}The Swiss skiing superstar becomes just the third man to record 10+ World Cup victories in three disciplines \u{1F1E8}\u{1F1ED}\u26F7\uFE0F\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7b40cd02d42060c3fca4c2fa", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-13", tweetUrl: "https://x.com/TheAthleticNBA/status/2137526983223579133", headline: "\u201COur job is to get him open,\u201D Joel Embiid said of Tyrese Maxey after the latter scored a season-high 39 points against the Clippers. https://t.co/v5WX5l7UkX\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a003fac5a98cc0f681bf2966", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-14", tweetUrl: "https://x.com/TheAthleticCFB/status/2137526983072608602", headline: "Seasons will be defined, and legacies will be shaped by how some of these QBs play over the next three rounds. https://t.co/8ffGWrL2nz\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76a0e6b180db43d1d1b6f863", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/SBNation/status/2137526731557019922", headline: "The AFC North has become bizarro world https://t.co/t2orcJAPdC\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2131c66aab911d53d79e0ba7", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-15", tweetUrl: "https://x.com/SBNationNFL/status/2137526731766722978", headline: "SB Nation NFL \u{1F3C8}: The AFC North has become bizarro world\n\nThe AFC North has become bizarro world https://t.co/Rwceli8Quf\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0ec4646091f809357c820dc6", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/SBNationNFL/status/2137526731666006108", headline: "SB Nation NFL \u{1F3C8}: NFL draft order: Dolphins inch closer to clinching No. 1 pick\n\nNFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/HWhsmAJVP4\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ea26db7b825f0d241ace39c6", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/KalshiSports/status/2137526520067334431", headline: "\u{1F6A8} BREAKING! \u{1F37F}Real Madrid are WAITING to see what punishment Manchester City could face before deciding their next transfer moves. \u26AA\uFE0FThey are MONITORING Erling Haaland's situation VERY closely. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @diarioas\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoE2SsXQAAz1Fq.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/KalshiSports" }, timestamp: "2026-12-28T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a566679b11e0769c39a06bd5", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-7", tweetUrl: "https://x.com/cricbuzz/status/2137526484659298654", headline: "Indian cricket's 2026 report card \u{1F6A8}Good \u2705 or Bad \u2049\uFE0F\u{1F631} @bhogleharsha, @RayuduAmbati & @gauravkapur share their views, on Cricbuzz Live #INDvSL\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c441c71c6a0fb9d73476658", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/cricbuzz/status/2137526185768960391", headline: "1.36 BILLION views \u{1F600}That's how much cricket you watched with us in 2026 \u2764\uFE0FThank you! 2027 promises to be Bigger & Better \u{1F3CF}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoEmhbawAApadh.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:28:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-30adc3724f5a5d7f235969d2", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/Motorsport/status/2137525452730241472", headline: "Build your F1 lineup. \u{1F4DD}\u2014 @Motorsport Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoEEbmWcAAWrJS.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/Motorsport" }, timestamp: "2026-12-28T12:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0a152afb72ded86657b4957a", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-9", tweetUrl: "https://x.com/Conf_League/status/2137525331594785165", headline: "RT @UEFA: \u{1F389} \u2019Tis the season to celebrate!\u{1F3C6} Our 2026 European club competition winners show us how it\u2019s done!\u2014 @Conf_League Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-080d3c98ebd9521598039700", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/AdamSchefter/status/2137524307865854404", headline: "Cowboys owner Jerry Jones said changes are to come in 2027, but was mum on names and details, via @toddarcher. https://t.co/ZrBcgu23U3\u2014 @AdamSchefter Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f254a488e274f63a7e3eca82", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/usatodaysports/status/2137523993657635224", headline: "The year 2026 was filled with unforgettable moments and feats that will live on in women's sports history. USA TODAY Sports compiled a list of the top 12. https://t.co/f2kvpMHbDC\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-10336ee656c2c4f0939e93a0", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-10", tweetUrl: "https://x.com/Conf_League/status/2137523187676012590", headline: "The Mateta celebration \u2122\uFE0F #UECL | @CPFC\u2014 @Conf_League Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b46ca2fccc1199a411c3495d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/SkySportsNews/status/2137522537256960428", headline: "BREAKING: Alvaro Arbeloa is expected to remain in charge for Fulham's next game against Arsenal on Wednesday. But the Spaniard is under increasing pressure to keep his job at Craven Cottage, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76ebc767b4c40c11a88aebec", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-17", tweetUrl: "https://x.com/FabrizioRomano/status/2137522347439718713", headline: "\u{1F6A8}\u{1F7E2}\u26AA\uFE0F Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!Straight loan until June, no buy option clause and back to Real Madrid next season.Green light from the club and medical next \u2014 after @mariocortegana. Deal in place.\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoBPY1XsAA6ZuF.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e2e390aae0e4bfb737636ad6", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/SkySportsPL/status/2137521951954358338", headline: "Listen to the FULL podcast here: \u{1F399}\uFE0F https://t.co/4r6qQ2GU9e\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL" }, timestamp: "2026-12-28T12:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68a300a23e1e732d30eed92e", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/DAZNBoxing/status/2137521393411428582", headline: "Adam Smith's moment of 2026 could only be Katie Taylor's memorable night at Croke Park \u{1F979}\u{1F451} #TaylorPili \uFFED\u2014 @DAZNBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7347c6978cb31a6fc5e1ead8", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/cricbuzz/status/2137521328991416490", headline: "A sensational new-ball spell from Siraj yesterday on his T20I comeback \u{1F44C}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoAPu4a8AA814_.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-896e824d1eaad97a72315a30", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/Ligue1_ENG/status/2137520539082043565", headline: "Ligue 1 is back this week! \u2764\uFE0F\u200D\u{1F525}\u{1F64C}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-349013118e416a32a2181fd9", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-20", tweetUrl: "https://x.com/TheAthleticNFL/status/2137520187863962034", headline: 'Two teams hunting for division titles meet in a big Week 16 "Monday Night Football" matchup. https://t.co/NgancUPPmf\u2014 @TheAthleticNFL Dec 28, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5494fd8480b2bd217c35c37c", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/awfulannouncing/status/2137519724053291014", headline: "TV and streaming viewing picks for December 28, 2026: How to watch Giants-Lions https://t.co/aXzgKD9X08\u2014 @awfulannouncing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-16f97204167cea45eb49163c", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-21", tweetUrl: "https://x.com/TheAthleticNHL/status/2137519685226938469", headline: "After an unusual draft year, Hemming is just happy to be back where he belongs with Team Finland. https://t.co/0S4M4NnXZg\u2014 @TheAthleticNHL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ca85762d0b64c3e523ad43c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/SBNation/status/2137519434906669453", headline: "2027 NFL free agency rankings: Tight ends https://t.co/7U3v0Ltsjp\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-371ca3e83c17d0a7860a03e0", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/SBNation/status/2137519434751467687", headline: "NFL playoff picture: How Week 16 moved the needle https://t.co/31Wh6MX5g4\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dd1542ff83980639eec30395", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/SBNationNFL/status/2137519434919227701", headline: "SB Nation NFL \u{1F3C8}: 2027 NFL free agency rankings: Tight ends\n\n2027 NFL free agency rankings: Tight ends https://t.co/KbOYHVDysm\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2716d1cfdaa79f5172e606a6", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/SBNationNFL/status/2137519434780864938", headline: "SB Nation NFL \u{1F3C8}: NFL playoff picture: How Week 16 moved the needle\n\nNFL playoff picture: How Week 16 moved the needle https://t.co/ZoDKA62ATK\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-238a553d4df19f9d89627cb5", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticMLB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticMLB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/TheAthleticMLB/status/2137519434302701802", headline: "Here they come, the Strange But True Games of 2026, including some postseason classics and a minor-league detour to cap things off. https://t.co/ld4JxqFMbC\u2014 @TheAthleticMLB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bf2cb46634f4172fd474d974", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/TheAthleticFC/status/2137519306887839790", headline: "Coming into this season, much was made of Arsenal\u2019s squad depth, particularly in midfield. But is Mikel Arteta getting the most out of his richly assembled squad?Another stuttering performance, this time in a 1-1 draw at Crystal Palace, suggests not.\u{1F4DD} @amylawrence71 https://t.co/4uCMUZ5wCV\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4528793d3247fa9591fddabd", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/usatodaysports/status/2137519012615496130", headline: "In the Chiefs' moment of need, Steve Spagnuolo delivered a masterclass against the 49ers. Who else comprised NFL Week 16's winners and losers? https://t.co/HrkQxes7yJ\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a20564f818fc39ad9f44f4d7", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/NBA/status/2137518942461874414", headline: "Maxey recorded his 7th regular-season game with 35+ PTS, 5+ REB, 5+ AST and 5+ 3PM, surpassing AI for the most such games in @sixers franchise history \u{1F514}39 PTS | 5 REB | 8 AST | 3 STL | 7 3PMPhilly picked up the road victory!\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d55530c5682cba24d7cef478", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/OneFootball/status/2137518930000482594", headline: "Man United have become the fastest team to get out of the relegation zone after being bottom on Christmas day \u{1F62E}\u{1F44F}The previous fastest was West Ham, who did so on January 1 in the 2010/11 season \u{1F440}Mauricio Pochettino may have got them cooking \u{1F4AB}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han4j8NWsAAsz4c.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OneFootball" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-365295277c71cd8d681b4518", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-15", tweetUrl: "https://x.com/ICC/status/2137518982609637391", headline: "England recall experienced spinner Jack Leach for the third Test in the #WTC27 series against South Africa \u{1F3CF} https://t.co/G5AFohz6B0\u2014 @ICC Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cb5d63a95148c87118e2cbff", league: "Pulse4", sport: "Pulse4", sourceLabel: "EmiratesFACup", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EmiratesFACup" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/EmiratesFACup/status/2137518932302995959", headline: "Take a look behind the badge for some of our #EmiratesFACup third round sides \u{1F440}\u{1F50E}\u2014 @EmiratesFACup Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZ1d10lXcAAeSlR.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b78e4ad6961b01850c7909cc", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/SkySportsPL/status/2137518908596777004", headline: '"Watkins and Toney are the IDEAL solution" \u26BD\uFE0FGary Neville says that Manchester United need to sign a striker and defenders in the January transfer window \u{1F4B0}\u2014 @SkySportsPL Dec 28, 2026', previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL" }, timestamp: "2026-12-28T11:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6ba3cdd1c93fecc3b0d28117", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-19", tweetUrl: "https://x.com/cricbuzz/status/2137517394906210560", headline: "Tom Curran defends 11 off the final over in BBL \u{1F525}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han8bv-a8AAOQ1L.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-10a464a9417b226e8a3e082f", league: "Pulse2", sport: "Pulse2", sourceLabel: "OptaJoe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OptaJoe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/OptaJoe/status/2137516974188188049", headline: "7 - Only in May 2022 (10) and April 2021 (9) have Arsenal endured a longer run of games in the Premier League under Mikel Arteta without a clean sheet than their ongoing run of seven.Stumble.\u2014 @OptaJoe Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OptaJoe" }, timestamp: "2026-12-28T11:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9dce1800e1191131d56da06", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-23", tweetUrl: "https://x.com/premierleague/status/2137516912313770308", headline: "Premier League: Dance with Cherki \u{1F57A} \u2728 @ManCity\n\nDance with Cherki \u{1F57A}\u2728 @ManCity\u2014 @premierleague Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/premierleague" }, timestamp: "2026-12-28T11:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-361e5f709f1ae15a3aec1fa4", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/cricbuzz/status/2137516593244746194", headline: "Parth Jindal explains the captaincy switch at Delhi Capitals \u{1F447}[Axar Patel, KL Rahul, DC, IPL 2027]\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han73zga0AAgikE.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-79fdc9d87a671bda92664119", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/cricbuzz/status/2137515764802609172", headline: "A team effort, and not a one-man show from RCB \u{1F3C6}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han7O8TbUAAOARd.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3706f9776ef08b5197b0ee6e", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/spfl/status/2137515733315932555", headline: "August \u{1F91D} DecemberFife Derby D\xE9j\xE0 vu for Josh Cooper & Dunfermline \u{1F440}\u2014 @spfl Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han7LVeXwAAkfJH.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-39a57938691b3402b51b07a8", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/TheAthleticNBA/status/2137515406999077166", headline: "As you canvass the NBA landscape ahead of Feb. 11, a few common themes emerge. https://t.co/e8hUuhbGgR\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9889febe31264aac122f5193", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/TheAthleticCFB/status/2137515406843912700", headline: "The upcoming slate includes some notable opt-ins, and several first-year coaches look to close out with a win. https://t.co/HS9McGxb10\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2ebde7c70c28fdac6aca2408", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/YahooSports/status/2137515153474175320", headline: "Yahoo Sports: Are the 10-5 Chiefs finding their stride just in time for the playoffs? More from @jaybusbee:\n\nAre the 10-5 Chiefs finding their stride just in time for the playoffs?More from @jaybusbee: https://t.co/psyplV2R02\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamT2wna4AAvhcL.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T11:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-30c8322e4e6b784274f048e2", league: "Pulse4", sport: "Pulse4", sourceLabel: "cyclingontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cyclingontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-25", tweetUrl: "https://x.com/cyclingontnt/status/2137515138249089231", headline: "Three riders, five epic men\u2019s Monuments \u{1F929}Wout van Aert, Tadej Poga\u010Dar and Paul Seixas shared the five Monument victories in 2026, delivering some incredible racing along the way.\u2014 @cyclingontnt Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han6pOLWwAAH-pn.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3bc712838db77b402c613ccd", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/KalshiSports/status/2137514889375891795", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are confident and optimistic that they can reach an agreement for Kenan Y\u0131ld\u0131z. \u{1F1F9}\u{1F1F7}The plan is to keep pushing and put the right offer on the table in the coming days, to avoid turning this into a saga. \u{1F91D}Juve are demanding \u20AC100m. \u{1F4B8}\u2139\uFE0F @Gazzetta_it\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han6c-0XcAA7mg4.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/KalshiSports" }, timestamp: "2026-12-28T11:43:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b7c416ea813b11c0928d8e3", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/usatodaysports/status/2137513926589866189", headline: "After a day off, the college football bowl extravaganza resumes with a pair of games Monday featuring teams from the ACC, Big 12 and American. https://t.co/vA7c2TBBKz\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5bcda885e2e06f54ff61209c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/SkySportsNews/status/2137513896852234325", headline: "BREAKING: Ipswich are in talks with Carlos Corberan over becoming their next head coach, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1b6d5b94523b4675658837d5", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/ICC/status/2137511934731915300", headline: "ICC: Shreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F} More \u27A1\uFE0F\n\nShreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F}More \u27A1\uFE0F https://t.co/oBV0fg6Wg2\u2014 @ICC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han3wq0a0AETMwA.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dff64108c1ac0830e8248db7", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/TheAthleticFC/status/2137511630598500510", headline: "On Sunday, Manchester United became the 92nd and final team in England\u2019s top four tiers to keep a clean sheet in the league in 2026-27.It was hard-fought and should give Mauricio Pochettino a platform to build on as he begins to lead the team away from the Premier League relegation zone. @reallycerys on a landmark moment for a team in a troubled campaign. https://t.co/eVIpvPGgwy\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-966b568c91950037072038f3", league: "Pulse2", sport: "Pulse2", sourceLabel: "TennisTV", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TennisTV" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/TennisTV/status/2137511352474513475", headline: "Tennis TV: RT @TennisTV: That time of the year \u{1F37F} Sit back and enjoy the TOP 100 shots of the 2026 ATP season! \u2192\n\nRT @TennisTV: That time of the year \u{1F37F}Sit back and enjoy the TOP 100 shots of the 2026 ATP season!\u2192 https://t.co/QvgWI7bNZs\u2014 @TennisTV Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-07dc6b804f97ff91b8e91ae9", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/RapSheet/status/2137510278359372124", headline: "#Cowboys CB Shavon Revel Jr suffered a dislocated ankle that led to him being carted off with an air cast against the #Jaguars, per owner Jerry Jones. His season is over.\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han2RQjaYAAinJi.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e698ed6d26533e34a9ad82ba", league: "Pulse2", sport: "Pulse2", sourceLabel: "sidlowe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sidlowe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/sidlowe/status/2137510036775833662", headline: "Today is Spain\u2019s April fool\u2019s day so keep that in mind when you read the football transfer news today. The one about Messi joining Oviedo is true, though.(Today is the day in which I tweet something like; \u201Cno different to any other day, then\u201D, etc and so on).\u2014 @sidlowe Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0ea3bc195039fd0a10912020", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/spfl/status/2137509431273271392", headline: "Ethan Hamilton doesn't do tap-ins \u{1F680}\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6762a20040a06ab61f7f2dd8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/usatodaysports/status/2137508887796330760", headline: "NHL scoring leader Connor McDavid is helping lead the Edmonton Oilers to a dominant season. Who's in the mix for the Hart Trophy? https://t.co/mTbXQJBfuB\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2eb668d7800f46f1482a1e2c", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-35", tweetUrl: "https://x.com/TheAthleticNFL/status/2137508611916218812", headline: "The Chiefs kept themselves in the hunt to win the AFC West while preventing the 49ers from securing an easy path to the NFC's No. 1 seed. https://t.co/SzGuhPTCZS\u2014 @TheAthleticNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3d5dc4a446d8005be5f57c2", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/AdamSchefter/status/2137508464373153970", headline: "If the Lions beat the Giants on Monday Night Football, then the winner of Lions-Bears in Chicago in Week 17 will clinch the NFC North title.\u2014 @AdamSchefter Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-41adcd01bf81c6f6faf15f33", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/TheAthleticNHL/status/2137508108654268533", headline: "We\u2019re looking at every NHL defenseman\u2019s five-on-five matchups and putting them into percentiles to see who has the toughest assignments. https://t.co/0Rz442c4vR\u2014 @TheAthleticNHL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c08845de67f332bb627bfdcb", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-37", tweetUrl: "https://x.com/tntsports/status/2137508106846236920", headline: "The eras may change but the challenge remains the same \u{1F3BE}2021 US Open champion Daniil Medvedev reflects on the difficulty of winning a Slam across different generations \u{1F3C6}\u2014 @tntsports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han0SnPXIAAJhgW.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-07d95b35e4e6b82560368c88", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/RapSheet/status/2137508012604682615", headline: "Ian Rapoport: What would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach? \u201CWell, I would say that they might have a great idea, really.\u201C\n\nWhat would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach?\u201CWell, I would say that they might have a great idea, really.\u201C https://t.co/XzYujZL0dC https://t.co/XzYujZL0dC\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-801da1892ffa6e90f6c447a3", league: "Pulse2", sport: "Pulse2", sourceLabel: "sidlowe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sidlowe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/sidlowe/status/2137507874414768251", headline: "RT @IAPonomarenko: Elon Musk has ultimately turned Twitter from a global public square into a cesspool of Russian bot farms and the most moronic brainrot slop imaginable.\u2014 @sidlowe Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-87dfb2d7a9ad095531f3a44d", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuroLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuroLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/EuroLeague/status/2137507374906884600", headline: "RT @EBF_Official: Every bandwagon has a first passenger.Which of these five did you own before the crowd showed up? #EBF | #EveryGameMatters\u2014 @EuroLeague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanxyBmWkAANMji.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-82df5a5641ad0c9243e1a6bb", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/OneFootball/status/2137505153934655623", headline: "Asking AI to predict every winner of the Premier League for the rest of the 21st century and I can't decide if it cooked \u{1F62D}\u{1F916}\u{1F4C9}\u{1F4C8} Man City get RELEGATED, but quickly return back to the top\u{1F3C6} \u{1F3C6} \u{1F3C6} LEEDS will be the only side to go back-to-back-to-back\u{1F633} Championship sides Birmingham, West Brom, Middlesborough, Southampton & Wolves will all taste gloryStarting to think Admin 2 should get his job back... \u{1F62D}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hanxg7JXAAAcu3j.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OneFootball" }, timestamp: "2026-12-28T11:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5598cd07aaf1c2248c167f67", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-29", tweetUrl: "https://x.com/Ligue1_ENG/status/2137504784341152137", headline: "All hail the passing king \u{1F451}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanxDxHXUAECz_l.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b3a32b20da5f5f9dd016a9a5", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-39", tweetUrl: "https://x.com/TheAthleticCFB/status/2137504082642563212", headline: "Millions tuned in weekly to watch Manning, Sarkisian and one of the most expensive teams in college football navigate a season of trials. https://t.co/yudIzkiu7h\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b54d0fee49153602837fbd32", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/TheAthleticNBA/status/2137504082520842741", headline: "New York is hoping to gain confidence from a six-game Western Conference trek that features three teams with losing records. https://t.co/AMKeJMrSag\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b009924c3581ce41e4dfe53", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/SkySportsPL/status/2137504263450361973", headline: "Mikel Arteta describes Arsenal\u2019s Champions League defeat against PSG as \u201Cthe most pain he has felt as a manager\u201D \u{1F5E3}\uFE0F\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fc8ac9e7f45aa29ea717c392", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/SkySportsPL/status/2137504265971392561", headline: "Watch the full episode of \u2018Boss\u2019 HERE \u{1F4FA}: https://t.co/sTFspKuGn5\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/SkySportsPL" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49d640b71b9cee00eaf28d90", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-34", tweetUrl: "https://x.com/TheAthleticFC/status/2137503910742958245", headline: "Manchester United are in discussions to travel to South Africa for two games as part of a post-season tour at the end of the Premier League campaign.More from @AdamCrafton_ & @lauriewhitwell https://t.co/qRocjStRzy\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2af08d115e39fb9c7c6fbb5c", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-35", tweetUrl: "https://x.com/premierleague/status/2137503858196648319", headline: "Premier League: Vote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D} \u{1F5F3}\uFE0F\n\nVote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D}\u{1F5F3}\uFE0F https://t.co/s1CpzNlUDV\u2014 @premierleague Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/premierleague" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6c8dee053e71dc2a2bb3f5f0", league: "Pulse2", sport: "Pulse2", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/ChampionsLeague/status/2137503846377070794", headline: "UEFA Champions League: 2026 \u{1F3C6} #UCL\n\n2026 \u{1F3C6} #UCL\u2014 @ChampionsLeague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaEq2nrXAAA4zGk.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fafdfdfd640fc3743006bb65", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/NBA/status/2137503845940908153", headline: "Playing this Carter Bryant SLAM from last night on repeat \u{1F504}He set a new career-high in points with 21 as the @spurs won their 5th straight!\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-789c44c7c11590c88ba76fc5", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/goal/status/2137503842812002763", headline: "Poch backs 'special' Rashford! \u{1F534} Fresh off ending his two-year wait for a Man Utd goal, Mauricio Pochettino hopes the forward stays despite growing links to Bayern Munich in January \u{1F9D0}\u2014 @goal Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanVrMYaQAIIqri.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/goal" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9a072d108527b6347494e99b", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/DAZNBoxing/status/2137504031769506217", headline: "Tyson Fury & Andy Lee have helped Joseph Parker stay at the top of the game \u{1F91D}GambleAware 18+ Please play responsibly\u{1F39F}\uFE0FBuy #DuboisParker NOW at https://t.co/yxybEeo0Px | Jan 30 | Live on DAZN | #DZBTUK #DAZNBTFR #DZBTCANADA \uFFED\u2014 @DAZNBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-40c627cf0c3e3c3aafbf48c4", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/DPWorldTour/status/2137503848159957364", headline: `"Please tell me you got that on camera, please tell me?!" @richardmansel14 couldn't believe he made this shot \u{1F923}\u2014 @DPWorldTour Dec 28, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f57f0c9e0ae083ca38537735", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/TheAthleticFC/status/2137503502985298136", headline: "RT @lauriewhitwell: EXC: Manchester United in talks for post-season tour to South Africa.Would replicate trip to Malaysia + Hong Kong in 2025.Early stages, but if agreed will bring in revenue. #MUFC not been to South Africa since 2012.w/ @AdamCrafton_ \u2B07\uFE0F https://t.co/Pt1cU0Bvup\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T10:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e8c21b8ab24a7dc64724a374", league: "Pulse2", sport: "Pulse2", sourceLabel: "autosport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "autosport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/autosport/status/2137501943085809989", headline: "Max ending 2026 with one final dig at George \u{1F440}\u2014 @autosport Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hanunk6W4AAJ46h.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-48bb80a9802d76b4ba897367", league: "Pulse2", sport: "Pulse2", sourceLabel: "F1", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "F1" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/F1/status/2137500808505708793", headline: "Our late Christmas gift to you... 20 new F1 reaction pics for the group chat \u{1F4F2} #F1\u2014 @F1 Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaFGzDNXcAA9iYw.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/F1" }, timestamp: "2026-12-28T10:48:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ff0e84ff4428683af85f43e", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/tntsports/status/2137500171944546538", headline: "Zrinka Ljutic tops the standings after the opening giant slalom run in Gosau! \u26F7\uFE0F\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-054db2948a7fdae73f0a6d1a", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/premierleague/status/2137499365023404438", headline: "Premier League: Xabi Alonso. Still got it. \u{1F45F} \u{1F535} @ChelseaFC\n\nXabi Alonso. Still got it. \u{1F45F}\u{1F535} @ChelseaFC\u2014 @premierleague Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/premierleague" }, timestamp: "2026-12-28T10:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b1412699932411d37e1c170c", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/KalshiSports/status/2137498110393979004", headline: "\u{1F6A8} BREAKING! \u{1F633}Vin\xEDcius Junior has LOST his starting spot to Yan Diomande. \u{1F1E7}\u{1F1F7}For Jos\xE9 Mourinho, there is no longer any doubt over who starts when both are available. \u{1F91D}\u2139\uFE0F @marca\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanrMM6WMAAINr4.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/KalshiSports" }, timestamp: "2026-12-28T10:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2dc3e8256a79808d8d0d1b4d", league: "Pulse4", sport: "Pulse4", sourceLabel: "cyclingontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cyclingontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/cyclingontnt/status/2137498141188592069", headline: "One of the greatest Tour de France finishes EVER \u{1F60D}\u2014 @cyclingontnt Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-629800269561b9072a0e8a15", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/TheAthleticNFL/status/2137497288062935339", headline: "Mendoza completed 25 of his first 27 passes before finishing with 241 yards through the air. https://t.co/h3YaKwVop3\u2014 @TheAthleticNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8992d51ef696d82c90790c93", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/KalshiSports/status/2137496947208683776", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Several clubs have made enquiries for Amad Diallo as a January option. \u{1F1E8}\u{1F1EE}Paris Saint-Germain, AC Milan and Atl\xE9tico have asked about his situation. \u{1F91D}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanqI4GWMAAbO9Y.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/KalshiSports" }, timestamp: "2026-12-28T10:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-571a989fa1580718018bbe7b", league: "Pulse2", sport: "Pulse2", sourceLabel: "henrywinter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "henrywinter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/henrywinter/status/2137496506944921816", headline: "Some thoughts on Everton, David Moyes and the Friedkins. #EFC Column @FourFourTwo https://t.co/MYpEXnZsJn\u2014 @henrywinter Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1e4f6022954c4a5218700bc8", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/cricbuzz/status/2137495285626724397", headline: "Cricbuzz: \u{1F440}\n\n\u{1F440}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanofygakAAbrT3.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:26:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c73819b5fbdefc0fc5d93517", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/AdamSchefter/status/2137495100867416499", headline: "Adam Schefter: There\u2019s a chance that the seven remaining playoff spots could all be wrapped up in Week 17. Since the playoffs expanded to 12 teams in 1990, there has never been a season where every playoff spot has been wrapped up before the final week of the season. The Bears will have a chance to clinch the NFC North next week and, if the Lions beat the Giants on Monday Night Football, the winner of the Detroit-Chicago game in Week 17 will clinch the division title. The Bengals can wrap up the AFC North with a win Thursday night against the Ravens \u2013 or losses later in the week by the Steelers and Browns. The Broncos can clinch the AFC West if the Chiefs lose at the Chargers on Saturday. Th\n\nThere\u2019s a chance that the seven remaining playoff spots could all be wrapped up in Week 17. Since the playoffs expanded to 12 teams in 1990, there has never been a season where every playoff spot has been wrapped up before the final week of the season.The Bears will have a chance to clinch the NFC North next week and, if the Lions beat the Giants on Monday Night Football, the winner of the Detroit-Chicago game in Week 17 will clinch the division title.The Bengals can wrap up the AFC North with a win Thursday night against the Ravens \u2013 or losses later in the week by the Steelers and Browns.The Broncos can clinch the AFC West if the Chiefs lose at the Chargers on Saturday. The Giants can secure their first NFC East title since 2011 with wins against the Lions on Monday Night and the Cowboys in Week 17, or one win and a Commanders loss Saturday night in Jacksonville.\u2014 @AdamSchefter Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-070ace3265e4271e93042f91", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/usatodaysports/status/2137493793695838647", headline: "Duke added another statement win before Christmas, giving the Blue Devils another reason to get closer to the top of the top 25. https://t.co/EnB4VrrRZF\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-975aa6d7168c7e582967e722", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/cricbuzz/status/2137493988592775371", headline: "A for effort, though! Sonny Baker \u{1FAE1}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-801c6de50675840dc546c8ed", league: "Pulse4", sport: "Pulse4", sourceLabel: "BoxingNewsED", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BoxingNewsED" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/BoxingNewsED/status/2137491787056886175", headline: "\u201CI\u2019m on screen twice for about two seconds each time,\u201D Woodhall once told Boxing News of his Snatch cameo. \u201CIt\u2019s in the fight scene at the end. You see me get hit, go down and get kicked around the floor. \u201CI remember going to the studios and there was a caravan with my name on the door. \u201CNext to it was what looked like a mobile home where Brad Pitt had been staying. He went the day before I got there. I was gutted.\u201D\u2014 @BoxingNewsED Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hanlc9XXQAAHK6Z.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ac206590f06a529a5ab3147d", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/cricbuzz/status/2137490734483976496", headline: "Cricbuzz: \u{1F44C}\n\n\u{1F44C}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HankbuKbwAAoFJ0.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7513ccea4ce2efd331cdaaea", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/cricbuzz/status/2137490511477059900", headline: "\u{1F534} \u{1D5DC}\u{1D5E3}\u{1D5DF} \u{1D5FC}\u{1D604}\u{1D5FB}\u{1D5F2}\u{1D5FF}\u{1D600} \u{1D5F2}\u{1D606}\u{1D5F2} \u{1D5E5}\u{1D5F2}\u{1D5FB}\u{1D5F2}\u{1D5F4}\u{1D5EE}\u{1D5F1}\u{1D5F2}\u{1D600}\u{1F3CF} Six bidders remain in the race to acquire the BBL franchise.\u{1F30D} Groups from North America and Europe are also in contention.\u{1F440} Cricket Victoria says an IPL owner could emerge as the successful bidder\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaniWSTbYAAgJh5.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dc12d3c4d1808fb32ef0ca2b", league: "Pulse4", sport: "Pulse4", sourceLabel: "MatchroomBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MatchroomBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/MatchroomBoxing/status/2137489894713049093", headline: "What a moment \u{1F62E}\u200D\u{1F4A8} @ConahWalker\u2014 @MatchroomBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e631f8526bfd36a0a53bcf0f", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-47", tweetUrl: "https://x.com/ICC/status/2137489682460258799", headline: "Tom Blundell spearheads New Zealand\u2019s determined batting display as they claim the lead on Day 3 of the #WTC27 contest in Melbourne \u{1F4AA} https://t.co/V1bWvGPKZk\u2014 @ICC Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-65c0286bc15d21f0ca1dbf18", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/TheAthleticFC/status/2137489108083642838", headline: "The furore over Hull City\u2019s perfectly legitimate goal against Liverpool and a referee\u2019s clear application of the rules has been breathtaking.It has also exposed a shocking truth: footballers appear less knowledgeable about the laws of the game they play for a living than players in any other sport.\u{1F4DD} @Refsplaining\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanOkojW4AASz8G.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T10:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-186c723c51b53f7b303219eb", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuropaLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuropaLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/EuropaLeague/status/2137488981139116479", headline: "Ronaldo in the 1998 final \u{1F1E7}\u{1F1F7} #UEL | @Inter\u2014 @EuropaLeague Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3e38c3f33d6458bb73d3d95e", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/goal/status/2137488854890254540", headline: "On this day in 2019, Luis Suarez went in goal during Diego Forlan\u2019s testimonial \u{1F9E4}\u{1F923}\u2014 @goal Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaIwD5HW8AAmCkM.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/goal" }, timestamp: "2026-12-28T10:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9dcbfbc8e1c30f7b374f06e5", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/OneFootball/status/2137488840638038331", headline: "Gianluigi Donnarumma is currently struggling at Man City and is considering a move away from the club, with @tuttosport suggesting Inter are ready to make a move for the goalkeeper \u{1F440}\u{1F5DE}\uFE0FDonnarumma started his career at Inter\u2019s arch-rivals Milan, making 251 appearances and captaining the side several times before leaving on a free in 2021 \u{1F44B}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanixCoXkAAru16.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/OneFootball" }, timestamp: "2026-12-28T10:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7eb932882c0896425eca0efc", league: "Pulse4", sport: "Pulse4", sourceLabel: "Womens6Nations", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Womens6Nations" }, embed: { provider: "article", tweetId: "pulse-submenu-4-49", tweetUrl: "https://x.com/Womens6Nations/status/2137488807838556564", headline: "Guinness Women's Six Nations: \u{1F525}\u{1F525} from the Italians \u{1F929} Watch the best tries from Italy in 2026 here \u27A1\uFE0F #GuinnessW6N\n\n\u{1F525}\u{1F525} from the Italians \u{1F929}Watch the best tries from Italy in 2026 here\u27A1\uFE0F https://t.co/U4t4Iy29Yz #GuinnessW6N\u2014 @Womens6Nations Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5b1713cda6f5a7d700680895", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/SkySportsNews/status/2137477140580860365", headline: "BREAKING: Jack Leach has been added to the England squad ahead of third Test against South Africa\u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a3d9b865b3132a98927e95ec", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/BBCSport/status/2137474369018581196", headline: "RT @BBCMOTD: Should Arsenal be concerned with their recent form? \u{1F62C}\u2014 @BBCSport Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3efda6e51bc3e8b668f2fe8e", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/BBCSport/status/2137474230761521196", headline: "RT @BBCMOTD: Have Man Utd found the right centre-back partnership? \u{1F914}\u2014 @BBCSport Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e650b13807cd940a2731500a", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/usatodaysports/status/2137453523604242815", headline: "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts. https://t.co/sMpLgeVTjU\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-914f98bafe66e032eca807d6", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/SkySportsNews/status/2137450284498424204", headline: `On today's #SkySportsFC\u{1F3C6} Is victory against Nottingham Forest the turning point for Manchester United?\u{1F91D} Keane: "Rashford has a great chance of being a hero". Will he be United's hero?\u{1F440} No clean sheets in nine games - do Arsenal have a defensive problem?\u{1F534} Ian Wright calls for January additions to Arsenal's forward line. Who should they target?\u2049\uFE0F Does Joao Pedro return make Chelsea favourites for Champions League spot?\u{1F92B} Wesley Fofana booed when he came on - how do you deal with that as a player?\u{1F9E4} Should Enzo Maresca drop Gianluigi Donnarumma after Newcastle mistake?Get Involved:\u2014 @SkySportsNews Dec 28, 2026`, previewImageUrl: "https://pbs.twimg.com/media/Ham_pcvWUAAFTrF.jpg", videoUrl: "" }, timestamp: "2026-12-28T07:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ab187f057df04f741a2204d", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/usatodaysports/status/2137448492016533984", headline: "As the 2026 NFL regular season marches toward its conclusion, it feels like the league has entered an era more infused with mediocrity than parity. https://t.co/HOgkgbrR7P\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d9b1f383bdaacd2d19f35fe4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/usatodaysports/status/2137443480393719996", headline: "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season. https://t.co/JpqfeBUoJ8\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6fb4d678769caab43f4fda05", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/usatodaysports/status/2137438417927446591", headline: "USA TODAY Sports' Madison Tenenbaum reacts to NFL Week 16, including the Chiefs' win over the 49ers and the latest playoff scenarios. https://t.co/bdAvHEcPwv\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3f199234e72e73c75d6c7482", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/YahooSports/status/2137433997265322416", headline: "Austin Reaves put on a SHOW in the Lakers\u2019 110-98 bounce-back win vs. Grizzlies\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hamw5F3WYAAq43V.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T06:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a04328f2fe8a3f926176ba76", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/usatodaysports/status/2137433385966481864", headline: "The Cowboys lost CeeDee Lamb to an apparent injury at the end of his team's loss to the Jaguars. Here's what to know about his injury. https://t.co/Kvnk8xIH48\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-13a6b32a6313d55e021a1d55", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/YahooSports/status/2137431396604121238", headline: "Jerry Jones reflects on the Cowboys\u2019 offseason changes not living up to standards.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T06:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-57c5744a1859487e236f660f", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/usatodaysports/status/2137428396577640476", headline: "The Golden State Warriors' Steph Curry suffered a hyperextended knee against the Minnesota Timberwolves. Here's what happened. https://t.co/S7g6bTSVPu\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7d5511ffe7cdcef6dfb463ea", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/YahooSports/status/2137426502442426852", headline: "Dak Prescott is all-in on keeping George Pickens long-term\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamqEsBXIAA2p6o.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-46d6cd493fca3d745b788347", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/YahooSports/status/2137424697323327686", headline: "\u201CThere won\u2019t be any changes here before the end of the season.\u201DJerry Jones spoke on coaching changes in Dallas after the loss to Jacksonville.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a6e2110375aac63a373be7c4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/usatodaysports/status/2137423322363130133", headline: 'The Toronto Maple Leafs announced that head coach Jim Hiller "has been relieved of his duties," with Gerard Gallant tabbed as interim coach. https://t.co/vbsMP5Hs7R\u2014 @usatodaysports Dec 28, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-13a60a0ef0c96a91bb2339ff", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/YahooSports/status/2137419222712033662", headline: "Cowboys HC Brian Schottenheimer said WR CeeDee Lamb is in concussion protocol.Lamb was injured in the final minutes of Dallas\u2019 loss vs. Jacksonville.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamjdKSXUAAiwib.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:23:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-848886e40ab8dce71be3e3f4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/usatodaysports/status/2137418381598884036", headline: "49ers' Keenan Allen didn't hold back in criticizing NFL officiating, and coach Kyle Shanahan agreed with his complaints following the loss to the Chiefs. https://t.co/EEFTbzq9G1\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-67e18c267b3fd75cd3b606c2", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-35", tweetUrl: "https://x.com/YahooSports/status/2137417367592268080", headline: "Dak Prescott\u2019s three-touchdown evening was not enough for the Cowboys at home.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-df5c0c910eda76373c1b93ca", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-36", tweetUrl: "https://x.com/TheAthletic/status/2137416579776135532", headline: "RT @jonmachota: Jerry Jones knows the Dallas Cowboys need to make changes, but he won\u2019t get into anything about coaching changes right now\u2014 @TheAthletic Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6d5626cfcfd3068a1375a437", league: "Pulse1", sport: "Pulse1", sourceLabel: "TheAthletic", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthletic" }, embed: { provider: "article", tweetId: "pulse-submenu-1-37", tweetUrl: "https://x.com/TheAthletic/status/2137416536168259890", headline: "RT @TA_FootballShow: \u201CIt felt enormous.\u201D @robertmays, @davehelman_ and Derrik Klassen break down how much the San Francisco 49ers offense felt Mike Evans\u2019 absence.\u2014 @TheAthletic Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c5b6edc419af8375998b34ba", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-38", tweetUrl: "https://x.com/usatodaysports/status/2137414603684430192", headline: "Week 16 is done, and Week 17 is quickly approaching. Who are some of the top waiver targets for championship week of the fantasy football playoffs? https://t.co/D0nMSlpCS1\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:05:00.000Z", sortOrder: 0, momentTier: "feed" }] };
+GT driver Christian Mansell looks up to Verstappen: "We don't appreciate him enough."Mansell shared the track with Max at Portim\xE3o in GTWC Europe earlier this year."Yeah man. I think we as drivers don't appreciate enough how cool that is. When you're there, it's very important that you don't start acting like a fan. That is a distraction, because you're going to try to race against him. Whether you're good enough to keep up with him on the track, or whether you're faster or slower, you just can't think: Oh my god, that's Max!""Don't get me wrong. When I first saw him on the entry list, I also thought: Phew, that's going to be pretty tough.""After the weekend, you come back to your senses a bit. Then you say: Yes, I raced against Max Verstappen. That was bizarre.""Unfortunately, as drivers, we can never enjoy this as much as the fans. I have friends who are huge Verstappen fans, and I think: That's cool."[RN365]\u2014 @MV33Racing Dec 28, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:07:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-22c41c864b8b4225f1f27d18", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-10", tweetUrl: "https://x.com/awfulannouncing/status/2137535301736169614", headline: "Shannon Sharpe mocks NFL for considering more rules to protect QBs while expanding schedule https://t.co/jWhncmPMm5\u2014 @awfulannouncing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-43cd5997d122c94547c7a150", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-6", tweetUrl: "https://x.com/Ligue1_ENG/status/2137535209503420564", headline: "POGBA ON THE YOUTH FOOT TREND \u{1F633}\u{1F1EB}\u{1F1F7}Paul Pogba named the ones that impressed him the most during youth path to pro \u{1F92F}\u{1F525}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoM3MsWEAAJLLS.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG" }, timestamp: "2026-12-28T13:04:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fcfcefcff266760c890bd22b", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-11", tweetUrl: "https://x.com/TheAthleticFC/status/2137534280582545689", headline: "Welcome to The Athletic\u2019s Premier League performance table \u2014 where only your last game matters.The highlights from gameweek 17 included Brighton ripping Fulham apart, Nicolas Jackson and Johan Manzambi producing the goods again for Aston Villa, and an injury-depleted Sunderland destroying Everton away from home.Is Joao Pedro back? He certainly looked great for Chelsea, scoring a hat-trick against Coventry before going off with another knock. @SebSB ranks the 20 Premier League clubs based purely on their latest performance \u2014 from best to worst.\u{1F517}\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHFrAWoAAaVmX.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T13:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0b396c235579572c55f58a81", league: "Pulse1", sport: "Pulse1", sourceLabel: "espn", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "espn" }, embed: { provider: "article", tweetId: "pulse-submenu-1-2", tweetUrl: "https://x.com/espn/status/2137534032426528938", headline: "New York vs. Detroit in primetime \u{1F440}Watch Giants-Lions at 8 ET on ABC, ESPN and the ESPN App \u{1F37F}\u2014 @espn Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamWIhyXgAE7ULy.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/espn" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cd9f72079a5b996f46349100", league: "Pulse2", sport: "Pulse2", sourceLabel: "MotoGP", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "MotoGP" }, embed: { provider: "article", tweetId: "pulse-submenu-2-12", tweetUrl: "https://x.com/MotoGP/status/2137534133379248162", headline: "When the title is on the line, one must use a little bit of mind games \u{1F9E0} #IndonesianGP \u{1F1EE}\u{1F1E9} | #SeasonRecap\u2014 @MotoGP Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-efc80cf5d31dde0ab39bc7a4", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-13", tweetUrl: "https://x.com/premierleague/status/2137534048708784309", headline: "Premier League: It's time to pick the weekend's star performer \u2B50\uFE0F Vote NOW \u{1F5F3}\uFE0F\n\nIt's time to pick the weekend's star performer \u2B50\uFE0FVote NOW \u{1F5F3}\uFE0F https://t.co/c6tJ4sWz5G\u2014 @premierleague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHgSfWoAAC8Zk.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f477cc1079c2c3be209570fd", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-14", tweetUrl: "https://x.com/NBA/status/2137534048205472000", headline: "Jamal Murray was HOOPIN' in Denver's 4th consecutive win \u{1F525}38 PTS | 4 REB | 2 STL | 4 3PM\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-875b75c87669236a401514bf", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-15", tweetUrl: "https://x.com/OneFootball/status/2137534046813266134", headline: "Johan Manzambi is enjoying life in his debut season in the Premier League \u{1F60D}\u{1F3AF}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han4wlDXEAAqqIT.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4c6f1500f5bd4f9756f0e6da", league: "Pulse2", sport: "Pulse2", sourceLabel: "GolfDigest", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "GolfDigest" }, embed: { provider: "article", tweetId: "pulse-submenu-2-16", tweetUrl: "https://x.com/GolfDigest/status/2137534033081106572", headline: "Public courses can be more like private clubs in this very important way\u2014and it has nothing to do with clubhouses, service, or amenities. https://t.co/Cw4I9yi2nW\u2014 @GolfDigest Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ff079a34d7d9c86ccaf16fb9", league: "Pulse4", sport: "Pulse4", sourceLabel: "SixNationsRugby", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SixNationsRugby" }, embed: { provider: "article", tweetId: "pulse-submenu-4-8", tweetUrl: "https://x.com/SixNationsRugby/status/2137534098474258708", headline: "The master \u{1F91D}\u2014 @SixNationsRugby Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/SixNationsRugby" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3dec5b02359c8319d6a1c72e", league: "Pulse4", sport: "Pulse4", sourceLabel: "LaLigaEN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "LaLigaEN" }, embed: { provider: "article", tweetId: "pulse-submenu-4-11", tweetUrl: "https://x.com/LaLigaEN/status/2137534033236037819", headline: "Mini idols \u{1F929} #LALIGAFCFUTURES\u2014 @LaLigaEN Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanaCw0XsAAxDeA.jpg", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3f7a4db76c11b1fd7a72ca3", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-12", tweetUrl: "https://x.com/DPWorldTour/status/2137534029079388372", headline: "WHAT ARE THE CHANCES?! \u{1F92F}Rasmus H\xF8jgaard with a slam dunk but wait for the result...\u2014 @DPWorldTour Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T13:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d3e37fb37923dd5ee2c829c3", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-16", tweetUrl: "https://x.com/tntsports/status/2137533739169108227", headline: "Marco Odermatt had to fight to get revenge on Bormio's downhill slope \u{1F624}\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d560f0c36c6cd7848bcd5820", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-13", tweetUrl: "https://x.com/spfl/status/2137533706990752001", headline: "Boxing Day belters and a derby decider \u{1F62E}\u200D\u{1F4A8}Pick YOUR @WilliamHill SPFL Goal of the Week \u{1FAF5}\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-859ca18e9d7b1cd0c20ad174", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-14", tweetUrl: "https://x.com/spfl/status/2137533713357709618", headline: "SPFL: \u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\n\n\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u{1F5F3}\uFE0F\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9438fa10c0a61ad88fb5d950", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-18", tweetUrl: "https://x.com/FabrizioRomano/status/2137532701259530372", headline: "\u26AA\uFE0F\u26A0\uFE0F Ra\xFAl Asencio on Endrick\u2019s future:\u201CIf Mourinho asks you to stay, you can\u2019t ignore him. He\u2019s the number one\u201D.\u201CI\u2019d listen to Mourinho.\u201D\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoKqTmWsAEawEq.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:54:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-187878f7c5eabd3fa6ce2c43", league: "Pulse3", sport: "Pulse3", sourceLabel: "mmamania", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "mmamania" }, embed: { provider: "article", tweetId: "pulse-submenu-3-17", tweetUrl: "https://x.com/mmamania/status/2137531764759572676", headline: "Conor McGregor shares rehab update and comeback goals: \u2018Scan coming this week\u2019 https://t.co/j6jr7U14lD\u2014 @mmamania Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-686c65e9565d5d0dd70a97e1", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-18", tweetUrl: "https://x.com/TheAthleticNFL/status/2137531512572838074", headline: "The Steelers, Patriots and Browns are in the mix for postseason berths. They aren't playing like it. https://t.co/3hA0qn0Rla\u2014 @TheAthleticNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a65bff3c39a52b9fd9839648", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-19", tweetUrl: "https://x.com/FabrizioRomano/status/2137531444637635040", headline: "Fabrizio Romano: \u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro. \u{1F4DD} @Time2playItalia\n\n\u{1F1EE}\u{1F1F9} Mercato aperto: il Napoli stringe per Andr\xE9, gli addii gi\xE0 previsti, John Stones pu\xF2 tornare in UK e molto altro.\u{1F4DD} @Time2playItalia https://t.co/btUPf7kwkE\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:49:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-613bcd65774d94c4633140d1", league: "Pulse2", sport: "Pulse2", sourceLabel: "OptaJoe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OptaJoe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-20", tweetUrl: "https://x.com/OptaJoe/status/2137530920727093352", headline: "19 - Bruno Fernandes has assisted 19 Premier League goals in 2026, the most by a player from Europe's big-five leagues in a year since Lionel Messi assisted 20 goals in 2022.Inventive.\u2014 @OptaJoe Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoIoREWgAAzjCH.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8c12fa1d454746b1a27061a8", league: "Pulse2", sport: "Pulse2", sourceLabel: "Buster_ESPN", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Buster_ESPN" }, embed: { provider: "article", tweetId: "pulse-submenu-2-21", tweetUrl: "https://x.com/Buster_ESPN/status/2137530588357935428", headline: "One stat that will make or break 2027 for all 15 AL teams. Here are the numbers that could define your favorite American League squad in the new year. https://t.co/cqfEclCCdb\u2014 @Buster_ESPN Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-be38c796ac454a49eeaba177", league: "Pulse3", sport: "Pulse3", sourceLabel: "CFBAlerts_", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "CFBAlerts_" }, embed: { provider: "article", tweetId: "pulse-submenu-3-19", tweetUrl: "https://x.com/CFBAlerts_/status/2137530302956466638", headline: "A first-round CFP bye is 1\u20137 in the quarterfinals \u{1F633} Would YOU take the bye?\u2014 @CFBAlerts_ Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2e979d90b6d1577027fe2f26", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-16", tweetUrl: "https://x.com/Ligue1_ENG/status/2137530154012279149", headline: "Ligue 1 returns this week! \u2764\uFE0F\u200D\u{1F525}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG" }, timestamp: "2026-12-28T12:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-92abf2bdc8b0462378a0a1ee", league: "Pulse2", sport: "Pulse2", sourceLabel: "autosport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "autosport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-22", tweetUrl: "https://x.com/autosport/status/2137529507745812903", headline: "Autosport: There's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1} \u{1F5F3}\uFE0F\n\nThere's still time to vote for your motorsport Creator Of The Year for the Autosport Awards \u{1F4F1}\u{1F5F3}\uFE0F https://t.co/AlfN3jX2qu\u2014 @autosport Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoHmxYW4AAs56J.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:42:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-17baabb3fa135d5f105385e9", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-17", tweetUrl: "https://x.com/cricbuzz/status/2137529324433723657", headline: "@virendersehwag @DineshKarthik @bhogleharsha @MichaelVaughan @ImZaheer @7polly7 @ajinkyarahane88 @RayuduAmbati @MohammadKaif @joybhattacharj @gauravkapur @tiwarymanoj @imohitsharma18 @kartikmurali @rohangava9 @sthalekar93, @SaiyamiKher, @mmbangwa, @manishbatavia, Tanya Purohit & Simon Doull\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T12:41:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-40ba4dfdb2c83e9a084ca837", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-18", tweetUrl: "https://x.com/cricbuzz/status/2137528487116476507", headline: "@virendersehwag, @DineshKarthik, @bhogleharsha, @MichaelVaughan, @ImZaheer, @7polly7, @ajinkyarahane88, @RayuduAmbati, @MohammadKaif, @joybhattacharj, @gauravkapur, @tiwarymanoj, @imohitsharma18, @kartikmurali, @rohangava9\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T12:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a928b7401540a43613071e5e", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-3", tweetUrl: "https://x.com/YahooSports/status/2137528049771934057", headline: "How did the Chiefs shut down the 49ers\u2019 high-powered offense? @HaydenWinks and @Nate_Tice react to Kansas City handing San Francisco their second loss of the season on Sunday.(via Football 301)\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-084a2e9725d88a7ce85b237d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-4", tweetUrl: "https://x.com/SBNation/status/2137527990238232909", headline: "NFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/zTi71BUwPW\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:36:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-89244134acd38fa86d5c4ba6", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-22", tweetUrl: "https://x.com/tntsports/status/2137527501060518136", headline: "Marco Odermatt makes history in Bormio! \u{1F525}The Swiss skiing superstar becomes just the third man to record 10+ World Cup victories in three disciplines \u{1F1E8}\u{1F1ED}\u26F7\uFE0F\u2014 @tntsports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:34:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7b40cd02d42060c3fca4c2fa", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-23", tweetUrl: "https://x.com/TheAthleticNBA/status/2137526983223579133", headline: "\u201COur job is to get him open,\u201D Joel Embiid said of Tyrese Maxey after the latter scored a season-high 39 points against the Clippers. https://t.co/v5WX5l7UkX\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a003fac5a98cc0f681bf2966", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-24", tweetUrl: "https://x.com/TheAthleticCFB/status/2137526983072608602", headline: "Seasons will be defined, and legacies will be shaped by how some of these QBs play over the next three rounds. https://t.co/8ffGWrL2nz\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76a0e6b180db43d1d1b6f863", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-5", tweetUrl: "https://x.com/SBNation/status/2137526731557019922", headline: "The AFC North has become bizarro world https://t.co/t2orcJAPdC\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2131c66aab911d53d79e0ba7", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-25", tweetUrl: "https://x.com/SBNationNFL/status/2137526731766722978", headline: "SB Nation NFL \u{1F3C8}: The AFC North has become bizarro world\n\nThe AFC North has become bizarro world https://t.co/Rwceli8Quf\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0ec4646091f809357c820dc6", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-26", tweetUrl: "https://x.com/SBNationNFL/status/2137526731666006108", headline: "SB Nation NFL \u{1F3C8}: NFL draft order: Dolphins inch closer to clinching No. 1 pick\n\nNFL draft order: Dolphins inch closer to clinching No. 1 pick https://t.co/HWhsmAJVP4\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-ea26db7b825f0d241ace39c6", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-6", tweetUrl: "https://x.com/KalshiSports/status/2137526520067334431", headline: "\u{1F6A8} BREAKING! \u{1F37F}Real Madrid are WAITING to see what punishment Manchester City could face before deciding their next transfer moves. \u26AA\uFE0FThey are MONITORING Erling Haaland's situation VERY closely. \u{1F1F3}\u{1F1F4}\u2139\uFE0F @diarioas\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoE2SsXQAAz1Fq.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a566679b11e0769c39a06bd5", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-20", tweetUrl: "https://x.com/cricbuzz/status/2137526484659298654", headline: "Indian cricket's 2026 report card \u{1F6A8}Good \u2705 or Bad \u2049\uFE0F\u{1F631} @bhogleharsha, @RayuduAmbati & @gauravkapur share their views, on Cricbuzz Live #INDvSL\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T12:30:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3c441c71c6a0fb9d73476658", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-21", tweetUrl: "https://x.com/cricbuzz/status/2137526185768960391", headline: "1.36 BILLION views \u{1F600}That's how much cricket you watched with us in 2026 \u2764\uFE0FThank you! 2027 promises to be Bigger & Better \u{1F3CF}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoEmhbawAApadh.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T12:28:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-30adc3724f5a5d7f235969d2", league: "Pulse2", sport: "Pulse2", sourceLabel: "Motorsport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Motorsport" }, embed: { provider: "article", tweetId: "pulse-submenu-2-25", tweetUrl: "https://x.com/Motorsport/status/2137525452730241472", headline: "Build your F1 lineup. \u{1F4DD}\u2014 @Motorsport Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoEEbmWcAAWrJS.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0a152afb72ded86657b4957a", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-22", tweetUrl: "https://x.com/Conf_League/status/2137525331594785165", headline: "RT @UEFA: \u{1F389} \u2019Tis the season to celebrate!\u{1F3C6} Our 2026 European club competition winners show us how it\u2019s done!\u2014 @Conf_League Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-080d3c98ebd9521598039700", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-26", tweetUrl: "https://x.com/AdamSchefter/status/2137524307865854404", headline: "Cowboys owner Jerry Jones said changes are to come in 2027, but was mum on names and details, via @toddarcher. https://t.co/ZrBcgu23U3\u2014 @AdamSchefter Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/AdamSchefter" }, timestamp: "2026-12-28T12:21:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f254a488e274f63a7e3eca82", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-7", tweetUrl: "https://x.com/usatodaysports/status/2137523993657635224", headline: "The year 2026 was filled with unforgettable moments and feats that will live on in women's sports history. USA TODAY Sports compiled a list of the top 12. https://t.co/f2kvpMHbDC\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-10336ee656c2c4f0939e93a0", league: "Pulse4", sport: "Pulse4", sourceLabel: "Conf_League", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Conf_League" }, embed: { provider: "article", tweetId: "pulse-submenu-4-23", tweetUrl: "https://x.com/Conf_League/status/2137523187676012590", headline: "The Mateta celebration \u2122\uFE0F #UECL | @CPFC\u2014 @Conf_League Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b46ca2fccc1199a411c3495d", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-8", tweetUrl: "https://x.com/SkySportsNews/status/2137522537256960428", headline: "BREAKING: Alvaro Arbeloa is expected to remain in charge for Fulham's next game against Arsenal on Wednesday. But the Spaniard is under increasing pressure to keep his job at Craven Cottage, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-76ebc767b4c40c11a88aebec", league: "Pulse2", sport: "Pulse2", sourceLabel: "FabrizioRomano", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "FabrizioRomano" }, embed: { provider: "article", tweetId: "pulse-submenu-2-27", tweetUrl: "https://x.com/FabrizioRomano/status/2137522347439718713", headline: "\u{1F6A8}\u{1F7E2}\u26AA\uFE0F Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!Straight loan until June, no buy option clause and back to Real Madrid next season.Green light from the club and medical next \u2014 after @mariocortegana. Deal in place.\u2014 @FabrizioRomano Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoBPY1XsAA6ZuF.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/FabrizioRomano" }, timestamp: "2026-12-28T12:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e2e390aae0e4bfb737636ad6", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-24", tweetUrl: "https://x.com/SkySportsPL/status/2137521951954358338", headline: "Listen to the FULL podcast here: \u{1F399}\uFE0F https://t.co/4r6qQ2GU9e\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-68a300a23e1e732d30eed92e", league: "Pulse3", sport: "Pulse3", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-3-29", tweetUrl: "https://x.com/DAZNBoxing/status/2137521393411428582", headline: "Adam Smith's moment of 2026 could only be Katie Taylor's memorable night at Croke Park \u{1F979}\u{1F451} #TaylorPili \uFFED\u2014 @DAZNBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7347c6978cb31a6fc5e1ead8", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-26", tweetUrl: "https://x.com/cricbuzz/status/2137521328991416490", headline: "A sensational new-ball spell from Siraj yesterday on his T20I comeback \u{1F44C}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaoAPu4a8AA814_.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T12:09:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-896e824d1eaad97a72315a30", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-27", tweetUrl: "https://x.com/Ligue1_ENG/status/2137520539082043565", headline: "Ligue 1 is back this week! \u2764\uFE0F\u200D\u{1F525}\u{1F64C}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han_jy1XQAA0gUy.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG" }, timestamp: "2026-12-28T12:06:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-349013118e416a32a2181fd9", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-30", tweetUrl: "https://x.com/TheAthleticNFL/status/2137520187863962034", headline: 'Two teams hunting for division titles meet in a big Week 16 "Monday Night Football" matchup. https://t.co/NgancUPPmf\u2014 @TheAthleticNFL Dec 28, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5494fd8480b2bd217c35c37c", league: "Pulse2", sport: "Pulse2", sourceLabel: "awfulannouncing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "awfulannouncing" }, embed: { provider: "article", tweetId: "pulse-submenu-2-28", tweetUrl: "https://x.com/awfulannouncing/status/2137519724053291014", headline: "TV and streaming viewing picks for December 28, 2026: How to watch Giants-Lions https://t.co/aXzgKD9X08\u2014 @awfulannouncing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-16f97204167cea45eb49163c", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-31", tweetUrl: "https://x.com/TheAthleticNHL/status/2137519685226938469", headline: "After an unusual draft year, Hemming is just happy to be back where he belongs with Team Finland. https://t.co/0S4M4NnXZg\u2014 @TheAthleticNHL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7ca85762d0b64c3e523ad43c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-9", tweetUrl: "https://x.com/SBNation/status/2137519434906669453", headline: "2027 NFL free agency rankings: Tight ends https://t.co/7U3v0Ltsjp\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-371ca3e83c17d0a7860a03e0", league: "Pulse1", sport: "Pulse1", sourceLabel: "SBNation", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNation" }, embed: { provider: "article", tweetId: "pulse-submenu-1-10", tweetUrl: "https://x.com/SBNation/status/2137519434751467687", headline: "NFL playoff picture: How Week 16 moved the needle https://t.co/31Wh6MX5g4\u2014 @SBNation Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dd1542ff83980639eec30395", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-32", tweetUrl: "https://x.com/SBNationNFL/status/2137519434919227701", headline: "SB Nation NFL \u{1F3C8}: 2027 NFL free agency rankings: Tight ends\n\n2027 NFL free agency rankings: Tight ends https://t.co/KbOYHVDysm\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2716d1cfdaa79f5172e606a6", league: "Pulse3", sport: "Pulse3", sourceLabel: "SBNationNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SBNationNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-34", tweetUrl: "https://x.com/SBNationNFL/status/2137519434780864938", headline: "SB Nation NFL \u{1F3C8}: NFL playoff picture: How Week 16 moved the needle\n\nNFL playoff picture: How Week 16 moved the needle https://t.co/ZoDKA62ATK\u2014 @SBNationNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-238a553d4df19f9d89627cb5", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticMLB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticMLB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-36", tweetUrl: "https://x.com/TheAthleticMLB/status/2137519434302701802", headline: "Here they come, the Strange But True Games of 2026, including some postseason classics and a minor-league detour to cap things off. https://t.co/ld4JxqFMbC\u2014 @TheAthleticMLB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-bf2cb46634f4172fd474d974", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-29", tweetUrl: "https://x.com/TheAthleticFC/status/2137519306887839790", headline: "Coming into this season, much was made of Arsenal\u2019s squad depth, particularly in midfield. But is Mikel Arteta getting the most out of his richly assembled squad?Another stuttering performance, this time in a 1-1 draw at Crystal Palace, suggests not.\u{1F4DD} @amylawrence71 https://t.co/4uCMUZ5wCV\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T12:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-4528793d3247fa9591fddabd", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-11", tweetUrl: "https://x.com/usatodaysports/status/2137519012615496130", headline: "In the Chiefs' moment of need, Steve Spagnuolo delivered a masterclass against the 49ers. Who else comprised NFL Week 16's winners and losers? https://t.co/HrkQxes7yJ\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a20564f818fc39ad9f44f4d7", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-30", tweetUrl: "https://x.com/NBA/status/2137518942461874414", headline: "Maxey recorded his 7th regular-season game with 35+ PTS, 5+ REB, 5+ AST and 5+ 3PM, surpassing AI for the most such games in @sixers franchise history \u{1F514}39 PTS | 5 REB | 8 AST | 3 STL | 7 3PMPhilly picked up the road victory!\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d55530c5682cba24d7cef478", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-31", tweetUrl: "https://x.com/OneFootball/status/2137518930000482594", headline: "Man United have become the fastest team to get out of the relegation zone after being bottom on Christmas day \u{1F62E}\u{1F44F}The previous fastest was West Ham, who did so on January 1 in the 2010/11 season \u{1F440}Mauricio Pochettino may have got them cooking \u{1F4AB}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han4j8NWsAAsz4c.jpg", videoUrl: "" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-365295277c71cd8d681b4518", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-28", tweetUrl: "https://x.com/ICC/status/2137518982609637391", headline: "England recall experienced spinner Jack Leach for the third Test in the #WTC27 series against South Africa \u{1F3CF} https://t.co/G5AFohz6B0\u2014 @ICC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/ICC" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-cb5d63a95148c87118e2cbff", league: "Pulse4", sport: "Pulse4", sourceLabel: "EmiratesFACup", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EmiratesFACup" }, embed: { provider: "article", tweetId: "pulse-submenu-4-30", tweetUrl: "https://x.com/EmiratesFACup/status/2137518932302995959", headline: "Take a look behind the badge for some of our #EmiratesFACup third round sides \u{1F440}\u{1F50E}\u2014 @EmiratesFACup Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HZ1d10lXcAAeSlR.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/EmiratesFACup" }, timestamp: "2026-12-28T12:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b78e4ad6961b01850c7909cc", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-31", tweetUrl: "https://x.com/SkySportsPL/status/2137518908596777004", headline: '"Watkins and Toney are the IDEAL solution" \u26BD\uFE0FGary Neville says that Manchester United need to sign a striker and defenders in the January transfer window \u{1F4B0}\u2014 @SkySportsPL Dec 28, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:59:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6ba3cdd1c93fecc3b0d28117", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-32", tweetUrl: "https://x.com/cricbuzz/status/2137517394906210560", headline: "Tom Curran defends 11 off the final over in BBL \u{1F525}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han8bv-a8AAOQ1L.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T11:53:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-10a464a9417b226e8a3e082f", league: "Pulse2", sport: "Pulse2", sourceLabel: "OptaJoe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OptaJoe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-32", tweetUrl: "https://x.com/OptaJoe/status/2137516974188188049", headline: "7 - Only in May 2022 (10) and April 2021 (9) have Arsenal endured a longer run of games in the Premier League under Mikel Arteta without a clean sheet than their ongoing run of seven.Stumble.\u2014 @OptaJoe Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b9dce1800e1191131d56da06", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-33", tweetUrl: "https://x.com/premierleague/status/2137516912313770308", headline: "Premier League: Dance with Cherki \u{1F57A} \u2728 @ManCity\n\nDance with Cherki \u{1F57A}\u2728 @ManCity\u2014 @premierleague Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:51:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-361e5f709f1ae15a3aec1fa4", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-34", tweetUrl: "https://x.com/cricbuzz/status/2137516593244746194", headline: "Parth Jindal explains the captaincy switch at Delhi Capitals \u{1F447}[Axar Patel, KL Rahul, DC, IPL 2027]\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han73zga0AAgikE.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T11:50:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-79fdc9d87a671bda92664119", league: "Pulse4", sport: "Pulse4", sourceLabel: "cricbuzz", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cricbuzz" }, embed: { provider: "article", tweetId: "pulse-submenu-4-35", tweetUrl: "https://x.com/cricbuzz/status/2137515764802609172", headline: "A team effort, and not a one-man show from RCB \u{1F3C6}\u2014 @cricbuzz Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han7O8TbUAAOARd.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cricbuzz" }, timestamp: "2026-12-28T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3706f9776ef08b5197b0ee6e", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-36", tweetUrl: "https://x.com/spfl/status/2137515733315932555", headline: "August \u{1F91D} DecemberFife Derby D\xE9j\xE0 vu for Josh Cooper & Dunfermline \u{1F440}\u2014 @spfl Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han7LVeXwAAkfJH.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:47:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-39a57938691b3402b51b07a8", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-3-40", tweetUrl: "https://x.com/TheAthleticNBA/status/2137515406999077166", headline: "As you canvass the NBA landscape ahead of Feb. 11, a few common themes emerge. https://t.co/e8hUuhbGgR\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9889febe31264aac122f5193", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-41", tweetUrl: "https://x.com/TheAthleticCFB/status/2137515406843912700", headline: "The upcoming slate includes some notable opt-ins, and several first-year coaches look to close out with a win. https://t.co/HS9McGxb10\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:46:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2ebde7c70c28fdac6aca2408", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-12", tweetUrl: "https://x.com/YahooSports/status/2137515153474175320", headline: "Yahoo Sports: Are the 10-5 Chiefs finding their stride just in time for the playoffs? More from @jaybusbee:\n\nAre the 10-5 Chiefs finding their stride just in time for the playoffs?More from @jaybusbee: https://t.co/psyplV2R02\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamT2wna4AAvhcL.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T11:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-30c8322e4e6b784274f048e2", league: "Pulse4", sport: "Pulse4", sourceLabel: "cyclingontnt", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "cyclingontnt" }, embed: { provider: "article", tweetId: "pulse-submenu-4-38", tweetUrl: "https://x.com/cyclingontnt/status/2137515138249089231", headline: "Three riders, five epic men\u2019s Monuments \u{1F929}Wout van Aert, Tadej Poga\u010Dar and Paul Seixas shared the five Monument victories in 2026, delivering some incredible racing along the way.\u2014 @cyclingontnt Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han6pOLWwAAH-pn.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/cyclingontnt" }, timestamp: "2026-12-28T11:44:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3bc712838db77b402c613ccd", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-13", tweetUrl: "https://x.com/KalshiSports/status/2137514889375891795", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}PSG are confident and optimistic that they can reach an agreement for Kenan Y\u0131ld\u0131z. \u{1F1F9}\u{1F1F7}The plan is to keep pushing and put the right offer on the table in the coming days, to avoid turning this into a saga. \u{1F91D}Juve are demanding \u20AC100m. \u{1F4B8}\u2139\uFE0F @Gazzetta_it\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han6c-0XcAA7mg4.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:43:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9b7c416ea813b11c0928d8e3", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-14", tweetUrl: "https://x.com/usatodaysports/status/2137513926589866189", headline: "After a day off, the college football bowl extravaganza resumes with a pair of games Monday featuring teams from the ACC, Big 12 and American. https://t.co/vA7c2TBBKz\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5bcda885e2e06f54ff61209c", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-15", tweetUrl: "https://x.com/SkySportsNews/status/2137513896852234325", headline: "BREAKING: Ipswich are in talks with Carlos Corberan over becoming their next head coach, Sky Sports News understands \u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-1b6d5b94523b4675658837d5", league: "Pulse4", sport: "Pulse4", sourceLabel: "ICC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ICC" }, embed: { provider: "article", tweetId: "pulse-submenu-4-39", tweetUrl: "https://x.com/ICC/status/2137511934731915300", headline: "ICC: Shreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F} More \u27A1\uFE0F\n\nShreyas Iyer is all praise for the reigning Men\u2019s #T20WorldCup champions as they wrap up 2026 with a commanding 3\u20130 sweep over Sri Lanka \u{1F44F}More \u27A1\uFE0F https://t.co/oBV0fg6Wg2\u2014 @ICC Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han3wq0a0AETMwA.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/ICC" }, timestamp: "2026-12-28T11:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-dff64108c1ac0830e8248db7", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-36", tweetUrl: "https://x.com/TheAthleticFC/status/2137511630598500510", headline: "On Sunday, Manchester United became the 92nd and final team in England\u2019s top four tiers to keep a clean sheet in the league in 2026-27.It was hard-fought and should give Mauricio Pochettino a platform to build on as he begins to lead the team away from the Premier League relegation zone. @reallycerys on a landmark moment for a team in a troubled campaign. https://t.co/eVIpvPGgwy\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T11:31:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-966b568c91950037072038f3", league: "Pulse2", sport: "Pulse2", sourceLabel: "TennisTV", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TennisTV" }, embed: { provider: "article", tweetId: "pulse-submenu-2-37", tweetUrl: "https://x.com/TennisTV/status/2137511352474513475", headline: "Tennis TV: RT @TennisTV: That time of the year \u{1F37F} Sit back and enjoy the TOP 100 shots of the 2026 ATP season! \u2192\n\nRT @TennisTV: That time of the year \u{1F37F}Sit back and enjoy the TOP 100 shots of the 2026 ATP season!\u2192 https://t.co/QvgWI7bNZs\u2014 @TennisTV Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:29:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-07dc6b804f97ff91b8e91ae9", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-38", tweetUrl: "https://x.com/RapSheet/status/2137510278359372124", headline: "#Cowboys CB Shavon Revel Jr suffered a dislocated ankle that led to him being carted off with an air cast against the #Jaguars, per owner Jerry Jones. His season is over.\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han2RQjaYAAinJi.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/RapSheet" }, timestamp: "2026-12-28T11:25:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e698ed6d26533e34a9ad82ba", league: "Pulse2", sport: "Pulse2", sourceLabel: "sidlowe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sidlowe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-39", tweetUrl: "https://x.com/sidlowe/status/2137510036775833662", headline: "Today is Spain\u2019s April fool\u2019s day so keep that in mind when you read the football transfer news today. The one about Messi joining Oviedo is true, though.(Today is the day in which I tweet something like; \u201Cno different to any other day, then\u201D, etc and so on).\u2014 @sidlowe Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:24:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-0ea3bc195039fd0a10912020", league: "Pulse4", sport: "Pulse4", sourceLabel: "spfl", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "spfl" }, embed: { provider: "article", tweetId: "pulse-submenu-4-40", tweetUrl: "https://x.com/spfl/status/2137509431273271392", headline: "Ethan Hamilton doesn't do tap-ins \u{1F680}\u2014 @spfl Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6762a20040a06ab61f7f2dd8", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-16", tweetUrl: "https://x.com/usatodaysports/status/2137508887796330760", headline: "NHL scoring leader Connor McDavid is helping lead the Edmonton Oilers to a dominant season. Who's in the mix for the Hart Trophy? https://t.co/mTbXQJBfuB\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2eb668d7800f46f1482a1e2c", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNFL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNFL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-45", tweetUrl: "https://x.com/TheAthleticNFL/status/2137508611916218812", headline: "The Chiefs kept themselves in the hunt to win the AFC West while preventing the 49ers from securing an easy path to the NFC's No. 1 seed. https://t.co/SzGuhPTCZS\u2014 @TheAthleticNFL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:19:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c3d5dc4a446d8005be5f57c2", league: "Pulse2", sport: "Pulse2", sourceLabel: "AdamSchefter", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "AdamSchefter" }, embed: { provider: "article", tweetId: "pulse-submenu-2-40", tweetUrl: "https://x.com/AdamSchefter/status/2137508464373153970", headline: "If the Lions beat the Giants on Monday Night Football, then the winner of Lions-Bears in Chicago in Week 17 will clinch the NFC North title.\u2014 @AdamSchefter Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/AdamSchefter" }, timestamp: "2026-12-28T11:18:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-41adcd01bf81c6f6faf15f33", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticNHL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNHL" }, embed: { provider: "article", tweetId: "pulse-submenu-3-46", tweetUrl: "https://x.com/TheAthleticNHL/status/2137508108654268533", headline: "We\u2019re looking at every NHL defenseman\u2019s five-on-five matchups and putting them into percentiles to see who has the toughest assignments. https://t.co/0Rz442c4vR\u2014 @TheAthleticNHL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-c08845de67f332bb627bfdcb", league: "Pulse3", sport: "Pulse3", sourceLabel: "tntsports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "tntsports" }, embed: { provider: "article", tweetId: "pulse-submenu-3-47", tweetUrl: "https://x.com/tntsports/status/2137508106846236920", headline: "The eras may change but the challenge remains the same \u{1F3BE}2021 US Open champion Daniil Medvedev reflects on the difficulty of winning a Slam across different generations \u{1F3C6}\u2014 @tntsports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Han0SnPXIAAJhgW.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:17:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-07d95b35e4e6b82560368c88", league: "Pulse2", sport: "Pulse2", sourceLabel: "RapSheet", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "RapSheet" }, embed: { provider: "article", tweetId: "pulse-submenu-2-41", tweetUrl: "https://x.com/RapSheet/status/2137508012604682615", headline: "Ian Rapoport: What would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach? \u201CWell, I would say that they might have a great idea, really.\u201C\n\nWhat would #Cowboys owner Jerry Jones say to fans who want him to pursue a big-time coach?\u201CWell, I would say that they might have a great idea, really.\u201C https://t.co/XzYujZL0dC https://t.co/XzYujZL0dC\u2014 @RapSheet Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/RapSheet" }, timestamp: "2026-12-28T11:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-801da1892ffa6e90f6c447a3", league: "Pulse2", sport: "Pulse2", sourceLabel: "sidlowe", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "sidlowe" }, embed: { provider: "article", tweetId: "pulse-submenu-2-42", tweetUrl: "https://x.com/sidlowe/status/2137507874414768251", headline: "RT @IAPonomarenko: Elon Musk has ultimately turned Twitter from a global public square into a cesspool of Russian bot farms and the most moronic brainrot slop imaginable.\u2014 @sidlowe Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:16:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-87dfb2d7a9ad095531f3a44d", league: "Pulse4", sport: "Pulse4", sourceLabel: "EuroLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "EuroLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-4-41", tweetUrl: "https://x.com/EuroLeague/status/2137507374906884600", headline: "RT @EBF_Official: Every bandwagon has a first passenger.Which of these five did you own before the crowd showed up? #EBF | #EveryGameMatters\u2014 @EuroLeague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanxyBmWkAANMji.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:14:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-82df5a5641ad0c9243e1a6bb", league: "Pulse2", sport: "Pulse2", sourceLabel: "OneFootball", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "OneFootball" }, embed: { provider: "article", tweetId: "pulse-submenu-2-43", tweetUrl: "https://x.com/OneFootball/status/2137505153934655623", headline: "Asking AI to predict every winner of the Premier League for the rest of the 21st century and I can't decide if it cooked \u{1F62D}\u{1F916}\u{1F4C9}\u{1F4C8} Man City get RELEGATED, but quickly return back to the top\u{1F3C6} \u{1F3C6} \u{1F3C6} LEEDS will be the only side to go back-to-back-to-back\u{1F633} Championship sides Birmingham, West Brom, Middlesborough, Southampton & Wolves will all taste gloryStarting to think Admin 2 should get his job back... \u{1F62D}\u2014 @OneFootball Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hanxg7JXAAAcu3j.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:05:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5598cd07aaf1c2248c167f67", league: "Pulse4", sport: "Pulse4", sourceLabel: "Ligue1_ENG", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "Ligue1_ENG" }, embed: { provider: "article", tweetId: "pulse-submenu-4-42", tweetUrl: "https://x.com/Ligue1_ENG/status/2137504784341152137", headline: "All hail the passing king \u{1F451}\u2014 @Ligue1_ENG Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanxDxHXUAECz_l.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/Ligue1_ENG" }, timestamp: "2026-12-28T11:03:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b3a32b20da5f5f9dd016a9a5", league: "Pulse3", sport: "Pulse3", sourceLabel: "TheAthleticCFB", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticCFB" }, embed: { provider: "article", tweetId: "pulse-submenu-3-49", tweetUrl: "https://x.com/TheAthleticCFB/status/2137504082642563212", headline: "Millions tuned in weekly to watch Manning, Sarkisian and one of the most expensive teams in college football navigate a season of trials. https://t.co/yudIzkiu7h\u2014 @TheAthleticCFB Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3b009924c3581ce41e4dfe53", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-43", tweetUrl: "https://x.com/SkySportsPL/status/2137504263450361973", headline: "Mikel Arteta describes Arsenal\u2019s Champions League defeat against PSG as \u201Cthe most pain he has felt as a manager\u201D \u{1F5E3}\uFE0F\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fc8ac9e7f45aa29ea717c392", league: "Pulse4", sport: "Pulse4", sourceLabel: "SkySportsPL", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsPL" }, embed: { provider: "article", tweetId: "pulse-submenu-4-44", tweetUrl: "https://x.com/SkySportsPL/status/2137504265971392561", headline: "Watch the full episode of \u2018Boss\u2019 HERE \u{1F4FA}: https://t.co/sTFspKuGn5\u2014 @SkySportsPL Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b54d0fee49153602837fbd32", league: "Pulse4", sport: "Pulse4", sourceLabel: "TheAthleticNBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticNBA" }, embed: { provider: "article", tweetId: "pulse-submenu-4-45", tweetUrl: "https://x.com/TheAthleticNBA/status/2137504082520842741", headline: "New York is hoping to gain confidence from a six-game Western Conference trek that features three teams with losing records. https://t.co/AMKeJMrSag\u2014 @TheAthleticNBA Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:01:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-49d640b71b9cee00eaf28d90", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-44", tweetUrl: "https://x.com/TheAthleticFC/status/2137503910742958245", headline: "Manchester United are in discussions to travel to South Africa for two games as part of a post-season tour at the end of the Premier League campaign.More from @AdamCrafton_ & @lauriewhitwell https://t.co/qRocjStRzy\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-2af08d115e39fb9c7c6fbb5c", league: "Pulse2", sport: "Pulse2", sourceLabel: "premierleague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "premierleague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-45", tweetUrl: "https://x.com/premierleague/status/2137503858196648319", headline: "Premier League: Vote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D} \u{1F5F3}\uFE0F\n\nVote now for your @EASPORTSFC #TOTY! \u{1F3C6}\u{1F30D}\u{1F5F3}\uFE0F https://t.co/s1CpzNlUDV\u2014 @premierleague Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6c8dee053e71dc2a2bb3f5f0", league: "Pulse2", sport: "Pulse2", sourceLabel: "ChampionsLeague", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "ChampionsLeague" }, embed: { provider: "article", tweetId: "pulse-submenu-2-46", tweetUrl: "https://x.com/ChampionsLeague/status/2137503846377070794", headline: "UEFA Champions League: 2026 \u{1F3C6} #UCL\n\n2026 \u{1F3C6} #UCL\u2014 @ChampionsLeague Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HaEq2nrXAAA4zGk.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-fafdfdfd640fc3743006bb65", league: "Pulse2", sport: "Pulse2", sourceLabel: "NBA", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "NBA" }, embed: { provider: "article", tweetId: "pulse-submenu-2-47", tweetUrl: "https://x.com/NBA/status/2137503845940908153", headline: "Playing this Carter Bryant SLAM from last night on repeat \u{1F504}He set a new career-high in points with 21 as the @spurs won their 5th straight!\u2014 @NBA Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/NBA" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-789c44c7c11590c88ba76fc5", league: "Pulse2", sport: "Pulse2", sourceLabel: "goal", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "goal" }, embed: { provider: "article", tweetId: "pulse-submenu-2-48", tweetUrl: "https://x.com/goal/status/2137503842812002763", headline: "Poch backs 'special' Rashford! \u{1F534} Fresh off ending his two-year wait for a Man Utd goal, Mauricio Pochettino hopes the forward stays despite growing links to Bayern Munich in January \u{1F9D0}\u2014 @goal Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanVrMYaQAIIqri.jpg", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-9a072d108527b6347494e99b", league: "Pulse4", sport: "Pulse4", sourceLabel: "DAZNBoxing", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DAZNBoxing" }, embed: { provider: "article", tweetId: "pulse-submenu-4-46", tweetUrl: "https://x.com/DAZNBoxing/status/2137504031769506217", headline: "Tyson Fury & Andy Lee have helped Joseph Parker stay at the top of the game \u{1F91D}GambleAware 18+ Please play responsibly\u{1F39F}\uFE0FBuy #DuboisParker NOW at https://t.co/yxybEeo0Px | Jan 30 | Live on DAZN | #DZBTUK #DAZNBTFR #DZBTCANADA \uFFED\u2014 @DAZNBoxing Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-40c627cf0c3e3c3aafbf48c4", league: "Pulse4", sport: "Pulse4", sourceLabel: "DPWorldTour", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "DPWorldTour" }, embed: { provider: "article", tweetId: "pulse-submenu-4-48", tweetUrl: "https://x.com/DPWorldTour/status/2137503848159957364", headline: `"Please tell me you got that on camera, please tell me?!" @richardmansel14 couldn't believe he made this shot \u{1F923}\u2014 @DPWorldTour Dec 28, 2026`, previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T11:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-f57f0c9e0ae083ca38537735", league: "Pulse2", sport: "Pulse2", sourceLabel: "TheAthleticFC", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "TheAthleticFC" }, embed: { provider: "article", tweetId: "pulse-submenu-2-49", tweetUrl: "https://x.com/TheAthleticFC/status/2137503502985298136", headline: "RT @lauriewhitwell: EXC: Manchester United in talks for post-season tour to South Africa.Would replicate trip to Malaysia + Hong Kong in 2025.Early stages, but if agreed will bring in revenue. #MUFC not been to South Africa since 2012.w/ @AdamCrafton_ \u2B07\uFE0F https://t.co/Pt1cU0Bvup\u2014 @TheAthleticFC Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/TheAthleticFC" }, timestamp: "2026-12-28T10:58:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-b1412699932411d37e1c170c", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-17", tweetUrl: "https://x.com/KalshiSports/status/2137498110393979004", headline: "\u{1F6A8} BREAKING! \u{1F633}Vin\xEDcius Junior has LOST his starting spot to Yan Diomande. \u{1F1E7}\u{1F1F7}For Jos\xE9 Mourinho, there is no longer any doubt over who starts when both are available. \u{1F91D}\u2139\uFE0F @marca\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanrMM6WMAAINr4.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:37:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-8992d51ef696d82c90790c93", league: "Pulse1", sport: "Pulse1", sourceLabel: "KalshiSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "KalshiSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-18", tweetUrl: "https://x.com/KalshiSports/status/2137496947208683776", headline: "\u{1F6A8} TRANSFERS! \u{1F37F}Several clubs have made enquiries for Amad Diallo as a January option. \u{1F1E8}\u{1F1EE}Paris Saint-Germain, AC Milan and Atl\xE9tico have asked about his situation. \u{1F91D}\u2139\uFE0F @FabrizioRomano\u2014 @KalshiSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HanqI4GWMAAbO9Y.jpg", videoUrl: "" }, timestamp: "2026-12-28T10:32:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-070ace3265e4271e93042f91", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-19", tweetUrl: "https://x.com/usatodaysports/status/2137493793695838647", headline: "Duke added another statement win before Christmas, giving the Blue Devils another reason to get closer to the top of the top 25. https://t.co/EnB4VrrRZF\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T10:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5b1713cda6f5a7d700680895", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-20", tweetUrl: "https://x.com/SkySportsNews/status/2137477140580860365", headline: "BREAKING: Jack Leach has been added to the England squad ahead of third Test against South Africa\u{1F6A8}\u2014 @SkySportsNews Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:13:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a3d9b865b3132a98927e95ec", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-21", tweetUrl: "https://x.com/BBCSport/status/2137474369018581196", headline: "RT @BBCMOTD: Should Arsenal be concerned with their recent form? \u{1F62C}\u2014 @BBCSport Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3efda6e51bc3e8b668f2fe8e", league: "Pulse1", sport: "Pulse1", sourceLabel: "BBCSport", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "BBCSport" }, embed: { provider: "article", tweetId: "pulse-submenu-1-22", tweetUrl: "https://x.com/BBCSport/status/2137474230761521196", headline: "RT @BBCMOTD: Have Man Utd found the right centre-back partnership? \u{1F914}\u2014 @BBCSport Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T09:02:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-e650b13807cd940a2731500a", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-23", tweetUrl: "https://x.com/usatodaysports/status/2137453523604242815", headline: "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts. https://t.co/sMpLgeVTjU\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-914f98bafe66e032eca807d6", league: "Pulse1", sport: "Pulse1", sourceLabel: "SkySportsNews", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "SkySportsNews" }, embed: { provider: "article", tweetId: "pulse-submenu-1-24", tweetUrl: "https://x.com/SkySportsNews/status/2137450284498424204", headline: `On today's #SkySportsFC\u{1F3C6} Is victory against Nottingham Forest the turning point for Manchester United?\u{1F91D} Keane: "Rashford has a great chance of being a hero". Will he be United's hero?\u{1F440} No clean sheets in nine games - do Arsenal have a defensive problem?\u{1F534} Ian Wright calls for January additions to Arsenal's forward line. Who should they target?\u2049\uFE0F Does Joao Pedro return make Chelsea favourites for Champions League spot?\u{1F92B} Wesley Fofana booed when he came on - how do you deal with that as a player?\u{1F9E4} Should Enzo Maresca drop Gianluigi Donnarumma after Newcastle mistake?Get Involved:\u2014 @SkySportsNews Dec 28, 2026`, previewImageUrl: "https://pbs.twimg.com/media/Ham_pcvWUAAFTrF.jpg", videoUrl: "" }, timestamp: "2026-12-28T07:27:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-5ab187f057df04f741a2204d", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-25", tweetUrl: "https://x.com/usatodaysports/status/2137448492016533984", headline: "As the 2026 NFL regular season marches toward its conclusion, it feels like the league has entered an era more infused with mediocrity than parity. https://t.co/HOgkgbrR7P\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-d9b1f383bdaacd2d19f35fe4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-26", tweetUrl: "https://x.com/usatodaysports/status/2137443480393719996", headline: "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season. https://t.co/JpqfeBUoJ8\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T07:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-6fb4d678769caab43f4fda05", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-27", tweetUrl: "https://x.com/usatodaysports/status/2137438417927446591", headline: "USA TODAY Sports' Madison Tenenbaum reacts to NFL Week 16, including the Chiefs' win over the 49ers and the latest playoff scenarios. https://t.co/bdAvHEcPwv\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:40:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-3f199234e72e73c75d6c7482", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-28", tweetUrl: "https://x.com/YahooSports/status/2137433997265322416", headline: "Austin Reaves put on a SHOW in the Lakers\u2019 110-98 bounce-back win vs. Grizzlies\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/Hamw5F3WYAAq43V.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T06:22:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a04328f2fe8a3f926176ba76", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-29", tweetUrl: "https://x.com/usatodaysports/status/2137433385966481864", headline: "The Cowboys lost CeeDee Lamb to an apparent injury at the end of his team's loss to the Jaguars. Here's what to know about his injury. https://t.co/Kvnk8xIH48\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:20:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-13a6b32a6313d55e021a1d55", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-30", tweetUrl: "https://x.com/YahooSports/status/2137431396604121238", headline: "Jerry Jones reflects on the Cowboys\u2019 offseason changes not living up to standards.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T06:12:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-57c5744a1859487e236f660f", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-31", tweetUrl: "https://x.com/usatodaysports/status/2137428396577640476", headline: "The Golden State Warriors' Steph Curry suffered a hyperextended knee against the Minnesota Timberwolves. Here's what happened. https://t.co/S7g6bTSVPu\u2014 @usatodaysports Dec 28, 2026", previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T06:00:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-7d5511ffe7cdcef6dfb463ea", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-32", tweetUrl: "https://x.com/YahooSports/status/2137426502442426852", headline: "Dak Prescott is all-in on keeping George Pickens long-term\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "https://pbs.twimg.com/media/HamqEsBXIAA2p6o.jpg", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:52:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-46d6cd493fca3d745b788347", league: "Pulse1", sport: "Pulse1", sourceLabel: "YahooSports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "YahooSports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-33", tweetUrl: "https://x.com/YahooSports/status/2137424697323327686", headline: "\u201CThere won\u2019t be any changes here before the end of the season.\u201DJerry Jones spoke on coaching changes in Dallas after the loss to Jacksonville.\u2014 @YahooSports Dec 28, 2026", previewImageUrl: "", videoUrl: "", authorProfileImageUrl: "https://unavatar.io/x/YahooSports" }, timestamp: "2026-12-28T05:45:00.000Z", sortOrder: 0, momentTier: "feed" }, { id: "livetrack-a6e2110375aac63a373be7c4", league: "Pulse1", sport: "Pulse1", sourceLabel: "usatodaysports", gameState: { awayTeam: "", awayScore: 0, homeTeam: "", homeScore: 0, phase: "usatodaysports" }, embed: { provider: "article", tweetId: "pulse-submenu-1-34", tweetUrl: "https://x.com/usatodaysports/status/2137423322363130133", headline: 'The Toronto Maple Leafs announced that head coach Jim Hiller "has been relieved of his duties," with Gerard Gallant tabbed as interim coach. https://t.co/vbsMP5Hs7R\u2014 @usatodaysports Dec 28, 2026', previewImageUrl: "", videoUrl: "" }, timestamp: "2026-12-28T05:40:00.000Z", sortOrder: 0, momentTier: "feed" }] };
 
 // ../grarf/shared/domain/social/resolvePresentationSocialEventSourceLabel.ts
 init_define_import_meta_env();
@@ -94286,7 +94307,7 @@ function resolveBundledExtensionPresentationTimelineSocialEvents() {
 init_define_import_meta_env();
 
 // ../grarf/desktop/bundled/presentation-timeline-clips.json
-var presentation_timeline_clips_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:15:20.363Z", clips: [{ id: "m1cOZp_ecvI", title: "NBA's Nightly Recap | December 27, 2026", thumbnail: "https://i2.ytimg.com/vi/m1cOZp_ecvI/hqdefault.jpg", publishedAt: "2026-12-28T06:08:05+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/m1cOZp_ecvI", descriptionSnippet: "0:00 Timberwolves at Warriors\n2:24 76ers at Clippers\n4:24 Hornets at Heat\n6:09 Nets at Knicks\n7:55 Trail Blazers at Pistons\n9:47 Jazz at Kings\n11:31 Grizzlies at Lakers\n13:30 Thunder at Rockets\n15:11 Wizards at Cavaliers\n16:53 Pacers at Nuggets\n18:34 Hawks at Spurs\n20:18 Bucks at", hasShortsPath: true }, { id: "BTVw62wS30s", title: "The Nembhard brothers shared an NBA court for the first time and had to swap jerseys after \u{1F44F}", thumbnail: "https://i3.ytimg.com/vi/BTVw62wS30s/hqdefault.jpg", publishedAt: "2026-12-28T05:50:52+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/BTVw62wS30s", hasShortsPath: true }, { id: "VWOm_D_kt1A", title: "NBA's Top 10 Plays of the Night | December 27, 2026", thumbnail: "https://i3.ytimg.com/vi/VWOm_D_kt1A/hqdefault.jpg", publishedAt: "2026-12-28T05:46:58+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/VWOm_D_kt1A", descriptionSnippet: "NBA's Top 10 Plays of the Night \n\nNever miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "BwXpPeBEZj0", title: "Insane ending between Timberwolves and Warriors", thumbnail: "https://i3.ytimg.com/vi/BwXpPeBEZj0/hqdefault.jpg", publishedAt: "2026-12-28T05:44:33+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/BwXpPeBEZj0", hasShortsPath: true }, { id: "Tck7i5VAN8Q", title: "'We scrapped out the dub today and it showed' - Bhayshul Tuten on Jags' comeback win | SC with SVP", thumbnail: "https://i1.ytimg.com/vi/Tck7i5VAN8Q/hqdefault.jpg", publishedAt: "2026-12-28T05:34:53+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/Tck7i5VAN8Q", descriptionSnippet: "Jacksonville Jaguars running back Bhayshul Tuten joins Scott Van Pelt on SportsCenter to discuss beating the Cowboys in Dallas, Ameer Abdullah's play, the key to Jacksonville's offense amid injuries and what to expect heading into the playoffs.\n\n\u2714\uFE0F Subscribe to ESPN Unlimited: ht", hasShortsPath: true }] };
+var presentation_timeline_clips_default = { schemaVersion: 1, generatedAt: "2026-12-28T13:41:24.665Z", clips: [{ id: "11knx2n6kds", title: "Rex Ryan weighs in on the Chiefs \u{1F3C8}", thumbnail: "https://i2.ytimg.com/vi/11knx2n6kds/hqdefault.jpg", publishedAt: "2026-12-28T13:28:33+00:00", source: "ESPN", videoUrl: "https://www.youtube.com/shorts/11knx2n6kds", descriptionSnippet: "\u2714\uFE0F Subscribe to ESPN Unlimited: https://plus.espn.com/\n\n#ESPN", hasShortsPath: true }, { id: "m1cOZp_ecvI", title: "NBA's Nightly Recap | December 27, 2026", thumbnail: "https://i2.ytimg.com/vi/m1cOZp_ecvI/hqdefault.jpg", publishedAt: "2026-12-28T06:08:05+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/m1cOZp_ecvI", descriptionSnippet: "0:00 Timberwolves at Warriors\n2:24 76ers at Clippers\n4:24 Hornets at Heat\n6:09 Nets at Knicks\n7:55 Trail Blazers at Pistons\n9:47 Jazz at Kings\n11:31 Grizzlies at Lakers\n13:30 Thunder at Rockets\n15:11 Wizards at Cavaliers\n16:53 Pacers at Nuggets\n18:34 Hawks at Spurs\n20:18 Bucks at", hasShortsPath: true }, { id: "BTVw62wS30s", title: "The Nembhard brothers shared an NBA court for the first time and had to swap jerseys after \u{1F44F}", thumbnail: "https://i3.ytimg.com/vi/BTVw62wS30s/hqdefault.jpg", publishedAt: "2026-12-28T05:50:52+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/BTVw62wS30s", hasShortsPath: true }, { id: "VWOm_D_kt1A", title: "NBA's Top 10 Plays of the Night | December 27, 2026", thumbnail: "https://i3.ytimg.com/vi/VWOm_D_kt1A/hqdefault.jpg", publishedAt: "2026-12-28T05:46:58+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/VWOm_D_kt1A", descriptionSnippet: "NBA's Top 10 Plays of the Night \n\nNever miss a moment with the latest news, trending stories and highlights to bring you closer to your favorite players and teams.\nDownload now \u27A1 https://nba.smart.link/NBAApp-YTDes\n\nSubscribe to the NBA: https://on.nba.com/2JX5gSN", hasShortsPath: true }, { id: "BwXpPeBEZj0", title: "Insane ending between Timberwolves and Warriors", thumbnail: "https://i3.ytimg.com/vi/BwXpPeBEZj0/hqdefault.jpg", publishedAt: "2026-12-28T05:44:33+00:00", source: "NBA", videoUrl: "https://www.youtube.com/shorts/BwXpPeBEZj0", hasShortsPath: true }] };
 
 // ../grarf/desktop/src/extensionHost/resolveBundledExtensionPresentationTimelineClips.ts
 var bundledArtifact3 = presentation_timeline_clips_default;
@@ -219007,6 +219028,15 @@ function GrarfExtensionDailySummaryLeaguePreviewGameStripList({
 
 // ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueHeaderDestinations.ts
 init_define_import_meta_env();
+
+// ../grarf/shared/domain/editorial/buildDailyEditorialGoogleSearchUrlForGame.ts
+init_define_import_meta_env();
+function buildDailyEditorialGoogleSearchUrl(query) {
+  const searchQuery = encodeURIComponent(query.trim()).replace(/%20/g, "+");
+  return `https://www.google.com/search?q=${searchQuery}`;
+}
+
+// ../grarf/desktop/src/extensionHost/grarfExtensionDailySummaryLeagueHeaderDestinations.ts
 var GRARF_EXTENSION_DAILY_SUMMARY_LEAGUE_HEADER_DESTINATIONS = {
   NHL: {
     leagueSiteUrl: "https://www.nhl.com/",
@@ -219030,9 +219060,59 @@ var GRARF_EXTENSION_DAILY_SUMMARY_LEAGUE_HEADER_DESTINATIONS = {
     googleUrl: "https://www.google.com/search?q=uefa+women%27s+champions+league"
   }
 };
-function resolveGrarfExtensionDailySummaryLeagueHeaderDestinations(leagueKey) {
+function pickLeagueHeaderRedditUrl(websites) {
+  return websites.find((row) => /reddit\.com\/r\//i.test(row.url.trim()))?.url.trim() ?? "";
+}
+function pickLeagueHeaderXUrl(websites) {
+  const xRows = websites.filter((row) => /x\.com|twitter\.com/i.test(row.url.trim()));
+  const profile = xRows.find(
+    (row) => row.label.trim().startsWith("@") && !row.url.includes("/search") && !row.url.includes("/lists/")
+  );
+  return (profile ?? xRows[0])?.url.trim() ?? "";
+}
+function pickLeagueHeaderYoutubeUrl(websites) {
+  return websites.find((row) => /youtube\.com/i.test(row.url.trim()))?.url.trim() ?? "";
+}
+function pickLeagueHeaderLeagueSiteUrl(websites) {
+  for (const row of websites) {
+    const url = row.url.trim();
+    if (!url) continue;
+    if (/reddit\.com|x\.com|twitter\.com|newsnow|sportspyder/i.test(url)) continue;
+    if (/espn\.com|cbssports\.com|yahoo\.com|bleacherreport|si\.com|nytimes\.com\/athletic|yardbarker|msn\.com|aol\.com|foxsports/i.test(
+      url
+    )) {
+      continue;
+    }
+    return url;
+  }
+  return websites[0]?.url?.trim() ?? "";
+}
+function buildGrarfExtensionDailySummaryLeagueHeaderDestinationsFromNewsWebsites(leagueKey, leagueLabel) {
+  const websites = resolveGrarfExtensionNewsWebsitesForLeagueKey(leagueKey);
+  if (!websites?.length) return null;
+  const googleQuery = leagueLabel?.trim() || leagueKey.trim();
+  const googleUrl = buildDailyEditorialGoogleSearchUrl(googleQuery);
+  const redditUrl = pickLeagueHeaderRedditUrl(websites);
+  const xUrl = pickLeagueHeaderXUrl(websites);
+  const youtubeUrl = pickLeagueHeaderYoutubeUrl(websites);
+  const leagueSiteUrl = pickLeagueHeaderLeagueSiteUrl(websites);
+  if (!redditUrl && !xUrl && !youtubeUrl && !leagueSiteUrl && !googleUrl) return null;
+  return {
+    leagueSiteUrl,
+    youtubeUrl,
+    xUrl,
+    redditUrl,
+    googleUrl
+  };
+}
+function resolveGrarfExtensionDailySummaryLeagueHeaderDestinations(leagueKey, options) {
   const key2 = leagueKey.trim().toUpperCase();
-  return GRARF_EXTENSION_DAILY_SUMMARY_LEAGUE_HEADER_DESTINATIONS[key2] ?? null;
+  const mapped = GRARF_EXTENSION_DAILY_SUMMARY_LEAGUE_HEADER_DESTINATIONS[key2];
+  if (mapped) return mapped;
+  return buildGrarfExtensionDailySummaryLeagueHeaderDestinationsFromNewsWebsites(
+    key2,
+    options?.leagueLabel
+  );
 }
 
 // ../grarf/desktop/src/extensionHost/GrarfExtensionDailySummaryLeagueHeaderIconStrip.tsx
@@ -220358,7 +220438,9 @@ function GrarfExtensionDailySummaryLeagueHeader({
 }) {
   const yourSportsDay = isDailyEditorialYourSportsDayLeagueKey(leagueKey);
   const leagueLogoUrl = yourSportsDay ? null : resolveGamesSpineLeagueLogoUrl(leagueKey, { game: logoContextGame });
-  const headerDestinations = yourSportsDay ? null : resolveGrarfExtensionDailySummaryLeagueHeaderDestinations(leagueKey);
+  const headerDestinations = yourSportsDay ? null : resolveGrarfExtensionDailySummaryLeagueHeaderDestinations(leagueKey, {
+    leagueLabel
+  });
   const displayLeagueLabel = resolveGrarfExtensionDailySummaryLeagueDisplayLabel(leagueKey, {
     fallbackLabel: leagueLabel,
     games: logoContextGame ? [logoContextGame] : void 0
@@ -220413,7 +220495,8 @@ function resolvePackageLeagueOfficialUrl(leagueKey) {
 }
 function GrarfExtensionDailySummaryPackageLeagueCard({
   league: league2,
-  gamesById
+  gamesById,
+  dailySummaryDay = "today"
 }) {
   const leagueKey = league2.leagueKey;
   const { expanded: bodyExpanded, toggleExpanded: toggleBodyExpanded } = useGrarfExtensionDailySummaryLeagueBodyExpanded(leagueKey);
@@ -220477,6 +220560,7 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
     });
   };
   const matchupCountLabel = gameEntries.length === 1 ? "1 MATCHUP" : `${gameEntries.length} MATCHUPS`;
+  const showExpandedGamesSectionHeader = dailySummaryDay === "today";
   return /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
     "section",
     {
@@ -220551,10 +220635,10 @@ function GrarfExtensionDailySummaryPackageLeagueCard({
                 "data-grarf-daily-summary-league-games-expanded": "",
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime329.jsx)("div", { className: "grarf-extension-daily-summary-league__games-section-divider", "aria-hidden": true }),
-                  /* @__PURE__ */ (0, import_jsx_runtime329.jsxs)("div", { className: "grarf-extension-daily-summary-league__games-section-header", children: [
+                  showExpandedGamesSectionHeader ? /* @__PURE__ */ (0, import_jsx_runtime329.jsxs)("div", { className: "grarf-extension-daily-summary-league__games-section-header", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime329.jsx)("span", { className: "grarf-extension-daily-summary-league__games-section-title", children: "TODAY'S GAMES" }),
                     /* @__PURE__ */ (0, import_jsx_runtime329.jsx)("span", { className: "grarf-extension-daily-summary-league__games-section-count", children: matchupCountLabel })
-                  ] }),
+                  ] }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime329.jsx)(
                     "div",
                     {
@@ -224893,7 +224977,8 @@ function GrarfExtensionDailySummaryStructuredHomeYesterdayBriefing({
               GrarfExtensionDailySummaryPackageLeagueCard,
               {
                 league: league2,
-                gamesById: pkg.games
+                gamesById: pkg.games,
+                dailySummaryDay: "yesterday"
               },
               `${league2.leagueKey}:${league2.gameIds.join(",")}`
             ))
